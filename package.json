@@ -271,7 +271,8 @@
     "docs/visuals/badges.svg",
     "docs/visuals/motion-studies.svg",
     "llms.txt",
-    "llms-full.txt"
+    "llms-full.txt",
+    "docs/REGISTRY.md"
   ],
   "scripts": {
     "build": "node tools/build.mjs",
@@ -292,7 +293,8 @@
     "test:contracts": "python3 tools/test-contract-regressions.py",
     "test:hardening": "python3 tools/test-runtime-hardening.py",
     "test:stress": "python3 tools/test-effect-stress.py",
-    "check:package": "python3 tools/check-package-managers.py"
+    "check:package": "python3 tools/check-package-managers.py",
+    "check:registry": "python3 tools/check-registry-install.py"
   },
   "license": "MIT",
   "author": "Brajesh Kumar",
