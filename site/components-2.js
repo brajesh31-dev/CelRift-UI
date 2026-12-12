@@ -251,10 +251,13 @@ class CelRiftDropzone extends fx.Base {
       if (wasHover || !moved) this.dropFile('report.pdf');
     };
     this.demo.addEventListener('pointerup', finishDrag);
-    this.demo.addEventListener('pointercancel', () => { if (ghost) { ghost.remove(); ghost = null; } this.demo.classList.remove('dragging'); this.setHover(false); });
+    this.cancelDemoDrag = () => { if (ghost) { ghost.remove(); ghost = null; } this.demo.classList.remove('dragging'); this.setHover(false); };
+    this.demo.addEventListener('pointercancel', this.cancelDemoDrag);
+    this.demo.addEventListener('lostpointercapture', this.cancelDemoDrag);
     this.demo.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); this.dropFile('report.pdf'); } });
   }
 
+  disconnectedCallback() { super.disconnectedCallback(); this.cancelDemoDrag?.(); }
   setHover(on) {
     if (on === this.hovering) return;
     this.hovering = on;
@@ -1658,6 +1661,7 @@ class CelRiftCopy extends fx.Base {
     });
   }
 
+  disconnectedCallback() { super.disconnectedCallback(); if (this.ready) { ++this.seq; this.resetCopy(); this.status.textContent = ''; } }
   async copy() {
     if (!this.pill || !this.isConnected) return false;
     const n = ++this.seq, value = this.value;

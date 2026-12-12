@@ -28,6 +28,10 @@
             {
               "kind": "method",
               "name": "done"
+            },
+            {
+              "kind": "method",
+              "name": "focusControl"
             }
           ],
           "attributes": [
@@ -83,6 +87,10 @@
             {
               "kind": "method",
               "name": "flip"
+            },
+            {
+              "kind": "method",
+              "name": "focusControl"
             }
           ],
           "attributes": [
@@ -143,6 +151,10 @@
             {
               "kind": "field",
               "name": "disabled"
+            },
+            {
+              "kind": "method",
+              "name": "focusControl"
             }
           ],
           "attributes": [
@@ -215,6 +227,10 @@
             {
               "kind": "field",
               "name": "value"
+            },
+            {
+              "kind": "method",
+              "name": "focusControl"
             }
           ],
           "attributes": [
@@ -271,6 +287,10 @@
             {
               "kind": "field",
               "name": "disabled"
+            },
+            {
+              "kind": "method",
+              "name": "focusControl"
             }
           ],
           "attributes": [
@@ -324,6 +344,10 @@
             {
               "kind": "field",
               "name": "disabled"
+            },
+            {
+              "kind": "method",
+              "name": "focusControl"
             }
           ],
           "attributes": [
@@ -387,6 +411,10 @@
             {
               "kind": "method",
               "name": "go"
+            },
+            {
+              "kind": "method",
+              "name": "focusControl"
             }
           ],
           "attributes": [
@@ -445,6 +473,10 @@
             {
               "kind": "method",
               "name": "reset"
+            },
+            {
+              "kind": "method",
+              "name": "focusControl"
             }
           ],
           "attributes": [
@@ -502,6 +534,10 @@
             {
               "kind": "method",
               "name": "set"
+            },
+            {
+              "kind": "method",
+              "name": "focusControl"
             }
           ],
           "attributes": [
@@ -559,6 +595,10 @@
             {
               "kind": "method",
               "name": "hide"
+            },
+            {
+              "kind": "method",
+              "name": "focusControl"
             }
           ],
           "attributes": [],
@@ -602,6 +642,10 @@
             {
               "kind": "method",
               "name": "hide"
+            },
+            {
+              "kind": "method",
+              "name": "focusControl"
             }
           ],
           "attributes": [
@@ -652,6 +696,10 @@
             {
               "kind": "method",
               "name": "dropFile"
+            },
+            {
+              "kind": "method",
+              "name": "focusControl"
             }
           ],
           "attributes": [
@@ -709,6 +757,10 @@
             {
               "kind": "method",
               "name": "execute"
+            },
+            {
+              "kind": "method",
+              "name": "focusControl"
             }
           ],
           "attributes": [],
@@ -756,6 +808,10 @@
             {
               "kind": "method",
               "name": "setState"
+            },
+            {
+              "kind": "method",
+              "name": "focusControl"
             }
           ],
           "attributes": [
@@ -815,6 +871,10 @@
             {
               "kind": "method",
               "name": "pick"
+            },
+            {
+              "kind": "method",
+              "name": "focusControl"
             }
           ],
           "attributes": [
@@ -864,6 +924,10 @@
             {
               "kind": "method",
               "name": "simulatePull"
+            },
+            {
+              "kind": "method",
+              "name": "focusControl"
             }
           ],
           "attributes": [],
@@ -903,6 +967,10 @@
             {
               "kind": "method",
               "name": "flick"
+            },
+            {
+              "kind": "method",
+              "name": "focusControl"
             }
           ],
           "attributes": [],
@@ -954,6 +1022,10 @@
             {
               "kind": "method",
               "name": "step"
+            },
+            {
+              "kind": "method",
+              "name": "focusControl"
             }
           ],
           "attributes": [
@@ -1017,6 +1089,10 @@
             {
               "kind": "method",
               "name": "copy"
+            },
+            {
+              "kind": "method",
+              "name": "focusControl"
             }
           ],
           "attributes": [
@@ -1078,6 +1154,10 @@
             {
               "kind": "method",
               "name": "close"
+            },
+            {
+              "kind": "method",
+              "name": "focusControl"
             }
           ],
           "attributes": [
@@ -1132,6 +1212,10 @@
             {
               "kind": "method",
               "name": "select"
+            },
+            {
+              "kind": "method",
+              "name": "focusControl"
             }
           ],
           "attributes": [
@@ -1182,6 +1266,10 @@
             {
               "kind": "method",
               "name": "simulateSend"
+            },
+            {
+              "kind": "method",
+              "name": "focusControl"
             }
           ],
           "attributes": [
@@ -1233,6 +1321,10 @@
             {
               "kind": "method",
               "name": "runDigits"
+            },
+            {
+              "kind": "method",
+              "name": "focusControl"
             }
           ],
           "attributes": [],
@@ -1276,6 +1368,10 @@
             {
               "kind": "method",
               "name": "close"
+            },
+            {
+              "kind": "method",
+              "name": "focusControl"
             }
           ],
           "attributes": [
@@ -1329,6 +1425,10 @@
             {
               "kind": "method",
               "name": "simulateCharge"
+            },
+            {
+              "kind": "method",
+              "name": "focusControl"
             }
           ],
           "attributes": [
@@ -1382,6 +1482,10 @@
             {
               "kind": "method",
               "name": "rate"
+            },
+            {
+              "kind": "method",
+              "name": "focusControl"
             }
           ],
           "attributes": [
@@ -1439,6 +1543,10 @@
             {
               "kind": "method",
               "name": "clearAll"
+            },
+            {
+              "kind": "method",
+              "name": "focusControl"
             }
           ],
           "attributes": [],
@@ -1482,6 +1590,10 @@
             {
               "kind": "method",
               "name": "close"
+            },
+            {
+              "kind": "method",
+              "name": "focusControl"
             }
           ],
           "attributes": [
@@ -1528,6 +1640,10 @@
             {
               "kind": "method",
               "name": "simulateSwap"
+            },
+            {
+              "kind": "method",
+              "name": "focusControl"
             }
           ],
           "attributes": [],
@@ -1575,6 +1691,10 @@
             {
               "kind": "method",
               "name": "simulateOverdrive"
+            },
+            {
+              "kind": "method",
+              "name": "focusControl"
             }
           ],
           "attributes": [

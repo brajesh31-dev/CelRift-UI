@@ -12,7 +12,8 @@
       ],
       "methods": [
         "click",
-        "done"
+        "done",
+        "focusControl"
       ],
       "events": [
         "click"
@@ -33,7 +34,8 @@
         "value"
       ],
       "methods": [
-        "flip"
+        "flip",
+        "focusControl"
       ],
       "events": [
         "change"
@@ -56,7 +58,9 @@
         "valueAsNumber",
         "disabled"
       ],
-      "methods": [],
+      "methods": [
+        "focusControl"
+      ],
       "events": [
         "input",
         "change"
@@ -76,7 +80,9 @@
         "disabled",
         "value"
       ],
-      "methods": [],
+      "methods": [
+        "focusControl"
+      ],
       "events": [
         "change"
       ],
@@ -93,7 +99,9 @@
         "value",
         "disabled"
       ],
-      "methods": [],
+      "methods": [
+        "focusControl"
+      ],
       "events": [
         "change"
       ],
@@ -111,7 +119,9 @@
         "value",
         "disabled"
       ],
-      "methods": [],
+      "methods": [
+        "focusControl"
+      ],
       "events": [
         "input",
         "change"
@@ -129,7 +139,8 @@
         "value"
       ],
       "methods": [
-        "go"
+        "go",
+        "focusControl"
       ],
       "events": [
         "change"
@@ -149,7 +160,8 @@
       ],
       "methods": [
         "set",
-        "reset"
+        "reset",
+        "focusControl"
       ],
       "events": [
         "celrift:done"
@@ -168,7 +180,8 @@
         "disabled"
       ],
       "methods": [
-        "set"
+        "set",
+        "focusControl"
       ],
       "events": [
         "change"
@@ -183,7 +196,8 @@
       ],
       "methods": [
         "show",
-        "hide"
+        "hide",
+        "focusControl"
       ],
       "events": [],
       "notes": "Duration zero supports persistent notification."
@@ -199,7 +213,8 @@
       ],
       "methods": [
         "show",
-        "hide"
+        "hide",
+        "focusControl"
       ],
       "events": [],
       "notes": "Transient hint; show(false) closes."
@@ -214,7 +229,8 @@
       "methods": [
         "selectFile",
         "reset",
-        "dropFile"
+        "dropFile",
+        "focusControl"
       ],
       "events": [
         "change",
@@ -229,7 +245,8 @@
       "methods": [
         "cutIn",
         "close",
-        "execute"
+        "execute",
+        "focusControl"
       ],
       "events": [
         "execute"
@@ -246,7 +263,8 @@
       ],
       "methods": [
         "runTurn",
-        "setState"
+        "setState",
+        "focusControl"
       ],
       "events": [
         "statechange"
@@ -267,7 +285,8 @@
       "methods": [
         "openMenu",
         "close",
-        "pick"
+        "pick",
+        "focusControl"
       ],
       "events": [
         "change"
@@ -279,7 +298,8 @@
       "observedAttributes": [],
       "properties": [],
       "methods": [
-        "simulatePull"
+        "simulatePull",
+        "focusControl"
       ],
       "events": [
         "refresh"
@@ -291,7 +311,8 @@
       "observedAttributes": [],
       "properties": [],
       "methods": [
-        "flick"
+        "flick",
+        "focusControl"
       ],
       "events": [
         "swipe"
@@ -313,7 +334,8 @@
         "max"
       ],
       "methods": [
-        "step"
+        "step",
+        "focusControl"
       ],
       "events": [
         "change"
@@ -331,7 +353,8 @@
         "label"
       ],
       "methods": [
-        "copy"
+        "copy",
+        "focusControl"
       ],
       "events": [
         "copy",
@@ -351,7 +374,8 @@
       "methods": [
         "toggle",
         "open",
-        "close"
+        "close",
+        "focusControl"
       ],
       "events": [
         "toggle"
@@ -369,7 +393,8 @@
         "value"
       ],
       "methods": [
-        "select"
+        "select",
+        "focusControl"
       ],
       "events": [
         "change"
@@ -384,7 +409,8 @@
       "properties": [],
       "methods": [
         "send",
-        "simulateSend"
+        "simulateSend",
+        "focusControl"
       ],
       "events": [
         "send"
@@ -398,7 +424,8 @@
       "methods": [
         "clearAll",
         "simulateCombo",
-        "runDigits"
+        "runDigits",
+        "focusControl"
       ],
       "events": [
         "complete"
@@ -414,7 +441,8 @@
       "properties": [],
       "methods": [
         "open",
-        "close"
+        "close",
+        "focusControl"
       ],
       "events": [
         "open",
@@ -432,7 +460,8 @@
       "properties": [],
       "methods": [
         "reset",
-        "simulateCharge"
+        "simulateCharge",
+        "focusControl"
       ],
       "events": [
         "confirm"
@@ -450,7 +479,8 @@
         "value"
       ],
       "methods": [
-        "rate"
+        "rate",
+        "focusControl"
       ],
       "events": [
         "change"
@@ -464,7 +494,8 @@
       "methods": [
         "incoming",
         "dismissOne",
-        "clearAll"
+        "clearAll",
+        "focusControl"
       ],
       "events": [
         "clear"
@@ -479,7 +510,8 @@
       "properties": [],
       "methods": [
         "open",
-        "close"
+        "close",
+        "focusControl"
       ],
       "events": [
         "action",
@@ -492,7 +524,8 @@
       "observedAttributes": [],
       "properties": [],
       "methods": [
-        "simulateSwap"
+        "simulateSwap",
+        "focusControl"
       ],
       "events": [
         "reorder"
@@ -510,7 +543,8 @@
       ],
       "methods": [
         "setValue",
-        "simulateOverdrive"
+        "simulateOverdrive",
+        "focusControl"
       ],
       "events": [
         "change"

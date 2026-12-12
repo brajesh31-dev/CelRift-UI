@@ -38,3 +38,7 @@ Source-derived integration surface for the current preview. The observed attribu
 ## Example verification
 
 Use a local source checkout and the browser tests. Button click and explicit completion, slider native input and numeric state, progress completion, file chooser, form behavior and other interaction scenarios are covered by the existing suites. The new browser contract test inspects each registered constructor, legacy alias, declared observed attributes, properties and methods. It additionally exercises selected state/event examples. It does not certify every method, payload, compatibility mode or third-party integration. No public package is offered; retain [provenance and notice requirements](../NOTICE.md).
+
+## Common API (all components)
+
+focusControl(options?: FocusOptions): boolean focuses the first eligible rendered keyboard target and returns whether focus succeeded. It never activates a control. Every rendered top-level surface exposes the surface CSS part in addition to component-specific parts. The hidden attribute suppresses display and focus. See [component system](COMPONENT-SYSTEM.md).

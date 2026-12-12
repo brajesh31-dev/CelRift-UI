@@ -39,3 +39,5 @@ Engineering reference for the existing CelRift-UI development preview. These gui
 [Framework integration](FRAMEWORKS.md) · [AI integration](AI-INTEGRATION.md) · [Release process](RELEASE-PROCESS.md) · [Changelog](../CHANGELOG.md)
 
 [Engine and code-quality improvements](audits/ENGINE-QUALITY.md) — Phase B–D implementation and verification scope.
+
+[Component enhancement audit](audits/COMPONENT-ENHANCEMENTS.md) — shared features, targeted fixes and automated acceptance tests.

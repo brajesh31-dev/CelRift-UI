@@ -146,6 +146,11 @@ class CelRiftToggle extends fx.Base {
   static css = `
     :host { width: 108px; height: 54px; margin: 89px 21px 20px; }   /* the drawing is bigger than the button: this keeps room for all of it */
     .tog { position: relative; display: block; width: 108px; height: 54px; padding: 0; border: 0; border-radius: 27px; background: none; cursor: pointer; }
+    .tog[data-fallback] { background: var(--celrift-card); border: var(--celrift-bw) solid var(--celrift-ink); }
+    .tog[data-fallback]::after { content: ''; position: absolute; top: 5px; left: 5px; width: 36px; height: 36px; border-radius: 50%; background: var(--celrift-ink); }
+    .tog[data-fallback][aria-checked=true] { background: var(--celrift-pri); }
+    .tog[data-fallback][aria-checked=true]::after { left: auto; right: 5px; }
+    .tog[data-fallback] canvas { visibility: hidden; }
     .tog:disabled { cursor: not-allowed; opacity: .5; }
     canvas { position: absolute; left: 50%; top: 50%; width: 150px; height: 162.5px; margin: -115.6px 0 0 -75px; pointer-events: none; }`;
   get checked() { return this.hasAttribute('checked'); }
@@ -170,7 +175,9 @@ class CelRiftToggle extends fx.Base {
   setup() {
     this.b = this.$('.tog'); this._initialChecked = this.checked; this.b.disabled = this.matches(':disabled'); this.c = this.$('canvas').getContext('2d');
     this.seq = [this.checked ? N - 1 : 0]; this.pos = 0; this.acc = 0; this.shown = -1;
-    const img = getSheet(); if (!img.complete) img.addEventListener('load', () => this.draw(this.cur()), { once: true });
+    const img = getSheet(); if (!this.c) this.b.setAttribute('data-fallback','');
+    if (!img.complete) { img.addEventListener('load', () => this.draw(this.cur()), { once: true }); img.addEventListener('error', () => this.b.setAttribute('data-fallback',''), { once: true }); }
+    else if (!img.naturalWidth) this.b.setAttribute('data-fallback','');
     this.b.addEventListener('click', () => this.flip());
     this.syncForm();
   }
@@ -183,7 +190,7 @@ class CelRiftToggle extends fx.Base {
   }
   cur() { return this.seq[Math.min(this.seq.length - 1, this.pos)]; }
   draw(i) {
-    const img = getSheet(); if (!img.complete || !img.naturalWidth) return;
+    const img = getSheet(); if (!this.c || !img.complete || !img.naturalWidth) return;
     this.c.clearRect(0, 0, FW, FH); this.c.drawImage(img, (i % COLS) * FW, Math.floor(i / COLS) * FH, FW, FH, 0, 0, FW, FH); this.shown = i;
   }
   frame(dt) {
@@ -428,6 +435,7 @@ class CelRiftInput extends fx.Base {
     inp.addEventListener('focus', () => { const c = at(inp, 1, 0); this.s.x = 1.04; ticks(c.x - 6, c.y - 4, { dir: -1.05, n: 3, r: 5, len: 17, fan: 0.36, life: 0.5 }); });
     inp.addEventListener('input', () => {   // every key kicks up a little dust where the caret is
       this.internals.setFormValue(inp.value);
+      if (!m || fx.calm) return;
       const cs = getComputedStyle(inp); m.font = `${cs.fontWeight} ${cs.fontSize} ${cs.fontFamily}`;
       const shown = inp.type === 'password' ? '•'.repeat(inp.selectionStart ?? inp.value.length) : inp.value.slice(0, inp.selectionStart ?? inp.value.length);
       const c = at(inp, 0, 0.5), x = c.x + 18 + Math.min(c.w - 38, m.measureText(shown).width);

@@ -931,6 +931,7 @@ class CelRiftHoldButton extends fx.Base {
     this.attributeChangedCallback('disabled');
   }
 
+  disconnectedCallback() { super.disconnectedCallback(); if (this.ready && (this.holding || this.demoing)) this.reset(); }
   reset() {
     this.seq++;
     this.holding = false;

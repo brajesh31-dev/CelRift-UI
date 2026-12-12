@@ -29,3 +29,6 @@ window.CelRiftFX?.setQuality('balanced');
 window.CelRiftFX?.setPreset('gentle');
 // @ts-expect-error unsupported rendering mode
 window.CelRiftFX?.setQuality('ultra');
+
+const focused: boolean = button.focusControl({preventScroll:true});
+void focused;

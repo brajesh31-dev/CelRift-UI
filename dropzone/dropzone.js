@@ -163,10 +163,13 @@ class CelRiftDropzone extends fx.Base {
       if (wasHover || !moved) this.dropFile('report.pdf');
     };
     this.demo.addEventListener('pointerup', finishDrag);
-    this.demo.addEventListener('pointercancel', () => { if (ghost) { ghost.remove(); ghost = null; } this.demo.classList.remove('dragging'); this.setHover(false); });
+    this.cancelDemoDrag = () => { if (ghost) { ghost.remove(); ghost = null; } this.demo.classList.remove('dragging'); this.setHover(false); };
+    this.demo.addEventListener('pointercancel', this.cancelDemoDrag);
+    this.demo.addEventListener('lostpointercapture', this.cancelDemoDrag);
     this.demo.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); this.dropFile('report.pdf'); } });
   }
 
+  disconnectedCallback() { super.disconnectedCallback(); this.cancelDemoDrag?.(); }
   setHover(on) {
     if (on === this.hovering) return;
     this.hovering = on;
@@ -3047,14 +3050,31 @@ const BASE_CSS = `:host{display:inline-block;position:relative;isolation:isolate
 :host([hidden]){display:none}*{box-sizing:border-box}button,input{font:inherit;color:inherit;-webkit-tap-highlight-color:transparent}
 :focus-visible{outline:2.5px solid var(--celrift-acc);outline-offset:3px}.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 canvas.back{position:absolute;left:-200px;top:-200px;width:calc(100% + 400px);height:calc(100% + 400px);pointer-events:none;z-index:-1}`;
+// Shared opt-in styling hooks and accessible behavior for every component.
+const COMPONENT_CSS = `
+:host{max-width:100%}
+:host([hidden]){display:none!important}
+:focus-visible{outline-color:var(--celrift-focus-color,var(--celrift-acc));outline-width:var(--celrift-focus-width,2.5px)}
+@media(forced-colors:active){:focus-visible{outline-color:Highlight!important}canvas.back{display:none}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
+`;
 class Base extends HTMLElement {
   constructor() { super(); this.root = this.attachShadow({ mode: 'open', delegatesFocus: !!this.constructor.delegates }); if (this.constructor.formAssociated) this.internals = this.attachInternals(); }
   connectedCallback() {
     if (!this.ready && this.constructor.fromChildren && document.readyState === 'loading') { if (!this.waiting) { this.waiting = true; document.addEventListener('DOMContentLoaded', () => { this.waiting = false; if (this.isConnected) this.connectedCallback(); }, { once: true }); } return; }
-    if (!this.ready) { this.ready = true; this.root.innerHTML = `<style>${BASE_CSS}${this.constructor.css || ''}</style>${this.render()}`; this.setup(); }
+    if (!this.ready) { this.ready = true; this.root.innerHTML = `<style>${BASE_CSS}${this.constructor.css || ''}${COMPONENT_CSS}</style>${this.render()}`; for (const node of this.root.children) if (node.localName !== 'style') node.part.add('surface'); this.setup(); }
     this.tickFn ||= (dt) => this.frame(dt); frames.add(this.tickFn); start();
   }
   disconnectedCallback() { frames.delete(this.tickFn); for (const L of this.backLayers || []) releaseLayer(L); }
+  focusControl(options) {
+    if (!this.isConnected || !this.ready || this.closest('[hidden],[inert]')) return false;
+    for (const el of this.root.querySelectorAll('button,input,select,textarea,a[href],[tabindex]')) {
+      if (el.tabIndex < 0 || el.matches(':disabled,[aria-disabled="true"]') || el.closest('[inert],[hidden],[aria-hidden="true"]') || !el.getClientRects().length || getComputedStyle(el).visibility !== 'visible') continue;
+      el.focus(options);
+      if (this.root.activeElement === el) return true;
+    }
+    return false;
+  }
   $(s) { return this.root.querySelector(s); }
   $$(s) { return [...this.root.querySelectorAll(s)]; }
   render() { return ''; } setup() {} frame() {}

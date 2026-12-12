@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Shared surface styling, focus helper, hidden-state and reduced-motion improvements for all 30 components; targeted canvas and detach/reconnect fixes.
+
 - Adaptive canvas rendering with automatic and fixed quality modes, motion presets, bounded cache and scheduler callback isolation.
 - Cancellable engine timers, read-only diagnostics, finite spring guards and missing-canvas fallback.
 
