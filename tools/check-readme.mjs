@@ -29,3 +29,12 @@ for(const m of md.matchAll(/<script (?:type="module" )?src="\.\/([^"]+)"/g)){
   assert.ok(existsSync(join(root,m[1])),'Missing integration script: '+m[1]);
 }
 console.log('PASS: '+rows.length+' catalog rows, '+links+' local/section links, integration script paths, notice links and preview guards');
+
+for(const asset of ['hero.svg','badges.svg','motion-studies.svg']) {
+  const p='docs/visuals/'+asset;
+  assert.ok(md.includes(']('+p+')'),'Missing README visual '+p);
+  assert.ok(read(p).includes('<title') && read(p).includes('<svg'),'Missing accessible visual title '+p);
+  assert.ok(JSON.parse(read('package.json')).files.includes(p),'Visual missing from package '+p);
+}
+assert.ok(md.includes('](docs/REGISTRY.md)'),'Missing registry guide');
+console.log('PASS: three branded visual assets and registry documentation links');
