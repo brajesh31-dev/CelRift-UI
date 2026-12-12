@@ -31,4 +31,4 @@ import './popover/popover.js';
 import './sortable/sortable.js';
 import './dial/dial.js';
 export type * from './types/elements.js';
-export type { CelRiftEngine } from './core.js';
+export type { CelRiftEngine, CelRiftDiagnostics } from './core.js';

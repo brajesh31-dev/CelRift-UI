@@ -17,7 +17,7 @@ step(dt) rejects nonfinite/nonpositive delta, bounds catch-up to 0.1 seconds, an
 
 ## Rendering layers
 
-A foreground canvas is created or recovered when needed. Its backing size follows viewport dimensions with device pixel ratio capped at 2.5. Component back layers live within the shadow root for effects behind controls. Removed/idle layers are released and reusable layers re-register when needed. Selected missing-canvas paths are guarded by engine tests; the lettering rasterization path remains a specific inspection finding. Functional completion must not depend on painting. A connected Base registers a recurring frame callback, so empty-scheduler idle results cannot be generalized to a populated gallery.
+A foreground canvas is created or recovered when needed. Its backing size follows viewport dimensions with device pixel ratio capped at 2.5. Component back layers live within the shadow root for effects behind controls. Removed/idle layers are released and reusable layers re-register when needed. Missing 2D contexts in lettering rasterization are guarded; unavailable canvases are not cached and decorative effects are skipped. Functional completion must not depend on painting. A connected Base registers a recurring frame callback, so empty-scheduler idle results cannot be generalized to a populated gallery.
 
 ## Lettering and cache
 
@@ -30,3 +30,7 @@ tune contains fxScale, stiffness, onTwos, sfxSize, accent and theme. applyTune u
 ## Verification
 
 The [engine test](../tools/test-engine.mjs) uses a mocked browser/canvas environment for timing, cache and lifecycle safeguards, plus standalone script syntax. Real rendering is covered separately by Chromium suites. See [verification guide](VERIFICATION.md), [performance](PERFORMANCE.md), and [component system](COMPONENT-SYSTEM.md).
+
+## Diagnostics and cancellation
+
+The shared animation clock returns an idempotent cancel function from later(ms, callback). It removes pending work and prevents a due callback cancelled by an earlier callback in the same tick. Nested timers remain deferred until the next advancement. diagnostics() returns a frozen snapshot of scheduler and renderer counters without exposing the mutable internal collections. The counters describe current work, not a browser memory or frame-rate measurement.

@@ -19,3 +19,8 @@ progress.done();
 // @ts-expect-error invalid documented agent state
 document.createElement('celrift-agent-status').setState('unknown');
 void [value, done, copied];
+
+const cancel = window.CelRiftFX?.later(100, () => {});
+cancel?.();
+const pending: number | undefined = window.CelRiftFX?.diagnostics().pendingTimers;
+void pending;

@@ -335,7 +335,9 @@ Colours are `--celrift-*` CSS variables; a page's own `:root` values win. Effect
 
 # Engine
 
-Methods: Spring, Base, advance, later, persist, add, applyTune, at, burst, puff, slash, sfx, paint, registerWords, define
+Methods: Spring, Base, advance, later, persist, add, applyTune, at, burst, puff, slash, sfx, paint, registerWords, define, diagnostics
 Properties: version, tune, calm, now, words, paused
 
 The runtime is browser-only. The public npm package is not yet published; use the local tarball or reviewed development preview.
+
+Engine timer scheduling returns a cancel function; diagnostics returns immutable scheduler/cache counters. Lettering paint returns null when the required canvas context is unavailable.

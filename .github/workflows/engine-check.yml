@@ -30,6 +30,8 @@ jobs:
           .venv/bin/python -m pip check
       - name: Audit every tracked format, assets and inline scripts
         run: .venv/bin/python tools/audit-formats.py
+      - name: Run pinned source correctness lint
+        run: npm run lint
       - name: Run engine regression tests
         run: node tools/test-engine.mjs
       - name: Verify generated builds, structure and branding

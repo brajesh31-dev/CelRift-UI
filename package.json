@@ -124,7 +124,8 @@
     "test:engine": "node tools/test-engine.mjs",
     "check:seo": "node tools/check-seo.mjs",
     "build:manifest": "node tools/build-manifest.mjs",
-    "check:manifest": "node tools/build-manifest.mjs --check"
+    "check:manifest": "node tools/build-manifest.mjs --check",
+    "lint": "npx --yes --package=eslint@9.39.1 eslint --max-warnings=0 ."
   },
   "license": "MIT",
   "author": "Brajesh Kumar",

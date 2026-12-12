@@ -25,7 +25,7 @@ ERRORS = []
 HTML_RECOVERY = []
 MARKDOWN = MarkdownIt('commonmark')
 TEXT = {'.js', '.mjs', '.ts', '.mts', '.py', '.sh', '.md', '.txt', '.json', '.html', '.css', '.svg', '.yml', '.yaml', '.cff'}
-ROOT_TEXT = {'LICENSE', '.gitignore', '.nojekyll'}
+ROOT_TEXT = {'LICENSE', '.gitignore', '.nojekyll', '.editorconfig'}
 
 
 class UniqueYaml(yaml.BaseLoader):

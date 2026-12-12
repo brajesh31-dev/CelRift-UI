@@ -65,7 +65,7 @@ for (const [id, text, use] of WORDS) {
   row.innerHTML = `<div class="name"><b lang="ja">${text}</b><span>${use}</span> <button class="play" type="button">Play</button></div>
     <div class="cell" data-label="generated sprite"><img class="src" src="../art/words/${id}.webp" alt="${text} as generated"></div>
     <div class="cell" data-label="traced path, ${n} commands"><svg viewBox="0 0 ${w} ${h}" role="img" aria-label="${text} traced, outline only"><path fill-rule="evenodd" d="${d}"/></svg></div>`;
-  for (const [label, o] of STYLES) { const c = document.createElement('div'); c.className = 'cell'; c.dataset.label = label; const cv = fx.paint(id, o); cv.setAttribute('role', 'img'); cv.setAttribute('aria-label', `${text}, ${label}`); c.append(cv); row.append(c); }
+  for (const [label, o] of STYLES) { const c = document.createElement('div'); c.className = 'cell'; c.dataset.label = label; const cv = fx.paint(id, o); if (cv) { cv.setAttribute('role', 'img'); cv.setAttribute('aria-label', `${text}, ${label}`); c.append(cv); } else { c.textContent = text; } row.append(c); }
   // Play throws the word the way a component does: it lands a size too big, wobbles, and shrinks away
   // (the still words step aside while it plays)
   row.querySelector('.play').addEventListener('click', () => STYLES.forEach(([, o], i) => {

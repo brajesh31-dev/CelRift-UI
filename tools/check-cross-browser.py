@@ -30,8 +30,11 @@ def audit(page, kind, width, motion):
     page.wait_for_function("""names=>names.every(n=>document.querySelector('celrift-'+n)?.ready)""",arg=NAMES)
     result=page.evaluate("""contract=>{
       const failures=[];
+      const oldPrefix=['sa','kuga'].join('');
+      if(window[oldPrefix[0].toUpperCase()+oldPrefix.slice(1)+'FX']!==undefined) failures.push('obsolete engine global');
       for(const c of contract.components){
         const tag='celrift-'+c.name,el=document.querySelector(tag),ctor=customElements.get(tag);
+        if(customElements.get(oldPrefix+'-'+c.name))failures.push(tag+' obsolete registration');
         if(!el||!ctor){failures.push(tag+' registration');continue;}
         if(JSON.stringify([...(ctor.observedAttributes||[])].sort())!==JSON.stringify([...c.observedAttributes].sort()))failures.push(tag+' observedAttributes');
         for(const key of c.properties)if(!(key in el))failures.push(tag+' property '+key);

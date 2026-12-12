@@ -119,3 +119,42 @@ console.log('PASS: spring and timer guards, motion completion, missing canvas, m
   }
 }
 console.log('PASS: deterministic timer order, nested timer deferral, single RAF, pause/resume, frame-gap clamp, effect expiry, idle cleanup and spring convergence at 30/60/120/144 Hz');
+
+{
+  const h=harness(), {fx}=h, order=[];
+  const cancel=fx.later(200,()=>order.push('cancelled'));
+  assert.equal(fx.diagnostics().pendingTimers,1);
+  cancel(); cancel();
+  assert.equal(fx.diagnostics().pendingTimers,0);
+  fx.later(100,()=>{order.push('first');cancelDue();});
+  const cancelDue=fx.later(100,()=>order.push('cancelled-due'));
+  fx.later(100,()=>order.push('last'));
+  fx.advance(.1);
+  assert.deepEqual(order,['first','last']);
+  assert.equal(fx.diagnostics().pendingTimers,0);
+  assert.ok(Object.isFrozen(fx.diagnostics()));
+  fx.later(NaN,()=>order.push('invalid'))();
+  fx.advance(1);
+  assert.deepEqual(order,['first','last']);
+  h.frame(1000);
+  assert.equal(h.pending(),0);
+}
+{
+  const {fx}=harness(false,false), name=Object.keys(fx.words)[0];
+  assert.ok(name);
+  assert.equal(fx.paint(name),null);
+  assert.equal(fx.paint(name,{dots:true}),null);
+  assert.doesNotThrow(()=>fx.sfx(name,0,0));
+  assert.equal(fx.diagnostics().activeEffects,0);
+  assert.equal(fx.diagnostics().cachedLettering,0);
+}
+{
+  const {fx}=harness(), name=Object.keys(fx.words)[0];
+  const a=fx.paint(name);assert.ok(a);
+  assert.equal(fx.paint(name),a);
+  assert.equal(fx.diagnostics().cachedLettering,1);
+  fx.applyTune();
+  assert.equal(fx.diagnostics().cachedLettering,0);
+  assert.notEqual(fx.paint(name),a);
+}
+console.log('PASS: cancellable timers, same-frame cancellation, immutable diagnostics, missing lettering canvas and cache invalidation');

@@ -179,13 +179,23 @@ function tick(dt) {
 // ───────── the clock ─────────
 let now = 0, last = 0, running = false;
 const frames = new Set(), timers = [];
-const later = (ms, f) => { if (!Number.isFinite(ms) || typeof f !== 'function') return; timers.push({ at: now + Math.max(0, ms) / 1000, f }); start(); };
+const later = (ms, f) => {
+  if (!Number.isFinite(ms) || typeof f !== 'function') return () => {};
+  const timer = { at: now + Math.max(0, ms) / 1000, f, cancelled: false };
+  timers.push(timer); start();
+  return () => {
+    if (timer.cancelled) return;
+    timer.cancelled = true;
+    const i = timers.indexOf(timer);
+    if (i >= 0) timers.splice(i, 1);
+  };
+};
 function advance(dt) {
   if (!Number.isFinite(dt) || dt < 0) return;
   now += dt;
   const due = timers.filter((q) => q.at <= now).sort((a, b) => a.at - b.at);
   if (due.length) for (const q of due) timers.splice(timers.indexOf(q), 1);
-  for (const q of due) q.f();
+  for (const q of due) if (!q.cancelled) { q.cancelled = true; q.f(); }
   for (const f of frames) f(dt);
   tick(dt);
 }
@@ -2627,12 +2637,18 @@ const shapes = Object.create(null), baked = new Map();
 const word = (name) => shapes[name] || (Object.prototype.hasOwnProperty.call(WORDS, name) && (shapes[name] = { w: WORDS[name][0], h: WORDS[name][1], p: new Path2D(WORDS[name][2]) }));
 function bake(name, fc, oc, dots) {
   const key = JSON.stringify([name, fc, oc, dots]); let c = baked.get(key); if (c) return c;
-  const s = word(name), pad = 28, e = s.w * 0.036;
+  const s = word(name), pad = 28;
+  if (!s) return null;
+  const e = s.w * 0.036;
   c = document.createElement('canvas'); c.width = s.w + pad * 2; c.height = s.h + pad * 2;
-  const x = c.getContext('2d'); x.translate(pad, pad); x.lineJoin = 'round';
+  const x = c.getContext('2d');
+  if (!x) return null;
+  x.translate(pad, pad); x.lineJoin = 'round';
   x.strokeStyle = x.fillStyle = oc; x.lineWidth = e * 2; x.stroke(s.p); x.fill(s.p);
   if (dots) {
-    const t = document.createElement('canvas'); t.width = 22; t.height = 44; const y = t.getContext('2d'); y.fillStyle = '#fff'; y.fillRect(0, 0, 22, 44); y.fillStyle = oc; y.beginPath();
+    const t = document.createElement('canvas'); t.width = 22; t.height = 44; const y = t.getContext('2d');
+    if (!y) return null;
+    y.fillStyle = '#fff'; y.fillRect(0, 0, 22, 44); y.fillStyle = oc; y.beginPath();
     for (const [px, py] of [[0, 0], [22, 0], [0, 44], [22, 44], [11, 22]]) { y.moveTo(px + 5.2, py); y.arc(px, py, 5.2, 0, TAU); } y.fill(); x.fillStyle = x.createPattern(t, 'repeat');
   } else x.fillStyle = fc;
   x.fill(s.p); if (baked.size >= 128) baked.delete(baked.keys().next().value); baked.set(key, c); return c;
@@ -2642,6 +2658,7 @@ function sfx(name, x, y, { size = 68, rot = -0.12, life = 0.95, col, edge, dots 
   size *= tune.sfxSize * tune.fxScale;
   const s = new Spring(0.2, 520, 17); s.to = 1; let lastT = 0;
   const c = bake(name, col || P.sfx[0], edge || P.sfx[1], !!dots), k0 = size / WORDS[name][0];
+  if (!c) return;
   add(life, (k, t) => {
     const sc = s.step(t - lastT) * (1 - inn(clamp((k - 0.85) / 0.15))) * k0; lastT = t;
     if (sc <= 0.001) return;
@@ -2688,6 +2705,7 @@ const api = window.CelRiftFX = {
   get P() { return P; }, get calm() { return calm; }, get now() { return now; },
   TAU, clamp, lerp, rnd, out, inn, back, Spring,
   advance, later, persist, add, blob, shape, get g() { return g; },
+  diagnostics: () => Object.freeze({ now, running, frameCallbacks: frames.size, pendingTimers: timers.length, activeLayers: layers.length, activeEffects: layers.reduce((n, layer) => n + layer.live.filter(p => !p.dead).length, 0), cachedLettering: baked.size }),
   // v1 effects
   puff, burst, shards, ring, splash, slash, lines, ticks, donut, wob, kira, sfx, hollow, dotted,
   // v2 new effects

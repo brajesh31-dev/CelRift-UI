@@ -534,7 +534,8 @@
       "sfx",
       "paint",
       "registerWords",
-      "define"
+      "define",
+      "diagnostics"
     ],
     "properties": [
       "version",
