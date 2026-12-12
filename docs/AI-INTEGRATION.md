@@ -1,6 +1,6 @@
 # AI-assisted development
 
-Use CelRift-UI as a browser-native component system, not a framework-specific collection. The machine-readable API contract identifies 30 component tags, observed attributes, properties, methods and events. The Custom Elements Manifest and declaration files provide additional editor and discovery metadata.
+Use CelRift-UI as a browser-native component system, not a framework-specific collection. The machine-readable API contract identifies 60 component tags, observed attributes, properties, methods and events. The Custom Elements Manifest and declaration files provide additional editor and discovery metadata.
 
 ## Context resources
 
