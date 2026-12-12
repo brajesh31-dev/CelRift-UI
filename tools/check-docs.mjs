@@ -68,3 +68,24 @@ assert.equal(rightsReview.runtimeScriptsForReview.length,69);
 assert.equal(rightsReview.registryEntriesForReview.length,60);
 for(const f of [...rightsReview.assetAndToolReview,...rightsReview.runtimeScriptsForReview,...rightsReview.otherReviewPaths]) assert.ok(existsSync(join(root,f.path)),'Missing rights-review path '+f.path);
 console.log('PASS: author declaration and notice inventory');
+
+/* Phase M: prevent documentation drift when the catalog or shared delivery changes. */
+const componentCount=registryMeta.items.length;
+const bundleCount=Math.ceil(componentCount/10);
+const demoCount=componentCount+1;
+const currentReadme=read('README.md');
+assert.ok(currentReadme.includes('**'+componentCount+' controls**'),'README component count');
+assert.ok(currentReadme.includes('**'+demoCount+' demos**'),'README demo count');
+assert.ok(read('docs/ARCHITECTURE.md').includes(componentCount+' custom elements with '+demoCount+' gallery demos'),'Architecture count');
+assert.ok(read('docs/COMPONENT-SYSTEM.md').includes('contains '+componentCount+' items'),'Component system inventory');
+assert.ok(read('docs/ROADMAP.md').includes('all '+componentCount+' components'),'Roadmap inventory');
+assert.ok(read('docs/AI-INTEGRATION.md').includes(componentCount+' component tags'),'AI guide inventory');
+assert.ok(read('docs/ARCHITECTURE.md').includes('six generated bundles') && bundleCount===6,'Architecture bundle count');
+for(const filename of ['llms.txt','llms-full.txt']){
+  const context=read(filename);
+  assert.ok(context.includes('('+componentCount+' standalone files)'),'AI context component count');
+  for(const item of registryMeta.items) assert.ok(context.includes('/'+item.name+'/'+item.name+'.js)'),'Missing AI context script '+item.name);
+}
+const fullApi=[...read('llms-full.txt').matchAll(/^## celrift-([a-z0-9-]+)$/gm)].map(m=>m[1]);
+assert.deepEqual(fullApi.sort(),registryMeta.items.map(item=>item.name).sort(),'Full AI API inventory');
+console.log('PASS: README, engineering guides and AI context agree with all '+componentCount+' registry entries and '+demoCount+' demos');
