@@ -2,7 +2,7 @@
 
 ## Public contract
 
-The authoritative [registry](../registry.json) contains 30 items. Each has a same-named directory with a script, HTML demo and Markdown guide. All custom elements exclusively use the celrift- prefix. The browser entry point imports all components, and the gallery displays one extra Button variant.
+The authoritative [registry](../registry.json) contains 60 items. Each has a same-named directory with a script, HTML demo and Markdown guide. All custom elements exclusively use the celrift- prefix. The browser entry point imports all components, and the gallery displays one extra Button variant.
 
 | Concern | Contract |
 | --- | --- |
@@ -26,8 +26,8 @@ The inline dialog is nonmodal; its close action restores focus where applicable.
 
 ## Adding a component
 
-Update the component directory, registry, module entry, manifest exports/allowlist, gallery inventory and tests together. The current checks expect 30 components and 31 demos; adjust inventory invariants deliberately if the library expands. Rebuild the generated artifacts, check keyboard and reduced-motion operation, and retain license text. See [development](DEVELOPMENT.md) and [build system](BUILD-SYSTEM.md).
+Update the component directory, registry, module entry, manifest exports/allowlist, gallery inventory and tests together. The current checks expect 60 components and 61 demos; adjust inventory invariants deliberately if the library expands. Rebuild the generated artifacts, check keyboard and reduced-motion operation, and retain license text. See [development](DEVELOPMENT.md) and [build system](BUILD-SYSTEM.md).
 
 ## Shared component enhancements
 
-All 30 components expose the surface part on their top-level rendered nodes in addition to existing named parts. Use the host hidden attribute to hide a control, and focusControl(options) to focus the first eligible rendered control without activating it. It returns false when no eligible focus target exists, including disconnected, hidden or inert hosts. The shared stylesheet limits host width, preserves explicit hidden state, supports focus color/width tokens and forced-colors focus indicators, and reduces CSS transitions and animations under the OS reduced-motion preference. Internal layouts may still need component-specific sizing; named parts and CSS variables remain the preferred styling hooks.
+The classic 30-component enhancement introduced the surface part on their top-level rendered nodes in addition to existing named parts. Use the host hidden attribute to hide a control, and focusControl(options) to focus the first eligible rendered control without activating it. It returns false when no eligible focus target exists, including disconnected, hidden or inert hosts. The shared stylesheet limits host width, preserves explicit hidden state, supports focus color/width tokens and forced-colors focus indicators, and reduces CSS transitions and animations under the OS reduced-motion preference. Internal layouts may still need component-specific sizing; named parts and CSS variables remain the preferred styling hooks.
