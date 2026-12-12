@@ -1,6 +1,6 @@
 # Technical documentation
 
-Engineering reference for the existing CelRift-UI development preview. These guides describe implemented behavior and recorded limitations, not independent release clearance.
+Engineering reference for the existing CelRift-UI development preview: 60 components, 61 interactive demos and the shared CelRiftFX engine. These guides describe implemented behavior and recorded limitations, not independent release clearance.
 
 | Guide | Scope |
 | --- | --- |
@@ -25,6 +25,16 @@ Engineering reference for the existing CelRift-UI development preview. These gui
 [Component API reference](COMPONENT-API.md) · [Engine API reference](ENGINE-API.md) · [Machine-readable API contract](api-contract.json)
 
 [Contribution policy](../CONTRIBUTING.md) · [Security policy](../SECURITY.md) · [Community conduct](../CODE_OF_CONDUCT.md) · [Support](../SUPPORT.md)
+
+## Choose a learning path
+
+| Goal | Reading order |
+| --- | --- |
+| Build a first interface | [Installation](INSTALLATION.md), [getting started](GETTING-STARTED.md), [component API](COMPONENT-API.md), [theming](THEMING.md) |
+| Integrate a framework | [Frameworks](FRAMEWORKS.md), [TypeScript](TYPESCRIPT-API.md), [integration](INTEGRATION.md) |
+| Modify motion | [Animation engine](ANIMATION-ENGINE.md), [engine API](ENGINE-API.md), [classic choreography](CLASSIC-CHOREOGRAPHY.md) |
+| Maintain the library | [Architecture](ARCHITECTURE.md), [component system](COMPONENT-SYSTEM.md), [development](DEVELOPMENT.md), [build system](BUILD-SYSTEM.md) |
+| Prepare a release | [Testing](TESTING.md), [distribution](DISTRIBUTION.md), [release process](RELEASE-PROCESS.md), [release requirements](RELEASE-BLOCKERS.md) |
 
 ## Verification and release readiness
 
