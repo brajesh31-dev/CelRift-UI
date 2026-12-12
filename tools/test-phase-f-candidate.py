@@ -2,7 +2,7 @@
 from pathlib import Path
 from playwright.sync_api import sync_playwright
 ROOT=Path(__file__).resolve().parents[1]/'phase-f'
-NAMES=["breadcrumb","pagination","avatar","badge","card","alert","navigation-menu","sidebar","dock","bottom-navigation","data-table","timeline","stat-counter","drawer","skeleton","spinner","hover-card","context-menu"]
+NAMES=["breadcrumb","pagination","avatar","badge","card","alert","navigation-menu","sidebar","dock","bottom-navigation","data-table","timeline","stat-counter","drawer","skeleton","spinner","hover-card","context-menu","date-picker","color-picker","combobox","textarea","range-slider","tag-input","animated-text","morphing-card","spotlight","particle-field","magnetic-button","animated-carousel"]
 with sync_playwright() as p:
     browser=p.chromium.launch()
     for name in NAMES:
@@ -54,7 +54,48 @@ with sync_playwright() as p:
             assert el.get_by_role('menuitem',name='Duplicate').evaluate('e=>e===e.getRootNode().activeElement')
             page.keyboard.press('Escape')
             assert not el.get_by_role('menu').is_visible()
+        if name in ('date-picker','color-picker','combobox','textarea'):
+            v={'date-picker':'2026-01-01','color-picker':'#123456','combobox':'Atlas','textarea':'Hello'}[name]
+            field=el.locator('input,textarea')
+            field.fill(v)
+            assert el.evaluate('e=>e.value')==v
+            el.evaluate('e=>e.disabled=true')
+            assert field.is_disabled()
+        if name=='range-slider':
+            el.evaluate('e=>{e.low=35;e.high=70}')
+            assert el.locator('output').inner_text()=='35 – 70'
+            el.get_by_label('Minimum').press('ArrowRight')
+            assert el.evaluate('e=>e.low')==36
+        if name=='tag-input':
+            el.get_by_label('Add tag').fill('design')
+            el.get_by_label('Add tag').press('Enter')
+            assert el.evaluate('e=>e.tags')==['design']
+            el.get_by_role('button',name='Remove design').click()
+            assert el.evaluate('e=>e.tags')==[]
+        if name=='animated-text':
+            el.get_by_role('button',name='Replay').click()
+            assert el.locator('.text').inner_text()=='Build in motion'
+        if name=='morphing-card':
+            el.get_by_role('button',name='Expand').click()
+            assert el.evaluate('e=>e.expanded')
+            assert el.get_by_text('Additional project details.').is_visible()
+        if name=='spotlight':
+            assert el.locator('.panel').is_visible()
+        if name=='particle-field':
+            el.get_by_role('button',name='Play particles').click()
+            assert el.evaluate('e=>e.playing')
+            assert el.locator('.field i').count()==16
+            el.get_by_role('button',name='Pause particles').click()
+            assert not el.evaluate('e=>e.playing')
+        if name=='magnetic-button':
+            el.evaluate("e=>{window.activations=0;e.addEventListener('activate',()=>window.activations++)}")
+            el.get_by_role('button',name='Launch').press('Enter')
+            assert page.evaluate('window.activations')==1
+        if name=='animated-carousel':
+            el.get_by_role('button',name='Next slide').click()
+            assert el.evaluate('e=>e.index')==1
+            assert el.locator('.slide').inner_text()=='Build'
         assert not errors,errors
         page.close()
     browser.close()
-print('PASS eighteen Phase F candidates')
+print('PASS thirty Phase F candidates')
