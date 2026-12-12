@@ -24,3 +24,8 @@ const cancel = window.CelRiftFX?.later(100, () => {});
 cancel?.();
 const pending: number | undefined = window.CelRiftFX?.diagnostics().pendingTimers;
 void pending;
+
+window.CelRiftFX?.setQuality('balanced');
+window.CelRiftFX?.setPreset('gentle');
+// @ts-expect-error unsupported rendering mode
+window.CelRiftFX?.setQuality('ultra');

@@ -245,17 +245,31 @@ const tune = {
   theme: 'Classic Paper',
 };
 
+const presets = Object.freeze({
+  classic: Object.freeze({ fxScale: 1, stiffness: 1, onTwos: true, sfxSize: 1 }),
+  gentle: Object.freeze({ fxScale: .65, stiffness: .7, onTwos: false, sfxSize: .8 }),
+  energetic: Object.freeze({ fxScale: 1.2, stiffness: 1.3, onTwos: true, sfxSize: 1.1 }),
+});
+function setPreset(name) {
+  if (!Object.hasOwn(presets, name)) return false;
+  Object.assign(tune, presets[name]); applyTune(); return true;
+}
+
 // A spring: scales stiffness & damping smoothly from tune.stiffness so live Feel tuning works at 60fps.
 class Spring {
   constructor(x = 0, k = 300, d = 20) { this.x = x; this.v = 0; this.to = x; this.k = k; this.d = d; }
   step(dt) {
+    if (!Number.isFinite(this.x)) this.x = Number.isFinite(this.to) ? this.to : 0;
+    if (!Number.isFinite(this.to)) this.to = this.x;
+    if (!Number.isFinite(this.v)) this.v = 0;
     if (!Number.isFinite(dt) || dt <= 0) return this.x;
     dt = Math.min(dt, 0.1); // bound catch-up after a long frame gap
     const km = Number.isFinite(tune.stiffness) && tune.stiffness > 0 ? clamp(tune.stiffness, 0.1, 4) : 1, dm = Math.sqrt(km);
-    const k = this.k * km, d = this.d * dm;
+    const k = clamp(Number.isFinite(this.k) ? this.k * km : 300, 0, 10000), d = clamp(Number.isFinite(this.d) ? this.d * dm : 20, 0, 160);
     for (let n = Math.ceil(dt / 0.008), h = dt / n; n--;) {
       this.v += (-k * (this.x - this.to) - d * this.v) * h;
       this.x += this.v * h;
+      if (!Number.isFinite(this.x) || !Number.isFinite(this.v)) { this.x = this.to; this.v = 0; break; }
     }
     return this.x;
   }
@@ -269,6 +283,12 @@ canvas.celrift-fx{position:fixed;inset:0;width:100vw;height:100vh;pointer-events
 document.head.append(Object.assign(document.createElement('style'), { textContent: pageCss }));
 
 function applyTune() {
+  tune.fxScale = Number.isFinite(tune.fxScale) ? clamp(tune.fxScale, .1, 2) : 1;
+  tune.stiffness = Number.isFinite(tune.stiffness) ? clamp(tune.stiffness, .1, 4) : 1;
+  tune.sfxSize = Number.isFinite(tune.sfxSize) ? clamp(tune.sfxSize, .1, 2) : 1;
+  tune.onTwos = !!tune.onTwos;
+  if (tune.theme !== 'Classic Paper' && tune.theme !== 'Manga Ink') tune.theme = 'Classic Paper';
+  if (typeof tune.accent !== 'string' || !tune.accent.trim()) tune.accent = '#ff5fa8';
   const root = document.documentElement.style;
   if (tune.theme === 'Manga Ink') {
     P.fill = '#ffffff';
@@ -307,7 +327,33 @@ if (reduce.addEventListener) reduce.addEventListener('change', motionChange);
 else reduce.addListener?.(motionChange);
 
 // ───────── layers ─────────
-let g = null, dpr = 1;
+let g = null;
+const qualityLevels = ['high', 'balanced', 'low'];
+const qualityCaps = { high: 2.5, balanced: 1.5, low: 1 };
+let qualityMode = 'auto', qualityIndex = 0, slowFrames = 0, fastFrames = 0;
+const MAX_CANVAS_PIXELS = 8000000, MAX_CANVAS_AXIS = 8192;
+function pixelRatio(w, h) {
+  const width = Math.max(1, w), height = Math.max(1, h);
+  const device = Number.isFinite(devicePixelRatio) && devicePixelRatio > 0 ? devicePixelRatio : 1;
+  return Math.min(device, qualityCaps[qualityLevels[qualityIndex]], Math.sqrt(MAX_CANVAS_PIXELS / (width * height)), MAX_CANVAS_AXIS / width, MAX_CANVAS_AXIS / height);
+}
+function resizeCanvas(canvas, w, h, ratio) {
+  const width = Math.max(1, Math.floor(w * ratio)), height = Math.max(1, Math.floor(h * ratio));
+  if (canvas.width !== width) canvas.width = width;
+  if (canvas.height !== height) canvas.height = height;
+}
+function setQuality(mode) {
+  if (mode !== 'auto' && !qualityLevels.includes(mode)) return false;
+  qualityMode = mode; qualityIndex = mode === 'auto' ? 0 : qualityLevels.indexOf(mode);
+  slowFrames = fastFrames = 0; size(); start(); return true;
+}
+function observeFrame(ms) {
+  if (qualityMode !== 'auto' || calm || document.hidden || !Number.isFinite(ms) || ms <= 0 || ms > 250) { slowFrames = fastFrames = 0; return; }
+  slowFrames = ms >= 28 ? slowFrames + 1 : 0;
+  fastFrames = ms <= 20 ? fastFrames + 1 : 0;
+  if (slowFrames >= 12 && qualityIndex < 2) { qualityIndex++; slowFrames = fastFrames = 0; size(); }
+  else if (fastFrames >= 90 && qualityIndex > 0) { qualityIndex--; slowFrames = fastFrames = 0; size(); }
+}
 const front = { c: null, g: null, live: [], dirty: false }, layers = [front];
 function ensureFront() {
   if (front.c?.isConnected || !document.body) return;
@@ -315,7 +361,7 @@ function ensureFront() {
   if (!front.c.parentNode) { front.c.setAttribute('aria-hidden', 'true'); document.body.append(front.c); }
   front.c.setAttribute('aria-hidden', 'true'); front.g = front.c.getContext('2d'); size();
 }
-function size() { dpr = Math.min(2.5, devicePixelRatio || 1); if (front.c) { front.c.width = innerWidth * dpr; front.c.height = innerHeight * dpr; } }
+function size() { if (front.c) resizeCanvas(front.c, innerWidth, innerHeight, pixelRatio(innerWidth, innerHeight)); }
 addEventListener('resize', size);
 function backLayer(canvas) { return { c: canvas, g: canvas.getContext('2d'), live: [], dirty: false }; }
 function clearLayer(L) {
@@ -343,23 +389,28 @@ function tick(dt) {
     if (!L.c?.isConnected || !L.g) { L.live.length = 0; L.dirty = false; continue; }
     if (calm) { L.live = L.live.filter(p => !p.dead && p.life === Infinity); if (L.dirty) clearLayer(L); if (!L.live.length && L !== front) releaseLayer(L); continue; }
     if (!L.live.length && !L.dirty) { if (L !== front) releaseLayer(L); continue; }
-    let ox = scrollX, oy = scrollY;
+    let ox = scrollX, oy = scrollY, ratio = pixelRatio(innerWidth, innerHeight);
+    if (L === front) resizeCanvas(L.c, innerWidth, innerHeight, ratio);
     if (L !== front) {
       if (!L.c.isConnected) { L.live = []; L.dirty = false; continue; }
-      const r = L.c.getBoundingClientRect(), w = Math.round(r.width * dpr), h = Math.round(r.height * dpr);
-      if (L.c.width !== w) L.c.width = w; if (L.c.height !== h) L.c.height = h; ox += r.left; oy += r.top;
+      const r = L.c.getBoundingClientRect(); ratio = pixelRatio(r.width, r.height);
+      resizeCanvas(L.c, r.width, r.height, ratio); ox += r.left; oy += r.top;
     }
-    g = L.g; g.setTransform(dpr, 0, 0, dpr, 0, 0); g.clearRect(0, 0, L.c.width / dpr, L.c.height / dpr);
+    g = L.g; g.setTransform(ratio, 0, 0, ratio, 0, 0); g.clearRect(0, 0, L.c.width / ratio, L.c.height / ratio);
     g.translate(-ox, -oy); g.lineJoin = g.lineCap = 'round';
     L.live = L.live.filter((p) => !p.dead && (p.t += dt) < p.life);
-    for (const p of [...L.live]) { g.save(); try { p.draw(p.t / p.life, p.t, dt); } finally { g.restore(); } }
+    for (const p of [...L.live]) { if (p.dead) continue; g.save(); try { if (!safeCall(p.draw, p.t / p.life, p.t, dt)) p.dead = true; } finally { g.restore(); } }
     L.dirty = L.live.length > 0;
     if (!L.dirty && L !== front) releaseLayer(L);
   }
 }
 
 // ───────── the clock ─────────
-let now = 0, last = 0, running = false;
+let now = 0, last = 0, running = false, advancing = false, callbackErrors = 0;
+function safeCall(fn, ...args) {
+  try { fn(...args); return true; }
+  catch (error) { callbackErrors++; if (typeof reportError === 'function') reportError(error); else console.error(error); return false; }
+}
 const frames = new Set(), timers = [];
 const later = (ms, f) => {
   if (!Number.isFinite(ms) || typeof f !== 'function') return () => {};
@@ -373,18 +424,24 @@ const later = (ms, f) => {
   };
 };
 function advance(dt) {
-  if (!Number.isFinite(dt) || dt < 0) return;
-  now += dt;
-  const due = timers.filter((q) => q.at <= now).sort((a, b) => a.at - b.at);
-  if (due.length) for (const q of due) timers.splice(timers.indexOf(q), 1);
-  for (const q of due) if (!q.cancelled) { q.cancelled = true; q.f(); }
-  for (const f of frames) f(dt);
-  tick(dt);
+  if (advancing || !Number.isFinite(dt) || dt < 0 || !Number.isFinite(now + dt)) return;
+  advancing = true;
+  try {
+    now += dt;
+    const due = [], future = [];
+    for (const q of timers) (q.at <= now ? due : future).push(q);
+    timers.length = 0;
+    for (const q of future) timers.push(q);
+    due.sort((a, b) => a.at - b.at);
+    for (const q of due) if (!q.cancelled) { q.cancelled = true; safeCall(q.f); }
+    for (const f of [...frames]) if (frames.has(f) && !safeCall(f, dt)) frames.delete(f);
+    tick(dt);
+  } finally { advancing = false; }
 }
 function loop(ms) {
   if (!running) return;
-  const dt = clamp((ms - last) / 1000, 0, 0.034); last = ms;
-  if (!api.paused) advance(dt);
+  const elapsed = ms - last, dt = clamp(elapsed / 1000, 0, 0.034); last = ms;
+  if (!api.paused) { observeFrame(elapsed); advance(dt); }
   if (!frames.size && !timers.length && layers.every((L) => !L.live.length && !L.dirty)) { running = false; return; }
   requestAnimationFrame(loop);
 }
@@ -2816,9 +2873,17 @@ function dialBackfire(x, y, rx = 74, { life = 0.42, big = true, layer } = {}) {
 // Traced vector brush lettering written by trace_v2.py between WORDS markers: [width, height, svgPath].
 // (WORDS hoisted to top for per-component registration)
 const shapes = Object.create(null), baked = new Map();
-const word = (name) => shapes[name] || (Object.prototype.hasOwnProperty.call(WORDS, name) && (shapes[name] = { w: WORDS[name][0], h: WORDS[name][1], p: new Path2D(WORDS[name][2]) }));
+const validWord = value => Array.isArray(value) && value.length === 3 && Number.isFinite(value[0]) && Number.isFinite(value[1]) && value[0] > 0 && value[1] > 0 && value[0] <= 2048 && value[1] <= 2048 && typeof value[2] === 'string' && value[2].length <= 100000;
+const word = name => {
+  if (shapes[name]) return shapes[name];
+  if (!Object.hasOwn(WORDS, name) || !validWord(WORDS[name])) return false;
+  try { return shapes[name] = { w: WORDS[name][0], h: WORDS[name][1], p: new Path2D(WORDS[name][2]) }; }
+  catch { return false; }
+};
+const cachePixels = () => [...baked.values()].reduce((n, canvas) => n + canvas.width * canvas.height, 0);
+const MAX_CACHE_PIXELS = 8000000;
 function bake(name, fc, oc, dots) {
-  const key = JSON.stringify([name, fc, oc, dots]); let c = baked.get(key); if (c) return c;
+  const key = JSON.stringify([name, fc, oc, dots]); let c = baked.get(key); if (c) { baked.delete(key); baked.set(key, c); return c; }
   const s = word(name), pad = 28;
   if (!s) return null;
   const e = s.w * 0.036;
@@ -2833,7 +2898,10 @@ function bake(name, fc, oc, dots) {
     y.fillStyle = '#fff'; y.fillRect(0, 0, 22, 44); y.fillStyle = oc; y.beginPath();
     for (const [px, py] of [[0, 0], [22, 0], [0, 44], [22, 44], [11, 22]]) { y.moveTo(px + 5.2, py); y.arc(px, py, 5.2, 0, TAU); } y.fill(); x.fillStyle = x.createPattern(t, 'repeat');
   } else x.fillStyle = fc;
-  x.fill(s.p); if (baked.size >= 128) baked.delete(baked.keys().next().value); baked.set(key, c); return c;
+  x.fill(s.p);
+  while (baked.size && (baked.size >= 128 || cachePixels() + c.width * c.height > MAX_CACHE_PIXELS)) baked.delete(baked.keys().next().value);
+  if (c.width * c.height <= MAX_CACHE_PIXELS) baked.set(key, c);
+  return c;
 }
 function sfx(name, x, y, { size = 68, rot = -0.12, life = 0.95, col, edge, dots } = {}) {
   if (calm || !word(name)) return;
@@ -2883,11 +2951,11 @@ const define = (tag, cls) => {
 };
 
 const api = window.CelRiftFX = {
-  version: 2, paused: false, tune, applyTune,
+  version: 2, paused: false, tune, applyTune, presets, setPreset, setQuality,
   get P() { return P; }, get calm() { return calm; }, get now() { return now; },
   TAU, clamp, lerp, rnd, out, inn, back, Spring,
   advance, later, persist, add, blob, shape, get g() { return g; },
-  diagnostics: () => Object.freeze({ now, running, frameCallbacks: frames.size, pendingTimers: timers.length, activeLayers: layers.length, activeEffects: layers.reduce((n, layer) => n + layer.live.filter(p => !p.dead).length, 0), cachedLettering: baked.size }),
+  diagnostics: () => Object.freeze({ now, running, frameCallbacks: frames.size, pendingTimers: timers.length, activeLayers: layers.length, activeEffects: layers.reduce((n, layer) => n + layer.live.filter(p => !p.dead).length, 0), cachedLettering: baked.size, cachedPixels: cachePixels(), qualityMode, qualityLevel: qualityLevels[qualityIndex], pixelRatio: pixelRatio(innerWidth, innerHeight), callbackErrors }),
   // v1 effects
   puff, burst, shards, ring, splash, slash, lines, ticks, donut, wob, kira, sfx, hollow, dotted,
   // v2 new effects
@@ -2896,7 +2964,7 @@ const api = window.CelRiftFX = {
   dialogZipDismiss, slashWrap, inkBurst, animeBolt, auraSwirl, seamSlash, dryBrushFangs,
   suctionLines, zSlash, starNova, celriftContrail, scrollUnfurl, scrollRollShut, mechaExhaust, dialBackfire,
   at, esc, squashy, Base, define,
-  words: WORDS, registerWords: (dict) => { if (dict) for (const [name, value] of Object.entries(dict)) { if (!Array.isArray(value) || value.length !== 3 || !Number.isFinite(value[0]) || !Number.isFinite(value[1]) || value[0] <= 0 || value[1] <= 0 || typeof value[2] !== 'string' || ['__proto__', 'constructor', 'prototype'].includes(name)) continue; if (JSON.stringify(WORDS[name]) === JSON.stringify(value)) continue; WORDS[name] = value; delete shapes[name]; baked.clear(); } }, paint: (name, { col, edge, dots } = {}) => word(name) && bake(name, col || P.sfx[0], edge || P.sfx[1], !!dots),
+  words: WORDS, registerWords: (dict) => { if (dict) for (const [name, value] of Object.entries(dict)) { if (!validWord(value) || ['__proto__', 'constructor', 'prototype'].includes(name)) continue; if (JSON.stringify(WORDS[name]) === JSON.stringify(value)) continue; WORDS[name] = value; delete shapes[name]; baked.clear(); } }, paint: (name, { col, edge, dots } = {}) => word(name) && bake(name, col || P.sfx[0], edge || P.sfx[1], !!dots),
 };
 })();
 // <<< celrift core

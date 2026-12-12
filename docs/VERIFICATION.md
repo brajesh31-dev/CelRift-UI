@@ -17,3 +17,7 @@ See [release requirements](RELEASE-BLOCKERS.md) before distribution.
 ## Automated repository audit (Phase A)
 
 In a Git checkout run `node tools/audit-repository.mjs`. For the broader parser and asset gate, create an isolated Python environment and install the pinned parser versions listed in the [engine workflow](../.github/workflows/engine-check.yml), then run `python tools/audit-formats.py` using that environment. It classifies every tracked file, checks supported formats, links and inline code, and fails on HTML recovery diagnostics. The same workflow runs the TypeScript fixture and existing engine, structure, notice and documentation checks. See the [Phase A audit](audits/REPOSITORY-AUDIT.md) for acceptance criteria and evidence. No manual review is required for Phase A closure.
+
+## Phase D animation engine gate
+
+Run npm test for the deterministic engine regression suite, including adaptive quality hysteresis, fixed modes, reduced motion, canvas backing limits, presets, finite springs, callback errors, reentrant advancement and cache budgets. The cross-browser workflow additionally tests actual high-DPI rendering dimensions in normal-motion contexts. The performance workflow measures the shared-engine payload and gallery loading. No physical-device FPS or memory certification is implied.

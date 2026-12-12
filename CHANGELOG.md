@@ -2,6 +2,9 @@
 
 ## Unreleased
 
+- Adaptive canvas rendering with automatic and fixed quality modes, motion presets, bounded cache and scheduler callback isolation.
+- Cancellable engine timers, read-only diagnostics, finite spring guards and missing-canvas fallback.
+
 - Exclusive CelRift runtime naming; synchronized component and engine copies.
 - TypeScript declaration entry and 30 component subpath declarations.
 - Custom Elements Manifest and shared-engine full module distribution.

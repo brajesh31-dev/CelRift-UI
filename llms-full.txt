@@ -341,3 +341,5 @@ Properties: version, tune, calm, now, words, paused
 The runtime is browser-only. The public npm package is not yet published; use the local tarball or reviewed development preview.
 
 Engine timer scheduling returns a cancel function; diagnostics returns immutable scheduler/cache counters. Lettering paint returns null when the required canvas context is unavailable.
+
+Engine rendering modes: auto, high, balanced, low. Motion presets: classic, gentle, energetic. Diagnostics expose effective quality, pixel ratio, cache pixels and callback failures.

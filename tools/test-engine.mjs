@@ -19,16 +19,16 @@ for (const {name} of JSON.parse(read('registry.json')).items) {
 }
 console.log('PASS: 30 embedded engines, skill core and standalone syntax');
 
-function harness(initialCalm=false, contextAvailable=true) {
+function harness(initialCalm=false, contextAvailable=true, device=1, width=800, height=600) {
   let front, change, clears=0, clock=0;
-  const scheduled=[];
+  const scheduled=[], reported=[];
   const noop=()=>{};
   const ctx=new Proxy({}, {get:(o,k)=>k in o?o[k]:k==='clearRect'?()=>clears++:noop});
   const canvas=()=>({width:0,height:0,isConnected:false,setAttribute:noop,getContext:()=>contextAvailable?ctx:null,getBoundingClientRect:()=>({left:0,top:0,width:200,height:100})});
   const document={head:{append:noop},documentElement:{style:{setProperty:noop}},body:{append(c){c.parentNode=this;c.isConnected=true;front=c;}},querySelector:()=>front?.isConnected?front:null,createElement:t=>t==='canvas'?canvas():{}};
-  const scope={window:{},document,HTMLElement:class{},customElements:{get:noop,define:noop},Path2D:class{},matchMedia:()=>({matches:initialCalm,addEventListener:(_,f)=>change=f}),addEventListener:noop,requestAnimationFrame:f=>{scheduled.push(f);},performance:{now:()=>clock},devicePixelRatio:1,innerWidth:800,innerHeight:600,scrollX:0,scrollY:0};
+  const scope={window:{},document,HTMLElement:class{},customElements:{get:noop,define:noop},Path2D:class{},matchMedia:()=>({matches:initialCalm,addEventListener:(_,f)=>change=f}),addEventListener:noop,requestAnimationFrame:f=>{scheduled.push(f);},performance:{now:()=>clock},reportError:error=>reported.push(error),devicePixelRatio:device,innerWidth:width,innerHeight:height,scrollX:0,scrollY:0};
   runInNewContext(source,scope);
-  return {fx:scope.window.CelRiftFX,setMotion:matches=>change({matches}),front:()=>front,clears:()=>clears,
+  return {reported,fx:scope.window.CelRiftFX,setMotion:matches=>change({matches}),front:()=>front,clears:()=>clears,
     pending:()=>scheduled.length, frame:ms=>{clock=ms;const cb=scheduled.shift();assert.ok(cb,'expected scheduled frame');cb(clock);}};
 }
 {
@@ -158,3 +158,68 @@ console.log('PASS: deterministic timer order, nested timer deferral, single RAF,
   assert.notEqual(fx.paint(name),a);
 }
 console.log('PASS: cancellable timers, same-frame cancellation, immutable diagnostics, missing lettering canvas and cache invalidation');
+
+{
+  const h=harness(false,true,3), {fx}=h;
+  fx.persist(()=>{});
+  assert.equal(fx.diagnostics().qualityLevel,'high');
+  assert.equal(h.front().width,2000);
+  let time=0;
+  for(let i=0;i<12;i++)h.frame(time+=33);
+  assert.equal(fx.diagnostics().qualityLevel,'balanced');
+  assert.equal(h.front().width,1200);
+  for(let i=0;i<12;i++)h.frame(time+=33);
+  assert.equal(fx.diagnostics().qualityLevel,'low');
+  assert.equal(h.front().width,800);
+  for(let i=0;i<180;i++)h.frame(time+=16);
+  assert.equal(fx.diagnostics().qualityLevel,'high');
+  assert.equal(fx.setQuality('balanced'),true);
+  for(let i=0;i<30;i++)h.frame(time+=33);
+  assert.equal(fx.diagnostics().qualityLevel,'balanced');
+  assert.equal(fx.setQuality('invalid'),false);
+  assert.equal(fx.setQuality('auto'),true);
+  h.setMotion(true);
+  for(let i=0;i<30;i++)h.frame(time+=33);
+  assert.equal(fx.diagnostics().qualityLevel,'high');
+}
+{
+  const h=harness(false,true,4,7680,4320),{fx}=h;
+  fx.persist(()=>{});
+  assert.ok(h.front().width*h.front().height<=8000000);
+  assert.ok(h.front().width<=8192 && h.front().height<=8192);
+  const spring=new fx.Spring(NaN,Infinity,-Infinity);
+  spring.v=Infinity;spring.to=5;
+  assert.equal(spring.step(.016),5);
+  spring.to=NaN;assert.ok(Number.isFinite(spring.step(.016)));
+  assert.equal(fx.setPreset('gentle'),true);
+  assert.equal(fx.tune.fxScale,.65);
+  assert.equal(fx.setPreset('unknown'),false);
+  fx.tune.fxScale=NaN;fx.tune.sfxSize=99;fx.tune.theme='unknown';fx.applyTune();
+  assert.equal(fx.tune.fxScale,1);assert.equal(fx.tune.sfxSize,2);assert.equal(fx.tune.theme,'Classic Paper');
+  assert.equal(fx.setPreset('classic'),true);
+}
+{
+  const h=harness(),{fx}=h;let calls=0;
+  fx.later(10,()=>{throw Error('timer fixture');});
+  fx.later(10,()=>{fx.advance(100);calls++;});
+  fx.add(1,()=>{throw Error('paint fixture');});
+  fx.add(1,()=>calls++);
+  fx.advance(.01);
+  assert.equal(fx.now,.01);assert.equal(calls,2);
+  assert.equal(h.reported.length,2);assert.equal(fx.diagnostics().callbackErrors,2);
+  fx.advance(.01);assert.equal(calls,3);assert.equal(h.reported.length,2);
+}
+{
+  const {fx}=harness();
+  fx.registerWords({oversized:[99999,1,'M0 0']});
+  assert.equal(fx.paint('oversized'),false);
+  for(let i=0;i<150;i++){
+    const name='test-word-'+i;
+    fx.registerWords({[name]:[512,512,'M0 0 L1 1']});
+  }
+  for(let i=0;i<150;i++)assert.ok(fx.paint('test-word-'+i));
+  const d=fx.diagnostics();
+  assert.ok(d.cachedLettering<=128 && d.cachedPixels<=8000000);
+  const latest=fx.paint('test-word-149');assert.equal(fx.paint('test-word-149'),latest);
+}
+console.log('PASS: adaptive rendering hysteresis, fixed modes, reduced motion, canvas budgets, presets, finite springs, callback isolation, reentrancy and bounded lettering cache');

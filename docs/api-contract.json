@@ -535,7 +535,9 @@
       "paint",
       "registerWords",
       "define",
-      "diagnostics"
+      "diagnostics",
+      "setQuality",
+      "setPreset"
     ],
     "properties": [
       "version",
@@ -543,7 +545,8 @@
       "calm",
       "now",
       "words",
-      "paused"
+      "paused",
+      "presets"
     ]
   }
 }

@@ -53,6 +53,35 @@ def audit(page, kind, width, motion):
     ck(result['cards']==31 and result['words']==38,label+' gallery inventory')
     ck(result['calm']==(motion=='reduce'),label+' reduced-motion state')
     ck(result['scroll']<=result['width']+2,label+' gallery horizontal geometry '+str(result))
+    quality=page.evaluate("""()=>{
+      const fx=window.CelRiftFX;
+      const wasPaused=fx.paused; fx.paused=true;
+      const before=fx.calm;
+      fx.setQuality('high');
+      const high=fx.diagnostics();
+      fx.setQuality('low');
+      const low=fx.diagnostics();
+      const gentle=fx.setPreset('gentle') && fx.tune.fxScale===.65;
+      fx.setPreset('classic'); fx.setQuality('auto');
+      fx.paused=wasPaused;
+      return {high,low,gentle,calm:fx.calm,before,dpr:devicePixelRatio};
+    }""")
+    ck(quality['high']['qualityLevel']=='high' and quality['low']['qualityLevel']=='low' and quality['low']['pixelRatio']<=1 and quality['high']['pixelRatio']>=quality['low']['pixelRatio'] and quality['gentle'] and quality['calm']==quality['before'],label+' engine quality and motion presets')
+    if motion=='no-preference':
+        state=page.evaluate("""()=>{
+          const fx=window.CelRiftFX, paused=fx.paused;
+          fx.paused=true; fx.setQuality('high');
+          const effect=fx.add(.5,()=>{});
+          fx.advance(.001);
+          const canvas=document.querySelector('canvas.celrift-fx');
+          const high=canvas?.width||0;
+          fx.setQuality('low'); fx.advance(.001);
+          const low=canvas?.width||0;
+          const pixels=(canvas?.width||0)*(canvas?.height||0);
+          effect.dead=true; fx.setQuality('auto'); fx.paused=paused;
+          return {high,low,pixels,errors:fx.diagnostics().callbackErrors};
+        }""")
+        ck(state['high']>state['low']>0 and state['pixels']<=8000000 and state['errors']==0,label+' real high-DPI canvas budget '+str(state))
     page.locator('#component-search').fill('notification stack')
     ck(page.locator('#demo-notify-stack').is_visible() and page.locator('#result-count').inner_text()=='1 of 31 demos',label+' filter')
     page.locator('#reset-filters').click()
@@ -84,7 +113,7 @@ try:
         print('BROWSER_VERSION '+kind+' '+browser.version,flush=True)
         for width,height in ((390,844),(1440,900)):
             for motion in ('reduce','no-preference'):
-                context=browser.new_context(viewport={'width':width,'height':height},reduced_motion=motion,has_touch=width==390,service_workers='block')
+                context=browser.new_context(viewport={'width':width,'height':height},reduced_motion=motion,has_touch=width==390,device_scale_factor=2 if motion=='no-preference' else 1,service_workers='block')
                 external=[];errors=[];failed=[]
                 def route(r):
                     url=urlsplit(r.request.url)

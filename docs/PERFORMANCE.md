@@ -21,3 +21,7 @@ Use a local HTTP server with caching disabled. Keep the viewport, motion prefere
 Initial load measurements cannot predict frame rate during sustained interactions. Profile scrolling, repeated animation triggers and component removal on physical devices. Check memory retention and idle CPU use after closing the gallery. See the [verification guide](VERIFICATION.md) for additional checks.
 
 The optimized full-library entry imports core.js and the three generated bundles instead of importing all embedded-engine standalone scripts. Individual subpath imports continue to be self-contained. Compare uncompressed and compressed bytes, and measure the real network and execution cost rather than treating source-byte reductions as a guaranteed page-speed improvement.
+
+## Engine performance safeguards
+
+Auto rendering quality uses measured RAF intervals and hysteresis to reduce canvas resolution under sustained slow frames and recover after sustained fast frames. Fixed modes allow repeatable testing. Canvas backing dimensions and lettering cache pixels are bounded independently, and unchanged canvas dimensions are not reassigned. Due timers are partitioned in one pass and sorted by due time. Deterministic engine tests exercise quality transitions and cache limits; cross-browser tests check actual high-DPI backing canvas dimensions in the normal-motion contexts. These tests do not predict sustained FPS on every physical device.
