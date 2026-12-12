@@ -1,0 +1,313 @@
+{
+  "breadcrumb": {
+    "mode": "dash",
+    "word": "shu",
+    "target": "nav",
+    "trigger": "link",
+    "events": [],
+    "dir": -1,
+    "css": "nav{padding:10px 14px;border:var(--celrift-bw) solid var(--celrift-ink);border-radius:var(--celrift-r);background:var(--celrift-card);box-shadow:var(--celrift-sh)}::slotted(a){font-weight:800;color:var(--celrift-ink)}::slotted([aria-current]){color:var(--celrift-acc)}"
+  },
+  "pagination": {
+    "mode": "dash",
+    "word": "byun",
+    "target": "output",
+    "trigger": "event",
+    "events": [
+      "change"
+    ],
+    "dir": 1,
+    "css": "nav{padding:8px;border:var(--celrift-bw) solid var(--celrift-ink);border-radius:var(--celrift-r);background:var(--celrift-card);box-shadow:var(--celrift-sh)}output{font:900 17px/1.2 ui-monospace,monospace;color:var(--celrift-ink)}"
+  },
+  "avatar": {
+    "mode": "shine",
+    "word": "kira",
+    "target": ".avatar",
+    "trigger": "enter",
+    "events": [],
+    "dir": -1,
+    "css": ".avatar{width:64px;height:64px;border:var(--celrift-bw) solid var(--celrift-ink);background:var(--celrift-pri);color:var(--celrift-pri-ink);box-shadow:var(--celrift-sh);font:italic 900 22px/1 system-ui}"
+  },
+  "badge": {
+    "mode": "shine",
+    "word": "pon",
+    "target": ".badge",
+    "trigger": "enter",
+    "events": [],
+    "dir": 1,
+    "css": ".badge{background:var(--celrift-pri);color:var(--celrift-pri-ink);border:var(--celrift-bw) solid var(--celrift-ink);box-shadow:3px 4px 0 var(--celrift-soft);font:italic 900 15px/1.2 system-ui}"
+  },
+  "card": {
+    "mode": "fold",
+    "word": "basa",
+    "target": "article",
+    "trigger": "enter",
+    "events": [],
+    "dir": -1,
+    "css": "article{background:var(--celrift-card);border:var(--celrift-bw) solid var(--celrift-ink);border-radius:var(--celrift-r);box-shadow:var(--celrift-sh)}header{font:italic 900 18px/1.2 system-ui;border-bottom:2px solid var(--celrift-ink);padding-bottom:8px}"
+  },
+  "alert": {
+    "mode": "impact",
+    "word": "pachin",
+    "target": "section",
+    "trigger": "dismiss",
+    "events": [
+      "dismiss"
+    ],
+    "dir": 1,
+    "css": "section{background:var(--celrift-card);border:var(--celrift-bw) solid var(--celrift-ink);border-left:8px solid var(--celrift-acc);box-shadow:var(--celrift-sh);border-radius:var(--celrift-r)}"
+  },
+  "navigation-menu": {
+    "mode": "dash",
+    "word": "shupa",
+    "target": "button[aria-pressed=true]",
+    "trigger": "event",
+    "events": [
+      "change"
+    ],
+    "dir": -1,
+    "css": "nav{padding:8px;border:var(--celrift-bw) solid var(--celrift-ink);border-radius:var(--celrift-r);background:var(--celrift-card);box-shadow:var(--celrift-sh)}button[aria-pressed=true]{transform-origin:50% 100%;border-color:var(--celrift-ink)}"
+  },
+  "sidebar": {
+    "mode": "fold",
+    "word": "bashi",
+    "target": "aside",
+    "trigger": "event",
+    "events": [
+      "toggle"
+    ],
+    "dir": 1,
+    "css": "aside{background:var(--celrift-card);border:var(--celrift-bw) solid var(--celrift-ink);border-radius:var(--celrift-r);box-shadow:var(--celrift-sh)}nav{border-top:2px solid var(--celrift-ink);margin-top:9px}"
+  },
+  "dock": {
+    "mode": "roll",
+    "word": "buon",
+    "target": "button[aria-pressed=true]",
+    "trigger": "event",
+    "events": [
+      "change"
+    ],
+    "dir": -1,
+    "css": "nav{border:var(--celrift-bw) solid var(--celrift-ink);border-radius:var(--celrift-r);box-shadow:var(--celrift-sh);padding:10px}button{border-radius:12px}"
+  },
+  "bottom-navigation": {
+    "mode": "dash",
+    "word": "hyun",
+    "target": "button[aria-pressed=true]",
+    "trigger": "event",
+    "events": [
+      "change"
+    ],
+    "dir": 1,
+    "css": "nav{background:var(--celrift-card);border:var(--celrift-bw) solid var(--celrift-ink);border-radius:var(--celrift-r);box-shadow:var(--celrift-sh)}"
+  },
+  "data-table": {
+    "mode": "slice",
+    "word": "supa",
+    "target": "table",
+    "trigger": "event",
+    "events": [
+      "sort"
+    ],
+    "dir": -1,
+    "css": ".scroll{border:var(--celrift-bw) solid var(--celrift-ink);border-radius:var(--celrift-r);box-shadow:var(--celrift-sh);background:var(--celrift-card)}caption{font:italic 900 16px/1.2 system-ui;color:var(--celrift-ink)}thead{background:var(--celrift-soft)}td,th{border-bottom:2px solid var(--celrift-ink)}"
+  },
+  "timeline": {
+    "mode": "fold",
+    "word": "shururu",
+    "target": "ol",
+    "trigger": "enter",
+    "events": [],
+    "dir": 1,
+    "css": "ol{border-left:4px solid var(--celrift-pri);padding:8px 18px;background:var(--celrift-card);box-shadow:var(--celrift-sh);border-radius:var(--celrift-r)}::slotted(li){font-weight:800}"
+  },
+  "stat-counter": {
+    "mode": "impact",
+    "word": "don",
+    "target": "output",
+    "trigger": "enter",
+    "events": [],
+    "dir": -1,
+    "css": "div{border:var(--celrift-bw) solid var(--celrift-ink);background:var(--celrift-card);border-radius:var(--celrift-r);box-shadow:var(--celrift-sh)}output{font:italic 900 32px/1.1 system-ui;color:var(--celrift-acc)}"
+  },
+  "drawer": {
+    "mode": "fold",
+    "word": "basa",
+    "target": "dialog[open]",
+    "trigger": "event",
+    "events": [
+      "toggle"
+    ],
+    "dir": 1,
+    "css": "dialog{border:var(--celrift-bw) solid var(--celrift-ink);background:var(--celrift-card);box-shadow:-7px 0 0 var(--celrift-soft);border-radius:var(--celrift-r) 0 0 var(--celrift-r)}"
+  },
+  "skeleton": {
+    "mode": "roll",
+    "word": "shun",
+    "target": "div",
+    "trigger": "enter",
+    "events": [],
+    "dir": -1,
+    "css": "i{border:2px solid var(--celrift-ink);background:repeating-linear-gradient(115deg,var(--celrift-soft) 0 13px,var(--celrift-card) 13px 24px);background-size:180% 100%;animation:shimmer 1.5s steps(9,end) infinite}"
+  },
+  "spinner": {
+    "mode": "roll",
+    "word": "hyururu",
+    "target": "i",
+    "trigger": "enter",
+    "events": [],
+    "dir": 1,
+    "css": "i{width:30px;height:30px;border:4px solid var(--celrift-soft);border-top-color:var(--celrift-ink);border-right-color:var(--celrift-acc);animation:spin .8s steps(12,end) infinite}"
+  },
+  "hover-card": {
+    "mode": "fold",
+    "word": "kacha",
+    "target": "details",
+    "trigger": "event",
+    "events": [
+      "toggle"
+    ],
+    "dir": -1,
+    "css": "details{border:var(--celrift-bw) solid var(--celrift-ink);border-radius:var(--celrift-r);background:var(--celrift-card);box-shadow:var(--celrift-sh)}summary{font-style:italic;font-weight:900}"
+  },
+  "context-menu": {
+    "mode": "slice",
+    "word": "shakin",
+    "target": "[role=menu]",
+    "trigger": "event",
+    "events": [
+      "action"
+    ],
+    "dir": 1,
+    "css": "[role=menu]{background:var(--celrift-card);border:var(--celrift-bw) solid var(--celrift-ink);box-shadow:var(--celrift-sh);border-radius:var(--celrift-r)}[role=menuitem]{box-shadow:none}"
+  },
+  "date-picker": {
+    "mode": "spark",
+    "word": "pachin",
+    "target": "label",
+    "trigger": "event",
+    "events": [
+      "change"
+    ],
+    "dir": -1,
+    "css": "label{font-weight:800}input{min-width:0;box-shadow:3px 4px 0 var(--celrift-soft)}"
+  },
+  "color-picker": {
+    "mode": "shine",
+    "word": "kiraan",
+    "target": "label",
+    "trigger": "event",
+    "events": [
+      "change"
+    ],
+    "dir": 1,
+    "css": "input{box-shadow:var(--celrift-sh);border-radius:12px}"
+  },
+  "combobox": {
+    "mode": "dash",
+    "word": "shu",
+    "target": "label",
+    "trigger": "event",
+    "events": [
+      "change"
+    ],
+    "dir": -1,
+    "css": "input{box-shadow:3px 4px 0 var(--celrift-soft)}"
+  },
+  "textarea": {
+    "mode": "spark",
+    "word": "katakata",
+    "target": "label",
+    "trigger": "event",
+    "events": [
+      "change"
+    ],
+    "dir": 1,
+    "css": "textarea{box-shadow:var(--celrift-sh);font-weight:600}"
+  },
+  "range-slider": {
+    "mode": "charge",
+    "word": "bachi",
+    "target": "output",
+    "trigger": "event",
+    "events": [
+      "input",
+      "change"
+    ],
+    "dir": -1,
+    "css": "fieldset{border:var(--celrift-bw) solid var(--celrift-ink);border-radius:var(--celrift-r);background:var(--celrift-card);box-shadow:var(--celrift-sh)}output{color:var(--celrift-acc);font:900 17px/1.4 ui-monospace,monospace}"
+  },
+  "tag-input": {
+    "mode": "impact",
+    "word": "bon",
+    "target": "ul",
+    "trigger": "event",
+    "events": [
+      "change"
+    ],
+    "dir": 1,
+    "css": "li{border:2.5px solid var(--celrift-ink);background:var(--celrift-pri);color:var(--celrift-pri-ink);font-weight:800}li button{box-shadow:none}input{box-shadow:3px 4px 0 var(--celrift-soft)}"
+  },
+  "animated-text": {
+    "mode": "slice",
+    "word": "zubaan",
+    "target": ".text",
+    "trigger": "event",
+    "events": [],
+    "dir": -1,
+    "css": ".text{font:italic 950 26px/1.2 system-ui;color:var(--celrift-ink);text-shadow:3px 3px 0 var(--celrift-soft);letter-spacing:-.04em}"
+  },
+  "morphing-card": {
+    "mode": "fold",
+    "word": "basha",
+    "target": "article",
+    "trigger": "event",
+    "events": [
+      "toggle"
+    ],
+    "dir": 1,
+    "css": "article{background:var(--celrift-card);border:var(--celrift-bw) solid var(--celrift-ink);box-shadow:var(--celrift-sh);border-radius:var(--celrift-r)}article.expanded{background:var(--celrift-soft);border-radius:28px}header{font:italic 900 17px/1.2 system-ui}"
+  },
+  "spotlight": {
+    "mode": "shine",
+    "word": "kiraan",
+    "target": ".panel",
+    "trigger": "enter",
+    "events": [],
+    "dir": -1,
+    "css": ".panel{border:var(--celrift-bw) solid var(--celrift-ink);box-shadow:var(--celrift-sh);border-radius:var(--celrift-r);font:italic 900 18px/1.2 system-ui}"
+  },
+  "particle-field": {
+    "mode": "charge",
+    "word": "dododo",
+    "target": ".field",
+    "trigger": "event",
+    "events": [
+      "toggle"
+    ],
+    "dir": 1,
+    "css": ".field{border:var(--celrift-bw) solid var(--celrift-ink);box-shadow:var(--celrift-sh);border-radius:var(--celrift-r)}i{width:9px;height:9px;border-radius:0;clip-path:polygon(50% 0,100% 50%,50% 100%,0 50%);background:var(--celrift-acc)}i:nth-child(3n){background:var(--celrift-pri)}.field.play i{animation-timing-function:steps(9,end)}"
+  },
+  "magnetic-button": {
+    "mode": "impact",
+    "word": "don",
+    "target": "button",
+    "trigger": "event",
+    "events": [
+      "activate"
+    ],
+    "dir": -1,
+    "css": "button{font:italic 900 19px/1.1 system-ui;box-shadow:var(--celrift-btn-sh);border:var(--celrift-bw) solid var(--celrift-btn-line);padding:14px 26px}"
+  },
+  "animated-carousel": {
+    "mode": "dash",
+    "word": "zuza",
+    "target": ".slide",
+    "trigger": "event",
+    "events": [
+      "change"
+    ],
+    "dir": 1,
+    "css": "section{border:var(--celrift-bw) solid var(--celrift-ink);box-shadow:var(--celrift-sh);border-radius:var(--celrift-r);background:var(--celrift-card)}.slide{border:2.5px solid var(--celrift-ink);background:var(--celrift-pri);color:var(--celrift-pri-ink);font:italic 900 20px/1.2 system-ui}"
+  }
+}
