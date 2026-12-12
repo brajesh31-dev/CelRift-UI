@@ -1,0 +1,38 @@
+# Build system and generated assets
+
+The library uses a dependency-free Node build script rather than a bundler dependency. [tools/project.mjs](../tools/project.mjs) validates the registry and derives the component names. [tools/build.mjs](../tools/build.mjs) reads the canonical core and toggle sprite sheet.
+
+## Generation pipeline
+
+1. Read the canonical core from `core.js`.
+2. Parse the uniquely marked WORDS JSON block.
+3. For each registered component, examine its implementation outside the embedded core and include detected string-literal word keys.
+4. Replace the uniquely paired core markers; embed the WebP data URI between toggle frame markers.
+5. Synchronize the complete skill core.
+6. Remove the embedded core blocks from the gallery implementations and group them in registry order into three ten-component bundles.
+7. Finish validating every source before writing changed copies.
+
+~~~sh
+node tools/build.mjs
+node tools/build.mjs --check
+~~~
+
+The check option reports stale files and exits nonzero without writing. Word selection is lexical, not a full dependency analyzer; test dynamic lookup changes carefully. Do not edit generated blocks directly, and commit coordinated generated changes together.
+
+## Artwork maintenance
+
+The [trace tool](../tools/trace.py) defaults to dry run. It requires numpy, potracer and Pillow and refuses an empty source set. It updates definitions for available images and retains definitions without source images.
+
+~~~sh
+uv run --with potracer --with pillow --with numpy python tools/trace.py
+~~~
+
+Use the documented write flag only for an intentional, reviewed artwork update. Rebuild afterward and inspect changed paths visually. The synthetic [tracing regression](../tools/test-trace.py) validates file safeguards, not artwork quality or rights.
+
+## Integrity checks
+
+npm test checks structure, generated consistency, engine, SEO and notices. The structure audit validates exports, registry, public directories, import order and local references. The notice check validates the root license and package legal files; the notice audit reports copyright and permission-text presence across 36 runtime scripts without claiming release clearance. See [verification guide](VERIFICATION.md) and [release requirements](RELEASE-BLOCKERS.md). Neither successful generation nor tests establish independent asset clearance; preserve [NOTICE.md](../NOTICE.md).
+
+## License and usage notice
+
+Run npm run build after editing LICENSE or NOTICE.md. The build stamps both files into the core, module entry and gallery bundles. Standalone scripts and the skill copy inherit the core header. Run npm run check:notices to verify all 36 scripts and 30 registry downloads. This check verifies delivery only. Source and artwork review remains separate.
