@@ -29,6 +29,9 @@ const wm = core.match(wordsRe);
 if (!wm) throw new Error('core.js: no words markers');
 const allWords = JSON.parse(wm[2]);
 const allKeys = Object.keys(allWords);
+const classicProfiles = JSON.parse(readSource(join(root,'tools/classic-motion-profiles.json')));
+const classicHelper = readSource(join(root,'tools/classic-choreography.js')).trimEnd();
+if(Object.keys(classicProfiles).length!==30||Object.keys(classicProfiles).some(n=>!NAMES.includes(n))) throw new Error('Classic choreography inventory mismatch');
 
 const between = (src, name, body, file) => {
   const re = new RegExp(`(// >>> ${name}[^\\n]*\\n)[\\s\\S]*?(// <<< ${name})`);
@@ -40,13 +43,20 @@ const between = (src, name, body, file) => {
 
 for (const n of NAMES) {
   const file = join(root, componentPath(n)), was = readSource(file);
-  const outside = was.replace(/\/\/ >>> celrift core[\s\S]*?\/\/ <<< celrift core/, '');
+  let authored = was;
+  if (Object.hasOwn(classicProfiles,n)) {
+    const profile=classicProfiles[n];
+    if(!Object.hasOwn(allWords,profile.word))throw new Error(n+': unknown classic lettering');
+    if(!/^const CLASSIC_PROFILE=\{[^\n]*\};$/m.test(was))throw new Error(n+': missing classic profile');
+    authored=between(was,'classic motion',classicHelper,file).replace(/^const CLASSIC_PROFILE=\{[^\n]*\};$/m,()=> 'const CLASSIC_PROFILE='+JSON.stringify(profile)+';');
+  }
+  const outside = authored.replace(/\/\/ >>> celrift core[\s\S]*?\/\/ <<< celrift core/, '');
   const used = {};
   for (const k of allKeys) {
     if (new RegExp(`['"]${k}['"]`).test(outside)) used[k] = allWords[k];
   }
   const coreForComp = core.replace(wordsRe, (_, a, _b, c) => a + JSON.stringify(used) + c);
-  let src = between(was, 'celrift core', coreForComp, file);
+  let src = between(authored, 'celrift core', coreForComp, file);
   if (n === 'toggle') src = between(src, 'frames', `const SHEET = '${sheet}';`, file);
   if (src !== was) {
     updates.push({ file, src, label: `${componentPath(n)} (${Object.keys(used).length} words)` });

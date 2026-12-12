@@ -45,7 +45,7 @@ The MIT terms apply to the code, documentation and included artwork to the exten
 (() => {
 'use strict';
 // >>> words (written by trace_v2.py)
-const WORDS = {};
+const WORDS = {"basa":[520,282,"M239 268C262 244 287 206 300 176C307 161 316 127 319 107L320 103L313 105C309 107 301 109 296 111L286 114L286 118C284 134 284 136 287 127C289 122 289 126 286 139C284 146 283 155 283 159C283 165 282 167 280 164C279 160 278 163 279 169C279 176 278 177 274 170C272 168 270 166 269 166C265 166 259 146 259 134C259 127 259 127 250 132C240 139 236 139 222 129C210 121 205 115 208 109C209 105 212 104 217 104C219 104 226 102 234 99C241 97 249 94 252 93L258 91L258 72C259 50 261 34 264 34C265 34 266 33 267 32C269 30 275 33 285 42C295 50 295 52 291 71C290 77 289 82 289 83C289 83 294 82 299 81C303 79 311 77 315 76C325 74 324 75 326 55C330 26 330 22 327 17C324 12 324 8 328 8C329 8 330 7 331 7C335 1 358 17 365 30C368 35 368 38 365 47C363 51 361 57 361 61L359 67L365 67C385 64 398 63 398 65C398 65 395 66 392 66C385 67 387 69 394 68C398 68 399 68 398 69C397 70 399 70 406 71C414 71 418 73 410 73C409 73 407 73 407 74C407 75 408 75 409 75C410 75 411 75 411 76C411 77 411 77 410 77C409 77 409 78 409 78C409 79 407 80 405 81C402 82 400 83 401 83C401 84 396 86 382 88C376 89 367 91 363 92L355 94L351 110C346 138 338 164 331 179C324 196 309 219 307 216C307 216 303 219 300 224C292 234 272 255 271 255C271 254 274 250 278 245C282 240 284 238 282 240C280 241 275 245 271 249C267 252 263 256 262 257C259 260 258 259 260 256C263 252 262 253 250 263C232 279 227 281 239 268ZM5 259C8 254 20 233 22 228C26 222 24 221 21 228C16 236 17 233 21 223C43 176 68 100 71 68C71 62 71 61 69 57C66 51 66 48 68 47C70 46 71 45 71 44C72 44 73 43 74 43C76 43 77 42 78 41C82 39 89 40 92 43C94 44 98 47 102 50C116 60 119 70 111 86C108 92 104 104 100 115C97 126 92 139 90 143C89 147 85 156 82 162C74 182 71 188 70 187C69 186 69 186 69 188C68 188 68 190 69 190C69 191 63 204 62 204C61 204 62 201 66 195C67 191 67 190 66 192C63 194 64 192 67 187C69 184 71 180 72 178C73 176 74 174 75 173C75 172 76 171 76 170C76 169 77 166 78 164C82 154 78 161 71 176C61 196 54 210 47 220C41 228 39 230 43 223C46 217 45 217 41 224C37 230 35 232 37 226C38 224 38 223 38 224C30 236 28 239 26 239C24 241 22 243 13 253C6 261 2 263 5 259ZM446 258C443 257 437 251 436 250C435 248 438 233 441 227C443 223 445 221 448 221C448 220 449 220 450 220C451 219 452 219 452 220C452 221 453 221 454 220C458 217 468 229 466 234C465 235 464 239 463 243C460 257 455 263 446 258ZM365 254C365 253 369 246 374 239C379 232 385 221 388 216C391 211 394 205 395 203C405 188 411 174 410 172C406 167 417 163 423 167C437 178 439 184 431 193C428 196 423 201 421 205C413 215 401 229 396 234C382 246 377 249 382 242C383 240 381 242 376 247C368 254 362 257 365 254ZM205 233C204 231 201 227 200 224C197 218 197 218 196 221C196 224 195 225 194 223C193 222 192 222 191 222C188 222 179 208 174 196C163 168 161 161 158 152C157 144 144 108 137 92C132 80 132 80 135 80C136 79 137 78 137 77C137 75 139 75 143 77C145 78 150 80 155 82C169 86 171 90 198 148C202 158 206 167 207 170C207 172 208 178 210 182C212 191 213 207 211 208C211 209 211 212 211 215C212 222 212 223 210 221C208 219 207 224 208 231C208 237 207 237 205 233ZM366 213C359 210 353 202 351 190C346 172 348 169 358 173C370 178 371 181 371 202C371 214 371 214 366 213ZM453 203C454 197 454 197 452 199C450 203 450 202 452 194C452 190 454 181 455 174C460 147 475 89 482 73C485 65 486 64 490 62C495 58 498 58 499 61C499 63 504 66 509 69C516 72 517 79 512 91C503 111 500 118 496 131C493 139 490 148 489 151C487 154 484 161 482 167C477 179 469 198 468 200C466 203 465 200 467 194C470 185 469 185 465 194C461 202 459 204 461 200C462 195 460 197 457 204C453 212 453 212 453 203ZM382 198C378 195 377 188 374 175C372 161 373 161 381 163C392 167 395 170 394 184C393 200 388 205 382 198ZM186 95C182 90 177 77 175 68C171 53 168 29 169 28C170 27 171 26 171 25C172 23 187 29 192 33C200 41 202 82 194 87C193 88 193 89 193 91C193 93 193 93 191 92C190 90 190 90 190 93C190 97 189 98 186 95ZM212 77C211 75 210 73 209 72C207 69 205 59 204 40C201 15 201 12 204 12C205 12 206 12 206 11C208 8 228 22 230 28C232 33 229 57 225 66C223 71 221 74 221 71C221 69 219 70 219 72C218 75 216 76 216 73C216 72 216 71 215 70C214 69 214 71 215 75C215 82 215 83 212 77Z"]};
 // <<< words
 if (window.CelRiftFX && window.CelRiftFX.version >= 2 && window.CelRiftFX.celriftCubes) { window.CelRiftFX.registerWords?.(WORDS); return; }
 const TAU = Math.PI * 2;
@@ -2806,10 +2806,134 @@ const api = window.CelRiftFX = {
 // <<< celrift core
 (() => {
 const fx=window.CelRiftFX;
+const CLASSIC_PROFILE={"mode":"fold","word":"basa","target":"dialog[open]","trigger":"event","events":["toggle"],"dir":1,"css":"dialog{border:var(--celrift-bw) solid var(--celrift-ink);background:var(--celrift-card);box-shadow:-7px 0 0 var(--celrift-soft);border-radius:var(--celrift-r) 0 0 var(--celrift-r)}"};
+// >>> classic motion
+// Canonical shared choreography for Phase F. Embedded by tools/build.mjs.
+// CLASSIC_PROFILE and fx are supplied by each standalone component.
+const CLASSIC_CSS = `
+:host{font:700 15px/1.4 -apple-system,"Segoe UI",system-ui,sans-serif;color:var(--celrift-ink);max-width:100%}
+button,input,textarea,select{font:inherit;color:var(--celrift-ink);background:var(--celrift-card);border:var(--celrift-bw) solid var(--celrift-ink);border-radius:var(--celrift-r);min-width:0;max-width:100%}
+button{font-weight:800;box-shadow:3px 4px 0 var(--celrift-soft);touch-action:manipulation;cursor:pointer}
+button[aria-pressed=true],button[aria-expanded=true]{background:var(--celrift-pri);color:var(--celrift-pri-ink)}
+button:disabled,input:disabled,textarea:disabled{opacity:.5;cursor:not-allowed;box-shadow:none}
+button:focus-visible,input:focus-visible,textarea:focus-visible,summary:focus-visible{outline:2.5px solid var(--celrift-acc);outline-offset:3px}
+input[type=range],input[type=color]{accent-color:var(--celrift-pri)}
+[data-celrift-impact]{filter:contrast(1.15);outline:2px solid var(--celrift-acc);outline-offset:2px}
+button[data-celrift-impact]{background:var(--celrift-ink);color:var(--celrift-card);box-shadow:none}
+@media(prefers-reduced-motion:reduce){[data-celrift-impact]{filter:none;outline:none}}
+`;
+class CelRiftClassicMotion extends CelRiftClassicMotion {
+  connectedCallback(){
+    super.connectedCallback();
+    if(!this.ready||this.classicWired)return;
+    this.classicWired=true;
+    this.classicSpring={x:new fx.Spring(0,340,17),y:new fx.Spring(0,360,17),sx:new fx.Spring(1,420,17),sy:new fx.Spring(1,420,17),rot:new fx.Spring(0,300,15)};
+    this.root.addEventListener('click',e=>{
+      const control=e.composedPath().find(n=>n instanceof HTMLElement&&n.matches('button,summary,input,textarea,select,a[href]'));
+      this.classicControl=control||null;
+      if(control?.matches(':disabled,[aria-disabled=true]'))return;
+      if(CLASSIC_PROFILE.trigger==='dismiss') {this.pulse();this.classicStrike();}
+    },true);
+    this.root.addEventListener('pointerdown',e=>{
+      if(fx.calm||!this.isConnected||e.button!==0)return;
+      const control=e.composedPath().find(n=>n instanceof HTMLElement&&n.matches('button,summary,input[type=range],a[href]'));
+      if(!control||control.matches(':disabled,[aria-disabled=true]'))return;
+      this.classicControl=control;
+      const c=fx.at(control);fx.ticks(c.x,c.y-c.h/2-4,{dir:-Math.PI/2,n:2,r:4,len:9,life:.25});
+    },true);
+    for(const event of CLASSIC_PROFILE.events) this.addEventListener(event,e=>{
+      if(e.target===this)this.pulse();
+    });
+    if(CLASSIC_PROFILE.trigger==='enter'){
+      this.addEventListener('pointerenter',e=>{if(e.pointerType!=='touch')this.pulse();});
+      this.addEventListener('pointerdown',e=>{if(e.pointerType==='touch'&&e.button===0)this.pulse();});
+    }
+    if(CLASSIC_PROFILE.trigger==='link')this.addEventListener('click',()=>this.pulse());
+  }
+  classicTarget(){
+    const p=CLASSIC_PROFILE, candidate=p.target==='@control'?this.classicControl:this.$(p.target);
+    const usable=el=>el&&el.getClientRects().length&&!el.closest('[hidden],[inert]');
+    return usable(candidate)?candidate:[...this.root.querySelectorAll('[part~="surface"]')].find(usable);
+  }
+  pulse(){
+    if(fx.calm||!this.isConnected||this.hidden||!this.classicSpring)return;
+    const el=this.classicTarget();if(!el)return;
+    const stamp=performance.now();
+    if(this.classicLast!==undefined&&stamp-this.classicLast<80)return;
+    this.classicLast=stamp;
+    this.classicReset();
+    const p=CLASSIC_PROFILE,s=this.classicSpring,c=fx.at(el);
+    if(c.w<1||c.h<1)return;
+    this.classicActive={el,original:el.style.transform,time:0,landed:false,c};
+    const dir=p.dir||1;
+    s.x.x=p.mode==='dash'?-dir*18:p.mode==='slice'?-dir*8:0;
+    s.y.x=p.mode==='fold'?-9:p.mode==='roll'?-7:3;
+    s.sx.x=p.mode==='dash'?1.20:1.12;
+    s.sy.x=p.mode==='fold'?.64:p.mode==='impact'?.70:.86;
+    s.rot.x=(p.mode==='roll'?9:p.mode==='slice'?6:3)*-dir;
+    fx.ticks(c.x,c.y-c.h/2-5,{dir:-Math.PI/2,n:p.mode==='impact'?4:2,r:5,len:14,fan:.6,life:.32});
+    if(p.mode==='dash'||p.mode==='slice')fx.lines(c.x-dir*c.w/2,c.y,{n:5,dir:dir>0?Math.PI:0,len:35,spread:15,life:.24});
+  }
+  classicStrike(){
+    const a=this.classicActive;if(!a||a.landed||fx.calm)return;
+    a.landed=true;const p=CLASSIC_PROFILE,s=this.classicSpring,c=a.c,dir=p.dir||1;
+    const r=Math.max(24,Math.min(76,Math.max(c.w,c.h)*.45));
+    s.x.x=p.mode==='dash'?dir*9:0;s.x.v=dir*36;s.y.x=-5;s.y.v=-38;
+    s.sx.x=1.06;s.sy.x=1.13;s.rot.x=dir*3;s.rot.v=-dir*25;
+    if(p.mode==='impact'||p.mode==='charge'){
+      a.el.setAttribute('data-celrift-impact','');
+      fx.inkBurst(c.x,c.y,{r:r+12,spikes:15,life:.38,doubleLayer:p.mode==='impact'});
+      fx.shards(c.x,c.y,{n:8,speed:180,size:5,life:.6});
+      if(p.mode==='charge'){fx.auraSwirl(c.x,c.y,Math.min(92,c.w/2+18),{life:.5});fx.animeBolt(c.x-r,c.y-22,c.x+r,c.y+16,{width:9,life:.28});}
+      else fx.impactFlash(c.x,c.y,{r:r*.7,life:.24});
+    }else if(p.mode==='dash'){
+      fx.smearTrail(c.x,c.y,Math.min(220,c.w),Math.min(90,c.h),{dir,tail:64,travel:42,life:.27});
+      fx.windSpear(c.x-dir*18,c.y,{dir:-dir,len:55,life:.25});
+      fx.brakeDust(c.x-dir*c.w/2,c.y+c.h/2,{dir,scale:.65,life:.4});
+    }else if(p.mode==='fold'){
+      fx.seamSlash(c.x,c.y,Math.min(180,c.w),{life:.22});
+      fx.capeVortex(c.x-c.w/2,c.y,{dir:-1,scale:.55,life:.32});
+      fx.capeVortex(c.x+c.w/2,c.y,{dir:1,scale:.55,life:.32});
+    }else if(p.mode==='slice'){
+      fx.slash(c.x,c.y,{len:Math.min(160,c.w+36),ang:dir*.45,life:.32,thick:9});
+      fx.shards(c.x,c.y,{n:5,speed:120,size:4,life:.45});
+    }else if(p.mode==='roll'){
+      fx.ring(c.x,c.y,{rx:r,ry:r*.35,life:.48,w:4});
+      fx.windRibbon(c.x,c.y,{len:r+30,ang:dir*.4,curl:dir,thick:6,life:.4});
+      fx.donut(c.x+dir*16,c.y-18,{r:13,life:.6});
+    }else if(p.mode==='shine'){
+      fx.starNova(c.x,c.y,{r:r*.8,life:.28});
+      fx.kira(c.x+c.w*.35,c.y-c.h*.35,{r:13,life:.75});
+      fx.kira(c.x-c.w*.32,c.y+c.h*.25,{r:8,life:.6});
+    }else{
+      fx.kira(c.x+c.w/2,c.y-c.h/2,{r:10,life:.55});
+      fx.ticks(c.x+c.w/2,c.y,{dir:-.8,n:3,r:5,len:13,life:.36});
+      fx.lines(c.x-c.w/2,c.y,{n:3,dir:Math.PI,len:22,spread:8,life:.24});
+    }
+    if(p.word)fx.sfx(p.word,c.x,c.y-c.h/2-30,{size:p.mode==='impact'?104:72,rot:-.12*dir,life:.75});
+    fx.puff(c.x-dir*Math.min(c.w*.42,60),c.y+c.h/2+4,{n:3,size:8,vx:-dir*25,life:.55});
+  }
+  classicReset(){
+    const a=this.classicActive;if(a){a.el.style.transform=a.original;a.el.removeAttribute('data-celrift-impact');}
+    this.classicActive=null;
+    if(this.classicSpring)for(const [key,s] of Object.entries(this.classicSpring)){s.x=s.to=key==='sx'||key==='sy'?1:0;s.v=0;}
+  }
+  frame(dt){
+    const a=this.classicActive;if(!a)return;
+    if(fx.calm||!this.isConnected||this.hidden||!a.el.getClientRects().length){this.classicReset();return;}
+    a.time+=Math.max(0,Math.min(dt,.1));
+    if(!a.landed&&a.time>=.075)this.classicStrike();
+    if(a.time>.16)a.el.removeAttribute('data-celrift-impact');
+    const s=this.classicSpring,x=s.x.step(dt),y=s.y.step(dt),sx=s.sx.step(dt),sy=s.sy.step(dt),rot=s.rot.step(dt);
+    a.el.style.transform=`translate(${x.toFixed(2)}px,${y.toFixed(2)}px) rotate(${rot.toFixed(2)}deg) scale(${sx.toFixed(3)},${sy.toFixed(3)})`;
+    if(a.time>=.85)this.classicReset();
+  }
+  disconnectedCallback(){this.classicReset();this.classicControl=null;this.classicLast=undefined;super.disconnectedCallback();}
+}
+// <<< classic motion
 class CelRiftDrawer extends fx.Base {
- static css=":host{display:inline-block;max-width:100%;color:var(--celrift-ink,#201c49);font:inherit}*{box-sizing:border-box}button{font:inherit;color:inherit;background:var(--celrift-card,#fff);border:2px solid currentColor;border-radius:8px;padding:6px 10px;cursor:pointer}button:disabled{opacity:.5;cursor:default}button:focus-visible,summary:focus-visible{outline:3px solid var(--celrift-acc,#ed4b9b);outline-offset:3px}button[aria-pressed=true]{background:var(--celrift-soft,#d9d5ff)}[hidden]{display:none!important}@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}dialog{position:fixed;inset:0 0 0 auto;margin:0;height:100%;max-width:min(90vw,320px);width:320px;max-height:100%;border:2px solid currentColor;color:inherit;background:var(--celrift-card,#fff)}dialog[open]{animation:slide-in .2s ease-out}dialog::backdrop{background:#0007}@keyframes slide-in{from{transform:translateX(100%)}to{transform:translateX(0)}}";
+ static css=":host{display:inline-block;max-width:100%;color:var(--celrift-ink,#201c49);font:inherit}*{box-sizing:border-box}button{font:inherit;color:inherit;background:var(--celrift-card,#fff);border:2px solid currentColor;border-radius:8px;padding:6px 10px;cursor:pointer}button:disabled{opacity:.5;cursor:default}button:focus-visible,summary:focus-visible{outline:3px solid var(--celrift-acc,#ed4b9b);outline-offset:3px}button[aria-pressed=true]{background:var(--celrift-soft,#d9d5ff)}[hidden]{display:none!important}@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}dialog{position:fixed;inset:0 0 0 auto;margin:0;height:100%;max-width:min(90vw,320px);width:320px;max-height:100%;border:2px solid currentColor;color:inherit;background:var(--celrift-card,#fff)}dialog[open]{animation:slide-in .2s ease-out}dialog::backdrop{background:#0007}@keyframes slide-in{from{transform:translateX(100%)}to{transform:translateX(0)}}"+CLASSIC_CSS+CLASSIC_PROFILE.css;
  render(){return "<button type=\"button\" aria-haspopup=\"dialog\">Open drawer</button><dialog aria-label=\"Drawer\"><button type=\"button\" aria-label=\"Close drawer\">×</button><slot></slot></dialog>";}
- pulse(){if(!fx.calm)this.root.querySelector('[part~="surface"]')?.animate([{transform:'translateY(2px) scale(.97)'},{transform:'translateY(0) scale(1)'}],{duration:180,easing:'ease-out'});}
  get open(){return !!this.$('dialog')?.open;}show(){const d=this.$('dialog');if(this.isConnected&&d&&!d.open){d.showModal();this.emit('toggle',{open:true});}}close(){const d=this.$('dialog');if(d?.open)d.close();}setup(){this.$('button').addEventListener('click',()=>this.show());this.$('dialog button').addEventListener('click',()=>this.close());this.$('dialog').addEventListener('close',()=>{if(this.isConnected){this.$('button').focus();this.emit('toggle',{open:false});}});}disconnectedCallback(){this.close();super.disconnectedCallback();}
 }
 fx.define('celrift-drawer', CelRiftDrawer);

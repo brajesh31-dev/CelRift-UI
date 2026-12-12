@@ -45,7 +45,7 @@ The MIT terms apply to the code, documentation and included artwork to the exten
 (() => {
 'use strict';
 // >>> words (written by trace_v2.py)
-const WORDS = {};
+const WORDS = {"hyururu":[520,203,"M54 190C43 187 33 178 30 169C27 157 25 142 27 138C28 136 28 134 27 134C26 133 26 132 26 131C26 130 26 129 26 129C26 129 23 130 19 131C10 134 10 134 19 127C26 121 27 121 27 117C27 101 36 56 42 35C43 32 44 27 44 24C44 19 45 14 47 15C48 15 49 14 50 13C54 10 58 12 63 20C65 23 68 27 69 29C75 35 76 46 73 52C72 54 71 57 70 58C68 62 60 94 61 94C64 94 109 56 110 53C110 49 115 45 121 45C130 45 137 52 139 62C141 69 114 93 87 109C80 113 81 111 90 104C98 99 104 93 100 96C95 98 86 105 86 106C86 107 85 107 83 108C82 108 79 110 76 111C72 114 69 115 71 113C71 112 70 113 67 114C65 115 62 117 60 117C56 119 56 119 56 125C55 129 54 132 53 133C53 133 52 134 52 135C52 136 52 136 53 135C54 134 54 134 54 135C54 136 54 137 53 137C53 137 52 141 52 146C53 162 58 170 66 170C75 170 100 157 132 136C140 130 146 126 146 127C146 127 144 131 141 134C138 138 136 142 136 142C136 142 135 143 134 145C131 148 131 150 133 148C137 145 136 148 132 153C129 156 127 159 127 160C127 163 106 179 95 185C83 192 66 194 54 190ZM304 188C304 188 305 187 306 186C316 177 334 146 344 121C351 102 353 93 350 87C347 81 349 79 357 77C362 76 371 83 375 92C379 101 360 142 344 158C333 169 304 191 304 188ZM210 183C211 182 212 179 214 176C231 152 249 73 240 63C238 61 238 56 240 56C241 56 241 55 241 54C241 51 251 49 255 51C259 53 266 62 268 67C270 74 260 119 253 134C249 140 243 149 242 148C242 147 240 149 238 151C236 154 235 156 234 156C234 156 232 159 231 161C226 168 206 190 210 183ZM447 173C444 169 441 166 441 166C441 165 446 154 450 147C452 144 454 144 458 145C468 150 468 165 459 175C453 180 453 180 447 173ZM150 170C136 167 131 157 142 155C144 154 151 151 158 148C165 145 172 142 174 141C177 140 177 140 178 129C179 124 179 119 179 118C178 118 176 120 173 122C166 128 157 127 149 120C144 116 146 109 151 109C153 109 182 96 183 94C186 89 201 94 204 102C205 104 205 105 203 107C201 110 193 132 194 133C195 133 198 132 202 131C211 128 216 128 222 131C227 133 230 135 227 135C226 135 226 136 227 137C229 139 221 144 214 144C203 144 175 156 163 166C158 171 155 172 150 170ZM387 170C379 168 370 155 373 150C374 149 375 139 377 129C378 119 380 100 382 88C386 63 387 61 384 56C379 42 391 42 403 55C411 64 411 65 405 86C401 101 397 123 397 130L397 134L400 132C406 128 428 106 432 99C437 92 438 91 435 97C434 99 433 101 434 101C434 101 447 82 449 77L451 74L451 77C450 83 446 96 442 104C440 108 441 109 444 105C447 100 448 102 444 108C436 125 427 137 410 154C401 163 393 171 392 171C391 171 389 170 387 170ZM281 152C274 148 270 142 270 138C271 136 272 120 272 103C272 86 274 64 274 54C276 37 276 37 274 33C272 29 272 27 274 25C277 21 283 22 290 27C302 37 303 40 300 50C298 58 293 83 293 87C293 89 293 97 292 104L292 117L295 115C302 110 315 94 325 80C329 74 332 71 332 72C333 74 338 65 344 54C349 46 349 46 346 55C345 59 344 64 343 65C343 67 342 71 341 75C338 83 338 84 341 79L343 76L342 78C339 92 323 119 308 136C304 140 300 146 299 148C294 156 290 157 281 152ZM458 141C458 140 458 139 459 139C459 139 460 136 460 132C461 127 461 126 460 127C458 129 461 109 462 103C463 101 463 99 463 98L462 96L462 98C461 99 461 99 461 97C461 96 461 95 462 95C463 96 464 94 466 88C468 80 468 78 466 83C464 87 464 86 468 68C471 55 476 40 480 30C485 19 501 18 507 29L509 33L507 41C505 45 500 58 495 70C490 83 486 93 485 94C485 95 484 95 483 95C483 94 482 95 482 95C482 96 482 96 481 95C481 94 480 95 479 96C477 100 472 113 470 120C468 124 466 128 466 129C465 129 463 133 462 136C461 141 460 143 458 141Z"]};
 // <<< words
 if (window.CelRiftFX && window.CelRiftFX.version >= 2 && window.CelRiftFX.celriftCubes) { window.CelRiftFX.registerWords?.(WORDS); return; }
 const TAU = Math.PI * 2;
@@ -2806,10 +2806,134 @@ const api = window.CelRiftFX = {
 // <<< celrift core
 (() => {
 const fx=window.CelRiftFX;
+const CLASSIC_PROFILE={"mode":"roll","word":"hyururu","target":"i","trigger":"enter","events":[],"dir":1,"css":"i{width:30px;height:30px;border:4px solid var(--celrift-soft);border-top-color:var(--celrift-ink);border-right-color:var(--celrift-acc);animation:spin .8s steps(12,end) infinite}"};
+// >>> classic motion
+// Canonical shared choreography for Phase F. Embedded by tools/build.mjs.
+// CLASSIC_PROFILE and fx are supplied by each standalone component.
+const CLASSIC_CSS = `
+:host{font:700 15px/1.4 -apple-system,"Segoe UI",system-ui,sans-serif;color:var(--celrift-ink);max-width:100%}
+button,input,textarea,select{font:inherit;color:var(--celrift-ink);background:var(--celrift-card);border:var(--celrift-bw) solid var(--celrift-ink);border-radius:var(--celrift-r);min-width:0;max-width:100%}
+button{font-weight:800;box-shadow:3px 4px 0 var(--celrift-soft);touch-action:manipulation;cursor:pointer}
+button[aria-pressed=true],button[aria-expanded=true]{background:var(--celrift-pri);color:var(--celrift-pri-ink)}
+button:disabled,input:disabled,textarea:disabled{opacity:.5;cursor:not-allowed;box-shadow:none}
+button:focus-visible,input:focus-visible,textarea:focus-visible,summary:focus-visible{outline:2.5px solid var(--celrift-acc);outline-offset:3px}
+input[type=range],input[type=color]{accent-color:var(--celrift-pri)}
+[data-celrift-impact]{filter:contrast(1.15);outline:2px solid var(--celrift-acc);outline-offset:2px}
+button[data-celrift-impact]{background:var(--celrift-ink);color:var(--celrift-card);box-shadow:none}
+@media(prefers-reduced-motion:reduce){[data-celrift-impact]{filter:none;outline:none}}
+`;
+class CelRiftClassicMotion extends CelRiftClassicMotion {
+  connectedCallback(){
+    super.connectedCallback();
+    if(!this.ready||this.classicWired)return;
+    this.classicWired=true;
+    this.classicSpring={x:new fx.Spring(0,340,17),y:new fx.Spring(0,360,17),sx:new fx.Spring(1,420,17),sy:new fx.Spring(1,420,17),rot:new fx.Spring(0,300,15)};
+    this.root.addEventListener('click',e=>{
+      const control=e.composedPath().find(n=>n instanceof HTMLElement&&n.matches('button,summary,input,textarea,select,a[href]'));
+      this.classicControl=control||null;
+      if(control?.matches(':disabled,[aria-disabled=true]'))return;
+      if(CLASSIC_PROFILE.trigger==='dismiss') {this.pulse();this.classicStrike();}
+    },true);
+    this.root.addEventListener('pointerdown',e=>{
+      if(fx.calm||!this.isConnected||e.button!==0)return;
+      const control=e.composedPath().find(n=>n instanceof HTMLElement&&n.matches('button,summary,input[type=range],a[href]'));
+      if(!control||control.matches(':disabled,[aria-disabled=true]'))return;
+      this.classicControl=control;
+      const c=fx.at(control);fx.ticks(c.x,c.y-c.h/2-4,{dir:-Math.PI/2,n:2,r:4,len:9,life:.25});
+    },true);
+    for(const event of CLASSIC_PROFILE.events) this.addEventListener(event,e=>{
+      if(e.target===this)this.pulse();
+    });
+    if(CLASSIC_PROFILE.trigger==='enter'){
+      this.addEventListener('pointerenter',e=>{if(e.pointerType!=='touch')this.pulse();});
+      this.addEventListener('pointerdown',e=>{if(e.pointerType==='touch'&&e.button===0)this.pulse();});
+    }
+    if(CLASSIC_PROFILE.trigger==='link')this.addEventListener('click',()=>this.pulse());
+  }
+  classicTarget(){
+    const p=CLASSIC_PROFILE, candidate=p.target==='@control'?this.classicControl:this.$(p.target);
+    const usable=el=>el&&el.getClientRects().length&&!el.closest('[hidden],[inert]');
+    return usable(candidate)?candidate:[...this.root.querySelectorAll('[part~="surface"]')].find(usable);
+  }
+  pulse(){
+    if(fx.calm||!this.isConnected||this.hidden||!this.classicSpring)return;
+    const el=this.classicTarget();if(!el)return;
+    const stamp=performance.now();
+    if(this.classicLast!==undefined&&stamp-this.classicLast<80)return;
+    this.classicLast=stamp;
+    this.classicReset();
+    const p=CLASSIC_PROFILE,s=this.classicSpring,c=fx.at(el);
+    if(c.w<1||c.h<1)return;
+    this.classicActive={el,original:el.style.transform,time:0,landed:false,c};
+    const dir=p.dir||1;
+    s.x.x=p.mode==='dash'?-dir*18:p.mode==='slice'?-dir*8:0;
+    s.y.x=p.mode==='fold'?-9:p.mode==='roll'?-7:3;
+    s.sx.x=p.mode==='dash'?1.20:1.12;
+    s.sy.x=p.mode==='fold'?.64:p.mode==='impact'?.70:.86;
+    s.rot.x=(p.mode==='roll'?9:p.mode==='slice'?6:3)*-dir;
+    fx.ticks(c.x,c.y-c.h/2-5,{dir:-Math.PI/2,n:p.mode==='impact'?4:2,r:5,len:14,fan:.6,life:.32});
+    if(p.mode==='dash'||p.mode==='slice')fx.lines(c.x-dir*c.w/2,c.y,{n:5,dir:dir>0?Math.PI:0,len:35,spread:15,life:.24});
+  }
+  classicStrike(){
+    const a=this.classicActive;if(!a||a.landed||fx.calm)return;
+    a.landed=true;const p=CLASSIC_PROFILE,s=this.classicSpring,c=a.c,dir=p.dir||1;
+    const r=Math.max(24,Math.min(76,Math.max(c.w,c.h)*.45));
+    s.x.x=p.mode==='dash'?dir*9:0;s.x.v=dir*36;s.y.x=-5;s.y.v=-38;
+    s.sx.x=1.06;s.sy.x=1.13;s.rot.x=dir*3;s.rot.v=-dir*25;
+    if(p.mode==='impact'||p.mode==='charge'){
+      a.el.setAttribute('data-celrift-impact','');
+      fx.inkBurst(c.x,c.y,{r:r+12,spikes:15,life:.38,doubleLayer:p.mode==='impact'});
+      fx.shards(c.x,c.y,{n:8,speed:180,size:5,life:.6});
+      if(p.mode==='charge'){fx.auraSwirl(c.x,c.y,Math.min(92,c.w/2+18),{life:.5});fx.animeBolt(c.x-r,c.y-22,c.x+r,c.y+16,{width:9,life:.28});}
+      else fx.impactFlash(c.x,c.y,{r:r*.7,life:.24});
+    }else if(p.mode==='dash'){
+      fx.smearTrail(c.x,c.y,Math.min(220,c.w),Math.min(90,c.h),{dir,tail:64,travel:42,life:.27});
+      fx.windSpear(c.x-dir*18,c.y,{dir:-dir,len:55,life:.25});
+      fx.brakeDust(c.x-dir*c.w/2,c.y+c.h/2,{dir,scale:.65,life:.4});
+    }else if(p.mode==='fold'){
+      fx.seamSlash(c.x,c.y,Math.min(180,c.w),{life:.22});
+      fx.capeVortex(c.x-c.w/2,c.y,{dir:-1,scale:.55,life:.32});
+      fx.capeVortex(c.x+c.w/2,c.y,{dir:1,scale:.55,life:.32});
+    }else if(p.mode==='slice'){
+      fx.slash(c.x,c.y,{len:Math.min(160,c.w+36),ang:dir*.45,life:.32,thick:9});
+      fx.shards(c.x,c.y,{n:5,speed:120,size:4,life:.45});
+    }else if(p.mode==='roll'){
+      fx.ring(c.x,c.y,{rx:r,ry:r*.35,life:.48,w:4});
+      fx.windRibbon(c.x,c.y,{len:r+30,ang:dir*.4,curl:dir,thick:6,life:.4});
+      fx.donut(c.x+dir*16,c.y-18,{r:13,life:.6});
+    }else if(p.mode==='shine'){
+      fx.starNova(c.x,c.y,{r:r*.8,life:.28});
+      fx.kira(c.x+c.w*.35,c.y-c.h*.35,{r:13,life:.75});
+      fx.kira(c.x-c.w*.32,c.y+c.h*.25,{r:8,life:.6});
+    }else{
+      fx.kira(c.x+c.w/2,c.y-c.h/2,{r:10,life:.55});
+      fx.ticks(c.x+c.w/2,c.y,{dir:-.8,n:3,r:5,len:13,life:.36});
+      fx.lines(c.x-c.w/2,c.y,{n:3,dir:Math.PI,len:22,spread:8,life:.24});
+    }
+    if(p.word)fx.sfx(p.word,c.x,c.y-c.h/2-30,{size:p.mode==='impact'?104:72,rot:-.12*dir,life:.75});
+    fx.puff(c.x-dir*Math.min(c.w*.42,60),c.y+c.h/2+4,{n:3,size:8,vx:-dir*25,life:.55});
+  }
+  classicReset(){
+    const a=this.classicActive;if(a){a.el.style.transform=a.original;a.el.removeAttribute('data-celrift-impact');}
+    this.classicActive=null;
+    if(this.classicSpring)for(const [key,s] of Object.entries(this.classicSpring)){s.x=s.to=key==='sx'||key==='sy'?1:0;s.v=0;}
+  }
+  frame(dt){
+    const a=this.classicActive;if(!a)return;
+    if(fx.calm||!this.isConnected||this.hidden||!a.el.getClientRects().length){this.classicReset();return;}
+    a.time+=Math.max(0,Math.min(dt,.1));
+    if(!a.landed&&a.time>=.075)this.classicStrike();
+    if(a.time>.16)a.el.removeAttribute('data-celrift-impact');
+    const s=this.classicSpring,x=s.x.step(dt),y=s.y.step(dt),sx=s.sx.step(dt),sy=s.sy.step(dt),rot=s.rot.step(dt);
+    a.el.style.transform=`translate(${x.toFixed(2)}px,${y.toFixed(2)}px) rotate(${rot.toFixed(2)}deg) scale(${sx.toFixed(3)},${sy.toFixed(3)})`;
+    if(a.time>=.85)this.classicReset();
+  }
+  disconnectedCallback(){this.classicReset();this.classicControl=null;this.classicLast=undefined;super.disconnectedCallback();}
+}
+// <<< classic motion
 class CelRiftSpinner extends fx.Base {
- static css=":host{display:inline-block;max-width:100%;color:var(--celrift-ink,#201c49);font:inherit}*{box-sizing:border-box}button{font:inherit;color:inherit;background:var(--celrift-card,#fff);border:2px solid currentColor;border-radius:8px;padding:6px 10px;cursor:pointer}button:disabled{opacity:.5;cursor:default}button:focus-visible,summary:focus-visible{outline:3px solid var(--celrift-acc,#ed4b9b);outline-offset:3px}button[aria-pressed=true]{background:var(--celrift-soft,#d9d5ff)}[hidden]{display:none!important}@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}div{display:flex;align-items:center;gap:10px}i{width:24px;height:24px;border:3px solid var(--celrift-soft,#d9d5ff);border-top-color:currentColor;border-radius:50%;animation:spin .8s linear infinite}@keyframes spin{to{transform:rotate(360deg)}}";
+ static css=":host{display:inline-block;max-width:100%;color:var(--celrift-ink,#201c49);font:inherit}*{box-sizing:border-box}button{font:inherit;color:inherit;background:var(--celrift-card,#fff);border:2px solid currentColor;border-radius:8px;padding:6px 10px;cursor:pointer}button:disabled{opacity:.5;cursor:default}button:focus-visible,summary:focus-visible{outline:3px solid var(--celrift-acc,#ed4b9b);outline-offset:3px}button[aria-pressed=true]{background:var(--celrift-soft,#d9d5ff)}[hidden]{display:none!important}@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}div{display:flex;align-items:center;gap:10px}i{width:24px;height:24px;border:3px solid var(--celrift-soft,#d9d5ff);border-top-color:currentColor;border-radius:50%;animation:spin .8s linear infinite}@keyframes spin{to{transform:rotate(360deg)}}"+CLASSIC_CSS+CLASSIC_PROFILE.css;
  render(){return "<div role=\"status\"><i aria-hidden=\"true\"></i><span></span></div>";}
- pulse(){if(!fx.calm)this.root.querySelector('[part~="surface"]')?.animate([{transform:'translateY(2px) scale(.97)'},{transform:'translateY(0) scale(1)'}],{duration:180,easing:'ease-out'});}
  static observedAttributes=['label'];attributeChangedCallback(){if(this.ready)this.sync();}sync(){this.$('span').textContent=this.getAttribute('label')||'Loading';}setup(){this.sync();}
 }
 fx.define('celrift-spinner', CelRiftSpinner);

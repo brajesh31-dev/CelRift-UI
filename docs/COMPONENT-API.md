@@ -72,3 +72,5 @@ Use a local source checkout and the browser tests. Button click and explicit com
 ## Common API (all components)
 
 focusControl(options?: FocusOptions): boolean focuses the first eligible rendered keyboard target and returns whether focus succeeded. It never activates a control. Every rendered top-level surface exposes the surface CSS part in addition to component-specific parts. The hidden attribute suppresses display and focus. See [component system](COMPONENT-SYSTEM.md).
+
+See [classic choreography for the Phase F components](CLASSIC-CHOREOGRAPHY.md) for the motion profiles, shared visual tokens and automated checks.
