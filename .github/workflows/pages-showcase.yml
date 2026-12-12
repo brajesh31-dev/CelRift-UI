@@ -105,6 +105,8 @@ jobs:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
         with:
           persist-credentials: false
+      - name: Verify every deployed registry entry against source
+        run: python3 tools/check-live-registry.py
       - name: Install pinned browser test tools
         run: |
           python3 -m venv .venv
