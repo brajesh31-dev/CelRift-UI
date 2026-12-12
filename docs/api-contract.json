@@ -1,0 +1,550 @@
+{
+  "scope": "Observed API surface; selected integration entry points, not all internal methods or guaranteed stable APIs",
+  "components": [
+    {
+      "name": "button",
+      "observedAttributes": [
+        "disabled"
+      ],
+      "properties": [
+        "primary",
+        "disabled"
+      ],
+      "methods": [
+        "click",
+        "done"
+      ],
+      "events": [
+        "click"
+      ],
+      "notes": "variant controls the initial presentation; done(hold) is explicit visual completion."
+    },
+    {
+      "name": "toggle",
+      "observedAttributes": [
+        "checked",
+        "disabled",
+        "label",
+        "value"
+      ],
+      "properties": [
+        "checked",
+        "disabled",
+        "value"
+      ],
+      "methods": [
+        "flip"
+      ],
+      "events": [
+        "change"
+      ],
+      "notes": "Boolean checked state; default form value on."
+    },
+    {
+      "name": "slider",
+      "observedAttributes": [
+        "value",
+        "min",
+        "max",
+        "step",
+        "disabled",
+        "label",
+        "unit"
+      ],
+      "properties": [
+        "value",
+        "valueAsNumber",
+        "disabled"
+      ],
+      "methods": [],
+      "events": [
+        "input",
+        "change"
+      ],
+      "notes": "String value and numeric valueAsNumber; native range constraints."
+    },
+    {
+      "name": "checkbox",
+      "observedAttributes": [
+        "checked",
+        "disabled",
+        "value",
+        "label"
+      ],
+      "properties": [
+        "checked",
+        "disabled",
+        "value"
+      ],
+      "methods": [],
+      "events": [
+        "change"
+      ],
+      "notes": "Checked and unchecked affect submitted value."
+    },
+    {
+      "name": "radio",
+      "observedAttributes": [
+        "value",
+        "disabled",
+        "label"
+      ],
+      "properties": [
+        "value",
+        "disabled"
+      ],
+      "methods": [],
+      "events": [
+        "change"
+      ],
+      "notes": "Value selects matching option; read component guide for children."
+    },
+    {
+      "name": "input",
+      "observedAttributes": [
+        "value",
+        "placeholder",
+        "disabled",
+        "label"
+      ],
+      "properties": [
+        "value",
+        "disabled"
+      ],
+      "methods": [],
+      "events": [
+        "input",
+        "change"
+      ],
+      "notes": "Text value; never infer validity from effects."
+    },
+    {
+      "name": "tabs",
+      "observedAttributes": [
+        "selected",
+        "label"
+      ],
+      "properties": [
+        "selected",
+        "value"
+      ],
+      "methods": [
+        "go"
+      ],
+      "events": [
+        "change"
+      ],
+      "notes": "Zero-based selected index; application owns panels."
+    },
+    {
+      "name": "progress",
+      "observedAttributes": [
+        "value",
+        "label",
+        "demo"
+      ],
+      "properties": [
+        "value",
+        "done"
+      ],
+      "methods": [
+        "set",
+        "reset"
+      ],
+      "events": [
+        "celrift:done",
+        "sakuga:done"
+      ],
+      "notes": "Normalized 0–1; done is a boolean getter, not button.done()."
+    },
+    {
+      "name": "rating",
+      "observedAttributes": [
+        "value",
+        "disabled",
+        "label"
+      ],
+      "properties": [
+        "value",
+        "disabled"
+      ],
+      "methods": [
+        "set"
+      ],
+      "events": [
+        "change"
+      ],
+      "notes": "Integer 0–5."
+    },
+    {
+      "name": "toast",
+      "observedAttributes": [],
+      "properties": [
+        "open"
+      ],
+      "methods": [
+        "show",
+        "hide"
+      ],
+      "events": [],
+      "notes": "Duration zero supports persistent notification."
+    },
+    {
+      "name": "tooltip",
+      "observedAttributes": [
+        "text",
+        "label"
+      ],
+      "properties": [
+        "open"
+      ],
+      "methods": [
+        "show",
+        "hide"
+      ],
+      "events": [],
+      "notes": "Transient hint; show(false) closes."
+    },
+    {
+      "name": "dropzone",
+      "observedAttributes": [
+        "label",
+        "accept"
+      ],
+      "properties": [],
+      "methods": [
+        "selectFile",
+        "reset",
+        "dropFile"
+      ],
+      "events": [
+        "change",
+        "fileerror"
+      ],
+      "notes": "Local file only; change detail contains name, file and simulated; no upload."
+    },
+    {
+      "name": "command",
+      "observedAttributes": [],
+      "properties": [],
+      "methods": [
+        "cutIn",
+        "close",
+        "execute"
+      ],
+      "events": [
+        "execute"
+      ],
+      "notes": "Demo action execution; application handles command item."
+    },
+    {
+      "name": "agent-status",
+      "observedAttributes": [
+        "state"
+      ],
+      "properties": [
+        "state"
+      ],
+      "methods": [
+        "runTurn",
+        "setState"
+      ],
+      "events": [
+        "statechange"
+      ],
+      "notes": "idle/thinking/tool/streaming/done; demo only."
+    },
+    {
+      "name": "select",
+      "observedAttributes": [
+        "value",
+        "placeholder",
+        "disabled"
+      ],
+      "properties": [
+        "value",
+        "disabled"
+      ],
+      "methods": [
+        "openMenu",
+        "close",
+        "pick"
+      ],
+      "events": [
+        "change"
+      ],
+      "notes": "String option value; options supplied as children."
+    },
+    {
+      "name": "pull-refresh",
+      "observedAttributes": [],
+      "properties": [],
+      "methods": [
+        "simulatePull"
+      ],
+      "events": [
+        "refresh"
+      ],
+      "notes": "Demo count; no server refresh."
+    },
+    {
+      "name": "swipe-deck",
+      "observedAttributes": [],
+      "properties": [],
+      "methods": [
+        "flick"
+      ],
+      "events": [
+        "swipe"
+      ],
+      "notes": "Direction ±1; event includes index and copied card."
+    },
+    {
+      "name": "stepper",
+      "observedAttributes": [
+        "value",
+        "min",
+        "max",
+        "disabled",
+        "label"
+      ],
+      "properties": [
+        "value",
+        "min",
+        "max"
+      ],
+      "methods": [
+        "step"
+      ],
+      "events": [
+        "change"
+      ],
+      "notes": "Integer clamped to bounds; change detail value and prev."
+    },
+    {
+      "name": "copy",
+      "observedAttributes": [
+        "value",
+        "label"
+      ],
+      "properties": [
+        "value",
+        "label"
+      ],
+      "methods": [
+        "copy"
+      ],
+      "events": [
+        "copy",
+        "copyerror"
+      ],
+      "notes": "Async clipboard operation can fail."
+    },
+    {
+      "name": "accordion",
+      "observedAttributes": [
+        "open",
+        "heading"
+      ],
+      "properties": [
+        "isOpen"
+      ],
+      "methods": [
+        "toggle",
+        "open",
+        "close"
+      ],
+      "events": [
+        "toggle"
+      ],
+      "notes": "Toggle detail open; dynamic heading."
+    },
+    {
+      "name": "segmented",
+      "observedAttributes": [
+        "value",
+        "label"
+      ],
+      "properties": [
+        "items",
+        "value"
+      ],
+      "methods": [
+        "select"
+      ],
+      "events": [
+        "change"
+      ],
+      "notes": "Select by index or set matching value; initial options from markup."
+    },
+    {
+      "name": "composer",
+      "observedAttributes": [
+        "placeholder"
+      ],
+      "properties": [],
+      "methods": [
+        "send",
+        "simulateSend"
+      ],
+      "events": [
+        "send"
+      ],
+      "notes": "Text and simulated flag; no AI or network service."
+    },
+    {
+      "name": "otp",
+      "observedAttributes": [],
+      "properties": [],
+      "methods": [
+        "clearAll",
+        "simulateCombo",
+        "runDigits"
+      ],
+      "events": [
+        "complete"
+      ],
+      "notes": "Four-digit demo code; not authentication or secure storage."
+    },
+    {
+      "name": "dialog",
+      "observedAttributes": [
+        "heading",
+        "open"
+      ],
+      "properties": [],
+      "methods": [
+        "open",
+        "close"
+      ],
+      "events": [
+        "open",
+        "close"
+      ],
+      "notes": "Nonmodal; close detail reason; no focus trap."
+    },
+    {
+      "name": "hold-button",
+      "observedAttributes": [
+        "label",
+        "done-label",
+        "disabled"
+      ],
+      "properties": [],
+      "methods": [
+        "reset",
+        "simulateCharge"
+      ],
+      "events": [
+        "confirm"
+      ],
+      "notes": "Hold interaction; confirmation is not business authorization."
+    },
+    {
+      "name": "star-rating",
+      "observedAttributes": [
+        "value",
+        "disabled",
+        "label"
+      ],
+      "properties": [
+        "value"
+      ],
+      "methods": [
+        "rate"
+      ],
+      "events": [
+        "change"
+      ],
+      "notes": "Integer 0–5."
+    },
+    {
+      "name": "notify-stack",
+      "observedAttributes": [],
+      "properties": [],
+      "methods": [
+        "incoming",
+        "dismissOne",
+        "clearAll"
+      ],
+      "events": [
+        "clear"
+      ],
+      "notes": "Simulated notifications, not a messaging backend."
+    },
+    {
+      "name": "popover",
+      "observedAttributes": [
+        "label"
+      ],
+      "properties": [],
+      "methods": [
+        "open",
+        "close"
+      ],
+      "events": [
+        "action",
+        "toggle"
+      ],
+      "notes": "Action label and open state in event detail."
+    },
+    {
+      "name": "sortable",
+      "observedAttributes": [],
+      "properties": [],
+      "methods": [
+        "simulateSwap"
+      ],
+      "events": [
+        "reorder"
+      ],
+      "notes": "Demo items, from/to indices; keyboard/pointer reorder."
+    },
+    {
+      "name": "dial",
+      "observedAttributes": [
+        "value",
+        "label"
+      ],
+      "properties": [
+        "value"
+      ],
+      "methods": [
+        "setValue",
+        "simulateOverdrive"
+      ],
+      "events": [
+        "change"
+      ],
+      "notes": "0–2 in 0.1 increments."
+    }
+  ],
+  "engine": {
+    "methods": [
+      "Spring",
+      "Base",
+      "advance",
+      "later",
+      "persist",
+      "add",
+      "applyTune",
+      "at",
+      "burst",
+      "puff",
+      "slash",
+      "sfx",
+      "paint",
+      "registerWords",
+      "define"
+    ],
+    "properties": [
+      "version",
+      "tune",
+      "calm",
+      "now",
+      "words",
+      "paused"
+    ],
+    "alias": "SakugaFX"
+  }
+}
