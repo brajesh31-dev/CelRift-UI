@@ -27,7 +27,7 @@ After the hosted deployment succeeds, the intended install command for a configu
 npx shadcn@4.24.1 add https://brajesh31-dev.github.io/CelRift-UI/r/button.json
 ~~~
 
-Alternatively the GitHub registry address is `brajesh31-dev/CelRift-UI/button`. A registry item places its script under the consumer's public/celrift-ui folder; serve that folder according to the consumer framework, then load the browser script. No React component dependency is implied. Build verification is not an installer integration test.
+Use the hosted JSON URL as the verified delivery target; the alternative GitHub registry address requires its own consumer verification. A registry item places its script under the consumer's public/celrift-ui folder; serve that folder according to the consumer framework, then load the browser script. No React component dependency is implied. Build verification is distinct from installer integration. The [registry guide](REGISTRY.md) documents the pinned CLI consumer fixture, all-entry checks and exact deployed-payload verification.
 
 ## CDN, GitHub Packages and releases
 
