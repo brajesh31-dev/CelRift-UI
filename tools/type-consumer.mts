@@ -1,0 +1,21 @@
+import 'celrift-ui';
+import 'celrift-ui/button';
+import type { CelRiftButtonElement, CelRiftAgentState } from 'celrift-ui';
+const button: CelRiftButtonElement = document.createElement('celrift-button');
+button.disabled = true;
+button.done(1);
+const slider = document.createElement('celrift-slider');
+slider.value = 42;
+const value: number = slider.valueAsNumber;
+const state: CelRiftAgentState = 'thinking';
+document.createElement('celrift-agent-status').setState(state);
+const progress = document.createElement('celrift-progress');
+progress.set(0.5, true);
+const done: boolean = progress.done;
+const copied: Promise<boolean> = document.createElement('celrift-copy').copy();
+window.CelRiftFX?.advance(0.016);
+// @ts-expect-error completion is a boolean property, not a method
+progress.done();
+// @ts-expect-error invalid documented agent state
+document.createElement('celrift-agent-status').setState('unknown');
+void [value, done, copied];

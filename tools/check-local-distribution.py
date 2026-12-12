@@ -22,8 +22,8 @@ REG=json.loads((ROOT/'registry.json').read_text())
 NAMES=[i['name'] for i in REG['items']]
 SHA=subprocess.check_output(['git','rev-parse','HEAD'],cwd=ROOT,text=True).strip()
 TRACKED=set(subprocess.check_output(['git','ls-files','-z'],cwd=ROOT).decode().rstrip('\0').split('\0'))
-ROOT_FILES={'.nojekyll','index.html','favicon.svg','LICENSE','NOTICE.md','README.md','core.js','celrift-ui.js','registry.json','llms.txt','package.json','SECURITY.md','CONTRIBUTING.md','CODE_OF_CONDUCT.md','SUPPORT.md'}
-DIRS=set(NAMES)|{'gallery','making-of','art','skills','docs','site'}
+ROOT_FILES={'.nojekyll','index.html','favicon.svg','LICENSE','NOTICE.md','README.md','core.js','celrift-ui.js','registry.json','custom-elements.json','celrift-ui.d.ts','core.d.ts','llms.txt','package.json','SECURITY.md','CONTRIBUTING.md','CODE_OF_CONDUCT.md','SUPPORT.md'}
+DIRS=set(NAMES)|{'gallery','making-of','art','skills','docs','site','types'}
 RUNTIME=['core.js','skills/celrift-ui/core.js','celrift-ui.js',*[f'site/components-{i}.js' for i in (1,2,3)],*[f'{n}/{n}.js' for n in NAMES]]
 REVIEW=json.loads((ROOT/'docs/release-rights-inventory.json').read_text(encoding='utf-8'))
 REVIEW_PATHS=[item['path'] for item in REVIEW['assetAndToolReview']]

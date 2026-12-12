@@ -11,9 +11,16 @@ from playwright.sync_api import sync_playwright
 ROOT=Path(__file__).resolve().parents[1]
 CONTRACT=json.loads((ROOT/'docs/api-contract.json').read_text())
 NAMES=[c['name'] for c in CONTRACT['components']]
-SERVER=ThreadingHTTPServer(('127.0.0.1',0),partial(SimpleHTTPRequestHandler,directory=str(ROOT)))
-threading.Thread(target=SERVER.serve_forever,daemon=True).start()
-BASE=f'http://127.0.0.1:{SERVER.server_port}/'
+PUBLIC=os.environ.get('CELRIFT_PUBLIC_BASE')
+SERVER=None
+if PUBLIC:
+    assert PUBLIC=='https://brajesh31-dev.github.io/CelRift-UI/', 'Unexpected public test target'
+    BASE=PUBLIC
+else:
+    SERVER=ThreadingHTTPServer(('127.0.0.1',0),partial(SimpleHTTPRequestHandler,directory=str(ROOT)))
+    threading.Thread(target=SERVER.serve_forever,daemon=True).start()
+    BASE=f'http://127.0.0.1:{SERVER.server_port}/'
+BASE_PARTS=urlsplit(BASE)
 def ck(ok,msg):
     assert ok,msg
     print('PASS',msg,flush=True)
@@ -78,7 +85,7 @@ try:
                 external=[];errors=[];failed=[]
                 def route(r):
                     url=urlsplit(r.request.url)
-                    if url.scheme in ('http','https') and (url.hostname!='127.0.0.1' or url.port!=SERVER.server_port):
+                    if url.scheme in ('http','https') and (url.scheme!=BASE_PARTS.scheme or url.netloc!=BASE_PARTS.netloc or not url.path.startswith(BASE_PARTS.path)):
                         external.append(url.hostname);r.abort()
                     else:r.continue_()
                 context.route('**/*',route)
@@ -90,4 +97,4 @@ try:
                 context.close()
         browser.close()
 finally:
-    SERVER.shutdown()
+    if SERVER is not None: SERVER.shutdown()

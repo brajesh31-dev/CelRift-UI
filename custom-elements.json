@@ -1,0 +1,1611 @@
+{
+  "schemaVersion": "1.0.0",
+  "readme": "README.md",
+  "modules": [
+    {
+      "kind": "javascript-module",
+      "path": "button/button.js",
+      "declarations": [
+        {
+          "kind": "class",
+          "name": "CelRiftButton",
+          "tagName": "celrift-button",
+          "customElement": true,
+          "description": "variant controls the initial presentation; done(hold) is explicit visual completion.",
+          "members": [
+            {
+              "kind": "field",
+              "name": "primary"
+            },
+            {
+              "kind": "field",
+              "name": "disabled"
+            },
+            {
+              "kind": "method",
+              "name": "click"
+            },
+            {
+              "kind": "method",
+              "name": "done"
+            }
+          ],
+          "attributes": [
+            {
+              "name": "disabled"
+            }
+          ],
+          "events": [
+            {
+              "name": "click"
+            }
+          ],
+          "superclass": {
+            "name": "HTMLElement",
+            "package": "lib.dom"
+          }
+        }
+      ],
+      "exports": [
+        {
+          "kind": "custom-element-definition",
+          "name": "celrift-button",
+          "declaration": {
+            "name": "CelRiftButton",
+            "module": "button/button.js"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "toggle/toggle.js",
+      "declarations": [
+        {
+          "kind": "class",
+          "name": "CelRiftToggle",
+          "tagName": "celrift-toggle",
+          "customElement": true,
+          "description": "Boolean checked state; default form value on.",
+          "members": [
+            {
+              "kind": "field",
+              "name": "checked"
+            },
+            {
+              "kind": "field",
+              "name": "disabled"
+            },
+            {
+              "kind": "field",
+              "name": "value"
+            },
+            {
+              "kind": "method",
+              "name": "flip"
+            }
+          ],
+          "attributes": [
+            {
+              "name": "checked"
+            },
+            {
+              "name": "disabled"
+            },
+            {
+              "name": "label"
+            },
+            {
+              "name": "value"
+            }
+          ],
+          "events": [
+            {
+              "name": "change"
+            }
+          ],
+          "superclass": {
+            "name": "HTMLElement",
+            "package": "lib.dom"
+          }
+        }
+      ],
+      "exports": [
+        {
+          "kind": "custom-element-definition",
+          "name": "celrift-toggle",
+          "declaration": {
+            "name": "CelRiftToggle",
+            "module": "toggle/toggle.js"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "slider/slider.js",
+      "declarations": [
+        {
+          "kind": "class",
+          "name": "CelRiftSlider",
+          "tagName": "celrift-slider",
+          "customElement": true,
+          "description": "String value and numeric valueAsNumber; native range constraints.",
+          "members": [
+            {
+              "kind": "field",
+              "name": "value"
+            },
+            {
+              "kind": "field",
+              "name": "valueAsNumber"
+            },
+            {
+              "kind": "field",
+              "name": "disabled"
+            }
+          ],
+          "attributes": [
+            {
+              "name": "value"
+            },
+            {
+              "name": "min"
+            },
+            {
+              "name": "max"
+            },
+            {
+              "name": "step"
+            },
+            {
+              "name": "disabled"
+            },
+            {
+              "name": "label"
+            },
+            {
+              "name": "unit"
+            }
+          ],
+          "events": [
+            {
+              "name": "input"
+            },
+            {
+              "name": "change"
+            }
+          ],
+          "superclass": {
+            "name": "HTMLElement",
+            "package": "lib.dom"
+          }
+        }
+      ],
+      "exports": [
+        {
+          "kind": "custom-element-definition",
+          "name": "celrift-slider",
+          "declaration": {
+            "name": "CelRiftSlider",
+            "module": "slider/slider.js"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "checkbox/checkbox.js",
+      "declarations": [
+        {
+          "kind": "class",
+          "name": "CelRiftCheckbox",
+          "tagName": "celrift-checkbox",
+          "customElement": true,
+          "description": "Checked and unchecked affect submitted value.",
+          "members": [
+            {
+              "kind": "field",
+              "name": "checked"
+            },
+            {
+              "kind": "field",
+              "name": "disabled"
+            },
+            {
+              "kind": "field",
+              "name": "value"
+            }
+          ],
+          "attributes": [
+            {
+              "name": "checked"
+            },
+            {
+              "name": "disabled"
+            },
+            {
+              "name": "value"
+            },
+            {
+              "name": "label"
+            }
+          ],
+          "events": [
+            {
+              "name": "change"
+            }
+          ],
+          "superclass": {
+            "name": "HTMLElement",
+            "package": "lib.dom"
+          }
+        }
+      ],
+      "exports": [
+        {
+          "kind": "custom-element-definition",
+          "name": "celrift-checkbox",
+          "declaration": {
+            "name": "CelRiftCheckbox",
+            "module": "checkbox/checkbox.js"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "radio/radio.js",
+      "declarations": [
+        {
+          "kind": "class",
+          "name": "CelRiftRadio",
+          "tagName": "celrift-radio",
+          "customElement": true,
+          "description": "Value selects matching option; read component guide for children.",
+          "members": [
+            {
+              "kind": "field",
+              "name": "value"
+            },
+            {
+              "kind": "field",
+              "name": "disabled"
+            }
+          ],
+          "attributes": [
+            {
+              "name": "value"
+            },
+            {
+              "name": "disabled"
+            },
+            {
+              "name": "label"
+            }
+          ],
+          "events": [
+            {
+              "name": "change"
+            }
+          ],
+          "superclass": {
+            "name": "HTMLElement",
+            "package": "lib.dom"
+          }
+        }
+      ],
+      "exports": [
+        {
+          "kind": "custom-element-definition",
+          "name": "celrift-radio",
+          "declaration": {
+            "name": "CelRiftRadio",
+            "module": "radio/radio.js"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "input/input.js",
+      "declarations": [
+        {
+          "kind": "class",
+          "name": "CelRiftInput",
+          "tagName": "celrift-input",
+          "customElement": true,
+          "description": "Text value; never infer validity from effects.",
+          "members": [
+            {
+              "kind": "field",
+              "name": "value"
+            },
+            {
+              "kind": "field",
+              "name": "disabled"
+            }
+          ],
+          "attributes": [
+            {
+              "name": "value"
+            },
+            {
+              "name": "placeholder"
+            },
+            {
+              "name": "disabled"
+            },
+            {
+              "name": "label"
+            }
+          ],
+          "events": [
+            {
+              "name": "input"
+            },
+            {
+              "name": "change"
+            }
+          ],
+          "superclass": {
+            "name": "HTMLElement",
+            "package": "lib.dom"
+          }
+        }
+      ],
+      "exports": [
+        {
+          "kind": "custom-element-definition",
+          "name": "celrift-input",
+          "declaration": {
+            "name": "CelRiftInput",
+            "module": "input/input.js"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "tabs/tabs.js",
+      "declarations": [
+        {
+          "kind": "class",
+          "name": "CelRiftTabs",
+          "tagName": "celrift-tabs",
+          "customElement": true,
+          "description": "Zero-based selected index; application owns panels.",
+          "members": [
+            {
+              "kind": "field",
+              "name": "selected"
+            },
+            {
+              "kind": "field",
+              "name": "value"
+            },
+            {
+              "kind": "method",
+              "name": "go"
+            }
+          ],
+          "attributes": [
+            {
+              "name": "selected"
+            },
+            {
+              "name": "label"
+            }
+          ],
+          "events": [
+            {
+              "name": "change"
+            }
+          ],
+          "superclass": {
+            "name": "HTMLElement",
+            "package": "lib.dom"
+          }
+        }
+      ],
+      "exports": [
+        {
+          "kind": "custom-element-definition",
+          "name": "celrift-tabs",
+          "declaration": {
+            "name": "CelRiftTabs",
+            "module": "tabs/tabs.js"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "progress/progress.js",
+      "declarations": [
+        {
+          "kind": "class",
+          "name": "CelRiftProgress",
+          "tagName": "celrift-progress",
+          "customElement": true,
+          "description": "Normalized 0–1; done is a boolean getter, not button.done().",
+          "members": [
+            {
+              "kind": "field",
+              "name": "value"
+            },
+            {
+              "kind": "field",
+              "name": "done"
+            },
+            {
+              "kind": "method",
+              "name": "set"
+            },
+            {
+              "kind": "method",
+              "name": "reset"
+            }
+          ],
+          "attributes": [
+            {
+              "name": "value"
+            },
+            {
+              "name": "label"
+            },
+            {
+              "name": "demo"
+            }
+          ],
+          "events": [
+            {
+              "name": "celrift:done"
+            }
+          ],
+          "superclass": {
+            "name": "HTMLElement",
+            "package": "lib.dom"
+          }
+        }
+      ],
+      "exports": [
+        {
+          "kind": "custom-element-definition",
+          "name": "celrift-progress",
+          "declaration": {
+            "name": "CelRiftProgress",
+            "module": "progress/progress.js"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "rating/rating.js",
+      "declarations": [
+        {
+          "kind": "class",
+          "name": "CelRiftRating",
+          "tagName": "celrift-rating",
+          "customElement": true,
+          "description": "Integer 0–5.",
+          "members": [
+            {
+              "kind": "field",
+              "name": "value"
+            },
+            {
+              "kind": "field",
+              "name": "disabled"
+            },
+            {
+              "kind": "method",
+              "name": "set"
+            }
+          ],
+          "attributes": [
+            {
+              "name": "value"
+            },
+            {
+              "name": "disabled"
+            },
+            {
+              "name": "label"
+            }
+          ],
+          "events": [
+            {
+              "name": "change"
+            }
+          ],
+          "superclass": {
+            "name": "HTMLElement",
+            "package": "lib.dom"
+          }
+        }
+      ],
+      "exports": [
+        {
+          "kind": "custom-element-definition",
+          "name": "celrift-rating",
+          "declaration": {
+            "name": "CelRiftRating",
+            "module": "rating/rating.js"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "toast/toast.js",
+      "declarations": [
+        {
+          "kind": "class",
+          "name": "CelRiftToast",
+          "tagName": "celrift-toast",
+          "customElement": true,
+          "description": "Duration zero supports persistent notification.",
+          "members": [
+            {
+              "kind": "field",
+              "name": "open"
+            },
+            {
+              "kind": "method",
+              "name": "show"
+            },
+            {
+              "kind": "method",
+              "name": "hide"
+            }
+          ],
+          "attributes": [],
+          "events": [],
+          "superclass": {
+            "name": "HTMLElement",
+            "package": "lib.dom"
+          }
+        }
+      ],
+      "exports": [
+        {
+          "kind": "custom-element-definition",
+          "name": "celrift-toast",
+          "declaration": {
+            "name": "CelRiftToast",
+            "module": "toast/toast.js"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "tooltip/tooltip.js",
+      "declarations": [
+        {
+          "kind": "class",
+          "name": "CelRiftTooltip",
+          "tagName": "celrift-tooltip",
+          "customElement": true,
+          "description": "Transient hint; show(false) closes.",
+          "members": [
+            {
+              "kind": "field",
+              "name": "open"
+            },
+            {
+              "kind": "method",
+              "name": "show"
+            },
+            {
+              "kind": "method",
+              "name": "hide"
+            }
+          ],
+          "attributes": [
+            {
+              "name": "text"
+            },
+            {
+              "name": "label"
+            }
+          ],
+          "events": [],
+          "superclass": {
+            "name": "HTMLElement",
+            "package": "lib.dom"
+          }
+        }
+      ],
+      "exports": [
+        {
+          "kind": "custom-element-definition",
+          "name": "celrift-tooltip",
+          "declaration": {
+            "name": "CelRiftTooltip",
+            "module": "tooltip/tooltip.js"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "dropzone/dropzone.js",
+      "declarations": [
+        {
+          "kind": "class",
+          "name": "CelRiftDropzone",
+          "tagName": "celrift-dropzone",
+          "customElement": true,
+          "description": "Local file only; change detail contains name, file and simulated; no upload.",
+          "members": [
+            {
+              "kind": "method",
+              "name": "selectFile"
+            },
+            {
+              "kind": "method",
+              "name": "reset"
+            },
+            {
+              "kind": "method",
+              "name": "dropFile"
+            }
+          ],
+          "attributes": [
+            {
+              "name": "label"
+            },
+            {
+              "name": "accept"
+            }
+          ],
+          "events": [
+            {
+              "name": "change"
+            },
+            {
+              "name": "fileerror"
+            }
+          ],
+          "superclass": {
+            "name": "HTMLElement",
+            "package": "lib.dom"
+          }
+        }
+      ],
+      "exports": [
+        {
+          "kind": "custom-element-definition",
+          "name": "celrift-dropzone",
+          "declaration": {
+            "name": "CelRiftDropzone",
+            "module": "dropzone/dropzone.js"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "command/command.js",
+      "declarations": [
+        {
+          "kind": "class",
+          "name": "CelRiftCommand",
+          "tagName": "celrift-command",
+          "customElement": true,
+          "description": "Demo action execution; application handles command item.",
+          "members": [
+            {
+              "kind": "method",
+              "name": "cutIn"
+            },
+            {
+              "kind": "method",
+              "name": "close"
+            },
+            {
+              "kind": "method",
+              "name": "execute"
+            }
+          ],
+          "attributes": [],
+          "events": [
+            {
+              "name": "execute"
+            }
+          ],
+          "superclass": {
+            "name": "HTMLElement",
+            "package": "lib.dom"
+          }
+        }
+      ],
+      "exports": [
+        {
+          "kind": "custom-element-definition",
+          "name": "celrift-command",
+          "declaration": {
+            "name": "CelRiftCommand",
+            "module": "command/command.js"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "agent-status/agent-status.js",
+      "declarations": [
+        {
+          "kind": "class",
+          "name": "CelRiftAgentStatus",
+          "tagName": "celrift-agent-status",
+          "customElement": true,
+          "description": "idle/thinking/tool/streaming/done; demo only.",
+          "members": [
+            {
+              "kind": "field",
+              "name": "state"
+            },
+            {
+              "kind": "method",
+              "name": "runTurn"
+            },
+            {
+              "kind": "method",
+              "name": "setState"
+            }
+          ],
+          "attributes": [
+            {
+              "name": "state"
+            }
+          ],
+          "events": [
+            {
+              "name": "statechange"
+            }
+          ],
+          "superclass": {
+            "name": "HTMLElement",
+            "package": "lib.dom"
+          }
+        }
+      ],
+      "exports": [
+        {
+          "kind": "custom-element-definition",
+          "name": "celrift-agent-status",
+          "declaration": {
+            "name": "CelRiftAgentStatus",
+            "module": "agent-status/agent-status.js"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "select/select.js",
+      "declarations": [
+        {
+          "kind": "class",
+          "name": "CelRiftSelect",
+          "tagName": "celrift-select",
+          "customElement": true,
+          "description": "String option value; options supplied as children.",
+          "members": [
+            {
+              "kind": "field",
+              "name": "value"
+            },
+            {
+              "kind": "field",
+              "name": "disabled"
+            },
+            {
+              "kind": "method",
+              "name": "openMenu"
+            },
+            {
+              "kind": "method",
+              "name": "close"
+            },
+            {
+              "kind": "method",
+              "name": "pick"
+            }
+          ],
+          "attributes": [
+            {
+              "name": "value"
+            },
+            {
+              "name": "placeholder"
+            },
+            {
+              "name": "disabled"
+            }
+          ],
+          "events": [
+            {
+              "name": "change"
+            }
+          ],
+          "superclass": {
+            "name": "HTMLElement",
+            "package": "lib.dom"
+          }
+        }
+      ],
+      "exports": [
+        {
+          "kind": "custom-element-definition",
+          "name": "celrift-select",
+          "declaration": {
+            "name": "CelRiftSelect",
+            "module": "select/select.js"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "pull-refresh/pull-refresh.js",
+      "declarations": [
+        {
+          "kind": "class",
+          "name": "CelRiftPullRefresh",
+          "tagName": "celrift-pull-refresh",
+          "customElement": true,
+          "description": "Demo count; no server refresh.",
+          "members": [
+            {
+              "kind": "method",
+              "name": "simulatePull"
+            }
+          ],
+          "attributes": [],
+          "events": [
+            {
+              "name": "refresh"
+            }
+          ],
+          "superclass": {
+            "name": "HTMLElement",
+            "package": "lib.dom"
+          }
+        }
+      ],
+      "exports": [
+        {
+          "kind": "custom-element-definition",
+          "name": "celrift-pull-refresh",
+          "declaration": {
+            "name": "CelRiftPullRefresh",
+            "module": "pull-refresh/pull-refresh.js"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "swipe-deck/swipe-deck.js",
+      "declarations": [
+        {
+          "kind": "class",
+          "name": "CelRiftSwipeDeck",
+          "tagName": "celrift-swipe-deck",
+          "customElement": true,
+          "description": "Direction ±1; event includes index and copied card.",
+          "members": [
+            {
+              "kind": "method",
+              "name": "flick"
+            }
+          ],
+          "attributes": [],
+          "events": [
+            {
+              "name": "swipe"
+            }
+          ],
+          "superclass": {
+            "name": "HTMLElement",
+            "package": "lib.dom"
+          }
+        }
+      ],
+      "exports": [
+        {
+          "kind": "custom-element-definition",
+          "name": "celrift-swipe-deck",
+          "declaration": {
+            "name": "CelRiftSwipeDeck",
+            "module": "swipe-deck/swipe-deck.js"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "stepper/stepper.js",
+      "declarations": [
+        {
+          "kind": "class",
+          "name": "CelRiftStepper",
+          "tagName": "celrift-stepper",
+          "customElement": true,
+          "description": "Integer clamped to bounds; change detail value and prev.",
+          "members": [
+            {
+              "kind": "field",
+              "name": "value"
+            },
+            {
+              "kind": "field",
+              "name": "min"
+            },
+            {
+              "kind": "field",
+              "name": "max"
+            },
+            {
+              "kind": "method",
+              "name": "step"
+            }
+          ],
+          "attributes": [
+            {
+              "name": "value"
+            },
+            {
+              "name": "min"
+            },
+            {
+              "name": "max"
+            },
+            {
+              "name": "disabled"
+            },
+            {
+              "name": "label"
+            }
+          ],
+          "events": [
+            {
+              "name": "change"
+            }
+          ],
+          "superclass": {
+            "name": "HTMLElement",
+            "package": "lib.dom"
+          }
+        }
+      ],
+      "exports": [
+        {
+          "kind": "custom-element-definition",
+          "name": "celrift-stepper",
+          "declaration": {
+            "name": "CelRiftStepper",
+            "module": "stepper/stepper.js"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "copy/copy.js",
+      "declarations": [
+        {
+          "kind": "class",
+          "name": "CelRiftCopy",
+          "tagName": "celrift-copy",
+          "customElement": true,
+          "description": "Async clipboard operation can fail.",
+          "members": [
+            {
+              "kind": "field",
+              "name": "value"
+            },
+            {
+              "kind": "field",
+              "name": "label"
+            },
+            {
+              "kind": "method",
+              "name": "copy"
+            }
+          ],
+          "attributes": [
+            {
+              "name": "value"
+            },
+            {
+              "name": "label"
+            }
+          ],
+          "events": [
+            {
+              "name": "copy"
+            },
+            {
+              "name": "copyerror"
+            }
+          ],
+          "superclass": {
+            "name": "HTMLElement",
+            "package": "lib.dom"
+          }
+        }
+      ],
+      "exports": [
+        {
+          "kind": "custom-element-definition",
+          "name": "celrift-copy",
+          "declaration": {
+            "name": "CelRiftCopy",
+            "module": "copy/copy.js"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "accordion/accordion.js",
+      "declarations": [
+        {
+          "kind": "class",
+          "name": "CelRiftAccordion",
+          "tagName": "celrift-accordion",
+          "customElement": true,
+          "description": "Toggle detail open; dynamic heading.",
+          "members": [
+            {
+              "kind": "field",
+              "name": "isOpen"
+            },
+            {
+              "kind": "method",
+              "name": "toggle"
+            },
+            {
+              "kind": "method",
+              "name": "open"
+            },
+            {
+              "kind": "method",
+              "name": "close"
+            }
+          ],
+          "attributes": [
+            {
+              "name": "open"
+            },
+            {
+              "name": "heading"
+            }
+          ],
+          "events": [
+            {
+              "name": "toggle"
+            }
+          ],
+          "superclass": {
+            "name": "HTMLElement",
+            "package": "lib.dom"
+          }
+        }
+      ],
+      "exports": [
+        {
+          "kind": "custom-element-definition",
+          "name": "celrift-accordion",
+          "declaration": {
+            "name": "CelRiftAccordion",
+            "module": "accordion/accordion.js"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "segmented/segmented.js",
+      "declarations": [
+        {
+          "kind": "class",
+          "name": "CelRiftSegmented",
+          "tagName": "celrift-segmented",
+          "customElement": true,
+          "description": "Select by index or set matching value; initial options from markup.",
+          "members": [
+            {
+              "kind": "field",
+              "name": "items"
+            },
+            {
+              "kind": "field",
+              "name": "value"
+            },
+            {
+              "kind": "method",
+              "name": "select"
+            }
+          ],
+          "attributes": [
+            {
+              "name": "value"
+            },
+            {
+              "name": "label"
+            }
+          ],
+          "events": [
+            {
+              "name": "change"
+            }
+          ],
+          "superclass": {
+            "name": "HTMLElement",
+            "package": "lib.dom"
+          }
+        }
+      ],
+      "exports": [
+        {
+          "kind": "custom-element-definition",
+          "name": "celrift-segmented",
+          "declaration": {
+            "name": "CelRiftSegmented",
+            "module": "segmented/segmented.js"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "composer/composer.js",
+      "declarations": [
+        {
+          "kind": "class",
+          "name": "CelRiftComposer",
+          "tagName": "celrift-composer",
+          "customElement": true,
+          "description": "Text and simulated flag; no AI or network service.",
+          "members": [
+            {
+              "kind": "method",
+              "name": "send"
+            },
+            {
+              "kind": "method",
+              "name": "simulateSend"
+            }
+          ],
+          "attributes": [
+            {
+              "name": "placeholder"
+            }
+          ],
+          "events": [
+            {
+              "name": "send"
+            }
+          ],
+          "superclass": {
+            "name": "HTMLElement",
+            "package": "lib.dom"
+          }
+        }
+      ],
+      "exports": [
+        {
+          "kind": "custom-element-definition",
+          "name": "celrift-composer",
+          "declaration": {
+            "name": "CelRiftComposer",
+            "module": "composer/composer.js"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "otp/otp.js",
+      "declarations": [
+        {
+          "kind": "class",
+          "name": "CelRiftOtp",
+          "tagName": "celrift-otp",
+          "customElement": true,
+          "description": "Four-digit demo code; not authentication or secure storage.",
+          "members": [
+            {
+              "kind": "method",
+              "name": "clearAll"
+            },
+            {
+              "kind": "method",
+              "name": "simulateCombo"
+            },
+            {
+              "kind": "method",
+              "name": "runDigits"
+            }
+          ],
+          "attributes": [],
+          "events": [
+            {
+              "name": "complete"
+            }
+          ],
+          "superclass": {
+            "name": "HTMLElement",
+            "package": "lib.dom"
+          }
+        }
+      ],
+      "exports": [
+        {
+          "kind": "custom-element-definition",
+          "name": "celrift-otp",
+          "declaration": {
+            "name": "CelRiftOtp",
+            "module": "otp/otp.js"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "dialog/dialog.js",
+      "declarations": [
+        {
+          "kind": "class",
+          "name": "CelRiftDialog",
+          "tagName": "celrift-dialog",
+          "customElement": true,
+          "description": "Nonmodal; close detail reason; no focus trap.",
+          "members": [
+            {
+              "kind": "method",
+              "name": "open"
+            },
+            {
+              "kind": "method",
+              "name": "close"
+            }
+          ],
+          "attributes": [
+            {
+              "name": "heading"
+            },
+            {
+              "name": "open"
+            }
+          ],
+          "events": [
+            {
+              "name": "open"
+            },
+            {
+              "name": "close"
+            }
+          ],
+          "superclass": {
+            "name": "HTMLElement",
+            "package": "lib.dom"
+          }
+        }
+      ],
+      "exports": [
+        {
+          "kind": "custom-element-definition",
+          "name": "celrift-dialog",
+          "declaration": {
+            "name": "CelRiftDialog",
+            "module": "dialog/dialog.js"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "hold-button/hold-button.js",
+      "declarations": [
+        {
+          "kind": "class",
+          "name": "CelRiftHoldButton",
+          "tagName": "celrift-hold-button",
+          "customElement": true,
+          "description": "Hold interaction; confirmation is not business authorization.",
+          "members": [
+            {
+              "kind": "method",
+              "name": "reset"
+            },
+            {
+              "kind": "method",
+              "name": "simulateCharge"
+            }
+          ],
+          "attributes": [
+            {
+              "name": "label"
+            },
+            {
+              "name": "done-label"
+            },
+            {
+              "name": "disabled"
+            }
+          ],
+          "events": [
+            {
+              "name": "confirm"
+            }
+          ],
+          "superclass": {
+            "name": "HTMLElement",
+            "package": "lib.dom"
+          }
+        }
+      ],
+      "exports": [
+        {
+          "kind": "custom-element-definition",
+          "name": "celrift-hold-button",
+          "declaration": {
+            "name": "CelRiftHoldButton",
+            "module": "hold-button/hold-button.js"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "star-rating/star-rating.js",
+      "declarations": [
+        {
+          "kind": "class",
+          "name": "CelRiftStarRating",
+          "tagName": "celrift-star-rating",
+          "customElement": true,
+          "description": "Integer 0–5.",
+          "members": [
+            {
+              "kind": "field",
+              "name": "value"
+            },
+            {
+              "kind": "method",
+              "name": "rate"
+            }
+          ],
+          "attributes": [
+            {
+              "name": "value"
+            },
+            {
+              "name": "disabled"
+            },
+            {
+              "name": "label"
+            }
+          ],
+          "events": [
+            {
+              "name": "change"
+            }
+          ],
+          "superclass": {
+            "name": "HTMLElement",
+            "package": "lib.dom"
+          }
+        }
+      ],
+      "exports": [
+        {
+          "kind": "custom-element-definition",
+          "name": "celrift-star-rating",
+          "declaration": {
+            "name": "CelRiftStarRating",
+            "module": "star-rating/star-rating.js"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "notify-stack/notify-stack.js",
+      "declarations": [
+        {
+          "kind": "class",
+          "name": "CelRiftNotifyStack",
+          "tagName": "celrift-notify-stack",
+          "customElement": true,
+          "description": "Simulated notifications, not a messaging backend.",
+          "members": [
+            {
+              "kind": "method",
+              "name": "incoming"
+            },
+            {
+              "kind": "method",
+              "name": "dismissOne"
+            },
+            {
+              "kind": "method",
+              "name": "clearAll"
+            }
+          ],
+          "attributes": [],
+          "events": [
+            {
+              "name": "clear"
+            }
+          ],
+          "superclass": {
+            "name": "HTMLElement",
+            "package": "lib.dom"
+          }
+        }
+      ],
+      "exports": [
+        {
+          "kind": "custom-element-definition",
+          "name": "celrift-notify-stack",
+          "declaration": {
+            "name": "CelRiftNotifyStack",
+            "module": "notify-stack/notify-stack.js"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "popover/popover.js",
+      "declarations": [
+        {
+          "kind": "class",
+          "name": "CelRiftPopover",
+          "tagName": "celrift-popover",
+          "customElement": true,
+          "description": "Action label and open state in event detail.",
+          "members": [
+            {
+              "kind": "method",
+              "name": "open"
+            },
+            {
+              "kind": "method",
+              "name": "close"
+            }
+          ],
+          "attributes": [
+            {
+              "name": "label"
+            }
+          ],
+          "events": [
+            {
+              "name": "action"
+            },
+            {
+              "name": "toggle"
+            }
+          ],
+          "superclass": {
+            "name": "HTMLElement",
+            "package": "lib.dom"
+          }
+        }
+      ],
+      "exports": [
+        {
+          "kind": "custom-element-definition",
+          "name": "celrift-popover",
+          "declaration": {
+            "name": "CelRiftPopover",
+            "module": "popover/popover.js"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "sortable/sortable.js",
+      "declarations": [
+        {
+          "kind": "class",
+          "name": "CelRiftSortable",
+          "tagName": "celrift-sortable",
+          "customElement": true,
+          "description": "Demo items, from/to indices; keyboard/pointer reorder.",
+          "members": [
+            {
+              "kind": "method",
+              "name": "simulateSwap"
+            }
+          ],
+          "attributes": [],
+          "events": [
+            {
+              "name": "reorder"
+            }
+          ],
+          "superclass": {
+            "name": "HTMLElement",
+            "package": "lib.dom"
+          }
+        }
+      ],
+      "exports": [
+        {
+          "kind": "custom-element-definition",
+          "name": "celrift-sortable",
+          "declaration": {
+            "name": "CelRiftSortable",
+            "module": "sortable/sortable.js"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "dial/dial.js",
+      "declarations": [
+        {
+          "kind": "class",
+          "name": "CelRiftDial",
+          "tagName": "celrift-dial",
+          "customElement": true,
+          "description": "0–2 in 0.1 increments.",
+          "members": [
+            {
+              "kind": "field",
+              "name": "value"
+            },
+            {
+              "kind": "method",
+              "name": "setValue"
+            },
+            {
+              "kind": "method",
+              "name": "simulateOverdrive"
+            }
+          ],
+          "attributes": [
+            {
+              "name": "value"
+            },
+            {
+              "name": "label"
+            }
+          ],
+          "events": [
+            {
+              "name": "change"
+            }
+          ],
+          "superclass": {
+            "name": "HTMLElement",
+            "package": "lib.dom"
+          }
+        }
+      ],
+      "exports": [
+        {
+          "kind": "custom-element-definition",
+          "name": "celrift-dial",
+          "declaration": {
+            "name": "CelRiftDial",
+            "module": "dial/dial.js"
+          }
+        }
+      ]
+    }
+  ]
+}

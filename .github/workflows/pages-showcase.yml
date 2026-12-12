@@ -39,7 +39,7 @@ jobs:
           stage.mkdir()
           names={item['name'] for item in json.loads((root/'registry.json').read_text())['items']}
           dirs=names|{'gallery','making-of','art','skills','docs','site'}
-          files={'.nojekyll','index.html','favicon.svg','LICENSE','NOTICE.md','README.md','core.js','celrift-ui.js','registry.json','llms.txt','package.json','SECURITY.md','CONTRIBUTING.md','CODE_OF_CONDUCT.md','SUPPORT.md'}
+          files={'.nojekyll','index.html','favicon.svg','LICENSE','NOTICE.md','README.md','core.js','celrift-ui.js','registry.json','custom-elements.json','llms.txt','package.json','SECURITY.md','CONTRIBUTING.md','CODE_OF_CONDUCT.md','SUPPORT.md'}
           tracked=subprocess.check_output(['git','ls-files','-z']).decode().rstrip('\0').split('\0')
           for name in tracked:
               if name not in files and name.split('/')[0] not in dirs:
@@ -54,6 +54,7 @@ jobs:
           assert json.loads((stage/'package.json').read_text())['private'] is True
           assert all('content="noindex, nofollow"' in p.read_text() for p in stage.rglob('*.html'))
           print('Staged',sum(p.is_file() for p in stage.rglob('*')),'tracked preview files')
+          (stage/'version.json').write_text(json.dumps({'commit':subprocess.check_output(['git','rev-parse','HEAD'],text=True).strip()})+'\n')
           PY
       - name: Upload Pages artifact
         uses: actions/upload-pages-artifact@56afc609e74202658d3ffba0e8f6dda462b719fa
@@ -83,7 +84,30 @@ jobs:
           base="${PAGE_URL%/}"
           curl -fsSL --retry 5 --retry-delay 3 "$base/" -o /tmp/celrift-home.html
           grep -q 'CelRift-UI' /tmp/celrift-home.html
-          for route in core.js site/showcase.css gallery/ button/ toggle/ slider/ registry.json LICENSE NOTICE.md; do
+          for route in core.js site/showcase.css gallery/ button/ toggle/ slider/ registry.json custom-elements.json LICENSE NOTICE.md; do
             curl -fsSL --retry 3 "$base/$route" -o /dev/null
           done
+          curl -fsSL --retry 5 "$base/version.json" | python3 -c 'import json,os,sys; assert json.load(sys.stdin)["commit"]==os.environ["GITHUB_SHA"]'
           echo "Verified public preview: $base/"
+
+  live-browser:
+    if: github.ref == 'refs/heads/main'
+    needs: deploy
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Install pinned browser test tools
+        run: |
+          python3 -m venv .venv
+          .venv/bin/python -m pip install playwright==1.56.0
+          .venv/bin/python -m playwright install --with-deps chromium
+      - name: Verify deployed component and embed routes in Chromium
+        env:
+          CELRIFT_PUBLIC_BASE: https://brajesh31-dev.github.io/CelRift-UI/
+          BROWSER: chromium
+        run: .venv/bin/python tools/check-cross-browser.py
