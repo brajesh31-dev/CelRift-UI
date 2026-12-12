@@ -46,6 +46,8 @@ Engineering reference for the existing CelRift-UI development preview: 60 compon
 
 [Distribution channels](DISTRIBUTION.md) — source, Pages, package and component registry paths.
 
+[Registry installation](REGISTRY.md) — pinned shadcn installer, shared notices, multi-component installation and acceptance tests.
+
 [Framework integration](FRAMEWORKS.md) · [AI integration](AI-INTEGRATION.md) · [Release process](RELEASE-PROCESS.md) · [Changelog](../CHANGELOG.md)
 
 [Engine and code-quality improvements](audits/ENGINE-QUALITY.md) — Phase B–D implementation and verification scope.
