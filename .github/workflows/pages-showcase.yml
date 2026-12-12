@@ -1,32 +1,89 @@
-name: CelRift Pages publication hold
+name: Deploy CelRift development showcase to Pages
 
 on:
   push:
     branches: [main]
-    paths:
-      - 'docs/VERIFICATION.md'
-      - '**/*.html'
-      - '**/*.js'
-      - '**/*.css'
-      - '**/*.svg'
-      - '**/*.webp'
-      - 'registry.json'
-      - 'package.json'
-      - '.github/workflows/pages-showcase.yml'
   workflow_dispatch:
 
 permissions:
   contents: read
 
+concurrency:
+  group: celrift-pages
+  cancel-in-progress: false
+
 jobs:
-  hold:
+  build:
+    if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-24.04
-    timeout-minutes: 5
+    timeout-minutes: 15
     steps:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
         with:
           persist-credentials: false
-      - name: Verify development guards
-        run: npm test
-      - name: Verify only, no deployment
-        run: echo "No Pages artifact upload, configuration, deployment or branch-build request."
+      - name: Verify exact source and preview boundaries
+        run: |
+          node tools/audit-repository.mjs
+          python3 tools/check-defensive.py
+          npm test
+          node tools/check-docs.mjs
+      - name: Configure existing GitHub Pages site
+        uses: actions/configure-pages@983d7736d9b0ae728b81ab479565c72886d7745b
+      - name: Stage allowlisted public preview files
+        run: |
+          python3 - <<'PY'
+          import json, subprocess, shutil
+          from pathlib import Path
+          root=Path.cwd()
+          stage=root/'_pages'
+          stage.mkdir()
+          names={item['name'] for item in json.loads((root/'registry.json').read_text())['items']}
+          dirs=names|{'gallery','making-of','art','skills','docs','site'}
+          files={'.nojekyll','index.html','favicon.svg','LICENSE','NOTICE.md','README.md','core.js','celrift-ui.js','registry.json','llms.txt','package.json','SECURITY.md','CONTRIBUTING.md','CODE_OF_CONDUCT.md','SUPPORT.md'}
+          tracked=subprocess.check_output(['git','ls-files','-z']).decode().rstrip('\0').split('\0')
+          for name in tracked:
+              if name not in files and name.split('/')[0] not in dirs:
+                  continue
+              src=root/name
+              assert src.is_file() and not src.is_symlink(),name
+              dst=stage/name
+              dst.parent.mkdir(parents=True,exist_ok=True)
+              shutil.copy2(src,dst)
+          assert (stage/'index.html').is_file()
+          assert (stage/'LICENSE').is_file() and (stage/'NOTICE.md').is_file()
+          assert json.loads((stage/'package.json').read_text())['private'] is True
+          assert all('content="noindex, nofollow"' in p.read_text() for p in stage.rglob('*.html'))
+          print('Staged',sum(p.is_file() for p in stage.rglob('*')),'tracked preview files')
+          PY
+      - name: Upload Pages artifact
+        uses: actions/upload-pages-artifact@56afc609e74202658d3ffba0e8f6dda462b719fa
+        with:
+          path: _pages
+
+  deploy:
+    if: github.ref == 'refs/heads/main'
+    needs: build
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy development showcase
+        id: deployment
+        uses: actions/deploy-pages@d6db90164ac5ed86f2b6aed7e0febac5b3c0c03e
+      - name: Verify public homepage and component assets
+        env:
+          PAGE_URL: ${{ steps.deployment.outputs.page_url }}
+        run: |
+          set -euo pipefail
+          base="${PAGE_URL%/}"
+          curl -fsSL --retry 5 --retry-delay 3 "$base/" -o /tmp/celrift-home.html
+          grep -q 'CelRift-UI' /tmp/celrift-home.html
+          for route in core.js site/showcase.css gallery/ button/ toggle/ slider/ registry.json LICENSE NOTICE.md; do
+            curl -fsSL --retry 3 "$base/$route" -o /dev/null
+          done
+          echo "Verified public preview: $base/"
