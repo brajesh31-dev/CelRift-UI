@@ -18,7 +18,7 @@ const membersFor=(c,name)=>{
   for(const key of c.properties){
     const field=declarations.find(d=>d.startsWith(key+':')||d.startsWith('readonly '+key+':')||d.startsWith('get '+key+'()'));
     assert.ok(field,c.name+' missing property type '+key);
-    const match=field.match(/^(?:readonly )?(?:get )?[a-zA-Z]+(?:\\(\\))?:\\s*(.+)$/);
+    const match=field.match(/^(?:readonly )?(?:get )?[a-zA-Z]+(?:\(\))?:\s*(.+)$/);
     assert.ok(match,c.name+' property parse '+key);
     const item={kind:'field',name:key,type:{text:match[1]}};
     if(field.startsWith('readonly '))item.readonly=true;
@@ -27,10 +27,10 @@ const membersFor=(c,name)=>{
   for(const key of c.methods){
     const method=declarations.find(d=>d.startsWith(key+'('));
     assert.ok(method,c.name+' missing method type '+key);
-    const match=method.match(/^[a-zA-Z]+\\((.*)\\):\\s*(.+)$/);
+    const match=method.match(/^[a-zA-Z]+\((.*)\):\s*(.+)$/);
     assert.ok(match,c.name+' method parse '+key);
     const parameters=match[1]?match[1].split(',').map(p=>{
-      const m=p.trim().match(/^([a-zA-Z]+)(\\?)?:\\s*(.+)$/);
+      const m=p.trim().match(/^([a-zA-Z]+)(\?)?:\s*(.+)$/);
       assert.ok(m,c.name+' parameter parse '+p);
       return {name:m[1],type:{text:m[3]},...(m[2]?{optional:true}:{})};
     }):[];
