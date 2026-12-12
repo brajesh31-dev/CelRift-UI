@@ -14,7 +14,7 @@ Use the existing Pages preview or follow [installation](INSTALLATION.md) for a l
 
 ## Why are the standalone scripts larger than gallery bundles?
 
-Each standalone script embeds the engine so it can run independently. The gallery loads one shared full engine and three generated bundles. See [build system](BUILD-SYSTEM.md) and [performance](PERFORMANCE.md).
+Each standalone script embeds the engine so it can run independently. The gallery loads one shared full engine and six generated bundles. See [build system](BUILD-SYSTEM.md) and [performance](PERFORMANCE.md).
 
 ## Can I turn animation down?
 
