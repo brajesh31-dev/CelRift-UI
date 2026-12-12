@@ -51,3 +51,7 @@ On Windows replace the executable with the virtual environment's Python under Sc
 ## Next steps
 
 Read [getting started](GETTING-STARTED.md), [development](DEVELOPMENT.md), and [compatibility](COMPATIBILITY.md). Review [NOTICE.md](../NOTICE.md) before copying or distributing source or assets. The existing preview does not establish independent provenance clearance.
+
+## Install a private local candidate
+
+From a clean reviewed checkout, run npm pack and note the resulting filename. In a separate disposable browser application, install that file with npm install --offline --ignore-scripts /absolute/path/to/celrift-ui-0.1.0.tgz (replace the filename with the actual candidate). Import celrift-ui or a documented subpath only in browser code. The package includes TypeScript declarations and the component guides; the full repository contains the live demos, tooling and broader engineering documentation. The local package verification command is npm run check:package. No public npm package installation is claimed.
