@@ -59,7 +59,7 @@
     <div class="hero-content">
       <p class="eyebrow">CELRIFT UI / DEVELOPMENT PREVIEW</p>
       <h1>Interfaces that <span>come alive.</span></h1>
-      <p class="lede">Anime-inspired Web Components with spring-driven motion, hand-drawn effects and expressive interaction. Thirty standalone controls, each with zero runtime dependencies.</p>
+      <p class="lede">Anime-inspired Web Components with spring-driven motion, hand-drawn effects and expressive interaction. Sixty standalone controls, each with zero runtime dependencies.</p>
       <div class="links"><a class="pill primary" href="#library">Explore components ↓</a><a class="pill" href="#quickstart">Start building ↗</a></div>
     </div>
     <div class="hero-art">
@@ -83,11 +83,12 @@
         <button class="pill" type="button" data-filter="v2" aria-pressed="false">Motion collection</button>
         <button class="pill" type="button" data-filter="v1" aria-pressed="false">Classic collection</button>
         <button class="pill" type="button" data-filter="sfx" aria-pressed="false">Lettering only</button>
-        <p class="result-count" id="result-count" role="status" aria-atomic="true">61 demos</p>
+        <button type="button" class="pill" id="share-filters">Copy filtered link</button><p class="result-count" id="result-count" role="status" aria-atomic="true">61 demos</p>
       </div>
+      <p id="filter-share-status" class="filter-share-status" role="status" aria-atomic="true"></p>
     </section>
     <div class="empty-results" id="empty-results" hidden><p>No demos match those filters.</p><button class="pill" type="button" id="clear-empty">Show all demos</button></div>
-    <div class="sec-head" data-sec="v2"><h2>Motion collection</h2><span>19 expressive controls</span></div>
+    <div class="sec-head" data-sec="v2"><h2>Motion collection</h2><span>49 expressive controls</span></div>
     <div class="grid" id="grid-v2" data-sec="v2"></div>
     <div class="sec-head" data-sec="v1"><h2>Classic collection</h2><span>11 components · 12 demos including button variants</span></div>
     <section class="grid" id="grid-v1" data-sec="v1"></section>
@@ -106,14 +107,26 @@
     <section class="sfx-bar" data-sec="sfx" aria-label="Katakana lettering samples"><div class="sfx-grid" id="sfxGrid"></div></section>
     <section class="install" id="quickstart" aria-label="Install CelRift UI">
       <p class="eyebrow">04 / Developer quickstart</p><h2>One file. Start anywhere.</h2><p class="install-intro">Use a standalone browser script today. Keep the <a href="./LICENSE">MIT notice</a> when redistributing; the standalone scripts already include it. See <a href="./NOTICE.md">provenance and distribution notices</a>. Package publication and consumer verification are separate release phases.</p>
+      <div class="quickstart-select"><label for="quickstart-component">Choose a component</label><select id="quickstart-component"><option value="button">Button</option></select><span>60 standalone scripts · local or Pages preview</span></div>
       <div class="install-grid">
-        <div class="install-card"><h3>01 / Download a component</h3><p>Download the current Button script from the published showcase. Save it with your page.</p><div class="install-row"><code id="download-command">curl -fL https://brajesh31-dev.github.io/CelRift-UI/button/button.js -o button.js</code><button class="pill" id="copy-download" type="button">Copy command</button></div><p><a href="./button/button.js" download>Download directly</a> · <a href="./button/">Open example</a></p></div>
+        <div class="install-card"><h3>01 / Download a component</h3><p>Download the selected component from the development showcase. Save it with your page.</p><div class="install-row"><code id="download-command">curl -fL https://brajesh31-dev.github.io/CelRift-UI/button/button.js -o button.js</code><button class="pill" id="copy-download" type="button">Copy command</button></div><p><a id="quickstart-download" href="./button/button.js" download>Download directly</a> · <a id="quickstart-demo" href="./button/">Open example</a> · <a id="quickstart-api" href="./button/README.md">API reference</a></p></div>
         <div class="install-card"><h3>02 / Add the element</h3><p>Put this in an HTML page beside the downloaded script.</p><div class="install-row"><pre id="html-example">&lt;script src="button.js"&gt;&lt;/script&gt;
 &lt;celrift-button&gt;Confirm&lt;/celrift-button&gt;</pre><button class="pill" id="copy-html" type="button">Copy HTML</button></div></div>
-        <div class="install-card"><h3>03 / GitHub package preview</h3><p>This installation route is planned for consumer testing; it is not a verified npm release.</p><div class="install-row"><code id="npm-command">npm install github:brajesh31-dev/CelRift-UI#main</code><button class="pill" id="copy-npm" type="button">Copy command</button></div></div>
+        <div class="install-card"><h3>03 / GitHub package preview</h3><p>GitHub source installation is a moving development preview; the local tarball has passed package-manager tests. This is not a published npm release.</p><div class="install-row"><code id="npm-command">npm install github:brajesh31-dev/CelRift-UI#main</code><button class="pill" id="copy-npm" type="button">Copy command</button></div></div>
         <div class="install-card"><h3>04 / Build with your tools</h3><p>Use component API documentation, the registry and integration skill to wire UI interactions into your own application. The registry package CLI is not yet verified.</p><p><a href="./README.md">Documentation</a> · <a href="./skills/celrift-ui/SKILL.md">Integration skill</a> · <a href="./llms.txt">LLM reference</a></p></div>
       </div>
       <p class="install-status" id="install-status" role="status"></p>
+    </section>
+    <section class="developer-resources" id="resources" aria-labelledby="resources-title">
+      <p class="eyebrow">05 / Developer resources</p><h2 id="resources-title">Build with confidence.</h2>
+      <div class="resource-grid">
+        <a class="resource-tile" href="./docs/README.md"><strong>Technical documentation</strong><span>Architecture, installation, development and API references.</span></a>
+        <a class="resource-tile" href="./docs/TYPESCRIPT-API.md"><strong>TypeScript API</strong><span>Typed elements, custom events and engine contracts.</span></a>
+        <a class="resource-tile" href="./docs/FRAMEWORKS.md"><strong>Framework integration</strong><span>React, Vue, Svelte, Angular, Lit and native browsers.</span></a>
+        <a class="resource-tile" href="./docs/CLASSIC-CHOREOGRAPHY.md"><strong>Classic choreography</strong><span>Spring motion, lettering and component effect profiles.</span></a>
+        <a class="resource-tile" href="./docs/TESTING.md"><strong>Verification matrix</strong><span>Browser compatibility, lifecycle checks and regression scope.</span></a>
+        <a class="resource-tile" href="./docs/LOCAL-ARTIFACTS.md"><strong>Local distribution</strong><span>Private archives, integrity checks and reproducible builds.</span></a>
+      </div>
     </section>
   </main>
   <footer class="site-footer"><div><a class="wordmark" href="./"><b aria-hidden="true">C/</b>CelRift UI</a><p>Development preview · Maintained by Brajesh Kumar</p><p>Anime-inspired web components. Original artwork and notices retained.</p></div><div class="footer-links"><a href="./LICENSE">MIT license</a><a href="./making-of/README.md">Artwork provenance</a><a href="./README.md">Docs</a><a href="https://github.com/brajesh31-dev/CelRift-UI">GitHub ↗</a></div></footer>
@@ -362,6 +375,27 @@ function mountItems(list, container, isNew) {
 mountItems(V2_ITEMS, document.getElementById('grid-v2'), true);
 mountItems(V1_ITEMS, document.getElementById('grid-v1'), false);
 
+// Select any registered component without evaluating user-provided markup.
+const quickstartSelect=document.getElementById('quickstart-component');
+const quickstartItems=new Map();
+for(const item of [...V1_ITEMS,...V2_ITEMS]) if(!quickstartItems.has(item.id)) quickstartItems.set(item.id,item);
+quickstartSelect.replaceChildren(...[...quickstartItems.values()].sort((a,b)=>a.id.localeCompare(b.id)).map(item=>{
+  const option=document.createElement('option');option.value=item.id;option.textContent=item.id==='button'?'Button':item.name;return option;
+}));
+function updateQuickstart(){
+  const item=quickstartItems.get(quickstartSelect.value)||quickstartItems.get('button');
+  const name=item.id;
+  document.getElementById('download-command').textContent='curl -fL '+fileUrl(name)+' -o '+name+'.js';
+  const markup=name==='toast'?"<celrift-toast id=\"notice\"></celrift-toast>\n<button type=\"button\" onclick=\"document.getElementById('notice').show('Saved')\">Save</button>":item.html;
+  document.getElementById('html-example').textContent='<script src="'+name+'.js"><'+'/script>\n'+markup;
+  document.getElementById('quickstart-download').setAttribute('href','./'+name+'/'+name+'.js');
+  document.getElementById('quickstart-demo').setAttribute('href','./'+name+'/');
+  document.getElementById('quickstart-api').setAttribute('href','./'+name+'/README.md');
+  document.getElementById('install-status').textContent='';
+}
+quickstartSelect.value='button';updateQuickstart();
+quickstartSelect.addEventListener('change',updateQuickstart);
+
 // Render interactive 38-word Katakana SFX specimen bar (tap any word to pop it live!)
 (() => {
   const fx = window.CelRiftFX;
@@ -451,7 +485,25 @@ const filterBtns = [...document.querySelectorAll('[data-filter]')];
 const search = document.getElementById('component-search');
 const category = document.getElementById('component-category');
 let collection = 'all';
+const filterParams=new URLSearchParams(location.search);
+const initialCollection=filterParams.get('collection');
+if(['all','v1','v2','sfx'].includes(initialCollection)) collection=initialCollection;
+const initialCategory=filterParams.get('category');
+if([...category.options].some(option=>option.value===initialCategory)) category.value=initialCategory;
+search.value=(filterParams.get('q')||'').slice(0,160);
+if(collection==='sfx'){search.value='';category.value='all';}
+const filterShareStatus=document.getElementById('filter-share-status');
+document.getElementById('share-filters').addEventListener('click',async()=>{
+  const url=new URL(location.href);url.search='';
+  if(collection!=='all')url.searchParams.set('collection',collection);
+  if(category.value!=='all')url.searchParams.set('category',category.value);
+  if(search.value.trim())url.searchParams.set('q',search.value.trim().slice(0,160));
+  url.hash='library';
+  try{await navigator.clipboard.writeText(url.href);filterShareStatus.textContent='Filtered link copied.';}
+  catch{filterShareStatus.textContent='Clipboard unavailable. Filtered link: '+url.href;}
+});
 function filterCards() {
+  filterShareStatus.textContent='';
   const q = search.value.trim().toLowerCase().split(/\s+/).filter(Boolean);
   const cat = category.value;
   const totals = {v1:0,v2:0};

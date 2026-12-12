@@ -77,3 +77,20 @@
   .stage > :focus-within,a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid Highlight;outline-offset:4px}
   .pill,.detail-action{border:1px solid ButtonText}
 }
+/* Phase L: navigation and developer workflow, without changing live components. */
+.filter-share-status{margin:0;color:var(--mute);font-size:12px;overflow-wrap:anywhere}
+.filter-share-status:empty{display:none}
+.quickstart-select{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin:18px 0}
+.quickstart-select label{font-size:13px;font-weight:750}
+.quickstart-select select{min-height:42px;max-width:100%;min-width:0;padding:8px 12px;border:1px solid var(--line);background:white;border-radius:9px}
+.quickstart-select span{font-size:12px;color:var(--mute)}
+.developer-resources{margin-top:48px;padding:24px;border:1px solid var(--line);border-radius:20px;background:white}
+.developer-resources h2{font-size:clamp(25px,4vw,36px);letter-spacing:-.05em;line-height:1.1;margin:0 0 18px}
+.resource-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.resource-tile{min-width:0;display:grid;gap:6px;padding:16px;border:1px solid var(--line);border-radius:13px;text-decoration:none;background:#faf9fc;overflow-wrap:anywhere}
+.resource-tile strong{color:var(--text);font-weight:800}
+.resource-tile span{font-size:12px;color:var(--mute)}
+.resource-tile:hover{border-color:var(--brand);background:#f1edff}
+@media(max-width:760px){.resource-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:480px){.resource-grid{grid-template-columns:minmax(0,1fr)}.developer-resources{padding:16px}.quickstart-select{display:grid;gap:6px}}
+@media(pointer:coarse){#share-filters,.quickstart-select select{min-height:44px}}

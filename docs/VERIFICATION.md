@@ -29,3 +29,7 @@ See [comprehensive regression testing](TESTING.md) for the multi-instance, mixed
 ## Phase K runtime hardening
 
 See [runtime hardening](RUNTIME-HARDENING.md) for the targeted literal-data, native keyboard and repeated-effects tests.
+
+## Phase L showcase
+
+See [showcase experience](SHOWCASE.md) for the quickstart, shareable filters and detail navigation acceptance tests.

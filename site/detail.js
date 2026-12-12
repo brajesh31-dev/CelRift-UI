@@ -22,6 +22,20 @@
     catch { status.textContent='Clipboard unavailable. Select the command above to copy it.'; }
   });
   main.append(panel);
+  const resources=document.createElement('section');resources.className='detail-resources';resources.setAttribute('aria-label','More ways to use this component');
+  const heading=document.createElement('h2');heading.textContent='Explore and integrate';resources.append(heading);
+  const links=document.createElement('div');links.className='detail-resource-grid';
+  for(const [title,description,href] of [
+    ['Gallery card','Return to this component in the full collection.','../#demo-'+name],
+    ['Embed view','Open the minimal standalone demo.','?embed=1'],
+    ['TypeScript API','Read element and event integration guidance.','../docs/TYPESCRIPT-API.md'],
+    ['Frameworks','Use native components in your application.','../docs/FRAMEWORKS.md']
+  ]){
+    const link=document.createElement('a');link.href=href;link.className='detail-resource';
+    const strong=document.createElement('strong');strong.textContent=title;
+    const desc=document.createElement('span');desc.textContent=description;link.append(strong,desc);links.append(link);
+  }
+  resources.append(links);main.append(resources);
   const footer=document.createElement('footer');footer.className='detail-footer';footer.innerHTML='<p>CelRift UI · Development preview · Maintained by Brajesh Kumar</p><div class="detail-nav-links"><a href="../LICENSE">License</a><a href="../making-of/README.md">Artwork provenance</a><a href="../">Showcase</a></div>';
   document.body.append(footer);
 })();

@@ -49,3 +49,5 @@ Engineering reference for the existing CelRift-UI development preview. These gui
 [Comprehensive regression testing](TESTING.md) — cross-engine lifecycle, delivery and event contract matrix.
 
 [Runtime hardening](RUNTIME-HARDENING.md) — literal-data handling, native focus and repeated-effects regression tests.
+
+[Showcase experience](SHOWCASE.md) — discovery, quickstart and detail navigation.
