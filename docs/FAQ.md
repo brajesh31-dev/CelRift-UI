@@ -2,7 +2,7 @@
 
 ## What is CelRift-UI?
 
-A browser-native set of 30 interactive controls and a shared motion engine. The gallery contains 31 demos because Button has two variants. It is a development preview, not a stable release.
+A browser-native set of 60 interactive controls and a shared motion engine. The gallery contains 61 demos because Button has two variants. It is a development preview, not a stable release.
 
 ## Is there a framework dependency?
 
