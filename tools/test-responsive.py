@@ -33,10 +33,10 @@ GEOMETRY="""(scope) => {
  const check = (el,label) => {if(!visible(el))return;const r=el.getBoundingClientRect();if(r.left < -2 || r.right > width+2)bad.push([label,Math.round(r.left),Math.round(r.right),width]);};
  const selectors=scope==='home'?'.site-nav,.hero,.stats,.library-toolbar,#grid-v2 > .card,#grid-v1 > .card,.card > .stage,.playground,.sfx-bar,.install,.site-footer,.acts .pill,.nav-links a,.field input,.field select,.control-grid select,.install-row code,.install-row pre': 'main,.detail-nav,.detail-install,.detail-footer,main > .stage,.detail-actions a,.detail-actions button,.detail-install pre';
  document.querySelectorAll(selectors).forEach(el=>check(el,el.tagName+'.'+el.className));
- for(const host of document.querySelectorAll('celrift-button,celrift-toggle,celrift-slider,celrift-checkbox,celrift-radio,celrift-input,celrift-tabs,celrift-progress,celrift-rating,celrift-toast,celrift-tooltip,celrift-dropzone,celrift-command,celrift-agent-status,celrift-select,celrift-pull-refresh,celrift-swipe-deck,celrift-stepper,celrift-copy,celrift-accordion,celrift-segmented,celrift-composer,celrift-otp,celrift-dialog,celrift-hold-button,celrift-star-rating,celrift-notify-stack,celrift-popover,celrift-sortable,celrift-dial')){
+ for(const host of [...document.querySelectorAll('*')].filter(el=>el.localName.startsWith('celrift-')&&el.shadowRoot)){
    check(host,host.localName);
    if(!visible(host)||!host.shadowRoot)continue;
-   host.shadowRoot.querySelectorAll('button,input:not([type=hidden]):not([type=file]),select,[role=button],[role=slider]').forEach(el=>{
+   host.shadowRoot.querySelectorAll('button,input:not([type=hidden]):not([type=file]),select,textarea,summary,[role=button],[role=slider]').forEach(el=>{
     // Closed or flying overlays may keep invisible elements in their DOM.
     let cur=el,hidden=false;
     while(cur && cur!==host.shadowRoot){const style=getComputedStyle(cur);if(style.opacity==='0'||cur.inert||cur.hidden||cur.getAttribute('aria-hidden')==='true'){hidden=true;break;}cur=cur.parentElement;}
@@ -71,7 +71,8 @@ try:
                 ck(min(heights)>=44,f'{width}x{height}: site actions >=44 CSS px')
                 page.locator('#component-search').tap()
                 page.locator('#component-search').fill('sortable')
-                ck(page.locator('#grid-v2 > .card:visible').count()==1,f'{width}x{height}: touch search')
+                matched=page.locator('#grid-v2 > .card:visible,#grid-v1 > .card:visible').evaluate_all("(cards)=>cards.map(c=>c.dataset.component).sort()")
+                ck(matched==['data-table','sortable'],f'{width}x{height}: touch search exact results {matched}')
                 page.locator('#reset-filters').tap()
                 ck(page.locator('#grid-v2 > .card:visible,#grid-v1 > .card:visible').count()==61,f'{width}x{height}: touch reset')
             if width in (320,667,768,1440):

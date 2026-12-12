@@ -1,4 +1,4 @@
-"""Phase F candidate smoke and interaction tests."""
+"""Phase F integrated component smoke and interaction tests."""
 import json
 from pathlib import Path
 from playwright.sync_api import sync_playwright
@@ -98,7 +98,7 @@ with sync_playwright() as p:
             assert el.evaluate('e=>e.index')==1
             assert el.locator('.slide').inner_text()=='Build'
         assert not errors,(name,errors)
-        print('PASS candidate '+name,flush=True)
+        print('PASS Phase F component '+name,flush=True)
         page.close()
     browser.close()
 print('PASS thirty integrated Phase F components')
