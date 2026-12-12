@@ -1,0 +1,27 @@
+name: Local package manager compatibility
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  consumer:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        manager: [npm, pnpm, yarn, bun]
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Verify package before local installation
+        run: npm test
+      - name: Install local package and verify exports
+        env:
+          PACKAGE_MANAGER: ${{ matrix.manager }}
+        run: python3 tools/check-package-managers.py

@@ -39,7 +39,7 @@ jobs:
           stage.mkdir()
           names={item['name'] for item in json.loads((root/'registry.json').read_text())['items']}
           dirs=names|{'gallery','making-of','art','skills','docs','site','types'}
-          files={'.nojekyll','index.html','favicon.svg','LICENSE','NOTICE.md','README.md','core.js','celrift-ui.js','registry.json','custom-elements.json','celrift-ui.d.ts','core.d.ts','llms.txt','package.json','SECURITY.md','CONTRIBUTING.md','CODE_OF_CONDUCT.md','SUPPORT.md'}
+          files={'.nojekyll','index.html','favicon.svg','LICENSE','NOTICE.md','README.md','core.js','celrift-ui.js','registry.json','custom-elements.json','celrift-ui.d.ts','core.d.ts','llms.txt','llms-full.txt','AGENTS.md','CHANGELOG.md','CITATION.cff','package.json','SECURITY.md','CONTRIBUTING.md','CODE_OF_CONDUCT.md','SUPPORT.md'}
           tracked=subprocess.check_output(['git','ls-files','-z']).decode().rstrip('\0').split('\0')
           for name in tracked:
               if name not in files and name.split('/')[0] not in dirs:

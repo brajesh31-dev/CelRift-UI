@@ -38,7 +38,7 @@ patterns = [re.compile(x) for x in (
 )]
 suspects=[]
 sinks={}
-text_ext={'.js','.mjs','.py','.sh','.html','.json','.yml','.yaml','.md','.txt','.css','.svg','.toml'}
+text_ext={'.js','.mjs','.ts','.mts','.py','.sh','.html','.json','.yml','.yaml','.md','.txt','.css','.svg','.toml'}
 for path in paths:
     p=ROOT/path
     assert not re.search(r'(^|/)(?:\.env(?:\..*)?|id_rsa|id_ed25519|credentials\.json)(?:$|/)',path,re.I), 'Potential credential file path: '+path
@@ -48,7 +48,7 @@ for path in paths:
         suspects.append(path)
     if p.suffix=='.py':
         ast.parse(source,filename=path)
-    if p.suffix in ('.js','.mjs','.html') and re.search(r'\b(?:innerHTML|outerHTML|insertAdjacentHTML|eval\s*\(|new\s+Function\s*\()',source):
+    if p.suffix in ('.js','.mjs','.ts','.mts','.html') and re.search(r'\b(?:innerHTML|outerHTML|insertAdjacentHTML|eval\s*\(|new\s+Function\s*\()',source):
         sinks[path]=True
 ck(not suspects,'no high-confidence credential-pattern matches in tracked text; paths only if flagged: '+str(suspects))
 ck(True,'Python source syntax parsed without executing modules')

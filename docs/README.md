@@ -35,3 +35,5 @@ Engineering reference for the existing CelRift-UI development preview. These gui
 [Custom Elements Manifest](../custom-elements.json) — machine-readable component discovery.
 
 [Distribution channels](DISTRIBUTION.md) — source, Pages, package and component registry paths.
+
+[Framework integration](FRAMEWORKS.md) · [AI integration](AI-INTEGRATION.md) · [Release process](RELEASE-PROCESS.md) · [Changelog](../CHANGELOG.md)
