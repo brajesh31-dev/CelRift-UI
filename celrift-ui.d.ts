@@ -61,4 +61,4 @@ import './particle-field/particle-field.js';
 import './magnetic-button/magnetic-button.js';
 import './animated-carousel/animated-carousel.js';
 export type * from './types/elements.js';
-export type { CelRiftEngine, CelRiftDiagnostics, CelRiftQuality, CelRiftPreset } from './core.js';
+export type * from './core.js';

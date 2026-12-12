@@ -18,7 +18,10 @@
       "events": [
         "click"
       ],
-      "notes": "variant controls the initial presentation; done(hold) is explicit visual completion."
+      "notes": "variant controls the initial presentation; done(hold) is explicit visual completion.",
+      "eventTypes": {
+        "click": "HTMLElementEventMap['click']"
+      }
     },
     {
       "name": "toggle",
@@ -40,7 +43,10 @@
       "events": [
         "change"
       ],
-      "notes": "Boolean checked state; default form value on."
+      "notes": "Boolean checked state; default form value on.",
+      "eventTypes": {
+        "change": "Event"
+      }
     },
     {
       "name": "slider",
@@ -65,7 +71,11 @@
         "input",
         "change"
       ],
-      "notes": "String value and numeric valueAsNumber; native range constraints."
+      "notes": "String value and numeric valueAsNumber; native range constraints.",
+      "eventTypes": {
+        "input": "Event",
+        "change": "Event"
+      }
     },
     {
       "name": "checkbox",
@@ -86,7 +96,10 @@
       "events": [
         "change"
       ],
-      "notes": "Checked and unchecked affect submitted value."
+      "notes": "Checked and unchecked affect submitted value.",
+      "eventTypes": {
+        "change": "Event"
+      }
     },
     {
       "name": "radio",
@@ -105,7 +118,10 @@
       "events": [
         "change"
       ],
-      "notes": "Value selects matching option; read component guide for children."
+      "notes": "Value selects matching option; read component guide for children.",
+      "eventTypes": {
+        "change": "Event"
+      }
     },
     {
       "name": "input",
@@ -126,7 +142,11 @@
         "input",
         "change"
       ],
-      "notes": "Text value; never infer validity from effects."
+      "notes": "Text value; never infer validity from effects.",
+      "eventTypes": {
+        "input": "Event",
+        "change": "Event"
+      }
     },
     {
       "name": "tabs",
@@ -145,7 +165,10 @@
       "events": [
         "change"
       ],
-      "notes": "Zero-based selected index; application owns panels."
+      "notes": "Zero-based selected index; application owns panels.",
+      "eventTypes": {
+        "change": "CustomEvent<{ index: number; value: string; label: string }>"
+      }
     },
     {
       "name": "progress",
@@ -166,7 +189,10 @@
       "events": [
         "celrift:done"
       ],
-      "notes": "Normalized 0–1; done is a boolean getter, not button.done()."
+      "notes": "Normalized 0–1; done is a boolean getter, not button.done().",
+      "eventTypes": {
+        "celrift:done": "CustomEvent<null>"
+      }
     },
     {
       "name": "rating",
@@ -186,7 +212,10 @@
       "events": [
         "change"
       ],
-      "notes": "Integer 0–5."
+      "notes": "Integer 0–5.",
+      "eventTypes": {
+        "change": "Event"
+      }
     },
     {
       "name": "toast",
@@ -200,7 +229,8 @@
         "focusControl"
       ],
       "events": [],
-      "notes": "Duration zero supports persistent notification."
+      "notes": "Duration zero supports persistent notification.",
+      "eventTypes": {}
     },
     {
       "name": "tooltip",
@@ -217,7 +247,8 @@
         "focusControl"
       ],
       "events": [],
-      "notes": "Transient hint; show(false) closes."
+      "notes": "Transient hint; show(false) closes.",
+      "eventTypes": {}
     },
     {
       "name": "dropzone",
@@ -236,7 +267,11 @@
         "change",
         "fileerror"
       ],
-      "notes": "Local file only; change detail contains name, file and simulated; no upload."
+      "notes": "Local file only; change detail contains name, file and simulated; no upload.",
+      "eventTypes": {
+        "change": "CustomEvent<{ name: string; file: File | null; simulated: boolean }>",
+        "fileerror": "CustomEvent<{ reason: 'accept-mismatch'; name: string }>"
+      }
     },
     {
       "name": "command",
@@ -251,7 +286,10 @@
       "events": [
         "execute"
       ],
-      "notes": "Demo action execution; application handles command item."
+      "notes": "Demo action execution; application handles command item.",
+      "eventTypes": {
+        "execute": "CustomEvent<{ item: { id: string; label: string; activeText: string } }>"
+      }
     },
     {
       "name": "agent-status",
@@ -269,7 +307,10 @@
       "events": [
         "statechange"
       ],
-      "notes": "idle/thinking/tool/streaming/done; demo only."
+      "notes": "idle/thinking/tool/streaming/done; demo only.",
+      "eventTypes": {
+        "statechange": "CustomEvent<{ state: CelRiftAgentState }>"
+      }
     },
     {
       "name": "select",
@@ -291,7 +332,10 @@
       "events": [
         "change"
       ],
-      "notes": "String option value; options supplied as children."
+      "notes": "String option value; options supplied as children.",
+      "eventTypes": {
+        "change": "CustomEvent<{ value: string }>"
+      }
     },
     {
       "name": "pull-refresh",
@@ -304,7 +348,10 @@
       "events": [
         "refresh"
       ],
-      "notes": "Demo count; no server refresh."
+      "notes": "Demo count; no server refresh.",
+      "eventTypes": {
+        "refresh": "CustomEvent<{ count: number }>"
+      }
     },
     {
       "name": "swipe-deck",
@@ -317,7 +364,10 @@
       "events": [
         "swipe"
       ],
-      "notes": "Direction ±1; event includes index and copied card."
+      "notes": "Direction ±1; event includes index and copied card.",
+      "eventTypes": {
+        "swipe": "CustomEvent<{ dir: number; index: number; card: { num: string; tag: string; note: string } }>"
+      }
     },
     {
       "name": "stepper",
@@ -340,7 +390,10 @@
       "events": [
         "change"
       ],
-      "notes": "Integer clamped to bounds; change detail value and prev."
+      "notes": "Integer clamped to bounds; change detail value and prev.",
+      "eventTypes": {
+        "change": "CustomEvent<{ value: number; prev: number }>"
+      }
     },
     {
       "name": "copy",
@@ -360,7 +413,11 @@
         "copy",
         "copyerror"
       ],
-      "notes": "Async clipboard operation can fail."
+      "notes": "Async clipboard operation can fail.",
+      "eventTypes": {
+        "copy": "CustomEvent<{ value: string }>",
+        "copyerror": "CustomEvent<{ reason: 'clipboard-unavailable' }>"
+      }
     },
     {
       "name": "accordion",
@@ -380,7 +437,10 @@
       "events": [
         "toggle"
       ],
-      "notes": "Toggle detail open; dynamic heading."
+      "notes": "Toggle detail open; dynamic heading.",
+      "eventTypes": {
+        "toggle": "CustomEvent<{ open: boolean }>"
+      }
     },
     {
       "name": "segmented",
@@ -399,7 +459,10 @@
       "events": [
         "change"
       ],
-      "notes": "Select by index or set matching value; initial options from markup."
+      "notes": "Select by index or set matching value; initial options from markup.",
+      "eventTypes": {
+        "change": "CustomEvent<{ index: number; value: string }>"
+      }
     },
     {
       "name": "composer",
@@ -415,7 +478,10 @@
       "events": [
         "send"
       ],
-      "notes": "Text and simulated flag; no AI or network service."
+      "notes": "Text and simulated flag; no AI or network service.",
+      "eventTypes": {
+        "send": "CustomEvent<{ text: string; simulated: boolean }>"
+      }
     },
     {
       "name": "otp",
@@ -430,7 +496,10 @@
       "events": [
         "complete"
       ],
-      "notes": "Four-digit demo code; not authentication or secure storage."
+      "notes": "Four-digit demo code; not authentication or secure storage.",
+      "eventTypes": {
+        "complete": "CustomEvent<{ code: string }>"
+      }
     },
     {
       "name": "dialog",
@@ -448,7 +517,11 @@
         "open",
         "close"
       ],
-      "notes": "Nonmodal; close detail reason; no focus trap."
+      "notes": "Nonmodal; close detail reason; no focus trap.",
+      "eventTypes": {
+        "open": "CustomEvent<null>",
+        "close": "CustomEvent<{ reason: string }>"
+      }
     },
     {
       "name": "hold-button",
@@ -466,7 +539,10 @@
       "events": [
         "confirm"
       ],
-      "notes": "Hold interaction; confirmation is not business authorization."
+      "notes": "Hold interaction; confirmation is not business authorization.",
+      "eventTypes": {
+        "confirm": "CustomEvent<null>"
+      }
     },
     {
       "name": "star-rating",
@@ -485,7 +561,10 @@
       "events": [
         "change"
       ],
-      "notes": "Integer 0–5."
+      "notes": "Integer 0–5.",
+      "eventTypes": {
+        "change": "CustomEvent<{ value: number }>"
+      }
     },
     {
       "name": "notify-stack",
@@ -500,7 +579,10 @@
       "events": [
         "clear"
       ],
-      "notes": "Simulated notifications, not a messaging backend."
+      "notes": "Simulated notifications, not a messaging backend.",
+      "eventTypes": {
+        "clear": "CustomEvent<null>"
+      }
     },
     {
       "name": "popover",
@@ -517,7 +599,11 @@
         "action",
         "toggle"
       ],
-      "notes": "Action label and open state in event detail."
+      "notes": "Action label and open state in event detail.",
+      "eventTypes": {
+        "action": "CustomEvent<{ action: string }>",
+        "toggle": "CustomEvent<{ open: boolean }>"
+      }
     },
     {
       "name": "sortable",
@@ -530,7 +616,10 @@
       "events": [
         "reorder"
       ],
-      "notes": "Demo items, from/to indices; keyboard/pointer reorder."
+      "notes": "Demo items, from/to indices; keyboard/pointer reorder.",
+      "eventTypes": {
+        "reorder": "CustomEvent<{ items: string[]; from: number; to: number }>"
+      }
     },
     {
       "name": "dial",
@@ -549,15 +638,21 @@
       "events": [
         "change"
       ],
-      "notes": "0–2 in 0.1 increments."
+      "notes": "0–2 in 0.1 increments.",
+      "eventTypes": {
+        "change": "CustomEvent<{ value: number }>"
+      }
     },
     {
       "name": "breadcrumb",
       "observedAttributes": [],
       "properties": [],
-      "methods": [],
+      "methods": [
+        "focusControl"
+      ],
       "events": [],
-      "notes": "Slotted breadcrumb links with a labelled navigation landmark. Development-preview API; no stable-release guarantee."
+      "notes": "Slotted breadcrumb links with a labelled navigation landmark. Development-preview API; no stable-release guarantee.",
+      "eventTypes": {}
     },
     {
       "name": "pagination",
@@ -569,11 +664,16 @@
         "page",
         "total"
       ],
-      "methods": [],
+      "methods": [
+        "focusControl"
+      ],
       "events": [
         "change"
       ],
-      "notes": "Bounded page navigation with previous and next controls. Development-preview API; no stable-release guarantee."
+      "notes": "Bounded page navigation with previous and next controls. Development-preview API; no stable-release guarantee.",
+      "eventTypes": {
+        "change": "CustomEvent<{ page: number }>"
+      }
     },
     {
       "name": "avatar",
@@ -581,37 +681,50 @@
         "name"
       ],
       "properties": [],
-      "methods": [],
+      "methods": [
+        "focusControl"
+      ],
       "events": [],
-      "notes": "Initials avatar with an accessible display name. Development-preview API; no stable-release guarantee."
+      "notes": "Initials avatar with an accessible display name. Development-preview API; no stable-release guarantee.",
+      "eventTypes": {}
     },
     {
       "name": "badge",
       "observedAttributes": [],
       "properties": [],
-      "methods": [],
+      "methods": [
+        "focusControl"
+      ],
       "events": [],
-      "notes": "Compact slotted status badge. Development-preview API; no stable-release guarantee."
+      "notes": "Compact slotted status badge. Development-preview API; no stable-release guarantee.",
+      "eventTypes": {}
     },
     {
       "name": "card",
       "observedAttributes": [],
       "properties": [],
-      "methods": [],
+      "methods": [
+        "focusControl"
+      ],
       "events": [],
-      "notes": "Slotted content card with a distinct heading. Development-preview API; no stable-release guarantee."
+      "notes": "Slotted content card with a distinct heading. Development-preview API; no stable-release guarantee.",
+      "eventTypes": {}
     },
     {
       "name": "alert",
       "observedAttributes": [],
       "properties": [],
       "methods": [
-        "show"
+        "show",
+        "focusControl"
       ],
       "events": [
         "dismiss"
       ],
-      "notes": "Dismissible status alert with a programmatic show method. Development-preview API; no stable-release guarantee."
+      "notes": "Dismissible status alert with a programmatic show method. Development-preview API; no stable-release guarantee.",
+      "eventTypes": {
+        "dismiss": "CustomEvent<Record<string, never>>"
+      }
     },
     {
       "name": "navigation-menu",
@@ -621,11 +734,16 @@
       "properties": [
         "value"
       ],
-      "methods": [],
+      "methods": [
+        "focusControl"
+      ],
       "events": [
         "change"
       ],
-      "notes": "Select a navigation destination. Development-preview API; no stable-release guarantee."
+      "notes": "Select a navigation destination. Development-preview API; no stable-release guarantee.",
+      "eventTypes": {
+        "change": "CustomEvent<{ value: string }>"
+      }
     },
     {
       "name": "sidebar",
@@ -635,11 +753,16 @@
       "properties": [
         "open"
       ],
-      "methods": [],
+      "methods": [
+        "focusControl"
+      ],
       "events": [
         "toggle"
       ],
-      "notes": "Expandable sidebar with slotted links. Development-preview API; no stable-release guarantee."
+      "notes": "Expandable sidebar with slotted links. Development-preview API; no stable-release guarantee.",
+      "eventTypes": {
+        "toggle": "CustomEvent<{ open: boolean }>"
+      }
     },
     {
       "name": "dock",
@@ -649,11 +772,16 @@
       "properties": [
         "value"
       ],
-      "methods": [],
+      "methods": [
+        "focusControl"
+      ],
       "events": [
         "change"
       ],
-      "notes": "Compact animated application switcher. Development-preview API; no stable-release guarantee."
+      "notes": "Compact animated application switcher. Development-preview API; no stable-release guarantee.",
+      "eventTypes": {
+        "change": "CustomEvent<{ value: string }>"
+      }
     },
     {
       "name": "bottom-navigation",
@@ -663,11 +791,16 @@
       "properties": [
         "value"
       ],
-      "methods": [],
+      "methods": [
+        "focusControl"
+      ],
       "events": [
         "change"
       ],
-      "notes": "Responsive bottom navigation with active destination. Development-preview API; no stable-release guarantee."
+      "notes": "Responsive bottom navigation with active destination. Development-preview API; no stable-release guarantee.",
+      "eventTypes": {
+        "change": "CustomEvent<{ value: string }>"
+      }
     },
     {
       "name": "data-table",
@@ -677,19 +810,27 @@
       "properties": [
         "rows"
       ],
-      "methods": [],
+      "methods": [
+        "focusControl"
+      ],
       "events": [
         "sort"
       ],
-      "notes": "Sortable two-column table with configurable string pairs. Development-preview API; no stable-release guarantee."
+      "notes": "Sortable two-column table with configurable string pairs. Development-preview API; no stable-release guarantee.",
+      "eventTypes": {
+        "sort": "CustomEvent<{ direction: 'ascending' | 'descending' }>"
+      }
     },
     {
       "name": "timeline",
       "observedAttributes": [],
       "properties": [],
-      "methods": [],
+      "methods": [
+        "focusControl"
+      ],
       "events": [],
-      "notes": "Ordered timeline with slotted list items. Development-preview API; no stable-release guarantee."
+      "notes": "Ordered timeline with slotted list items. Development-preview API; no stable-release guarantee.",
+      "eventTypes": {}
     },
     {
       "name": "stat-counter",
@@ -700,9 +841,12 @@
       "properties": [
         "value"
       ],
-      "methods": [],
+      "methods": [
+        "focusControl"
+      ],
       "events": [],
-      "notes": "Formatted numeric display that animates on updates. Development-preview API; no stable-release guarantee."
+      "notes": "Formatted numeric display that animates on updates. Development-preview API; no stable-release guarantee.",
+      "eventTypes": {}
     },
     {
       "name": "drawer",
@@ -712,20 +856,27 @@
       ],
       "methods": [
         "show",
-        "close"
+        "close",
+        "focusControl"
       ],
       "events": [
         "toggle"
       ],
-      "notes": "Native modal side drawer with Escape and focus restoration. Development-preview API; no stable-release guarantee."
+      "notes": "Native modal side drawer with Escape and focus restoration. Development-preview API; no stable-release guarantee.",
+      "eventTypes": {
+        "toggle": "CustomEvent<{ open: boolean }>"
+      }
     },
     {
       "name": "skeleton",
       "observedAttributes": [],
       "properties": [],
-      "methods": [],
+      "methods": [
+        "focusControl"
+      ],
       "events": [],
-      "notes": "Decorative loading placeholder; provide a separate accessible loading label. Development-preview API; no stable-release guarantee."
+      "notes": "Decorative loading placeholder; provide a separate accessible loading label. Development-preview API; no stable-release guarantee.",
+      "eventTypes": {}
     },
     {
       "name": "spinner",
@@ -733,9 +884,12 @@
         "label"
       ],
       "properties": [],
-      "methods": [],
+      "methods": [
+        "focusControl"
+      ],
       "events": [],
-      "notes": "Accessible loading status with a reduced-motion fallback. Development-preview API; no stable-release guarantee."
+      "notes": "Accessible loading status with a reduced-motion fallback. Development-preview API; no stable-release guarantee.",
+      "eventTypes": {}
     },
     {
       "name": "hover-card",
@@ -743,11 +897,16 @@
       "properties": [
         "open"
       ],
-      "methods": [],
+      "methods": [
+        "focusControl"
+      ],
       "events": [
         "toggle"
       ],
-      "notes": "Disclosure card usable with keyboard and touch. Development-preview API; no stable-release guarantee."
+      "notes": "Disclosure card usable with keyboard and touch. Development-preview API; no stable-release guarantee.",
+      "eventTypes": {
+        "toggle": "CustomEvent<{ open: boolean }>"
+      }
     },
     {
       "name": "context-menu",
@@ -757,12 +916,16 @@
       ],
       "methods": [
         "show",
-        "close"
+        "close",
+        "focusControl"
       ],
       "events": [
         "action"
       ],
-      "notes": "Context menu with keyboard navigation and action events. Development-preview API; no stable-release guarantee."
+      "notes": "Context menu with keyboard navigation and action events. Development-preview API; no stable-release guarantee.",
+      "eventTypes": {
+        "action": "CustomEvent<{ action: string }>"
+      }
     },
     {
       "name": "date-picker",
@@ -775,12 +938,18 @@
         "value",
         "disabled"
       ],
-      "methods": [],
+      "methods": [
+        "focusControl"
+      ],
       "events": [
         "input",
         "change"
       ],
-      "notes": "Native date selection with value and disabled state. Development-preview API; no stable-release guarantee."
+      "notes": "Native date selection with value and disabled state. Development-preview API; no stable-release guarantee.",
+      "eventTypes": {
+        "input": "CustomEvent<{ value: string }>",
+        "change": "CustomEvent<{ value: string }>"
+      }
     },
     {
       "name": "color-picker",
@@ -793,12 +962,18 @@
         "value",
         "disabled"
       ],
-      "methods": [],
+      "methods": [
+        "focusControl"
+      ],
       "events": [
         "input",
         "change"
       ],
-      "notes": "Native color selection with input and change events. Development-preview API; no stable-release guarantee."
+      "notes": "Native color selection with input and change events. Development-preview API; no stable-release guarantee.",
+      "eventTypes": {
+        "input": "CustomEvent<{ value: string }>",
+        "change": "CustomEvent<{ value: string }>"
+      }
     },
     {
       "name": "combobox",
@@ -811,12 +986,18 @@
         "value",
         "disabled"
       ],
-      "methods": [],
+      "methods": [
+        "focusControl"
+      ],
       "events": [
         "input",
         "change"
       ],
-      "notes": "Editable native suggestion field with browser-provided suggestions. Development-preview API; no stable-release guarantee."
+      "notes": "Editable native suggestion field with browser-provided suggestions. Development-preview API; no stable-release guarantee.",
+      "eventTypes": {
+        "input": "CustomEvent<{ value: string }>",
+        "change": "CustomEvent<{ value: string }>"
+      }
     },
     {
       "name": "textarea",
@@ -829,12 +1010,18 @@
         "value",
         "disabled"
       ],
-      "methods": [],
+      "methods": [
+        "focusControl"
+      ],
       "events": [
         "input",
         "change"
       ],
-      "notes": "Multiline input with controlled value and disabled state. Development-preview API; no stable-release guarantee."
+      "notes": "Multiline input with controlled value and disabled state. Development-preview API; no stable-release guarantee.",
+      "eventTypes": {
+        "input": "CustomEvent<{ value: string }>",
+        "change": "CustomEvent<{ value: string }>"
+      }
     },
     {
       "name": "range-slider",
@@ -847,12 +1034,18 @@
         "low",
         "high"
       ],
-      "methods": [],
+      "methods": [
+        "focusControl"
+      ],
       "events": [
         "input",
         "change"
       ],
-      "notes": "Two native keyboard-operable range inputs with constrained bounds. Development-preview API; no stable-release guarantee."
+      "notes": "Two native keyboard-operable range inputs with constrained bounds. Development-preview API; no stable-release guarantee.",
+      "eventTypes": {
+        "input": "CustomEvent<{ low: number; high: number }>",
+        "change": "CustomEvent<{ low: number; high: number }>"
+      }
     },
     {
       "name": "tag-input",
@@ -863,22 +1056,28 @@
         "tags"
       ],
       "methods": [
-        "add"
+        "add",
+        "focusControl"
       ],
       "events": [
         "change"
       ],
-      "notes": "Add and remove unique tags with keyboard support. Development-preview API; no stable-release guarantee."
+      "notes": "Add and remove unique tags with keyboard support. Development-preview API; no stable-release guarantee.",
+      "eventTypes": {
+        "change": "CustomEvent<{ tags: string[] }>"
+      }
     },
     {
       "name": "animated-text",
       "observedAttributes": [],
       "properties": [],
       "methods": [
-        "replay"
+        "replay",
+        "focusControl"
       ],
       "events": [],
-      "notes": "Replayable text entrance without changing accessible text. Development-preview API; no stable-release guarantee."
+      "notes": "Replayable text entrance without changing accessible text. Development-preview API; no stable-release guarantee.",
+      "eventTypes": {}
     },
     {
       "name": "morphing-card",
@@ -888,19 +1087,27 @@
       "properties": [
         "expanded"
       ],
-      "methods": [],
+      "methods": [
+        "focusControl"
+      ],
       "events": [
         "toggle"
       ],
-      "notes": "Expandable card with animated shape and semantic disclosure. Development-preview API; no stable-release guarantee."
+      "notes": "Expandable card with animated shape and semantic disclosure. Development-preview API; no stable-release guarantee.",
+      "eventTypes": {
+        "toggle": "CustomEvent<{ expanded: boolean }>"
+      }
     },
     {
       "name": "spotlight",
       "observedAttributes": [],
       "properties": [],
-      "methods": [],
+      "methods": [
+        "focusControl"
+      ],
       "events": [],
-      "notes": "Pointer-following decorative light with static reduced-motion appearance. Development-preview API; no stable-release guarantee."
+      "notes": "Pointer-following decorative light with static reduced-motion appearance. Development-preview API; no stable-release guarantee.",
+      "eventTypes": {}
     },
     {
       "name": "particle-field",
@@ -908,11 +1115,16 @@
       "properties": [
         "playing"
       ],
-      "methods": [],
+      "methods": [
+        "focusControl"
+      ],
       "events": [
         "toggle"
       ],
-      "notes": "Opt-in bounded particle animation with pause and reduced-motion support. Development-preview API; no stable-release guarantee."
+      "notes": "Opt-in bounded particle animation with pause and reduced-motion support. Development-preview API; no stable-release guarantee.",
+      "eventTypes": {
+        "toggle": "CustomEvent<{ playing: boolean }>"
+      }
     },
     {
       "name": "magnetic-button",
@@ -922,11 +1134,16 @@
       "properties": [
         "disabled"
       ],
-      "methods": [],
+      "methods": [
+        "focusControl"
+      ],
       "events": [
         "activate"
       ],
-      "notes": "Native button with bounded pointer attraction and keyboard activation. Development-preview API; no stable-release guarantee."
+      "notes": "Native button with bounded pointer attraction and keyboard activation. Development-preview API; no stable-release guarantee.",
+      "eventTypes": {
+        "activate": "CustomEvent<Record<string, never>>"
+      }
     },
     {
       "name": "animated-carousel",
@@ -938,11 +1155,16 @@
         "items",
         "index"
       ],
-      "methods": [],
+      "methods": [
+        "focusControl"
+      ],
       "events": [
         "change"
       ],
-      "notes": "User-controlled carousel with keyboard navigation and no autoplay. Development-preview API; no stable-release guarantee."
+      "notes": "User-controlled carousel with keyboard navigation and no autoplay. Development-preview API; no stable-release guarantee.",
+      "eventTypes": {
+        "change": "CustomEvent<{ index: number; value: string }>"
+      }
     }
   ],
   "engine": {

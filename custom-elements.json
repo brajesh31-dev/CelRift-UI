@@ -15,23 +15,64 @@
           "members": [
             {
               "kind": "field",
-              "name": "primary"
+              "name": "primary",
+              "type": {
+                "text": "boolean"
+              },
+              "readonly": true
             },
             {
               "kind": "field",
-              "name": "disabled"
+              "name": "disabled",
+              "type": {
+                "text": "boolean"
+              }
             },
             {
               "kind": "method",
-              "name": "click"
+              "name": "click",
+              "parameters": [],
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              }
             },
             {
               "kind": "method",
-              "name": "done"
+              "name": "done",
+              "parameters": [
+                {
+                  "name": "hold",
+                  "type": {
+                    "text": "number"
+                  },
+                  "optional": true
+                }
+              ],
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              }
             },
             {
               "kind": "method",
-              "name": "focusControl"
+              "name": "focusControl",
+              "parameters": [
+                {
+                  "name": "options",
+                  "type": {
+                    "text": "FocusOptions"
+                  },
+                  "optional": true
+                }
+              ],
+              "return": {
+                "type": {
+                  "text": "boolean"
+                }
+              }
             }
           ],
           "attributes": [
@@ -41,7 +82,10 @@
           ],
           "events": [
             {
-              "name": "click"
+              "name": "click",
+              "type": {
+                "text": "HTMLElementEventMap['click']"
+              }
             }
           ],
           "superclass": {
@@ -74,23 +118,53 @@
           "members": [
             {
               "kind": "field",
-              "name": "checked"
+              "name": "checked",
+              "type": {
+                "text": "boolean"
+              }
             },
             {
               "kind": "field",
-              "name": "disabled"
+              "name": "disabled",
+              "type": {
+                "text": "boolean"
+              }
             },
             {
               "kind": "field",
-              "name": "value"
+              "name": "value",
+              "type": {
+                "text": "string"
+              },
+              "readonly": true
             },
             {
               "kind": "method",
-              "name": "flip"
+              "name": "flip",
+              "parameters": [],
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              }
             },
             {
               "kind": "method",
-              "name": "focusControl"
+              "name": "focusControl",
+              "parameters": [
+                {
+                  "name": "options",
+                  "type": {
+                    "text": "FocusOptions"
+                  },
+                  "optional": true
+                }
+              ],
+              "return": {
+                "type": {
+                  "text": "boolean"
+                }
+              }
             }
           ],
           "attributes": [
@@ -109,7 +183,10 @@
           ],
           "events": [
             {
-              "name": "change"
+              "name": "change",
+              "type": {
+                "text": "Event"
+              }
             }
           ],
           "superclass": {
@@ -142,19 +219,43 @@
           "members": [
             {
               "kind": "field",
-              "name": "value"
+              "name": "value",
+              "type": {
+                "text": "string"
+              }
             },
             {
               "kind": "field",
-              "name": "valueAsNumber"
+              "name": "valueAsNumber",
+              "type": {
+                "text": "number"
+              },
+              "readonly": true
             },
             {
               "kind": "field",
-              "name": "disabled"
+              "name": "disabled",
+              "type": {
+                "text": "boolean"
+              }
             },
             {
               "kind": "method",
-              "name": "focusControl"
+              "name": "focusControl",
+              "parameters": [
+                {
+                  "name": "options",
+                  "type": {
+                    "text": "FocusOptions"
+                  },
+                  "optional": true
+                }
+              ],
+              "return": {
+                "type": {
+                  "text": "boolean"
+                }
+              }
             }
           ],
           "attributes": [
@@ -182,10 +283,16 @@
           ],
           "events": [
             {
-              "name": "input"
+              "name": "input",
+              "type": {
+                "text": "Event"
+              }
             },
             {
-              "name": "change"
+              "name": "change",
+              "type": {
+                "text": "Event"
+              }
             }
           ],
           "superclass": {
@@ -218,19 +325,43 @@
           "members": [
             {
               "kind": "field",
-              "name": "checked"
+              "name": "checked",
+              "type": {
+                "text": "boolean"
+              }
             },
             {
               "kind": "field",
-              "name": "disabled"
+              "name": "disabled",
+              "type": {
+                "text": "boolean"
+              }
             },
             {
               "kind": "field",
-              "name": "value"
+              "name": "value",
+              "type": {
+                "text": "string"
+              },
+              "readonly": true
             },
             {
               "kind": "method",
-              "name": "focusControl"
+              "name": "focusControl",
+              "parameters": [
+                {
+                  "name": "options",
+                  "type": {
+                    "text": "FocusOptions"
+                  },
+                  "optional": true
+                }
+              ],
+              "return": {
+                "type": {
+                  "text": "boolean"
+                }
+              }
             }
           ],
           "attributes": [
@@ -249,7 +380,10 @@
           ],
           "events": [
             {
-              "name": "change"
+              "name": "change",
+              "type": {
+                "text": "Event"
+              }
             }
           ],
           "superclass": {
@@ -282,15 +416,35 @@
           "members": [
             {
               "kind": "field",
-              "name": "value"
+              "name": "value",
+              "type": {
+                "text": "string"
+              }
             },
             {
               "kind": "field",
-              "name": "disabled"
+              "name": "disabled",
+              "type": {
+                "text": "boolean"
+              }
             },
             {
               "kind": "method",
-              "name": "focusControl"
+              "name": "focusControl",
+              "parameters": [
+                {
+                  "name": "options",
+                  "type": {
+                    "text": "FocusOptions"
+                  },
+                  "optional": true
+                }
+              ],
+              "return": {
+                "type": {
+                  "text": "boolean"
+                }
+              }
             }
           ],
           "attributes": [
@@ -306,7 +460,10 @@
           ],
           "events": [
             {
-              "name": "change"
+              "name": "change",
+              "type": {
+                "text": "Event"
+              }
             }
           ],
           "superclass": {
@@ -339,15 +496,35 @@
           "members": [
             {
               "kind": "field",
-              "name": "value"
+              "name": "value",
+              "type": {
+                "text": "string"
+              }
             },
             {
               "kind": "field",
-              "name": "disabled"
+              "name": "disabled",
+              "type": {
+                "text": "boolean"
+              }
             },
             {
               "kind": "method",
-              "name": "focusControl"
+              "name": "focusControl",
+              "parameters": [
+                {
+                  "name": "options",
+                  "type": {
+                    "text": "FocusOptions"
+                  },
+                  "optional": true
+                }
+              ],
+              "return": {
+                "type": {
+                  "text": "boolean"
+                }
+              }
             }
           ],
           "attributes": [
@@ -366,10 +543,16 @@
           ],
           "events": [
             {
-              "name": "input"
+              "name": "input",
+              "type": {
+                "text": "Event"
+              }
             },
             {
-              "name": "change"
+              "name": "change",
+              "type": {
+                "text": "Event"
+              }
             }
           ],
           "superclass": {
@@ -402,19 +585,60 @@
           "members": [
             {
               "kind": "field",
-              "name": "selected"
+              "name": "selected",
+              "type": {
+                "text": "number"
+              }
             },
             {
               "kind": "field",
-              "name": "value"
+              "name": "value",
+              "type": {
+                "text": "string | undefined"
+              },
+              "readonly": true
             },
             {
               "kind": "method",
-              "name": "go"
+              "name": "go",
+              "parameters": [
+                {
+                  "name": "i",
+                  "type": {
+                    "text": "number"
+                  }
+                },
+                {
+                  "name": "quiet",
+                  "type": {
+                    "text": "boolean"
+                  },
+                  "optional": true
+                }
+              ],
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              }
             },
             {
               "kind": "method",
-              "name": "focusControl"
+              "name": "focusControl",
+              "parameters": [
+                {
+                  "name": "options",
+                  "type": {
+                    "text": "FocusOptions"
+                  },
+                  "optional": true
+                }
+              ],
+              "return": {
+                "type": {
+                  "text": "boolean"
+                }
+              }
             }
           ],
           "attributes": [
@@ -427,7 +651,10 @@
           ],
           "events": [
             {
-              "name": "change"
+              "name": "change",
+              "type": {
+                "text": "CustomEvent<{ index: number; value: string; label: string }>"
+              }
             }
           ],
           "superclass": {
@@ -460,23 +687,70 @@
           "members": [
             {
               "kind": "field",
-              "name": "value"
+              "name": "value",
+              "type": {
+                "text": "number"
+              }
             },
             {
               "kind": "field",
-              "name": "done"
+              "name": "done",
+              "type": {
+                "text": "boolean"
+              },
+              "readonly": true
             },
             {
               "kind": "method",
-              "name": "set"
+              "name": "set",
+              "parameters": [
+                {
+                  "name": "n",
+                  "type": {
+                    "text": "number"
+                  }
+                },
+                {
+                  "name": "instant",
+                  "type": {
+                    "text": "boolean"
+                  },
+                  "optional": true
+                }
+              ],
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              }
             },
             {
               "kind": "method",
-              "name": "reset"
+              "name": "reset",
+              "parameters": [],
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              }
             },
             {
               "kind": "method",
-              "name": "focusControl"
+              "name": "focusControl",
+              "parameters": [
+                {
+                  "name": "options",
+                  "type": {
+                    "text": "FocusOptions"
+                  },
+                  "optional": true
+                }
+              ],
+              "return": {
+                "type": {
+                  "text": "boolean"
+                }
+              }
             }
           ],
           "attributes": [
@@ -492,7 +766,10 @@
           ],
           "events": [
             {
-              "name": "celrift:done"
+              "name": "celrift:done",
+              "type": {
+                "text": "CustomEvent<null>"
+              }
             }
           ],
           "superclass": {
@@ -525,19 +802,59 @@
           "members": [
             {
               "kind": "field",
-              "name": "value"
+              "name": "value",
+              "type": {
+                "text": "number"
+              }
             },
             {
               "kind": "field",
-              "name": "disabled"
+              "name": "disabled",
+              "type": {
+                "text": "boolean"
+              }
             },
             {
               "kind": "method",
-              "name": "set"
+              "name": "set",
+              "parameters": [
+                {
+                  "name": "n",
+                  "type": {
+                    "text": "number"
+                  }
+                },
+                {
+                  "name": "quiet",
+                  "type": {
+                    "text": "boolean"
+                  },
+                  "optional": true
+                }
+              ],
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              }
             },
             {
               "kind": "method",
-              "name": "focusControl"
+              "name": "focusControl",
+              "parameters": [
+                {
+                  "name": "options",
+                  "type": {
+                    "text": "FocusOptions"
+                  },
+                  "optional": true
+                }
+              ],
+              "return": {
+                "type": {
+                  "text": "boolean"
+                }
+              }
             }
           ],
           "attributes": [
@@ -553,7 +870,10 @@
           ],
           "events": [
             {
-              "name": "change"
+              "name": "change",
+              "type": {
+                "text": "Event"
+              }
             }
           ],
           "superclass": {
@@ -586,19 +906,57 @@
           "members": [
             {
               "kind": "field",
-              "name": "open"
+              "name": "open",
+              "type": {
+                "text": "boolean"
+              },
+              "readonly": true
             },
             {
               "kind": "method",
-              "name": "show"
+              "name": "show",
+              "parameters": [
+                {
+                  "name": "text",
+                  "type": {
+                    "text": "string"
+                  },
+                  "optional": true
+                }
+              ],
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              }
             },
             {
               "kind": "method",
-              "name": "hide"
+              "name": "hide",
+              "parameters": [],
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              }
             },
             {
               "kind": "method",
-              "name": "focusControl"
+              "name": "focusControl",
+              "parameters": [
+                {
+                  "name": "options",
+                  "type": {
+                    "text": "FocusOptions"
+                  },
+                  "optional": true
+                }
+              ],
+              "return": {
+                "type": {
+                  "text": "boolean"
+                }
+              }
             }
           ],
           "attributes": [],
@@ -633,19 +991,57 @@
           "members": [
             {
               "kind": "field",
-              "name": "open"
+              "name": "open",
+              "type": {
+                "text": "boolean"
+              },
+              "readonly": true
             },
             {
               "kind": "method",
-              "name": "show"
+              "name": "show",
+              "parameters": [
+                {
+                  "name": "on",
+                  "type": {
+                    "text": "boolean"
+                  },
+                  "optional": true
+                }
+              ],
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              }
             },
             {
               "kind": "method",
-              "name": "hide"
+              "name": "hide",
+              "parameters": [],
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              }
             },
             {
               "kind": "method",
-              "name": "focusControl"
+              "name": "focusControl",
+              "parameters": [
+                {
+                  "name": "options",
+                  "type": {
+                    "text": "FocusOptions"
+                  },
+                  "optional": true
+                }
+              ],
+              "return": {
+                "type": {
+                  "text": "boolean"
+                }
+              }
             }
           ],
           "attributes": [
@@ -687,19 +1083,73 @@
           "members": [
             {
               "kind": "method",
-              "name": "selectFile"
+              "name": "selectFile",
+              "parameters": [
+                {
+                  "name": "file",
+                  "type": {
+                    "text": "File | null"
+                  }
+                }
+              ],
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              }
             },
             {
               "kind": "method",
-              "name": "reset"
+              "name": "reset",
+              "parameters": [],
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              }
             },
             {
               "kind": "method",
-              "name": "dropFile"
+              "name": "dropFile",
+              "parameters": [
+                {
+                  "name": "name",
+                  "type": {
+                    "text": "string"
+                  },
+                  "optional": true
+                },
+                {
+                  "name": "selectedFile",
+                  "type": {
+                    "text": "File | null"
+                  },
+                  "optional": true
+                }
+              ],
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              }
             },
             {
               "kind": "method",
-              "name": "focusControl"
+              "name": "focusControl",
+              "parameters": [
+                {
+                  "name": "options",
+                  "type": {
+                    "text": "FocusOptions"
+                  },
+                  "optional": true
+                }
+              ],
+              "return": {
+                "type": {
+                  "text": "boolean"
+                }
+              }
             }
           ],
           "attributes": [
@@ -712,10 +1162,16 @@
           ],
           "events": [
             {
-              "name": "change"
+              "name": "change",
+              "type": {
+                "text": "CustomEvent<{ name: string; file: File | null; simulated: boolean }>"
+              }
             },
             {
-              "name": "fileerror"
+              "name": "fileerror",
+              "type": {
+                "text": "CustomEvent<{ reason: 'accept-mismatch'; name: string }>"
+              }
             }
           ],
           "superclass": {
@@ -748,25 +1204,67 @@
           "members": [
             {
               "kind": "method",
-              "name": "cutIn"
+              "name": "cutIn",
+              "parameters": [],
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              }
             },
             {
               "kind": "method",
-              "name": "close"
+              "name": "close",
+              "parameters": [],
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              }
             },
             {
               "kind": "method",
-              "name": "execute"
+              "name": "execute",
+              "parameters": [
+                {
+                  "name": "i",
+                  "type": {
+                    "text": "number"
+                  }
+                }
+              ],
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              }
             },
             {
               "kind": "method",
-              "name": "focusControl"
+              "name": "focusControl",
+              "parameters": [
+                {
+                  "name": "options",
+                  "type": {
+                    "text": "FocusOptions"
+                  },
+                  "optional": true
+                }
+              ],
+              "return": {
+                "type": {
+                  "text": "boolean"
+                }
+              }
             }
           ],
           "attributes": [],
           "events": [
             {
-              "name": "execute"
+              "name": "execute",
+              "type": {
+                "text": "CustomEvent<{ item: { id: string; label: string; activeText: string } }>"
+              }
             }
           ],
           "superclass": {
@@ -799,19 +1297,62 @@
           "members": [
             {
               "kind": "field",
-              "name": "state"
+              "name": "state",
+              "type": {
+                "text": "CelRiftAgentState"
+              }
             },
             {
               "kind": "method",
-              "name": "runTurn"
+              "name": "runTurn",
+              "parameters": [],
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              }
             },
             {
               "kind": "method",
-              "name": "setState"
+              "name": "setState",
+              "parameters": [
+                {
+                  "name": "st",
+                  "type": {
+                    "text": "CelRiftAgentState"
+                  }
+                },
+                {
+                  "name": "fromDemo",
+                  "type": {
+                    "text": "boolean"
+                  },
+                  "optional": true
+                }
+              ],
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              }
             },
             {
               "kind": "method",
-              "name": "focusControl"
+              "name": "focusControl",
+              "parameters": [
+                {
+                  "name": "options",
+                  "type": {
+                    "text": "FocusOptions"
+                  },
+                  "optional": true
+                }
+              ],
+              "return": {
+                "type": {
+                  "text": "boolean"
+                }
+              }
             }
           ],
           "attributes": [
@@ -821,7 +1362,10 @@
           ],
           "events": [
             {
-              "name": "statechange"
+              "name": "statechange",
+              "type": {
+                "text": "CustomEvent<{ state: CelRiftAgentState }>"
+              }
             }
           ],
           "superclass": {
@@ -854,27 +1398,101 @@
           "members": [
             {
               "kind": "field",
-              "name": "value"
+              "name": "value",
+              "type": {
+                "text": "string"
+              }
             },
             {
               "kind": "field",
-              "name": "disabled"
+              "name": "disabled",
+              "type": {
+                "text": "boolean"
+              }
             },
             {
               "kind": "method",
-              "name": "openMenu"
+              "name": "openMenu",
+              "parameters": [
+                {
+                  "name": "focus",
+                  "type": {
+                    "text": "boolean"
+                  },
+                  "optional": true
+                },
+                {
+                  "name": "last",
+                  "type": {
+                    "text": "boolean"
+                  },
+                  "optional": true
+                }
+              ],
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              }
             },
             {
               "kind": "method",
-              "name": "close"
+              "name": "close",
+              "parameters": [
+                {
+                  "name": "withFx",
+                  "type": {
+                    "text": "boolean"
+                  },
+                  "optional": true
+                }
+              ],
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              }
             },
             {
               "kind": "method",
-              "name": "pick"
+              "name": "pick",
+              "parameters": [
+                {
+                  "name": "val",
+                  "type": {
+                    "text": "string"
+                  }
+                },
+                {
+                  "name": "idx",
+                  "type": {
+                    "text": "number"
+                  }
+                }
+              ],
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              }
             },
             {
               "kind": "method",
-              "name": "focusControl"
+              "name": "focusControl",
+              "parameters": [
+                {
+                  "name": "options",
+                  "type": {
+                    "text": "FocusOptions"
+                  },
+                  "optional": true
+                }
+              ],
+              "return": {
+                "type": {
+                  "text": "boolean"
+                }
+              }
             }
           ],
           "attributes": [
@@ -890,7 +1508,10 @@
           ],
           "events": [
             {
-              "name": "change"
+              "name": "change",
+              "type": {
+                "text": "CustomEvent<{ value: string }>"
+              }
             }
           ],
           "superclass": {
@@ -923,17 +1544,40 @@
           "members": [
             {
               "kind": "method",
-              "name": "simulatePull"
+              "name": "simulatePull",
+              "parameters": [],
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              }
             },
             {
               "kind": "method",
-              "name": "focusControl"
+              "name": "focusControl",
+              "parameters": [
+                {
+                  "name": "options",
+                  "type": {
+                    "text": "FocusOptions"
+                  },
+                  "optional": true
+                }
+              ],
+              "return": {
+                "type": {
+                  "text": "boolean"
+                }
+              }
             }
           ],
           "attributes": [],
           "events": [
             {
-              "name": "refresh"
+              "name": "refresh",
+              "type": {
+                "text": "CustomEvent<{ count: number }>"
+              }
             }
           ],
           "superclass": {
@@ -966,17 +1610,48 @@
           "members": [
             {
               "kind": "method",
-              "name": "flick"
+              "name": "flick",
+              "parameters": [
+                {
+                  "name": "dir",
+                  "type": {
+                    "text": "-1 | 1"
+                  },
+                  "optional": true
+                }
+              ],
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              }
             },
             {
               "kind": "method",
-              "name": "focusControl"
+              "name": "focusControl",
+              "parameters": [
+                {
+                  "name": "options",
+                  "type": {
+                    "text": "FocusOptions"
+                  },
+                  "optional": true
+                }
+              ],
+              "return": {
+                "type": {
+                  "text": "boolean"
+                }
+              }
             }
           ],
           "attributes": [],
           "events": [
             {
-              "name": "swipe"
+              "name": "swipe",
+              "type": {
+                "text": "CustomEvent<{ dir: number; index: number; card: { num: string; tag: string; note: string } }>"
+              }
             }
           ],
           "superclass": {
@@ -1009,23 +1684,61 @@
           "members": [
             {
               "kind": "field",
-              "name": "value"
+              "name": "value",
+              "type": {
+                "text": "number"
+              }
             },
             {
               "kind": "field",
-              "name": "min"
+              "name": "min",
+              "type": {
+                "text": "number"
+              },
+              "readonly": true
             },
             {
               "kind": "field",
-              "name": "max"
+              "name": "max",
+              "type": {
+                "text": "number"
+              },
+              "readonly": true
             },
             {
               "kind": "method",
-              "name": "step"
+              "name": "step",
+              "parameters": [
+                {
+                  "name": "delta",
+                  "type": {
+                    "text": "number"
+                  }
+                }
+              ],
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              }
             },
             {
               "kind": "method",
-              "name": "focusControl"
+              "name": "focusControl",
+              "parameters": [
+                {
+                  "name": "options",
+                  "type": {
+                    "text": "FocusOptions"
+                  },
+                  "optional": true
+                }
+              ],
+              "return": {
+                "type": {
+                  "text": "boolean"
+                }
+              }
             }
           ],
           "attributes": [
@@ -1047,7 +1760,10 @@
           ],
           "events": [
             {
-              "name": "change"
+              "name": "change",
+              "type": {
+                "text": "CustomEvent<{ value: number; prev: number }>"
+              }
             }
           ],
           "superclass": {
@@ -1080,19 +1796,47 @@
           "members": [
             {
               "kind": "field",
-              "name": "value"
+              "name": "value",
+              "type": {
+                "text": "string"
+              },
+              "readonly": true
             },
             {
               "kind": "field",
-              "name": "label"
+              "name": "label",
+              "type": {
+                "text": "string"
+              },
+              "readonly": true
             },
             {
               "kind": "method",
-              "name": "copy"
+              "name": "copy",
+              "parameters": [],
+              "return": {
+                "type": {
+                  "text": "Promise<boolean>"
+                }
+              }
             },
             {
               "kind": "method",
-              "name": "focusControl"
+              "name": "focusControl",
+              "parameters": [
+                {
+                  "name": "options",
+                  "type": {
+                    "text": "FocusOptions"
+                  },
+                  "optional": true
+                }
+              ],
+              "return": {
+                "type": {
+                  "text": "boolean"
+                }
+              }
             }
           ],
           "attributes": [
@@ -1105,10 +1849,16 @@
           ],
           "events": [
             {
-              "name": "copy"
+              "name": "copy",
+              "type": {
+                "text": "CustomEvent<{ value: string }>"
+              }
             },
             {
-              "name": "copyerror"
+              "name": "copyerror",
+              "type": {
+                "text": "CustomEvent<{ reason: 'clipboard-unavailable' }>"
+              }
             }
           ],
           "superclass": {
@@ -1141,23 +1891,58 @@
           "members": [
             {
               "kind": "field",
-              "name": "isOpen"
+              "name": "isOpen",
+              "type": {
+                "text": "boolean"
+              }
             },
             {
               "kind": "method",
-              "name": "toggle"
+              "name": "toggle",
+              "parameters": [],
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              }
             },
             {
               "kind": "method",
-              "name": "open"
+              "name": "open",
+              "parameters": [],
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              }
             },
             {
               "kind": "method",
-              "name": "close"
+              "name": "close",
+              "parameters": [],
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              }
             },
             {
               "kind": "method",
-              "name": "focusControl"
+              "name": "focusControl",
+              "parameters": [
+                {
+                  "name": "options",
+                  "type": {
+                    "text": "FocusOptions"
+                  },
+                  "optional": true
+                }
+              ],
+              "return": {
+                "type": {
+                  "text": "boolean"
+                }
+              }
             }
           ],
           "attributes": [
@@ -1170,7 +1955,10 @@
           ],
           "events": [
             {
-              "name": "toggle"
+              "name": "toggle",
+              "type": {
+                "text": "CustomEvent<{ open: boolean }>"
+              }
             }
           ],
           "superclass": {
@@ -1203,19 +1991,60 @@
           "members": [
             {
               "kind": "field",
-              "name": "items"
+              "name": "items",
+              "type": {
+                "text": "string[]"
+              },
+              "readonly": true
             },
             {
               "kind": "field",
-              "name": "value"
+              "name": "value",
+              "type": {
+                "text": "string | null | undefined"
+              }
             },
             {
               "kind": "method",
-              "name": "select"
+              "name": "select",
+              "parameters": [
+                {
+                  "name": "i",
+                  "type": {
+                    "text": "number"
+                  }
+                },
+                {
+                  "name": "quiet",
+                  "type": {
+                    "text": "boolean"
+                  },
+                  "optional": true
+                }
+              ],
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              }
             },
             {
               "kind": "method",
-              "name": "focusControl"
+              "name": "focusControl",
+              "parameters": [
+                {
+                  "name": "options",
+                  "type": {
+                    "text": "FocusOptions"
+                  },
+                  "optional": true
+                }
+              ],
+              "return": {
+                "type": {
+                  "text": "boolean"
+                }
+              }
             }
           ],
           "attributes": [
@@ -1228,7 +2057,10 @@
           ],
           "events": [
             {
-              "name": "change"
+              "name": "change",
+              "type": {
+                "text": "CustomEvent<{ index: number; value: string }>"
+              }
             }
           ],
           "superclass": {
@@ -1261,15 +2093,49 @@
           "members": [
             {
               "kind": "method",
-              "name": "send"
+              "name": "send",
+              "parameters": [
+                {
+                  "name": "fromDemo",
+                  "type": {
+                    "text": "boolean"
+                  },
+                  "optional": true
+                }
+              ],
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              }
             },
             {
               "kind": "method",
-              "name": "simulateSend"
+              "name": "simulateSend",
+              "parameters": [],
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              }
             },
             {
               "kind": "method",
-              "name": "focusControl"
+              "name": "focusControl",
+              "parameters": [
+                {
+                  "name": "options",
+                  "type": {
+                    "text": "FocusOptions"
+                  },
+                  "optional": true
+                }
+              ],
+              "return": {
+                "type": {
+                  "text": "boolean"
+                }
+              }
             }
           ],
           "attributes": [
@@ -1279,7 +2145,10 @@
           ],
           "events": [
             {
-              "name": "send"
+              "name": "send",
+              "type": {
+                "text": "CustomEvent<{ text: string; simulated: boolean }>"
+              }
             }
           ],
           "superclass": {
@@ -1312,25 +2181,68 @@
           "members": [
             {
               "kind": "method",
-              "name": "clearAll"
+              "name": "clearAll",
+              "parameters": [],
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              }
             },
             {
               "kind": "method",
-              "name": "simulateCombo"
+              "name": "simulateCombo",
+              "parameters": [],
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              }
             },
             {
               "kind": "method",
-              "name": "runDigits"
+              "name": "runDigits",
+              "parameters": [
+                {
+                  "name": "code",
+                  "type": {
+                    "text": "string"
+                  },
+                  "optional": true
+                }
+              ],
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              }
             },
             {
               "kind": "method",
-              "name": "focusControl"
+              "name": "focusControl",
+              "parameters": [
+                {
+                  "name": "options",
+                  "type": {
+                    "text": "FocusOptions"
+                  },
+                  "optional": true
+                }
+              ],
+              "return": {
+                "type": {
+                  "text": "boolean"
+                }
+              }
             }
           ],
           "attributes": [],
           "events": [
             {
-              "name": "complete"
+              "name": "complete",
+              "type": {
+                "text": "CustomEvent<{ code: string }>"
+              }
             }
           ],
           "superclass": {
@@ -1363,15 +2275,49 @@
           "members": [
             {
               "kind": "method",
-              "name": "open"
+              "name": "open",
+              "parameters": [],
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              }
             },
             {
               "kind": "method",
-              "name": "close"
+              "name": "close",
+              "parameters": [
+                {
+                  "name": "reason",
+                  "type": {
+                    "text": "string"
+                  },
+                  "optional": true
+                }
+              ],
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              }
             },
             {
               "kind": "method",
-              "name": "focusControl"
+              "name": "focusControl",
+              "parameters": [
+                {
+                  "name": "options",
+                  "type": {
+                    "text": "FocusOptions"
+                  },
+                  "optional": true
+                }
+              ],
+              "return": {
+                "type": {
+                  "text": "boolean"
+                }
+              }
             }
           ],
           "attributes": [
@@ -1384,10 +2330,16 @@
           ],
           "events": [
             {
-              "name": "open"
+              "name": "open",
+              "type": {
+                "text": "CustomEvent<null>"
+              }
             },
             {
-              "name": "close"
+              "name": "close",
+              "type": {
+                "text": "CustomEvent<{ reason: string }>"
+              }
             }
           ],
           "superclass": {
@@ -1420,15 +2372,41 @@
           "members": [
             {
               "kind": "method",
-              "name": "reset"
+              "name": "reset",
+              "parameters": [],
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              }
             },
             {
               "kind": "method",
-              "name": "simulateCharge"
+              "name": "simulateCharge",
+              "parameters": [],
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              }
             },
             {
               "kind": "method",
-              "name": "focusControl"
+              "name": "focusControl",
+              "parameters": [
+                {
+                  "name": "options",
+                  "type": {
+                    "text": "FocusOptions"
+                  },
+                  "optional": true
+                }
+              ],
+              "return": {
+                "type": {
+                  "text": "boolean"
+                }
+              }
             }
           ],
           "attributes": [
@@ -1444,7 +2422,10 @@
           ],
           "events": [
             {
-              "name": "confirm"
+              "name": "confirm",
+              "type": {
+                "text": "CustomEvent<null>"
+              }
             }
           ],
           "superclass": {
@@ -1477,15 +2458,59 @@
           "members": [
             {
               "kind": "field",
-              "name": "value"
+              "name": "value",
+              "type": {
+                "text": "number"
+              }
             },
             {
               "kind": "method",
-              "name": "rate"
+              "name": "rate",
+              "parameters": [
+                {
+                  "name": "val",
+                  "type": {
+                    "text": "number"
+                  }
+                },
+                {
+                  "name": "withFx",
+                  "type": {
+                    "text": "boolean"
+                  },
+                  "optional": true
+                },
+                {
+                  "name": "fromDemo",
+                  "type": {
+                    "text": "boolean"
+                  },
+                  "optional": true
+                }
+              ],
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              }
             },
             {
               "kind": "method",
-              "name": "focusControl"
+              "name": "focusControl",
+              "parameters": [
+                {
+                  "name": "options",
+                  "type": {
+                    "text": "FocusOptions"
+                  },
+                  "optional": true
+                }
+              ],
+              "return": {
+                "type": {
+                  "text": "boolean"
+                }
+              }
             }
           ],
           "attributes": [
@@ -1501,7 +2526,10 @@
           ],
           "events": [
             {
-              "name": "change"
+              "name": "change",
+              "type": {
+                "text": "CustomEvent<{ value: number }>"
+              }
             }
           ],
           "superclass": {
@@ -1534,25 +2562,75 @@
           "members": [
             {
               "kind": "method",
-              "name": "incoming"
+              "name": "incoming",
+              "parameters": [
+                {
+                  "name": "label",
+                  "type": {
+                    "text": "string"
+                  },
+                  "optional": true
+                }
+              ],
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              }
             },
             {
               "kind": "method",
-              "name": "dismissOne"
+              "name": "dismissOne",
+              "parameters": [
+                {
+                  "name": "idx",
+                  "type": {
+                    "text": "number"
+                  }
+                }
+              ],
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              }
             },
             {
               "kind": "method",
-              "name": "clearAll"
+              "name": "clearAll",
+              "parameters": [],
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              }
             },
             {
               "kind": "method",
-              "name": "focusControl"
+              "name": "focusControl",
+              "parameters": [
+                {
+                  "name": "options",
+                  "type": {
+                    "text": "FocusOptions"
+                  },
+                  "optional": true
+                }
+              ],
+              "return": {
+                "type": {
+                  "text": "boolean"
+                }
+              }
             }
           ],
           "attributes": [],
           "events": [
             {
-              "name": "clear"
+              "name": "clear",
+              "type": {
+                "text": "CustomEvent<null>"
+              }
             }
           ],
           "superclass": {
@@ -1585,15 +2663,49 @@
           "members": [
             {
               "kind": "method",
-              "name": "open"
+              "name": "open",
+              "parameters": [
+                {
+                  "name": "focus",
+                  "type": {
+                    "text": "number"
+                  },
+                  "optional": true
+                }
+              ],
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              }
             },
             {
               "kind": "method",
-              "name": "close"
+              "name": "close",
+              "parameters": [],
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              }
             },
             {
               "kind": "method",
-              "name": "focusControl"
+              "name": "focusControl",
+              "parameters": [
+                {
+                  "name": "options",
+                  "type": {
+                    "text": "FocusOptions"
+                  },
+                  "optional": true
+                }
+              ],
+              "return": {
+                "type": {
+                  "text": "boolean"
+                }
+              }
             }
           ],
           "attributes": [
@@ -1603,10 +2715,16 @@
           ],
           "events": [
             {
-              "name": "action"
+              "name": "action",
+              "type": {
+                "text": "CustomEvent<{ action: string }>"
+              }
             },
             {
-              "name": "toggle"
+              "name": "toggle",
+              "type": {
+                "text": "CustomEvent<{ open: boolean }>"
+              }
             }
           ],
           "superclass": {
@@ -1639,17 +2757,62 @@
           "members": [
             {
               "kind": "method",
-              "name": "simulateSwap"
+              "name": "simulateSwap",
+              "parameters": [
+                {
+                  "name": "fromIdx",
+                  "type": {
+                    "text": "number"
+                  },
+                  "optional": true
+                },
+                {
+                  "name": "toIdx",
+                  "type": {
+                    "text": "number"
+                  },
+                  "optional": true
+                },
+                {
+                  "name": "refocus",
+                  "type": {
+                    "text": "boolean"
+                  },
+                  "optional": true
+                }
+              ],
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              }
             },
             {
               "kind": "method",
-              "name": "focusControl"
+              "name": "focusControl",
+              "parameters": [
+                {
+                  "name": "options",
+                  "type": {
+                    "text": "FocusOptions"
+                  },
+                  "optional": true
+                }
+              ],
+              "return": {
+                "type": {
+                  "text": "boolean"
+                }
+              }
             }
           ],
           "attributes": [],
           "events": [
             {
-              "name": "reorder"
+              "name": "reorder",
+              "type": {
+                "text": "CustomEvent<{ items: string[]; from: number; to: number }>"
+              }
             }
           ],
           "superclass": {
@@ -1682,19 +2845,69 @@
           "members": [
             {
               "kind": "field",
-              "name": "value"
+              "name": "value",
+              "type": {
+                "text": "number"
+              }
             },
             {
               "kind": "method",
-              "name": "setValue"
+              "name": "setValue",
+              "parameters": [
+                {
+                  "name": "v",
+                  "type": {
+                    "text": "number"
+                  }
+                },
+                {
+                  "name": "withFx",
+                  "type": {
+                    "text": "boolean"
+                  },
+                  "optional": true
+                },
+                {
+                  "name": "scrubbing",
+                  "type": {
+                    "text": "boolean"
+                  },
+                  "optional": true
+                }
+              ],
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              }
             },
             {
               "kind": "method",
-              "name": "simulateOverdrive"
+              "name": "simulateOverdrive",
+              "parameters": [],
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              }
             },
             {
               "kind": "method",
-              "name": "focusControl"
+              "name": "focusControl",
+              "parameters": [
+                {
+                  "name": "options",
+                  "type": {
+                    "text": "FocusOptions"
+                  },
+                  "optional": true
+                }
+              ],
+              "return": {
+                "type": {
+                  "text": "boolean"
+                }
+              }
             }
           ],
           "attributes": [
@@ -1707,7 +2920,10 @@
           ],
           "events": [
             {
-              "name": "change"
+              "name": "change",
+              "type": {
+                "text": "CustomEvent<{ value: number }>"
+              }
             }
           ],
           "superclass": {
@@ -1737,7 +2953,26 @@
           "tagName": "celrift-breadcrumb",
           "customElement": true,
           "description": "Slotted breadcrumb links with a labelled navigation landmark. Development-preview API; no stable-release guarantee.",
-          "members": [],
+          "members": [
+            {
+              "kind": "method",
+              "name": "focusControl",
+              "parameters": [
+                {
+                  "name": "options",
+                  "type": {
+                    "text": "FocusOptions"
+                  },
+                  "optional": true
+                }
+              ],
+              "return": {
+                "type": {
+                  "text": "boolean"
+                }
+              }
+            }
+          ],
           "attributes": [],
           "events": [],
           "superclass": {
@@ -1770,11 +3005,36 @@
           "members": [
             {
               "kind": "field",
-              "name": "page"
+              "name": "page",
+              "type": {
+                "text": "number"
+              }
             },
             {
               "kind": "field",
-              "name": "total"
+              "name": "total",
+              "type": {
+                "text": "number"
+              },
+              "readonly": true
+            },
+            {
+              "kind": "method",
+              "name": "focusControl",
+              "parameters": [
+                {
+                  "name": "options",
+                  "type": {
+                    "text": "FocusOptions"
+                  },
+                  "optional": true
+                }
+              ],
+              "return": {
+                "type": {
+                  "text": "boolean"
+                }
+              }
             }
           ],
           "attributes": [
@@ -1787,7 +3047,10 @@
           ],
           "events": [
             {
-              "name": "change"
+              "name": "change",
+              "type": {
+                "text": "CustomEvent<{ page: number }>"
+              }
             }
           ],
           "superclass": {
@@ -1817,7 +3080,26 @@
           "tagName": "celrift-avatar",
           "customElement": true,
           "description": "Initials avatar with an accessible display name. Development-preview API; no stable-release guarantee.",
-          "members": [],
+          "members": [
+            {
+              "kind": "method",
+              "name": "focusControl",
+              "parameters": [
+                {
+                  "name": "options",
+                  "type": {
+                    "text": "FocusOptions"
+                  },
+                  "optional": true
+                }
+              ],
+              "return": {
+                "type": {
+                  "text": "boolean"
+                }
+              }
+            }
+          ],
           "attributes": [
             {
               "name": "name"
@@ -1851,7 +3133,26 @@
           "tagName": "celrift-badge",
           "customElement": true,
           "description": "Compact slotted status badge. Development-preview API; no stable-release guarantee.",
-          "members": [],
+          "members": [
+            {
+              "kind": "method",
+              "name": "focusControl",
+              "parameters": [
+                {
+                  "name": "options",
+                  "type": {
+                    "text": "FocusOptions"
+                  },
+                  "optional": true
+                }
+              ],
+              "return": {
+                "type": {
+                  "text": "boolean"
+                }
+              }
+            }
+          ],
           "attributes": [],
           "events": [],
           "superclass": {
@@ -1881,7 +3182,26 @@
           "tagName": "celrift-card",
           "customElement": true,
           "description": "Slotted content card with a distinct heading. Development-preview API; no stable-release guarantee.",
-          "members": [],
+          "members": [
+            {
+              "kind": "method",
+              "name": "focusControl",
+              "parameters": [
+                {
+                  "name": "options",
+                  "type": {
+                    "text": "FocusOptions"
+                  },
+                  "optional": true
+                }
+              ],
+              "return": {
+                "type": {
+                  "text": "boolean"
+                }
+              }
+            }
+          ],
           "attributes": [],
           "events": [],
           "superclass": {
@@ -1914,13 +3234,40 @@
           "members": [
             {
               "kind": "method",
-              "name": "show"
+              "name": "show",
+              "parameters": [],
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              }
+            },
+            {
+              "kind": "method",
+              "name": "focusControl",
+              "parameters": [
+                {
+                  "name": "options",
+                  "type": {
+                    "text": "FocusOptions"
+                  },
+                  "optional": true
+                }
+              ],
+              "return": {
+                "type": {
+                  "text": "boolean"
+                }
+              }
             }
           ],
           "attributes": [],
           "events": [
             {
-              "name": "dismiss"
+              "name": "dismiss",
+              "type": {
+                "text": "CustomEvent<Record<string, never>>"
+              }
             }
           ],
           "superclass": {
@@ -1953,7 +3300,28 @@
           "members": [
             {
               "kind": "field",
-              "name": "value"
+              "name": "value",
+              "type": {
+                "text": "string"
+              }
+            },
+            {
+              "kind": "method",
+              "name": "focusControl",
+              "parameters": [
+                {
+                  "name": "options",
+                  "type": {
+                    "text": "FocusOptions"
+                  },
+                  "optional": true
+                }
+              ],
+              "return": {
+                "type": {
+                  "text": "boolean"
+                }
+              }
             }
           ],
           "attributes": [
@@ -1963,7 +3331,10 @@
           ],
           "events": [
             {
-              "name": "change"
+              "name": "change",
+              "type": {
+                "text": "CustomEvent<{ value: string }>"
+              }
             }
           ],
           "superclass": {
@@ -1996,7 +3367,28 @@
           "members": [
             {
               "kind": "field",
-              "name": "open"
+              "name": "open",
+              "type": {
+                "text": "boolean"
+              }
+            },
+            {
+              "kind": "method",
+              "name": "focusControl",
+              "parameters": [
+                {
+                  "name": "options",
+                  "type": {
+                    "text": "FocusOptions"
+                  },
+                  "optional": true
+                }
+              ],
+              "return": {
+                "type": {
+                  "text": "boolean"
+                }
+              }
             }
           ],
           "attributes": [
@@ -2006,7 +3398,10 @@
           ],
           "events": [
             {
-              "name": "toggle"
+              "name": "toggle",
+              "type": {
+                "text": "CustomEvent<{ open: boolean }>"
+              }
             }
           ],
           "superclass": {
@@ -2039,7 +3434,28 @@
           "members": [
             {
               "kind": "field",
-              "name": "value"
+              "name": "value",
+              "type": {
+                "text": "string"
+              }
+            },
+            {
+              "kind": "method",
+              "name": "focusControl",
+              "parameters": [
+                {
+                  "name": "options",
+                  "type": {
+                    "text": "FocusOptions"
+                  },
+                  "optional": true
+                }
+              ],
+              "return": {
+                "type": {
+                  "text": "boolean"
+                }
+              }
             }
           ],
           "attributes": [
@@ -2049,7 +3465,10 @@
           ],
           "events": [
             {
-              "name": "change"
+              "name": "change",
+              "type": {
+                "text": "CustomEvent<{ value: string }>"
+              }
             }
           ],
           "superclass": {
@@ -2082,7 +3501,28 @@
           "members": [
             {
               "kind": "field",
-              "name": "value"
+              "name": "value",
+              "type": {
+                "text": "string"
+              }
+            },
+            {
+              "kind": "method",
+              "name": "focusControl",
+              "parameters": [
+                {
+                  "name": "options",
+                  "type": {
+                    "text": "FocusOptions"
+                  },
+                  "optional": true
+                }
+              ],
+              "return": {
+                "type": {
+                  "text": "boolean"
+                }
+              }
             }
           ],
           "attributes": [
@@ -2092,7 +3532,10 @@
           ],
           "events": [
             {
-              "name": "change"
+              "name": "change",
+              "type": {
+                "text": "CustomEvent<{ value: string }>"
+              }
             }
           ],
           "superclass": {
@@ -2125,7 +3568,28 @@
           "members": [
             {
               "kind": "field",
-              "name": "rows"
+              "name": "rows",
+              "type": {
+                "text": "string[][]"
+              }
+            },
+            {
+              "kind": "method",
+              "name": "focusControl",
+              "parameters": [
+                {
+                  "name": "options",
+                  "type": {
+                    "text": "FocusOptions"
+                  },
+                  "optional": true
+                }
+              ],
+              "return": {
+                "type": {
+                  "text": "boolean"
+                }
+              }
             }
           ],
           "attributes": [
@@ -2135,7 +3599,10 @@
           ],
           "events": [
             {
-              "name": "sort"
+              "name": "sort",
+              "type": {
+                "text": "CustomEvent<{ direction: 'ascending' | 'descending' }>"
+              }
             }
           ],
           "superclass": {
@@ -2165,7 +3632,26 @@
           "tagName": "celrift-timeline",
           "customElement": true,
           "description": "Ordered timeline with slotted list items. Development-preview API; no stable-release guarantee.",
-          "members": [],
+          "members": [
+            {
+              "kind": "method",
+              "name": "focusControl",
+              "parameters": [
+                {
+                  "name": "options",
+                  "type": {
+                    "text": "FocusOptions"
+                  },
+                  "optional": true
+                }
+              ],
+              "return": {
+                "type": {
+                  "text": "boolean"
+                }
+              }
+            }
+          ],
           "attributes": [],
           "events": [],
           "superclass": {
@@ -2198,7 +3684,28 @@
           "members": [
             {
               "kind": "field",
-              "name": "value"
+              "name": "value",
+              "type": {
+                "text": "number"
+              }
+            },
+            {
+              "kind": "method",
+              "name": "focusControl",
+              "parameters": [
+                {
+                  "name": "options",
+                  "type": {
+                    "text": "FocusOptions"
+                  },
+                  "optional": true
+                }
+              ],
+              "return": {
+                "type": {
+                  "text": "boolean"
+                }
+              }
             }
           ],
           "attributes": [
@@ -2240,21 +3747,58 @@
           "members": [
             {
               "kind": "field",
-              "name": "open"
+              "name": "open",
+              "type": {
+                "text": "boolean"
+              },
+              "readonly": true
             },
             {
               "kind": "method",
-              "name": "show"
+              "name": "show",
+              "parameters": [],
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              }
             },
             {
               "kind": "method",
-              "name": "close"
+              "name": "close",
+              "parameters": [],
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              }
+            },
+            {
+              "kind": "method",
+              "name": "focusControl",
+              "parameters": [
+                {
+                  "name": "options",
+                  "type": {
+                    "text": "FocusOptions"
+                  },
+                  "optional": true
+                }
+              ],
+              "return": {
+                "type": {
+                  "text": "boolean"
+                }
+              }
             }
           ],
           "attributes": [],
           "events": [
             {
-              "name": "toggle"
+              "name": "toggle",
+              "type": {
+                "text": "CustomEvent<{ open: boolean }>"
+              }
             }
           ],
           "superclass": {
@@ -2284,7 +3828,26 @@
           "tagName": "celrift-skeleton",
           "customElement": true,
           "description": "Decorative loading placeholder; provide a separate accessible loading label. Development-preview API; no stable-release guarantee.",
-          "members": [],
+          "members": [
+            {
+              "kind": "method",
+              "name": "focusControl",
+              "parameters": [
+                {
+                  "name": "options",
+                  "type": {
+                    "text": "FocusOptions"
+                  },
+                  "optional": true
+                }
+              ],
+              "return": {
+                "type": {
+                  "text": "boolean"
+                }
+              }
+            }
+          ],
           "attributes": [],
           "events": [],
           "superclass": {
@@ -2314,7 +3877,26 @@
           "tagName": "celrift-spinner",
           "customElement": true,
           "description": "Accessible loading status with a reduced-motion fallback. Development-preview API; no stable-release guarantee.",
-          "members": [],
+          "members": [
+            {
+              "kind": "method",
+              "name": "focusControl",
+              "parameters": [
+                {
+                  "name": "options",
+                  "type": {
+                    "text": "FocusOptions"
+                  },
+                  "optional": true
+                }
+              ],
+              "return": {
+                "type": {
+                  "text": "boolean"
+                }
+              }
+            }
+          ],
           "attributes": [
             {
               "name": "label"
@@ -2351,13 +3933,37 @@
           "members": [
             {
               "kind": "field",
-              "name": "open"
+              "name": "open",
+              "type": {
+                "text": "boolean"
+              }
+            },
+            {
+              "kind": "method",
+              "name": "focusControl",
+              "parameters": [
+                {
+                  "name": "options",
+                  "type": {
+                    "text": "FocusOptions"
+                  },
+                  "optional": true
+                }
+              ],
+              "return": {
+                "type": {
+                  "text": "boolean"
+                }
+              }
             }
           ],
           "attributes": [],
           "events": [
             {
-              "name": "toggle"
+              "name": "toggle",
+              "type": {
+                "text": "CustomEvent<{ open: boolean }>"
+              }
             }
           ],
           "superclass": {
@@ -2390,21 +3996,66 @@
           "members": [
             {
               "kind": "field",
-              "name": "open"
+              "name": "open",
+              "type": {
+                "text": "boolean"
+              },
+              "readonly": true
             },
             {
               "kind": "method",
-              "name": "show"
+              "name": "show",
+              "parameters": [],
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              }
             },
             {
               "kind": "method",
-              "name": "close"
+              "name": "close",
+              "parameters": [
+                {
+                  "name": "refocus",
+                  "type": {
+                    "text": "boolean"
+                  },
+                  "optional": true
+                }
+              ],
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              }
+            },
+            {
+              "kind": "method",
+              "name": "focusControl",
+              "parameters": [
+                {
+                  "name": "options",
+                  "type": {
+                    "text": "FocusOptions"
+                  },
+                  "optional": true
+                }
+              ],
+              "return": {
+                "type": {
+                  "text": "boolean"
+                }
+              }
             }
           ],
           "attributes": [],
           "events": [
             {
-              "name": "action"
+              "name": "action",
+              "type": {
+                "text": "CustomEvent<{ action: string }>"
+              }
             }
           ],
           "superclass": {
@@ -2437,11 +4088,35 @@
           "members": [
             {
               "kind": "field",
-              "name": "value"
+              "name": "value",
+              "type": {
+                "text": "string"
+              }
             },
             {
               "kind": "field",
-              "name": "disabled"
+              "name": "disabled",
+              "type": {
+                "text": "boolean"
+              }
+            },
+            {
+              "kind": "method",
+              "name": "focusControl",
+              "parameters": [
+                {
+                  "name": "options",
+                  "type": {
+                    "text": "FocusOptions"
+                  },
+                  "optional": true
+                }
+              ],
+              "return": {
+                "type": {
+                  "text": "boolean"
+                }
+              }
             }
           ],
           "attributes": [
@@ -2457,10 +4132,16 @@
           ],
           "events": [
             {
-              "name": "input"
+              "name": "input",
+              "type": {
+                "text": "CustomEvent<{ value: string }>"
+              }
             },
             {
-              "name": "change"
+              "name": "change",
+              "type": {
+                "text": "CustomEvent<{ value: string }>"
+              }
             }
           ],
           "superclass": {
@@ -2493,11 +4174,35 @@
           "members": [
             {
               "kind": "field",
-              "name": "value"
+              "name": "value",
+              "type": {
+                "text": "string"
+              }
             },
             {
               "kind": "field",
-              "name": "disabled"
+              "name": "disabled",
+              "type": {
+                "text": "boolean"
+              }
+            },
+            {
+              "kind": "method",
+              "name": "focusControl",
+              "parameters": [
+                {
+                  "name": "options",
+                  "type": {
+                    "text": "FocusOptions"
+                  },
+                  "optional": true
+                }
+              ],
+              "return": {
+                "type": {
+                  "text": "boolean"
+                }
+              }
             }
           ],
           "attributes": [
@@ -2513,10 +4218,16 @@
           ],
           "events": [
             {
-              "name": "input"
+              "name": "input",
+              "type": {
+                "text": "CustomEvent<{ value: string }>"
+              }
             },
             {
-              "name": "change"
+              "name": "change",
+              "type": {
+                "text": "CustomEvent<{ value: string }>"
+              }
             }
           ],
           "superclass": {
@@ -2549,11 +4260,35 @@
           "members": [
             {
               "kind": "field",
-              "name": "value"
+              "name": "value",
+              "type": {
+                "text": "string"
+              }
             },
             {
               "kind": "field",
-              "name": "disabled"
+              "name": "disabled",
+              "type": {
+                "text": "boolean"
+              }
+            },
+            {
+              "kind": "method",
+              "name": "focusControl",
+              "parameters": [
+                {
+                  "name": "options",
+                  "type": {
+                    "text": "FocusOptions"
+                  },
+                  "optional": true
+                }
+              ],
+              "return": {
+                "type": {
+                  "text": "boolean"
+                }
+              }
             }
           ],
           "attributes": [
@@ -2569,10 +4304,16 @@
           ],
           "events": [
             {
-              "name": "input"
+              "name": "input",
+              "type": {
+                "text": "CustomEvent<{ value: string }>"
+              }
             },
             {
-              "name": "change"
+              "name": "change",
+              "type": {
+                "text": "CustomEvent<{ value: string }>"
+              }
             }
           ],
           "superclass": {
@@ -2605,11 +4346,35 @@
           "members": [
             {
               "kind": "field",
-              "name": "value"
+              "name": "value",
+              "type": {
+                "text": "string"
+              }
             },
             {
               "kind": "field",
-              "name": "disabled"
+              "name": "disabled",
+              "type": {
+                "text": "boolean"
+              }
+            },
+            {
+              "kind": "method",
+              "name": "focusControl",
+              "parameters": [
+                {
+                  "name": "options",
+                  "type": {
+                    "text": "FocusOptions"
+                  },
+                  "optional": true
+                }
+              ],
+              "return": {
+                "type": {
+                  "text": "boolean"
+                }
+              }
             }
           ],
           "attributes": [
@@ -2625,10 +4390,16 @@
           ],
           "events": [
             {
-              "name": "input"
+              "name": "input",
+              "type": {
+                "text": "CustomEvent<{ value: string }>"
+              }
             },
             {
-              "name": "change"
+              "name": "change",
+              "type": {
+                "text": "CustomEvent<{ value: string }>"
+              }
             }
           ],
           "superclass": {
@@ -2661,11 +4432,35 @@
           "members": [
             {
               "kind": "field",
-              "name": "low"
+              "name": "low",
+              "type": {
+                "text": "number"
+              }
             },
             {
               "kind": "field",
-              "name": "high"
+              "name": "high",
+              "type": {
+                "text": "number"
+              }
+            },
+            {
+              "kind": "method",
+              "name": "focusControl",
+              "parameters": [
+                {
+                  "name": "options",
+                  "type": {
+                    "text": "FocusOptions"
+                  },
+                  "optional": true
+                }
+              ],
+              "return": {
+                "type": {
+                  "text": "boolean"
+                }
+              }
             }
           ],
           "attributes": [
@@ -2681,10 +4476,16 @@
           ],
           "events": [
             {
-              "name": "input"
+              "name": "input",
+              "type": {
+                "text": "CustomEvent<{ low: number; high: number }>"
+              }
             },
             {
-              "name": "change"
+              "name": "change",
+              "type": {
+                "text": "CustomEvent<{ low: number; high: number }>"
+              }
             }
           ],
           "superclass": {
@@ -2717,11 +4518,38 @@
           "members": [
             {
               "kind": "field",
-              "name": "tags"
+              "name": "tags",
+              "type": {
+                "text": "string[]"
+              }
             },
             {
               "kind": "method",
-              "name": "add"
+              "name": "add",
+              "parameters": [],
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              }
+            },
+            {
+              "kind": "method",
+              "name": "focusControl",
+              "parameters": [
+                {
+                  "name": "options",
+                  "type": {
+                    "text": "FocusOptions"
+                  },
+                  "optional": true
+                }
+              ],
+              "return": {
+                "type": {
+                  "text": "boolean"
+                }
+              }
             }
           ],
           "attributes": [
@@ -2731,7 +4559,10 @@
           ],
           "events": [
             {
-              "name": "change"
+              "name": "change",
+              "type": {
+                "text": "CustomEvent<{ tags: string[] }>"
+              }
             }
           ],
           "superclass": {
@@ -2764,7 +4595,31 @@
           "members": [
             {
               "kind": "method",
-              "name": "replay"
+              "name": "replay",
+              "parameters": [],
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              }
+            },
+            {
+              "kind": "method",
+              "name": "focusControl",
+              "parameters": [
+                {
+                  "name": "options",
+                  "type": {
+                    "text": "FocusOptions"
+                  },
+                  "optional": true
+                }
+              ],
+              "return": {
+                "type": {
+                  "text": "boolean"
+                }
+              }
             }
           ],
           "attributes": [],
@@ -2799,7 +4654,28 @@
           "members": [
             {
               "kind": "field",
-              "name": "expanded"
+              "name": "expanded",
+              "type": {
+                "text": "boolean"
+              }
+            },
+            {
+              "kind": "method",
+              "name": "focusControl",
+              "parameters": [
+                {
+                  "name": "options",
+                  "type": {
+                    "text": "FocusOptions"
+                  },
+                  "optional": true
+                }
+              ],
+              "return": {
+                "type": {
+                  "text": "boolean"
+                }
+              }
             }
           ],
           "attributes": [
@@ -2809,7 +4685,10 @@
           ],
           "events": [
             {
-              "name": "toggle"
+              "name": "toggle",
+              "type": {
+                "text": "CustomEvent<{ expanded: boolean }>"
+              }
             }
           ],
           "superclass": {
@@ -2839,7 +4718,26 @@
           "tagName": "celrift-spotlight",
           "customElement": true,
           "description": "Pointer-following decorative light with static reduced-motion appearance. Development-preview API; no stable-release guarantee.",
-          "members": [],
+          "members": [
+            {
+              "kind": "method",
+              "name": "focusControl",
+              "parameters": [
+                {
+                  "name": "options",
+                  "type": {
+                    "text": "FocusOptions"
+                  },
+                  "optional": true
+                }
+              ],
+              "return": {
+                "type": {
+                  "text": "boolean"
+                }
+              }
+            }
+          ],
           "attributes": [],
           "events": [],
           "superclass": {
@@ -2872,13 +4770,37 @@
           "members": [
             {
               "kind": "field",
-              "name": "playing"
+              "name": "playing",
+              "type": {
+                "text": "boolean"
+              }
+            },
+            {
+              "kind": "method",
+              "name": "focusControl",
+              "parameters": [
+                {
+                  "name": "options",
+                  "type": {
+                    "text": "FocusOptions"
+                  },
+                  "optional": true
+                }
+              ],
+              "return": {
+                "type": {
+                  "text": "boolean"
+                }
+              }
             }
           ],
           "attributes": [],
           "events": [
             {
-              "name": "toggle"
+              "name": "toggle",
+              "type": {
+                "text": "CustomEvent<{ playing: boolean }>"
+              }
             }
           ],
           "superclass": {
@@ -2911,7 +4833,28 @@
           "members": [
             {
               "kind": "field",
-              "name": "disabled"
+              "name": "disabled",
+              "type": {
+                "text": "boolean"
+              }
+            },
+            {
+              "kind": "method",
+              "name": "focusControl",
+              "parameters": [
+                {
+                  "name": "options",
+                  "type": {
+                    "text": "FocusOptions"
+                  },
+                  "optional": true
+                }
+              ],
+              "return": {
+                "type": {
+                  "text": "boolean"
+                }
+              }
             }
           ],
           "attributes": [
@@ -2921,7 +4864,10 @@
           ],
           "events": [
             {
-              "name": "activate"
+              "name": "activate",
+              "type": {
+                "text": "CustomEvent<Record<string, never>>"
+              }
             }
           ],
           "superclass": {
@@ -2954,11 +4900,35 @@
           "members": [
             {
               "kind": "field",
-              "name": "items"
+              "name": "items",
+              "type": {
+                "text": "string[]"
+              }
             },
             {
               "kind": "field",
-              "name": "index"
+              "name": "index",
+              "type": {
+                "text": "number"
+              }
+            },
+            {
+              "kind": "method",
+              "name": "focusControl",
+              "parameters": [
+                {
+                  "name": "options",
+                  "type": {
+                    "text": "FocusOptions"
+                  },
+                  "optional": true
+                }
+              ],
+              "return": {
+                "type": {
+                  "text": "boolean"
+                }
+              }
             }
           ],
           "attributes": [
@@ -2971,7 +4941,10 @@
           ],
           "events": [
             {
-              "name": "change"
+              "name": "change",
+              "type": {
+                "text": "CustomEvent<{ index: number; value: string }>"
+              }
             }
           ],
           "superclass": {

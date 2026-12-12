@@ -39,7 +39,7 @@ jobs:
       - name: Verify README catalog and links
         run: node tools/check-readme.mjs
       - name: Verify TypeScript consumer against public package declarations
-        run: npx --yes --package=typescript@5.9.3 tsc --noEmit --strict --target ES2022 --module NodeNext tools/type-consumer.mts
+        run: npx --yes --package=typescript@5.9.3 tsc --noEmit --strict --target ES2022 --module NodeNext tools/type-consumer.mts tools/type-contract.mts
       - name: Verify technical documentation
         run: node tools/check-docs.mjs
       - name: Defensive source and dependency review
