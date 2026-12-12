@@ -27,11 +27,12 @@ function Pagination() {
   useEffect(()=>{
     const el=ref.current;
     if(!el)return;
+    el.setAttribute('total','5');
     const onPage=(event:CustomEvent<{page:number}>)=>console.log(event.detail.page);
     el.addEventListener('change',onPage);
     return()=>el.removeEventListener('change',onPage);
   },[]);
-  return <celrift-pagination ref={ref} total="5"/>;
+  return <celrift-pagination ref={ref}/>;
 }
 ~~~
 
@@ -39,7 +40,7 @@ For JSX, declare the tags used by your application in a local React module augme
 
 ## Vue
 
-Use a template ref with `onMounted` and `onBeforeUnmount`, or use `h('celrift-pagination', ...)` as in the fixture. For SFC templates, configure the Vue compiler to recognize the `celrift-` prefix using `isCustomElement`. Register modules before mounting. For structured values such as tag arrays, assign the element's property rather than passing a JSON-looking string accidentally.
+Use a template ref with `onMounted` and `onBeforeUnmount`, or use `h('celrift-pagination', ...)` as in the fixture. For SFC templates, configure the Vue compiler to recognize the `celrift-` prefix using `isCustomElement`. Register modules before mounting. Read-only properties such as pagination.total must be configured via setAttribute, not a framework property assignment; React 19 and Vue can choose a property binding when a matching DOM property exists. For structured values such as tag arrays, assign the element's property rather than passing a JSON-looking string accidentally.
 
 ## Svelte
 

@@ -27,7 +27,7 @@ MODES=['vanilla','react','vue','svelte','angular','lit']
 
 # Shared integration only uses documented APIs; framework code owns the lifecycle.
 BRIDGE="""import type { CelRiftPaginationElement, CelRiftTagInputElement, CelRiftSliderElement } from 'celrift-ui';
-type FixtureWindow = Window & { events: number; pages: number[]; tags: string[][]; disposed: number; detached?: CelRiftPaginationElement; unmount?: () => void | Promise<void> };
+type FixtureWindow = Window & { events: number; pages: number[]; tags: string[][]; disposed: number; connected?: boolean; detached?: CelRiftPaginationElement; unmount?: () => void | Promise<void> };
 export const state: FixtureWindow=Object.assign(window,{events:0,pages:[] as number[],tags:[] as string[][],disposed:0});
 export function connect(root: ParentNode): () => void {
   const slider=root.querySelector('celrift-slider') as CelRiftSliderElement | null;
@@ -35,8 +35,8 @@ export function connect(root: ParentNode): () => void {
   const tagInput=root.querySelector('celrift-tag-input') as CelRiftTagInputElement | null;
   if (!slider || !pagination || !tagInput) throw new Error('fixture elements missing');
   slider.value=30;
-  pagination.page=2;
   pagination.setAttribute('total','5');
+  pagination.page=2;
   tagInput.tags=['design','motion'];
   const onInput=()=>state.events++;
   const onPage=(e: CustomEvent<{page:number}>)=>state.pages.push(e.detail.page);
@@ -44,11 +44,13 @@ export function connect(root: ParentNode): () => void {
   slider.addEventListener('input',onInput);
   pagination.addEventListener('change',onPage);
   tagInput.addEventListener('change',onTags);
+  state.connected=true;
   return ()=>{
     slider.removeEventListener('input',onInput);
     pagination.removeEventListener('change',onPage);
     tagInput.removeEventListener('change',onTags);
     state.detached=pagination;
+    state.connected=false;
     state.disposed++;
   };
 }
@@ -89,7 +91,7 @@ declare module 'react' {
   namespace JSX {
     interface IntrinsicElements {
       'celrift-slider': Props<CelRiftSliderElement> & { label?: string };
-      'celrift-pagination': Props<CelRiftPaginationElement> & { total?: string };
+      'celrift-pagination': Props<CelRiftPaginationElement>;
       'celrift-tag-input': Props<CelRiftTagInputElement>;
     }
   }
@@ -105,7 +107,7 @@ import {resolve} from 'node:path';
 const modes=['vanilla','react','vue','svelte','angular','lit'];
 export default defineConfig({plugins:[svelte()],build:{rollupOptions:{input:Object.fromEntries(modes.map(n=>[n,resolve(process.cwd(),n+'.html')]))}}});
 """)
-    markup='<celrift-slider label="Volume"></celrift-slider><celrift-pagination total="5"></celrift-pagination><celrift-tag-input></celrift-tag-input>'
+    markup='<celrift-slider label="Volume"></celrift-slider><celrift-pagination></celrift-pagination><celrift-tag-input></celrift-tag-input>'
     write(app,'vanilla.js',"""import 'celrift-ui';
 import {connect,state} from './bridge';
 const root=document.querySelector('#app');
@@ -121,7 +123,7 @@ import {connect,state} from './bridge';
 function App(){
   const ref=useRef<HTMLDivElement>(null);
   useEffect(()=>{if(!ref.current)throw new Error('missing ref');return connect(ref.current);},[]);
-  return <div ref={ref}><celrift-slider label="Volume"/><celrift-pagination total="5"/><celrift-tag-input/></div>;
+  return <div ref={ref}><celrift-slider label="Volume"/><celrift-pagination/><celrift-tag-input/></div>;
 }
 const node=document.querySelector('#app');
 if(!node)throw new Error('missing root');
@@ -137,7 +139,7 @@ const app=createApp({setup(){
   const root=ref(null);
   onMounted(()=>{dispose=connect(root.value);});
   onBeforeUnmount(()=>dispose?.());
-  return()=>h('div',{ref:root},[h('celrift-slider',{label:'Volume'}),h('celrift-pagination',{total:'5'}),h('celrift-tag-input')]);
+  return()=>h('div',{ref:root},[h('celrift-slider',{label:'Volume'}),h('celrift-pagination'),h('celrift-tag-input')]);
 }});
 app.mount('#app');
 state.unmount=()=>app.unmount();
@@ -225,7 +227,11 @@ console.log('PASS React and Vue SSR markup and browser-only import guard');
                     page.on('pageerror',lambda e:errors.append(str(e)))
                     page.on('response',lambda res:failures.append(res.url) if res.status>=400 else None)
                     page.goto(base+mode+'.html')
-                    page.wait_for_function("""()=>typeof window.unmount==='function' && ['slider','pagination','tag-input'].every(n=>document.querySelector('celrift-'+n)?.ready)""")
+                    try:
+                        page.wait_for_function("""()=>window.connected===true && typeof window.unmount==='function' && ['slider','pagination','tag-input'].every(n=>document.querySelector('celrift-'+n)?.ready)""",timeout=15000)
+                    except Exception as exc:
+                        snapshot=page.evaluate("""()=>({connected:window.connected,unmount:typeof window.unmount,elements:['slider','pagination','tag-input'].map(n=>({name:n,registered:!!customElements.get('celrift-'+n),ready:!!document.querySelector('celrift-'+n)?.ready}))})""")
+                        raise AssertionError((mode,motion,'mount failed',snapshot,errors,external,failures)) from exc
                     assert page.evaluate("document.querySelector('celrift-slider').valueAsNumber")==30,mode
                     assert page.evaluate("document.querySelector('celrift-pagination').page")==2,mode
                     assert page.evaluate("document.querySelector('celrift-tag-input').tags")==['design','motion'],mode
