@@ -1,0 +1,39 @@
+name: Gallery showcase verification
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'docs/VERIFICATION.md'
+      - '**/*.html'
+      - 'site/**'
+      - 'tools/test-gallery.py'
+      - 'tools/test-responsive.py'
+      - 'tools/test-accessibility.py'
+      - '**/*.js'
+      - '.github/workflows/gallery-check.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  gallery:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Install browser test dependencies
+        run: |
+          python3 -m venv .venv
+          .venv/bin/python -m pip install playwright==1.56.0
+          .venv/bin/python -m playwright install --with-deps chromium
+      - name: Verify gallery and component detail pages
+        run: .venv/bin/python tools/test-gallery.py
+      - name: Verify responsive geometry and touch behavior
+        run: .venv/bin/python tools/test-responsive.py
+      - name: Verify keyboard and accessibility semantics
+        run: .venv/bin/python tools/test-accessibility.py
+      # Screenshot evidence stays on the runner; no artwork-containing artifacts uploaded during the hold.
