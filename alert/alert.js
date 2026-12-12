@@ -2822,7 +2822,7 @@ input[type=range],input[type=color]{accent-color:var(--celrift-pri)}
 button[data-celrift-impact]{background:var(--celrift-ink);color:var(--celrift-card);box-shadow:none}
 @media(prefers-reduced-motion:reduce){[data-celrift-impact]{filter:none;outline:none}}
 `;
-class CelRiftClassicMotion extends CelRiftClassicMotion {
+class CelRiftClassicMotion extends fx.Base {
   connectedCallback(){
     super.connectedCallback();
     if(!this.ready||this.classicWired)return;
@@ -2931,7 +2931,7 @@ class CelRiftClassicMotion extends CelRiftClassicMotion {
   disconnectedCallback(){this.classicReset();this.classicControl=null;this.classicLast=undefined;super.disconnectedCallback();}
 }
 // <<< classic motion
-class CelRiftAlert extends fx.Base {
+class CelRiftAlert extends CelRiftClassicMotion {
  static css=":host{display:inline-block;max-width:100%;color:var(--celrift-ink,#201c49)}button{font:inherit;color:inherit;background:var(--celrift-card,#fff);border:2px solid currentColor;border-radius:8px;padding:6px 10px;cursor:pointer}button:disabled{opacity:.5;cursor:default}button:focus-visible{outline:3px solid var(--celrift-acc,#ed4b9b);outline-offset:3px}section{display:flex;gap:12px;align-items:center;border:2px solid currentColor;border-radius:10px;padding:12px}"+CLASSIC_CSS+CLASSIC_PROFILE.css;
  render(){return "<section><div role=\"status\"><slot></slot></div><button type=\"button\" aria-label=\"Dismiss alert\">×</button></section>";}
  setup(){this.$('button').addEventListener('click',()=>{this.hidden=true;this.emit('dismiss',{});});} show(){this.hidden=false;this.pulse();}

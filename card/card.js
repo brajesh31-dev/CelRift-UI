@@ -2822,7 +2822,7 @@ input[type=range],input[type=color]{accent-color:var(--celrift-pri)}
 button[data-celrift-impact]{background:var(--celrift-ink);color:var(--celrift-card);box-shadow:none}
 @media(prefers-reduced-motion:reduce){[data-celrift-impact]{filter:none;outline:none}}
 `;
-class CelRiftClassicMotion extends CelRiftClassicMotion {
+class CelRiftClassicMotion extends fx.Base {
   connectedCallback(){
     super.connectedCallback();
     if(!this.ready||this.classicWired)return;
@@ -2931,7 +2931,7 @@ class CelRiftClassicMotion extends CelRiftClassicMotion {
   disconnectedCallback(){this.classicReset();this.classicControl=null;this.classicLast=undefined;super.disconnectedCallback();}
 }
 // <<< classic motion
-class CelRiftCard extends fx.Base {
+class CelRiftCard extends CelRiftClassicMotion {
  static css=":host{display:inline-block;max-width:100%;color:var(--celrift-ink,#201c49)}button{font:inherit;color:inherit;background:var(--celrift-card,#fff);border:2px solid currentColor;border-radius:8px;padding:6px 10px;cursor:pointer}button:disabled{opacity:.5;cursor:default}button:focus-visible{outline:3px solid var(--celrift-acc,#ed4b9b);outline-offset:3px}article{padding:18px;border:2px solid currentColor;border-radius:14px;box-shadow:4px 4px 0 var(--celrift-soft,#d9d5ff)}header{font-weight:800;margin-bottom:8px}"+CLASSIC_CSS+CLASSIC_PROFILE.css;
  render(){return "<article><header><slot name=\"heading\"></slot></header><slot></slot></article>";}
  

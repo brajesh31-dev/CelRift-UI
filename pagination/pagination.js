@@ -2822,7 +2822,7 @@ input[type=range],input[type=color]{accent-color:var(--celrift-pri)}
 button[data-celrift-impact]{background:var(--celrift-ink);color:var(--celrift-card);box-shadow:none}
 @media(prefers-reduced-motion:reduce){[data-celrift-impact]{filter:none;outline:none}}
 `;
-class CelRiftClassicMotion extends CelRiftClassicMotion {
+class CelRiftClassicMotion extends fx.Base {
   connectedCallback(){
     super.connectedCallback();
     if(!this.ready||this.classicWired)return;
@@ -2931,7 +2931,7 @@ class CelRiftClassicMotion extends CelRiftClassicMotion {
   disconnectedCallback(){this.classicReset();this.classicControl=null;this.classicLast=undefined;super.disconnectedCallback();}
 }
 // <<< classic motion
-class CelRiftPagination extends fx.Base {
+class CelRiftPagination extends CelRiftClassicMotion {
  static css=":host{display:inline-block;max-width:100%;color:var(--celrift-ink,#201c49)}button{font:inherit;color:inherit;background:var(--celrift-card,#fff);border:2px solid currentColor;border-radius:8px;padding:6px 10px;cursor:pointer}button:disabled{opacity:.5;cursor:default}button:focus-visible{outline:3px solid var(--celrift-acc,#ed4b9b);outline-offset:3px}nav{display:flex;align-items:center;gap:12px}output{min-width:8ch;text-align:center}"+CLASSIC_CSS+CLASSIC_PROFILE.css;
  render(){return "<nav aria-label=\"Pagination\"><button type=\"button\" data-step=\"-1\" aria-label=\"Previous page\">←</button><output aria-live=\"polite\"></output><button type=\"button\" data-step=\"1\" aria-label=\"Next page\">→</button></nav>";}
  static observedAttributes=['page','total']; get total(){return Math.max(1,Math.min(100000,Math.trunc(Number(this.getAttribute('total'))||1)));} get page(){return Math.max(1,Math.min(this.total,Math.trunc(Number(this.getAttribute('page'))||1)));} set page(v){this.setAttribute('page',String(v));} attributeChangedCallback(){if(this.ready)this.sync();} sync(){this.$('output').textContent=this.page+' / '+this.total;this.$('[data-step="-1"]').disabled=this.page===1;this.$('[data-step="1"]').disabled=this.page===this.total;} setup(){this.sync();this.$$('button').forEach(b=>b.addEventListener('click',()=>{const next=Math.max(1,Math.min(this.total,this.page+Number(b.dataset.step)));if(next!==this.page){this.page=next;this.pulse();this.emit('change',{page:next});}}));}

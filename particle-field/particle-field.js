@@ -2822,7 +2822,7 @@ input[type=range],input[type=color]{accent-color:var(--celrift-pri)}
 button[data-celrift-impact]{background:var(--celrift-ink);color:var(--celrift-card);box-shadow:none}
 @media(prefers-reduced-motion:reduce){[data-celrift-impact]{filter:none;outline:none}}
 `;
-class CelRiftClassicMotion extends CelRiftClassicMotion {
+class CelRiftClassicMotion extends fx.Base {
   connectedCallback(){
     super.connectedCallback();
     if(!this.ready||this.classicWired)return;
@@ -2931,7 +2931,7 @@ class CelRiftClassicMotion extends CelRiftClassicMotion {
   disconnectedCallback(){this.classicReset();this.classicControl=null;this.classicLast=undefined;super.disconnectedCallback();}
 }
 // <<< classic motion
-class CelRiftParticleField extends fx.Base {
+class CelRiftParticleField extends CelRiftClassicMotion {
  static css=":host{display:inline-block;max-width:100%;color:var(--celrift-ink,#201c49);font:inherit}*{box-sizing:border-box}button,input,textarea,select{font:inherit;color:inherit;background:var(--celrift-card,#fff);border:2px solid currentColor;border-radius:8px;padding:8px;max-width:100%}button{cursor:pointer}button:disabled{opacity:.5;cursor:default}button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:3px solid var(--celrift-acc,#ed4b9b);outline-offset:3px}label{display:grid;gap:6px}button[aria-pressed=true]{background:var(--celrift-soft,#d9d5ff)}[hidden]{display:none!important}@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}.field{position:relative;width:min(240px,75vw);height:100px;overflow:hidden;border:2px solid currentColor;border-radius:12px;background:var(--celrift-card,#fff)}i{position:absolute;width:7px;height:7px;border-radius:50%;background:var(--celrift-acc,#ed4b9b);left:var(--x);top:var(--y)}.field.play i{animation:drift 1.8s ease-in-out infinite alternate;animation-delay:var(--delay)}@keyframes drift{to{transform:translate(var(--dx),-18px);opacity:.35}}button{margin-top:8px}"+CLASSIC_CSS+CLASSIC_PROFILE.css;
  render(){return "<div><div class=\"field\" aria-hidden=\"true\"></div><button type=\"button\" aria-pressed=\"false\">Play particles</button></div>";}
  get playing(){return !!this.$('.field')?.classList.contains('play');}set playing(v){if(!this.ready)return;this.$('.field').classList.toggle('play',!!v);this.$('button').setAttribute('aria-pressed',String(!!v));this.$('button').textContent=v?'Pause particles':'Play particles';}setup(){const f=this.$('.field');for(let i=0;i<16;i++){const p=document.createElement('i');p.style.setProperty('--x',((i*37)%94)+'%');p.style.setProperty('--y',((i*23)%85)+'%');p.style.setProperty('--dx',(i%2?12:-12)+'px');p.style.setProperty('--delay',(-i*.11)+'s');f.append(p);}this.$('button').addEventListener('click',()=>{this.playing=!this.playing;this.emit('toggle',{playing:this.playing});});}disconnectedCallback(){this.playing=false;super.disconnectedCallback();}

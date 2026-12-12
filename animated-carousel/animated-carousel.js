@@ -2822,7 +2822,7 @@ input[type=range],input[type=color]{accent-color:var(--celrift-pri)}
 button[data-celrift-impact]{background:var(--celrift-ink);color:var(--celrift-card);box-shadow:none}
 @media(prefers-reduced-motion:reduce){[data-celrift-impact]{filter:none;outline:none}}
 `;
-class CelRiftClassicMotion extends CelRiftClassicMotion {
+class CelRiftClassicMotion extends fx.Base {
   connectedCallback(){
     super.connectedCallback();
     if(!this.ready||this.classicWired)return;
@@ -2931,7 +2931,7 @@ class CelRiftClassicMotion extends CelRiftClassicMotion {
   disconnectedCallback(){this.classicReset();this.classicControl=null;this.classicLast=undefined;super.disconnectedCallback();}
 }
 // <<< classic motion
-class CelRiftAnimatedCarousel extends fx.Base {
+class CelRiftAnimatedCarousel extends CelRiftClassicMotion {
  static css=":host{display:inline-block;max-width:100%;color:var(--celrift-ink,#201c49);font:inherit}*{box-sizing:border-box}button,input,textarea,select{font:inherit;color:inherit;background:var(--celrift-card,#fff);border:2px solid currentColor;border-radius:8px;padding:8px;max-width:100%}button{cursor:pointer}button:disabled{opacity:.5;cursor:default}button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:3px solid var(--celrift-acc,#ed4b9b);outline-offset:3px}label{display:grid;gap:6px}button[aria-pressed=true]{background:var(--celrift-soft,#d9d5ff)}[hidden]{display:none!important}@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}section{width:min(250px,75vw);border:2px solid currentColor;border-radius:14px;padding:10px}.slide{min-height:90px;display:grid;place-items:center;text-align:center;font-weight:900;background:var(--celrift-soft,#d9d5ff);border-radius:8px;overflow-wrap:anywhere}.controls{display:flex;justify-content:space-between;align-items:center;margin-top:10px}"+CLASSIC_CSS+CLASSIC_PROFILE.css;
  render(){return "<section aria-label=\"Carousel\"><div class=\"slide\" aria-live=\"polite\"></div><div class=\"controls\"><button type=\"button\" aria-label=\"Previous slide\">←</button><output></output><button type=\"button\" aria-label=\"Next slide\">→</button></div></section>";}
  static observedAttributes=['items','index'];get items(){try{const a=JSON.parse(this.getAttribute('items')||'null');if(Array.isArray(a)&&a.length)return a.slice(0,50).map(v=>String(v).slice(0,300));}catch{/* use defaults */}return ['Design','Build','Ship'];}set items(v){this.setAttribute('items',JSON.stringify(v));}get index(){const n=Number(this.getAttribute('index'));return Number.isFinite(n)?Math.max(0,Math.min(this.items.length-1,Math.trunc(n))):0;}set index(v){this.setAttribute('index',String(v));}attributeChangedCallback(){if(this.ready)this.sync();}sync(){this.$('.slide').textContent=this.items[this.index];this.$('output').textContent=(this.index+1)+' / '+this.items.length;this.$$('button').forEach(b=>b.disabled=this.items.length===1);}go(step){const n=this.items.length;if(n<2)return;this.index=(this.index+step+n)%n;this.pulse();this.emit('change',{index:this.index,value:this.items[this.index]});}setup(){this.sync();const [a,b]=this.$$('button');a.addEventListener('click',()=>this.go(-1));b.addEventListener('click',()=>this.go(1));this.root.addEventListener('keydown',e=>{if(['ArrowLeft','ArrowRight'].includes(e.key)){e.preventDefault();this.go(e.key==='ArrowLeft'?-1:1);}});}

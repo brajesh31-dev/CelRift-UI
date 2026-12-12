@@ -58,7 +58,7 @@ input[type=range],input[type=color]{accent-color:var(--celrift-pri)}
 button[data-celrift-impact]{background:var(--celrift-ink);color:var(--celrift-card);box-shadow:none}
 @media(prefers-reduced-motion:reduce){[data-celrift-impact]{filter:none;outline:none}}
 `;
-class CelRiftClassicMotion extends CelRiftClassicMotion {
+class CelRiftClassicMotion extends fx.Base {
   connectedCallback(){
     super.connectedCallback();
     if(!this.ready||this.classicWired)return;
@@ -167,7 +167,7 @@ class CelRiftClassicMotion extends CelRiftClassicMotion {
   disconnectedCallback(){this.classicReset();this.classicControl=null;this.classicLast=undefined;super.disconnectedCallback();}
 }
 // <<< classic motion
-class CelRiftDataTable extends fx.Base {
+class CelRiftDataTable extends CelRiftClassicMotion {
  static css=":host{display:inline-block;max-width:100%;color:var(--celrift-ink,#201c49);font:inherit}*{box-sizing:border-box}button{font:inherit;color:inherit;background:var(--celrift-card,#fff);border:2px solid currentColor;border-radius:8px;padding:6px 10px;cursor:pointer}button:disabled{opacity:.5;cursor:default}button:focus-visible,summary:focus-visible{outline:3px solid var(--celrift-acc,#ed4b9b);outline-offset:3px}button[aria-pressed=true]{background:var(--celrift-soft,#d9d5ff)}[hidden]{display:none!important}@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}.scroll{overflow:auto;max-width:100%}table{border-collapse:collapse;width:100%}td,th{padding:8px;text-align:start;border-bottom:1px solid currentColor}caption{font-weight:800;padding:8px}"+CLASSIC_CSS+CLASSIC_PROFILE.css;
  render(){return "<div class=\"scroll\"><table><caption>Project status</caption><thead><tr><th scope=\"col\" aria-sort=\"none\"><button type=\"button\">Project ↕</button></th><th scope=\"col\">Status</th></tr></thead><tbody></tbody></table></div>";}
  static observedAttributes=['rows'];get rows(){try{const v=JSON.parse(this.getAttribute('rows')||'null');if(Array.isArray(v))return v.slice(0,200).filter(r=>Array.isArray(r)&&r.length===2).map(r=>r.map(String));}catch{/* invalid input falls back */}return [['Atlas','Ready'],['CelRift','Testing'],['Bloom','Draft']];}set rows(v){this.setAttribute('rows',JSON.stringify(v));}attributeChangedCallback(){if(this.ready)this.sync();}sync(){const rows=this.rows.slice();if(this.direction)rows.sort((a,b)=>this.direction*a[0].localeCompare(b[0]));const body=this.$('tbody');body.replaceChildren(...rows.map(row=>{const tr=document.createElement('tr');row.forEach(value=>{const td=document.createElement('td');td.textContent=value;tr.append(td);});return tr;}));this.$('th').setAttribute('aria-sort',this.direction===1?'ascending':this.direction===-1?'descending':'none');}setup(){this.sync();this.$('button').addEventListener('click',()=>{this.direction=this.direction===1?-1:1;this.sync();this.pulse();this.emit('sort',{direction:this.direction===1?'ascending':'descending'});});}
@@ -193,7 +193,7 @@ input[type=range],input[type=color]{accent-color:var(--celrift-pri)}
 button[data-celrift-impact]{background:var(--celrift-ink);color:var(--celrift-card);box-shadow:none}
 @media(prefers-reduced-motion:reduce){[data-celrift-impact]{filter:none;outline:none}}
 `;
-class CelRiftClassicMotion extends CelRiftClassicMotion {
+class CelRiftClassicMotion extends fx.Base {
   connectedCallback(){
     super.connectedCallback();
     if(!this.ready||this.classicWired)return;
@@ -302,7 +302,7 @@ class CelRiftClassicMotion extends CelRiftClassicMotion {
   disconnectedCallback(){this.classicReset();this.classicControl=null;this.classicLast=undefined;super.disconnectedCallback();}
 }
 // <<< classic motion
-class CelRiftTimeline extends fx.Base {
+class CelRiftTimeline extends CelRiftClassicMotion {
  static css=":host{display:inline-block;max-width:100%;color:var(--celrift-ink,#201c49);font:inherit}*{box-sizing:border-box}button{font:inherit;color:inherit;background:var(--celrift-card,#fff);border:2px solid currentColor;border-radius:8px;padding:6px 10px;cursor:pointer}button:disabled{opacity:.5;cursor:default}button:focus-visible,summary:focus-visible{outline:3px solid var(--celrift-acc,#ed4b9b);outline-offset:3px}button[aria-pressed=true]{background:var(--celrift-soft,#d9d5ff)}[hidden]{display:none!important}@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}ol{margin:0;padding:0 0 0 22px;border-left:3px solid var(--celrift-soft,#d9d5ff)}::slotted(li){padding:8px 0;list-style:circle}"+CLASSIC_CSS+CLASSIC_PROFILE.css;
  render(){return "<ol aria-label=\"Timeline\"><slot></slot></ol>";}
  
@@ -328,7 +328,7 @@ input[type=range],input[type=color]{accent-color:var(--celrift-pri)}
 button[data-celrift-impact]{background:var(--celrift-ink);color:var(--celrift-card);box-shadow:none}
 @media(prefers-reduced-motion:reduce){[data-celrift-impact]{filter:none;outline:none}}
 `;
-class CelRiftClassicMotion extends CelRiftClassicMotion {
+class CelRiftClassicMotion extends fx.Base {
   connectedCallback(){
     super.connectedCallback();
     if(!this.ready||this.classicWired)return;
@@ -437,7 +437,7 @@ class CelRiftClassicMotion extends CelRiftClassicMotion {
   disconnectedCallback(){this.classicReset();this.classicControl=null;this.classicLast=undefined;super.disconnectedCallback();}
 }
 // <<< classic motion
-class CelRiftStatCounter extends fx.Base {
+class CelRiftStatCounter extends CelRiftClassicMotion {
  static css=":host{display:inline-block;max-width:100%;color:var(--celrift-ink,#201c49);font:inherit}*{box-sizing:border-box}button{font:inherit;color:inherit;background:var(--celrift-card,#fff);border:2px solid currentColor;border-radius:8px;padding:6px 10px;cursor:pointer}button:disabled{opacity:.5;cursor:default}button:focus-visible,summary:focus-visible{outline:3px solid var(--celrift-acc,#ed4b9b);outline-offset:3px}button[aria-pressed=true]{background:var(--celrift-soft,#d9d5ff)}[hidden]{display:none!important}@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}div{display:grid;gap:4px;padding:12px;border:2px solid currentColor;border-radius:12px}output{font-size:2em;font-weight:900;font-variant-numeric:tabular-nums}"+CLASSIC_CSS+CLASSIC_PROFILE.css;
  render(){return "<div><span class=\"label\"></span><output></output></div>";}
  static observedAttributes=['value','label'];get value(){const n=Number(this.getAttribute('value'));return Number.isFinite(n)?n:0;}set value(v){this.setAttribute('value',String(v));}attributeChangedCallback(){if(this.ready){this.sync();this.pulse();}}sync(){this.$('.label').textContent=this.getAttribute('label')||'Total';this.$('output').textContent=new Intl.NumberFormat().format(this.value);}setup(){this.sync();}
@@ -463,7 +463,7 @@ input[type=range],input[type=color]{accent-color:var(--celrift-pri)}
 button[data-celrift-impact]{background:var(--celrift-ink);color:var(--celrift-card);box-shadow:none}
 @media(prefers-reduced-motion:reduce){[data-celrift-impact]{filter:none;outline:none}}
 `;
-class CelRiftClassicMotion extends CelRiftClassicMotion {
+class CelRiftClassicMotion extends fx.Base {
   connectedCallback(){
     super.connectedCallback();
     if(!this.ready||this.classicWired)return;
@@ -572,7 +572,7 @@ class CelRiftClassicMotion extends CelRiftClassicMotion {
   disconnectedCallback(){this.classicReset();this.classicControl=null;this.classicLast=undefined;super.disconnectedCallback();}
 }
 // <<< classic motion
-class CelRiftDrawer extends fx.Base {
+class CelRiftDrawer extends CelRiftClassicMotion {
  static css=":host{display:inline-block;max-width:100%;color:var(--celrift-ink,#201c49);font:inherit}*{box-sizing:border-box}button{font:inherit;color:inherit;background:var(--celrift-card,#fff);border:2px solid currentColor;border-radius:8px;padding:6px 10px;cursor:pointer}button:disabled{opacity:.5;cursor:default}button:focus-visible,summary:focus-visible{outline:3px solid var(--celrift-acc,#ed4b9b);outline-offset:3px}button[aria-pressed=true]{background:var(--celrift-soft,#d9d5ff)}[hidden]{display:none!important}@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}dialog{position:fixed;inset:0 0 0 auto;margin:0;height:100%;max-width:min(90vw,320px);width:320px;max-height:100%;border:2px solid currentColor;color:inherit;background:var(--celrift-card,#fff)}dialog[open]{animation:slide-in .2s ease-out}dialog::backdrop{background:#0007}@keyframes slide-in{from{transform:translateX(100%)}to{transform:translateX(0)}}"+CLASSIC_CSS+CLASSIC_PROFILE.css;
  render(){return "<button type=\"button\" aria-haspopup=\"dialog\">Open drawer</button><dialog aria-label=\"Drawer\"><button type=\"button\" aria-label=\"Close drawer\">×</button><slot></slot></dialog>";}
  get open(){return !!this.$('dialog')?.open;}show(){const d=this.$('dialog');if(this.isConnected&&d&&!d.open){d.showModal();this.emit('toggle',{open:true});}}close(){const d=this.$('dialog');if(d?.open)d.close();}setup(){this.$('button').addEventListener('click',()=>this.show());this.$('dialog button').addEventListener('click',()=>this.close());this.$('dialog').addEventListener('close',()=>{if(this.isConnected){this.$('button').focus();this.emit('toggle',{open:false});}});}disconnectedCallback(){this.close();super.disconnectedCallback();}
@@ -598,7 +598,7 @@ input[type=range],input[type=color]{accent-color:var(--celrift-pri)}
 button[data-celrift-impact]{background:var(--celrift-ink);color:var(--celrift-card);box-shadow:none}
 @media(prefers-reduced-motion:reduce){[data-celrift-impact]{filter:none;outline:none}}
 `;
-class CelRiftClassicMotion extends CelRiftClassicMotion {
+class CelRiftClassicMotion extends fx.Base {
   connectedCallback(){
     super.connectedCallback();
     if(!this.ready||this.classicWired)return;
@@ -707,7 +707,7 @@ class CelRiftClassicMotion extends CelRiftClassicMotion {
   disconnectedCallback(){this.classicReset();this.classicControl=null;this.classicLast=undefined;super.disconnectedCallback();}
 }
 // <<< classic motion
-class CelRiftSkeleton extends fx.Base {
+class CelRiftSkeleton extends CelRiftClassicMotion {
  static css=":host{display:inline-block;max-width:100%;color:var(--celrift-ink,#201c49);font:inherit}*{box-sizing:border-box}button{font:inherit;color:inherit;background:var(--celrift-card,#fff);border:2px solid currentColor;border-radius:8px;padding:6px 10px;cursor:pointer}button:disabled{opacity:.5;cursor:default}button:focus-visible,summary:focus-visible{outline:3px solid var(--celrift-acc,#ed4b9b);outline-offset:3px}button[aria-pressed=true]{background:var(--celrift-soft,#d9d5ff)}[hidden]{display:none!important}@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}div{display:grid;gap:8px;width:min(240px,75vw)}i{height:14px;border-radius:6px;background:linear-gradient(100deg,#dcd9ed 30%,#f4f2fc 50%,#dcd9ed 70%);background-size:250% 100%;animation:shimmer 1.6s linear infinite}i:nth-child(2){width:80%}i:nth-child(3){width:60%}@keyframes shimmer{to{background-position:-250% 0}}"+CLASSIC_CSS+CLASSIC_PROFILE.css;
  render(){return "<div aria-hidden=\"true\"><i></i><i></i><i></i></div>";}
  
@@ -733,7 +733,7 @@ input[type=range],input[type=color]{accent-color:var(--celrift-pri)}
 button[data-celrift-impact]{background:var(--celrift-ink);color:var(--celrift-card);box-shadow:none}
 @media(prefers-reduced-motion:reduce){[data-celrift-impact]{filter:none;outline:none}}
 `;
-class CelRiftClassicMotion extends CelRiftClassicMotion {
+class CelRiftClassicMotion extends fx.Base {
   connectedCallback(){
     super.connectedCallback();
     if(!this.ready||this.classicWired)return;
@@ -842,7 +842,7 @@ class CelRiftClassicMotion extends CelRiftClassicMotion {
   disconnectedCallback(){this.classicReset();this.classicControl=null;this.classicLast=undefined;super.disconnectedCallback();}
 }
 // <<< classic motion
-class CelRiftSpinner extends fx.Base {
+class CelRiftSpinner extends CelRiftClassicMotion {
  static css=":host{display:inline-block;max-width:100%;color:var(--celrift-ink,#201c49);font:inherit}*{box-sizing:border-box}button{font:inherit;color:inherit;background:var(--celrift-card,#fff);border:2px solid currentColor;border-radius:8px;padding:6px 10px;cursor:pointer}button:disabled{opacity:.5;cursor:default}button:focus-visible,summary:focus-visible{outline:3px solid var(--celrift-acc,#ed4b9b);outline-offset:3px}button[aria-pressed=true]{background:var(--celrift-soft,#d9d5ff)}[hidden]{display:none!important}@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}div{display:flex;align-items:center;gap:10px}i{width:24px;height:24px;border:3px solid var(--celrift-soft,#d9d5ff);border-top-color:currentColor;border-radius:50%;animation:spin .8s linear infinite}@keyframes spin{to{transform:rotate(360deg)}}"+CLASSIC_CSS+CLASSIC_PROFILE.css;
  render(){return "<div role=\"status\"><i aria-hidden=\"true\"></i><span></span></div>";}
  static observedAttributes=['label'];attributeChangedCallback(){if(this.ready)this.sync();}sync(){this.$('span').textContent=this.getAttribute('label')||'Loading';}setup(){this.sync();}
@@ -868,7 +868,7 @@ input[type=range],input[type=color]{accent-color:var(--celrift-pri)}
 button[data-celrift-impact]{background:var(--celrift-ink);color:var(--celrift-card);box-shadow:none}
 @media(prefers-reduced-motion:reduce){[data-celrift-impact]{filter:none;outline:none}}
 `;
-class CelRiftClassicMotion extends CelRiftClassicMotion {
+class CelRiftClassicMotion extends fx.Base {
   connectedCallback(){
     super.connectedCallback();
     if(!this.ready||this.classicWired)return;
@@ -977,7 +977,7 @@ class CelRiftClassicMotion extends CelRiftClassicMotion {
   disconnectedCallback(){this.classicReset();this.classicControl=null;this.classicLast=undefined;super.disconnectedCallback();}
 }
 // <<< classic motion
-class CelRiftHoverCard extends fx.Base {
+class CelRiftHoverCard extends CelRiftClassicMotion {
  static css=":host{display:inline-block;max-width:100%;color:var(--celrift-ink,#201c49);font:inherit}*{box-sizing:border-box}button{font:inherit;color:inherit;background:var(--celrift-card,#fff);border:2px solid currentColor;border-radius:8px;padding:6px 10px;cursor:pointer}button:disabled{opacity:.5;cursor:default}button:focus-visible,summary:focus-visible{outline:3px solid var(--celrift-acc,#ed4b9b);outline-offset:3px}button[aria-pressed=true]{background:var(--celrift-soft,#d9d5ff)}[hidden]{display:none!important}@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}details{border:2px solid currentColor;border-radius:12px;padding:10px}summary{cursor:pointer;font-weight:800}details div{padding:10px 0}"+CLASSIC_CSS+CLASSIC_PROFILE.css;
  render(){return "<details><summary>More information</summary><div><slot></slot></div></details>";}
  get open(){return !!this.$('details')?.open;}set open(v){if(this.ready)this.$('details').open=!!v;else this.toggleAttribute('open',!!v);}setup(){const d=this.$('details');d.open=this.hasAttribute('open');d.addEventListener('toggle',()=>{this.toggleAttribute('open',d.open);if(d.open)this.pulse();this.emit('toggle',{open:d.open});});}
@@ -1003,7 +1003,7 @@ input[type=range],input[type=color]{accent-color:var(--celrift-pri)}
 button[data-celrift-impact]{background:var(--celrift-ink);color:var(--celrift-card);box-shadow:none}
 @media(prefers-reduced-motion:reduce){[data-celrift-impact]{filter:none;outline:none}}
 `;
-class CelRiftClassicMotion extends CelRiftClassicMotion {
+class CelRiftClassicMotion extends fx.Base {
   connectedCallback(){
     super.connectedCallback();
     if(!this.ready||this.classicWired)return;
@@ -1112,7 +1112,7 @@ class CelRiftClassicMotion extends CelRiftClassicMotion {
   disconnectedCallback(){this.classicReset();this.classicControl=null;this.classicLast=undefined;super.disconnectedCallback();}
 }
 // <<< classic motion
-class CelRiftContextMenu extends fx.Base {
+class CelRiftContextMenu extends CelRiftClassicMotion {
  static css=":host{display:inline-block;max-width:100%;color:var(--celrift-ink,#201c49);font:inherit}*{box-sizing:border-box}button{font:inherit;color:inherit;background:var(--celrift-card,#fff);border:2px solid currentColor;border-radius:8px;padding:6px 10px;cursor:pointer}button:disabled{opacity:.5;cursor:default}button:focus-visible,summary:focus-visible{outline:3px solid var(--celrift-acc,#ed4b9b);outline-offset:3px}button[aria-pressed=true]{background:var(--celrift-soft,#d9d5ff)}[hidden]{display:none!important}@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}[role=menu]{display:grid;gap:4px;padding:6px;border:2px solid currentColor;border-radius:10px;background:var(--celrift-card,#fff)}[role=menuitem]{text-align:start}"+CLASSIC_CSS+CLASSIC_PROFILE.css;
  render(){return "<div><button class=\"trigger\" type=\"button\" aria-expanded=\"false\" aria-haspopup=\"menu\">Actions ▾</button><div role=\"menu\" aria-label=\"Actions\" hidden><button type=\"button\" role=\"menuitem\" data-action=\"edit\">Edit</button><button type=\"button\" role=\"menuitem\" data-action=\"duplicate\">Duplicate</button><button type=\"button\" role=\"menuitem\" data-action=\"archive\">Archive</button></div></div>";}
  get open(){return this.ready&&!this.$('[role=menu]').hidden;}show(){if(!this.ready)return;this.$('[role=menu]').hidden=false;this.$('.trigger').setAttribute('aria-expanded','true');this.$('[role=menuitem]').focus();this.pulse();}close(refocus=true){if(!this.ready)return;this.$('[role=menu]').hidden=true;this.$('.trigger').setAttribute('aria-expanded','false');if(refocus)this.$('.trigger').focus();}setup(){const trigger=this.$('.trigger');trigger.addEventListener('click',()=>this.open?this.close():this.show());this.root.addEventListener('contextmenu',e=>{e.preventDefault();this.show();});this.root.addEventListener('keydown',e=>{if(e.key==='Escape'&&this.open){e.preventDefault();this.close();return;}if(!this.open&&['ArrowDown','ContextMenu'].includes(e.key)){e.preventDefault();this.show();return;}if(!this.open)return;const items=this.$$('[role=menuitem]');const i=items.indexOf(this.root.activeElement);if(['ArrowDown','ArrowUp','Home','End'].includes(e.key)){e.preventDefault();items[e.key==='Home'?0:e.key==='End'?items.length-1:(i+(e.key==='ArrowDown'?1:-1)+items.length)%items.length].focus();}});this.$$('[role=menuitem]').forEach(b=>b.addEventListener('click',()=>{this.close();this.emit('action',{action:b.dataset.action});}));this.root.addEventListener('focusout',e=>{if(!e.relatedTarget||!this.root.contains(e.relatedTarget))this.close(false);});}
@@ -1138,7 +1138,7 @@ input[type=range],input[type=color]{accent-color:var(--celrift-pri)}
 button[data-celrift-impact]{background:var(--celrift-ink);color:var(--celrift-card);box-shadow:none}
 @media(prefers-reduced-motion:reduce){[data-celrift-impact]{filter:none;outline:none}}
 `;
-class CelRiftClassicMotion extends CelRiftClassicMotion {
+class CelRiftClassicMotion extends fx.Base {
   connectedCallback(){
     super.connectedCallback();
     if(!this.ready||this.classicWired)return;
@@ -1247,7 +1247,7 @@ class CelRiftClassicMotion extends CelRiftClassicMotion {
   disconnectedCallback(){this.classicReset();this.classicControl=null;this.classicLast=undefined;super.disconnectedCallback();}
 }
 // <<< classic motion
-class CelRiftDatePicker extends fx.Base {
+class CelRiftDatePicker extends CelRiftClassicMotion {
  static css=":host{display:inline-block;max-width:100%;color:var(--celrift-ink,#201c49);font:inherit}*{box-sizing:border-box}button,input,textarea,select{font:inherit;color:inherit;background:var(--celrift-card,#fff);border:2px solid currentColor;border-radius:8px;padding:8px;max-width:100%}button{cursor:pointer}button:disabled{opacity:.5;cursor:default}button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:3px solid var(--celrift-acc,#ed4b9b);outline-offset:3px}label{display:grid;gap:6px}button[aria-pressed=true]{background:var(--celrift-soft,#d9d5ff)}[hidden]{display:none!important}@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}input{min-width:160px}"+CLASSIC_CSS+CLASSIC_PROFILE.css;
  render(){return "<label><span class=\"label\"></span><input type=\"date\"></label>";}
  static defaultLabel='Date';static observedAttributes=['value','disabled','label'];get value(){return this.ready?this.$('input').value:(this.getAttribute('value')??"");}set value(v){this.setAttribute('value',String(v));}get disabled(){return this.hasAttribute('disabled');}set disabled(v){this.toggleAttribute('disabled',!!v);}attributeChangedCallback(){if(this.ready)this.sync();}sync(){const i=this.$('input');i.value=this.getAttribute('value')??"";i.disabled=this.disabled;this.$('.label').textContent=this.getAttribute('label')||this.constructor.defaultLabel;}setup(){this.sync();const i=this.$('input');for(const kind of ['input','change'])i.addEventListener(kind,e=>{e.stopPropagation();this.setAttribute('value',i.value);if(kind==='change')this.pulse();this.emit(kind,{value:i.value});});}
@@ -1273,7 +1273,7 @@ input[type=range],input[type=color]{accent-color:var(--celrift-pri)}
 button[data-celrift-impact]{background:var(--celrift-ink);color:var(--celrift-card);box-shadow:none}
 @media(prefers-reduced-motion:reduce){[data-celrift-impact]{filter:none;outline:none}}
 `;
-class CelRiftClassicMotion extends CelRiftClassicMotion {
+class CelRiftClassicMotion extends fx.Base {
   connectedCallback(){
     super.connectedCallback();
     if(!this.ready||this.classicWired)return;
@@ -1382,7 +1382,7 @@ class CelRiftClassicMotion extends CelRiftClassicMotion {
   disconnectedCallback(){this.classicReset();this.classicControl=null;this.classicLast=undefined;super.disconnectedCallback();}
 }
 // <<< classic motion
-class CelRiftColorPicker extends fx.Base {
+class CelRiftColorPicker extends CelRiftClassicMotion {
  static css=":host{display:inline-block;max-width:100%;color:var(--celrift-ink,#201c49);font:inherit}*{box-sizing:border-box}button,input,textarea,select{font:inherit;color:inherit;background:var(--celrift-card,#fff);border:2px solid currentColor;border-radius:8px;padding:8px;max-width:100%}button{cursor:pointer}button:disabled{opacity:.5;cursor:default}button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:3px solid var(--celrift-acc,#ed4b9b);outline-offset:3px}label{display:grid;gap:6px}button[aria-pressed=true]{background:var(--celrift-soft,#d9d5ff)}[hidden]{display:none!important}@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}input{width:80px;height:44px;padding:4px}"+CLASSIC_CSS+CLASSIC_PROFILE.css;
  render(){return "<label><span class=\"label\"></span><input type=\"color\"></label>";}
  static defaultLabel='Color';static observedAttributes=['value','disabled','label'];get value(){return this.ready?this.$('input').value:(this.getAttribute('value')??"#ed4b9b");}set value(v){this.setAttribute('value',String(v));}get disabled(){return this.hasAttribute('disabled');}set disabled(v){this.toggleAttribute('disabled',!!v);}attributeChangedCallback(){if(this.ready)this.sync();}sync(){const i=this.$('input');i.value=this.getAttribute('value')??"#ed4b9b";i.disabled=this.disabled;this.$('.label').textContent=this.getAttribute('label')||this.constructor.defaultLabel;}setup(){this.sync();const i=this.$('input');for(const kind of ['input','change'])i.addEventListener(kind,e=>{e.stopPropagation();this.setAttribute('value',i.value);if(kind==='change')this.pulse();this.emit(kind,{value:i.value});});}

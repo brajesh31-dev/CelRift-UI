@@ -2822,7 +2822,7 @@ input[type=range],input[type=color]{accent-color:var(--celrift-pri)}
 button[data-celrift-impact]{background:var(--celrift-ink);color:var(--celrift-card);box-shadow:none}
 @media(prefers-reduced-motion:reduce){[data-celrift-impact]{filter:none;outline:none}}
 `;
-class CelRiftClassicMotion extends CelRiftClassicMotion {
+class CelRiftClassicMotion extends fx.Base {
   connectedCallback(){
     super.connectedCallback();
     if(!this.ready||this.classicWired)return;
@@ -2931,7 +2931,7 @@ class CelRiftClassicMotion extends CelRiftClassicMotion {
   disconnectedCallback(){this.classicReset();this.classicControl=null;this.classicLast=undefined;super.disconnectedCallback();}
 }
 // <<< classic motion
-class CelRiftMagneticButton extends fx.Base {
+class CelRiftMagneticButton extends CelRiftClassicMotion {
  static css=":host{display:inline-block;max-width:100%;color:var(--celrift-ink,#201c49);font:inherit}*{box-sizing:border-box}button,input,textarea,select{font:inherit;color:inherit;background:var(--celrift-card,#fff);border:2px solid currentColor;border-radius:8px;padding:8px;max-width:100%}button{cursor:pointer}button:disabled{opacity:.5;cursor:default}button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:3px solid var(--celrift-acc,#ed4b9b);outline-offset:3px}label{display:grid;gap:6px}button[aria-pressed=true]{background:var(--celrift-soft,#d9d5ff)}[hidden]{display:none!important}@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}button{padding:12px 20px;font-weight:900;box-shadow:4px 4px 0 var(--celrift-soft,#d9d5ff)}span{display:inline-block;transform:translate(var(--x,0px),var(--y,0px));transition:transform .12s ease-out}@media(prefers-reduced-motion:reduce){span{transform:none!important}}"+CLASSIC_CSS+CLASSIC_PROFILE.css;
  render(){return "<button type=\"button\"><span><slot>Launch</slot></span></button>";}
  static observedAttributes=['disabled'];get disabled(){return this.hasAttribute('disabled');}set disabled(v){this.toggleAttribute('disabled',!!v);}attributeChangedCallback(){if(this.ready)this.$('button').disabled=this.disabled;}setup(){const b=this.$('button');b.disabled=this.disabled;const reset=()=>{b.style.removeProperty('--x');b.style.removeProperty('--y');};b.addEventListener('pointermove',e=>{if(fx.calm||b.disabled)return;const r=b.getBoundingClientRect();b.style.setProperty('--x',Math.max(-8,Math.min(8,(e.clientX-r.x-r.width/2)*.2))+'px');b.style.setProperty('--y',Math.max(-8,Math.min(8,(e.clientY-r.y-r.height/2)*.2))+'px');});b.addEventListener('pointerleave',reset);b.addEventListener('blur',reset);b.addEventListener('click',()=>{this.pulse();this.emit('activate',{});});}

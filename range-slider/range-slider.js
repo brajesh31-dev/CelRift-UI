@@ -2822,7 +2822,7 @@ input[type=range],input[type=color]{accent-color:var(--celrift-pri)}
 button[data-celrift-impact]{background:var(--celrift-ink);color:var(--celrift-card);box-shadow:none}
 @media(prefers-reduced-motion:reduce){[data-celrift-impact]{filter:none;outline:none}}
 `;
-class CelRiftClassicMotion extends CelRiftClassicMotion {
+class CelRiftClassicMotion extends fx.Base {
   connectedCallback(){
     super.connectedCallback();
     if(!this.ready||this.classicWired)return;
@@ -2931,7 +2931,7 @@ class CelRiftClassicMotion extends CelRiftClassicMotion {
   disconnectedCallback(){this.classicReset();this.classicControl=null;this.classicLast=undefined;super.disconnectedCallback();}
 }
 // <<< classic motion
-class CelRiftRangeSlider extends fx.Base {
+class CelRiftRangeSlider extends CelRiftClassicMotion {
  static css=":host{display:inline-block;max-width:100%;color:var(--celrift-ink,#201c49);font:inherit}*{box-sizing:border-box}button,input,textarea,select{font:inherit;color:inherit;background:var(--celrift-card,#fff);border:2px solid currentColor;border-radius:8px;padding:8px;max-width:100%}button{cursor:pointer}button:disabled{opacity:.5;cursor:default}button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:3px solid var(--celrift-acc,#ed4b9b);outline-offset:3px}label{display:grid;gap:6px}button[aria-pressed=true]{background:var(--celrift-soft,#d9d5ff)}[hidden]{display:none!important}@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}fieldset{border:2px solid currentColor;border-radius:12px;padding:10px}input{width:200px}output{display:block;font-weight:800}"+CLASSIC_CSS+CLASSIC_PROFILE.css;
  render(){return "<fieldset><legend>Range</legend><label>Minimum<input class=\"low\" type=\"range\" min=\"0\" max=\"100\" value=\"20\"></label><label>Maximum<input class=\"high\" type=\"range\" min=\"0\" max=\"100\" value=\"80\"></label><output></output></fieldset>";}
  static observedAttributes=['low','high','disabled'];get low(){return this.number('low',20);}set low(v){this.setAttribute('low',String(v));}get high(){return Math.max(this.low,this.number('high',80));}set high(v){this.setAttribute('high',String(v));}number(k,d){const a=this.getAttribute(k);const n=a===null?d:Number(a);return Number.isFinite(n)?Math.max(0,Math.min(100,n)):d;}attributeChangedCallback(){if(this.ready)this.sync();}sync(){this.$('.low').value=String(this.low);this.$('.high').value=String(this.high);this.$('fieldset').disabled=this.hasAttribute('disabled');this.$('output').textContent=this.low+' – '+this.high;}setup(){this.sync();for(const i of this.$$('input'))for(const kind of ['input','change'])i.addEventListener(kind,e=>{e.stopPropagation();const n=Number(i.value);if(i.className==='low')this.low=Math.min(n,this.high);else this.high=Math.max(n,this.low);if(kind==='change')this.pulse();this.emit(kind,{low:this.low,high:this.high});});}

@@ -2822,7 +2822,7 @@ input[type=range],input[type=color]{accent-color:var(--celrift-pri)}
 button[data-celrift-impact]{background:var(--celrift-ink);color:var(--celrift-card);box-shadow:none}
 @media(prefers-reduced-motion:reduce){[data-celrift-impact]{filter:none;outline:none}}
 `;
-class CelRiftClassicMotion extends CelRiftClassicMotion {
+class CelRiftClassicMotion extends fx.Base {
   connectedCallback(){
     super.connectedCallback();
     if(!this.ready||this.classicWired)return;
@@ -2931,7 +2931,7 @@ class CelRiftClassicMotion extends CelRiftClassicMotion {
   disconnectedCallback(){this.classicReset();this.classicControl=null;this.classicLast=undefined;super.disconnectedCallback();}
 }
 // <<< classic motion
-class CelRiftAvatar extends fx.Base {
+class CelRiftAvatar extends CelRiftClassicMotion {
  static css=":host{display:inline-block;max-width:100%;color:var(--celrift-ink,#201c49)}button{font:inherit;color:inherit;background:var(--celrift-card,#fff);border:2px solid currentColor;border-radius:8px;padding:6px 10px;cursor:pointer}button:disabled{opacity:.5;cursor:default}button:focus-visible{outline:3px solid var(--celrift-acc,#ed4b9b);outline-offset:3px} .avatar{display:grid;place-items:center;width:56px;height:56px;border-radius:50%;background:var(--celrift-soft,#d9d5ff);border:2px solid currentColor;font-weight:900}"+CLASSIC_CSS+CLASSIC_PROFILE.css;
  render(){return "<span class=\"avatar\" role=\"img\"></span>";}
  static observedAttributes=['name']; attributeChangedCallback(){if(this.ready)this.sync();} sync(){const n=this.getAttribute('name')?.trim()||'Anonymous';const el=this.$('.avatar');el.textContent=n.split(/\s+/).slice(0,2).map(s=>Array.from(s)[0]).join('').toUpperCase();el.setAttribute('aria-label',n);} setup(){this.sync();}

@@ -46,6 +46,8 @@ for (const n of NAMES) {
   let authored = was;
   if (Object.hasOwn(classicProfiles,n)) {
     const profile=classicProfiles[n];
+    const cls='CelRift'+n.split('-').map(w=>w[0].toUpperCase()+w.slice(1)).join('');
+    if(!was.includes('class '+cls+' extends CelRiftClassicMotion {'))throw new Error(n+': missing classic component inheritance');
     if(!Object.hasOwn(allWords,profile.word))throw new Error(n+': unknown classic lettering');
     if(!/^const CLASSIC_PROFILE=\{[^\n]*\};$/m.test(was))throw new Error(n+': missing classic profile');
     authored=between(was,'classic motion',classicHelper,file).replace(/^const CLASSIC_PROFILE=\{[^\n]*\};$/m,()=> 'const CLASSIC_PROFILE='+JSON.stringify(profile)+';');

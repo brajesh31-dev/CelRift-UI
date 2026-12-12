@@ -2822,7 +2822,7 @@ input[type=range],input[type=color]{accent-color:var(--celrift-pri)}
 button[data-celrift-impact]{background:var(--celrift-ink);color:var(--celrift-card);box-shadow:none}
 @media(prefers-reduced-motion:reduce){[data-celrift-impact]{filter:none;outline:none}}
 `;
-class CelRiftClassicMotion extends CelRiftClassicMotion {
+class CelRiftClassicMotion extends fx.Base {
   connectedCallback(){
     super.connectedCallback();
     if(!this.ready||this.classicWired)return;
@@ -2931,7 +2931,7 @@ class CelRiftClassicMotion extends CelRiftClassicMotion {
   disconnectedCallback(){this.classicReset();this.classicControl=null;this.classicLast=undefined;super.disconnectedCallback();}
 }
 // <<< classic motion
-class CelRiftCombobox extends fx.Base {
+class CelRiftCombobox extends CelRiftClassicMotion {
  static css=":host{display:inline-block;max-width:100%;color:var(--celrift-ink,#201c49);font:inherit}*{box-sizing:border-box}button,input,textarea,select{font:inherit;color:inherit;background:var(--celrift-card,#fff);border:2px solid currentColor;border-radius:8px;padding:8px;max-width:100%}button{cursor:pointer}button:disabled{opacity:.5;cursor:default}button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:3px solid var(--celrift-acc,#ed4b9b);outline-offset:3px}label{display:grid;gap:6px}button[aria-pressed=true]{background:var(--celrift-soft,#d9d5ff)}[hidden]{display:none!important}@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}input{width:220px}"+CLASSIC_CSS+CLASSIC_PROFILE.css;
  render(){return "<label><span class=\"label\"></span><input type=\"text\" list=\"choices\" autocomplete=\"off\"></label><datalist id=\"choices\"><option value=\"Atlas\"></option><option value=\"CelRift\"></option><option value=\"Bloom\"></option></datalist>";}
  static defaultLabel='Project';static observedAttributes=['value','disabled','label'];get value(){return this.ready?this.$('input').value:(this.getAttribute('value')??"");}set value(v){this.setAttribute('value',String(v));}get disabled(){return this.hasAttribute('disabled');}set disabled(v){this.toggleAttribute('disabled',!!v);}attributeChangedCallback(){if(this.ready)this.sync();}sync(){const i=this.$('input');i.value=this.getAttribute('value')??"";i.disabled=this.disabled;this.$('.label').textContent=this.getAttribute('label')||this.constructor.defaultLabel;}setup(){this.sync();const i=this.$('input');for(const kind of ['input','change'])i.addEventListener(kind,e=>{e.stopPropagation();this.setAttribute('value',i.value);if(kind==='change')this.pulse();this.emit(kind,{value:i.value});});}

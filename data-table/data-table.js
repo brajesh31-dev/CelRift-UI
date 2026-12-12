@@ -2822,7 +2822,7 @@ input[type=range],input[type=color]{accent-color:var(--celrift-pri)}
 button[data-celrift-impact]{background:var(--celrift-ink);color:var(--celrift-card);box-shadow:none}
 @media(prefers-reduced-motion:reduce){[data-celrift-impact]{filter:none;outline:none}}
 `;
-class CelRiftClassicMotion extends CelRiftClassicMotion {
+class CelRiftClassicMotion extends fx.Base {
   connectedCallback(){
     super.connectedCallback();
     if(!this.ready||this.classicWired)return;
@@ -2931,7 +2931,7 @@ class CelRiftClassicMotion extends CelRiftClassicMotion {
   disconnectedCallback(){this.classicReset();this.classicControl=null;this.classicLast=undefined;super.disconnectedCallback();}
 }
 // <<< classic motion
-class CelRiftDataTable extends fx.Base {
+class CelRiftDataTable extends CelRiftClassicMotion {
  static css=":host{display:inline-block;max-width:100%;color:var(--celrift-ink,#201c49);font:inherit}*{box-sizing:border-box}button{font:inherit;color:inherit;background:var(--celrift-card,#fff);border:2px solid currentColor;border-radius:8px;padding:6px 10px;cursor:pointer}button:disabled{opacity:.5;cursor:default}button:focus-visible,summary:focus-visible{outline:3px solid var(--celrift-acc,#ed4b9b);outline-offset:3px}button[aria-pressed=true]{background:var(--celrift-soft,#d9d5ff)}[hidden]{display:none!important}@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}.scroll{overflow:auto;max-width:100%}table{border-collapse:collapse;width:100%}td,th{padding:8px;text-align:start;border-bottom:1px solid currentColor}caption{font-weight:800;padding:8px}"+CLASSIC_CSS+CLASSIC_PROFILE.css;
  render(){return "<div class=\"scroll\"><table><caption>Project status</caption><thead><tr><th scope=\"col\" aria-sort=\"none\"><button type=\"button\">Project ↕</button></th><th scope=\"col\">Status</th></tr></thead><tbody></tbody></table></div>";}
  static observedAttributes=['rows'];get rows(){try{const v=JSON.parse(this.getAttribute('rows')||'null');if(Array.isArray(v))return v.slice(0,200).filter(r=>Array.isArray(r)&&r.length===2).map(r=>r.map(String));}catch{/* invalid input falls back */}return [['Atlas','Ready'],['CelRift','Testing'],['Bloom','Draft']];}set rows(v){this.setAttribute('rows',JSON.stringify(v));}attributeChangedCallback(){if(this.ready)this.sync();}sync(){const rows=this.rows.slice();if(this.direction)rows.sort((a,b)=>this.direction*a[0].localeCompare(b[0]));const body=this.$('tbody');body.replaceChildren(...rows.map(row=>{const tr=document.createElement('tr');row.forEach(value=>{const td=document.createElement('td');td.textContent=value;tr.append(td);});return tr;}));this.$('th').setAttribute('aria-sort',this.direction===1?'ascending':this.direction===-1?'descending':'none');}setup(){this.sync();this.$('button').addEventListener('click',()=>{this.direction=this.direction===1?-1:1;this.sync();this.pulse();this.emit('sort',{direction:this.direction===1?'ascending':'descending'});});}

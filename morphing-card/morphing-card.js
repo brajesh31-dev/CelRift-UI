@@ -2822,7 +2822,7 @@ input[type=range],input[type=color]{accent-color:var(--celrift-pri)}
 button[data-celrift-impact]{background:var(--celrift-ink);color:var(--celrift-card);box-shadow:none}
 @media(prefers-reduced-motion:reduce){[data-celrift-impact]{filter:none;outline:none}}
 `;
-class CelRiftClassicMotion extends CelRiftClassicMotion {
+class CelRiftClassicMotion extends fx.Base {
   connectedCallback(){
     super.connectedCallback();
     if(!this.ready||this.classicWired)return;
@@ -2931,7 +2931,7 @@ class CelRiftClassicMotion extends CelRiftClassicMotion {
   disconnectedCallback(){this.classicReset();this.classicControl=null;this.classicLast=undefined;super.disconnectedCallback();}
 }
 // <<< classic motion
-class CelRiftMorphingCard extends fx.Base {
+class CelRiftMorphingCard extends CelRiftClassicMotion {
  static css=":host{display:inline-block;max-width:100%;color:var(--celrift-ink,#201c49);font:inherit}*{box-sizing:border-box}button,input,textarea,select{font:inherit;color:inherit;background:var(--celrift-card,#fff);border:2px solid currentColor;border-radius:8px;padding:8px;max-width:100%}button{cursor:pointer}button:disabled{opacity:.5;cursor:default}button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:3px solid var(--celrift-acc,#ed4b9b);outline-offset:3px}label{display:grid;gap:6px}button[aria-pressed=true]{background:var(--celrift-soft,#d9d5ff)}[hidden]{display:none!important}@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}article{border:2px solid currentColor;border-radius:12px;padding:12px;min-width:180px;transition:border-radius .22s,background .22s}article.expanded{border-radius:28px;background:var(--celrift-soft,#d9d5ff)}header{font-weight:900}.body{padding:10px 0}button{margin-top:8px}"+CLASSIC_CSS+CLASSIC_PROFILE.css;
  render(){return "<article><header><slot name=\"heading\">Project card</slot></header><div class=\"body\" hidden><slot></slot></div><button type=\"button\" aria-expanded=\"false\">Expand</button></article>";}
  static observedAttributes=['expanded'];get expanded(){return this.hasAttribute('expanded');}set expanded(v){this.toggleAttribute('expanded',!!v);}attributeChangedCallback(){if(this.ready)this.sync();}sync(){this.$('article').classList.toggle('expanded',this.expanded);this.$('.body').hidden=!this.expanded;this.$('button').setAttribute('aria-expanded',String(this.expanded));this.$('button').textContent=this.expanded?'Collapse':'Expand';}setup(){this.sync();this.$('button').addEventListener('click',()=>{this.expanded=!this.expanded;this.pulse();this.emit('toggle',{expanded:this.expanded});});}

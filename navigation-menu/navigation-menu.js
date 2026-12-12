@@ -2822,7 +2822,7 @@ input[type=range],input[type=color]{accent-color:var(--celrift-pri)}
 button[data-celrift-impact]{background:var(--celrift-ink);color:var(--celrift-card);box-shadow:none}
 @media(prefers-reduced-motion:reduce){[data-celrift-impact]{filter:none;outline:none}}
 `;
-class CelRiftClassicMotion extends CelRiftClassicMotion {
+class CelRiftClassicMotion extends fx.Base {
   connectedCallback(){
     super.connectedCallback();
     if(!this.ready||this.classicWired)return;
@@ -2931,7 +2931,7 @@ class CelRiftClassicMotion extends CelRiftClassicMotion {
   disconnectedCallback(){this.classicReset();this.classicControl=null;this.classicLast=undefined;super.disconnectedCallback();}
 }
 // <<< classic motion
-class CelRiftNavigationMenu extends fx.Base {
+class CelRiftNavigationMenu extends CelRiftClassicMotion {
  static css=":host{display:inline-block;max-width:100%;color:var(--celrift-ink,#201c49);font:inherit}*{box-sizing:border-box}button{font:inherit;color:inherit;background:var(--celrift-card,#fff);border:2px solid currentColor;border-radius:8px;padding:6px 10px;cursor:pointer}button:disabled{opacity:.5;cursor:default}button:focus-visible,summary:focus-visible{outline:3px solid var(--celrift-acc,#ed4b9b);outline-offset:3px}button[aria-pressed=true]{background:var(--celrift-soft,#d9d5ff)}[hidden]{display:none!important}@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}nav{display:flex;gap:6px;flex-wrap:wrap}"+CLASSIC_CSS+CLASSIC_PROFILE.css;
  render(){return "<nav aria-label=\"Primary navigation\"><button type=\"button\" data-value=\"home\" aria-pressed=\"true\">Home</button><button type=\"button\" data-value=\"library\" aria-pressed=\"false\">Library</button><button type=\"button\" data-value=\"settings\" aria-pressed=\"false\">Settings</button></nav>";}
  static observedAttributes=['value'];get value(){return ['home','library','settings'].includes(this.getAttribute('value'))?this.getAttribute('value'):'home';}set value(v){this.setAttribute('value',String(v));}attributeChangedCallback(){if(this.ready)this.sync();}sync(){this.$$('button[data-value]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.value===this.value)));}setup(){this.sync();this.$$('button[data-value]').forEach(b=>b.addEventListener('click',()=>{if(b.dataset.value!==this.value){this.value=b.dataset.value;this.pulse();this.emit('change',{value:this.value});}}));}
