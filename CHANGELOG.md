@@ -4,6 +4,9 @@
 
 ### Expanded library and tooling
 
+- Added original branded README hero, badge strip and illustrated interaction studies with explicit live demo links.
+- Added the complete shadcn registry installation guide, actual pinned CLI installation fixtures and source comparisons of all 60 deployed registry payloads.
+
 - Expanded the catalog from 30 to 60 components and the showcase from 31 to 61 interactive demos.
 - Reworked the 30 new components with classic motion profiles and native CelRiftFX spring choreography.
 - Extended TypeScript declarations, structured event contracts and manifest coverage to all 60 component subpaths.
