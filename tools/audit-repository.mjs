@@ -1,0 +1,71 @@
+// Read-only inventory and syntax audit for the tracked checkout.
+// Run from any directory: node tools/audit-repository.mjs
+import assert from 'node:assert/strict';
+import { createHash } from 'node:crypto';
+import { execFileSync, spawnSync } from 'node:child_process';
+import { readFileSync, lstatSync } from 'node:fs';
+import { extname, join } from 'node:path';
+import { root } from './project.mjs';
+import { projectFiles } from './project-files.mjs';
+
+const files = projectFiles().sort((a,b)=>a.path.localeCompare(b.path));
+const extensions = {};
+const syntax = { javascript: 0, json: 0, python: 0, shell: 0 };
+const hashes = new Map();
+const sinks = [];
+const errors = [];
+let bytes = 0;
+const textTypes = new Set(['.js','.mjs','.py','.sh','.html','.css','.json','.md','.txt','.svg','.yml','.yaml']);
+function parse(command,args,path) {
+  const result=spawnSync(command,args,{cwd:root,encoding:'utf8',timeout:30000});
+  if(result.error || result.status!==0) errors.push(path+': '+command+' syntax check failed');
+}
+for(const {path,mode} of files) {
+  const file=join(root,path);
+  const stat=lstatSync(file);
+  assert.ok(stat.isFile()&&!stat.isSymbolicLink(),path+': not a regular file');
+  assert.ok(!mode || ['100644','100755'].includes(mode),path+': unexpected mode');
+  const data=readFileSync(file);
+  const ext=extname(path).toLowerCase() || '(extensionless)';
+  extensions[ext]=(extensions[ext]||0)+1;
+  bytes+=data.length;
+  const digest=createHash('sha256').update(data).digest('hex');
+  if(data.length) {
+    if(!hashes.has(digest)) hashes.set(digest,[]);
+    hashes.get(digest).push(path);
+  }
+  if(textTypes.has(ext)) {
+    let source;
+    try { source=new TextDecoder('utf-8',{fatal:true}).decode(data); }
+    catch { errors.push(path+': invalid UTF-8'); continue; }
+    if(source.includes('\0')) errors.push(path+': NUL in text');
+    if(['.js','.mjs','.html'].includes(ext)) {
+      // Inventory only: generated blocks and constant markup can be legitimate.
+      const hits=[...source.matchAll(/\b(?:innerHTML|outerHTML|insertAdjacentHTML|eval\s*\(|new\s+Function\s*\(|document\.write\s*\()/g)].length;
+      if(hits) sinks.push({path,hits});
+    }
+  }
+  if(ext==='.js'||ext==='.mjs') {
+    syntax.javascript++;
+    parse(process.execPath,['--check',file],path);
+  } else if(ext==='.json') {
+    syntax.json++;
+    try { JSON.parse(data.toString('utf8')); } catch { errors.push(path+': invalid JSON'); }
+  } else if(ext==='.py') {
+    syntax.python++;
+    parse('python3',['-c','import ast, pathlib, sys; p=pathlib.Path(sys.argv[1]); ast.parse(p.read_text(encoding="utf-8"),filename=str(p))',file],path);
+  } else if(ext==='.sh') {
+    syntax.shell++;
+    parse('bash',['-n',file],path);
+  }
+}
+let commit=null;
+try { commit=execFileSync('git',['rev-parse','HEAD'],{cwd:root,encoding:'utf8'}).trim(); } catch {}
+console.log(JSON.stringify({
+  commit,files:files.length,bytes,extensions,syntax,
+  identicalNonemptyFiles:[...hashes.values()].filter(paths=>paths.length>1),
+  markupAndExecutionSinkInventory:sinks,
+  errors,
+  scope:'Read-only tracked-file inventory and syntax; not a semantic, vulnerability, HTML/CSS/YAML or license clearance audit.'
+},null,2));
+assert.deepEqual(errors,[],'Repository audit reported syntax or text failures');
