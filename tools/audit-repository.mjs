@@ -17,7 +17,7 @@ const errors = [];
 // Reject obsolete API namespaces in executable browser sources, not legal notices.
 const obsoleteNamespace = new RegExp(['sa','kuga'].join('') + '(?:FX|[-:])','i');
 let bytes = 0;
-const textTypes = new Set(['.js','.mjs','.py','.sh','.html','.css','.json','.md','.txt','.svg','.yml','.yaml']);
+const textTypes = new Set(['.js','.mjs','.ts','.mts','.py','.sh','.html','.css','.json','.md','.txt','.svg','.yml','.yaml','.cff','(extensionless)']);
 function parse(command,args,path) {
   const result=spawnSync(command,args,{cwd:root,encoding:'utf8',timeout:30000});
   if(result.error || result.status!==0) errors.push(path+': '+command+' syntax check failed');
@@ -69,6 +69,6 @@ console.log(JSON.stringify({
   identicalNonemptyFiles:[...hashes.values()].filter(paths=>paths.length>1),
   markupAndExecutionSinkInventory:sinks,
   errors,
-  scope:'Read-only tracked-file inventory and syntax; not a semantic, vulnerability, HTML/CSS/YAML or license clearance audit.'
+  scope:'Read-only tracked-file inventory and syntax; paired with the format audit and CI test suites; not a proof of correctness, security or license clearance.'
 },null,2));
 assert.deepEqual(errors,[],'Repository audit reported syntax or text failures');

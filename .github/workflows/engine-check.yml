@@ -3,16 +3,8 @@ name: CelRiftFX engine verification
 on:
   push:
     branches: [main]
-    paths:
-      - '**/*.md'
-      - '.github/ISSUE_TEMPLATE/**'
-      - 'docs/**'
-      - 'core.js'
-      - '**/*.js'
-      - 'tools/**'
-      - 'registry.json'
-      - 'package.json'
-      - '.github/workflows/engine-check.yml'
+  pull_request:
+    branches: [main]
   workflow_dispatch:
 
 permissions:
@@ -21,7 +13,7 @@ permissions:
 jobs:
   engine:
     runs-on: ubuntu-latest
-    timeout-minutes: 5
+    timeout-minutes: 15
     steps:
       - name: Checkout exact commit
         uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
@@ -31,6 +23,13 @@ jobs:
         run: node --version
       - name: Audit tracked inventory and source syntax
         run: node tools/audit-repository.mjs
+      - name: Install isolated pinned audit parsers
+        run: |
+          python3 -m venv .venv
+          .venv/bin/python -m pip install html5lib==1.1 tinycss2==1.4.0 PyYAML==6.0.3 markdown-it-py==4.0.0 Pillow==12.0.0
+          .venv/bin/python -m pip check
+      - name: Audit every tracked format, assets and inline scripts
+        run: .venv/bin/python tools/audit-formats.py
       - name: Run engine regression tests
         run: node tools/test-engine.mjs
       - name: Verify generated builds, structure and branding

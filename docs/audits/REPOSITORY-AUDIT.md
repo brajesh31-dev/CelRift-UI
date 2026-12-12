@@ -4,7 +4,7 @@ Audit date: 2026-12-12. Baseline commit: `a7dea47eaf3f2e3e3820b3104e0ceb813b84fb
 
 ## Scope and evidence
 
-The baseline recursive Git tree contains 201 tracked files, 45 directories and 9,901,034 bytes. Inventory: 37 JavaScript files, 12 MJS files, 17 Python files, 2 shell scripts, 34 HTML pages, 2 CSS files, 5 JSON documents, 61 Markdown documents, 7 YAML workflows, 19 WebP/GIF assets, 1 SVG and 1 TXT file, plus three other root files. All 30 standalone component scripts received initial static pattern inspection; the core, build, package, API contract, release notices, workflows and selected consumer checks were inspected in more detail. A full manual semantic review of every line and asset remains open.
+The baseline recursive Git tree contains 201 tracked files, 45 directories and 9,901,034 bytes. Inventory: 37 JavaScript files, 12 MJS files, 17 Python files, 2 shell scripts, 34 HTML pages, 2 CSS files, 5 JSON documents, 61 Markdown documents, 7 YAML workflows, 19 WebP/GIF assets, 1 SVG and 1 TXT file, plus three other root files. All 30 standalone component scripts received initial static pattern inspection; the core, build, package, API contract, release notices, workflows and selected consumer checks were inspected in more detail. Phase A is an automated baseline audit, per the maintainer's revised scope. It does not require a manual line-by-line review and does not assert exhaustive semantic correctness.
 
 - [Baseline browser matrix](https://github.com/brajesh31-dev/CelRift-UI/actions/runs/49004501042): Chromium 141.0.7390.37, Firefox 142.0.1 and WebKit 26.0 passed the local API and route suite.
 - [Baseline distribution review](https://github.com/brajesh31-dev/CelRift-UI/actions/runs/49004501010): 161 staged files, 67 packaged files, 32 export resolutions and offline consumer checks passed; tarball 1,828,365 bytes.
@@ -43,11 +43,24 @@ The new audit enumerates tracked paths, verifies regular-file modes, reads each 
 ## Next phase gates
 
 1. Review the inventory/syntax audit run; resolve errors.
-2. Coordinate the naming cleanup and validate that canonical and generated runtime files agree. Preserve required legal notices and do not rewrite history.
-3. Complete semantic, security, accessibility and visual reviews as subsequent engineering phases. Re-run the full test matrix on the final candidate before publication.
+2. Exclusive runtime branding was implemented in commit cbc5e63; generated consistency and branding regressions are checked in CI.
+3. Run the complete automated Phase A gates. Security, accessibility, visual enhancements and release verification are separate phases; automated evidence is not a guarantee of correctness.
 
 No npm publication, Pages deployment or GitHub release is part of Phase A.
 
 ## Verified baseline results and subsequent preview deployment
 
-Commit `b7e6630` passed [engine CI](https://github.com/brajesh31-dev/CelRift-UI/actions/runs/49005521662): 203 tracked files, 74 syntax checks, zero errors. [Local package](https://github.com/brajesh31-dev/CelRift-UI/actions/runs/49005521694) and [cross-browser checks](https://github.com/brajesh31-dev/CelRift-UI/actions/runs/49005521676) also passed. The duplicate full engine copy is intentional. The later authorized Pages preview deployment passed [run 49006807744](https://github.com/brajesh31-dev/CelRift-UI/actions/runs/49006807744). Manual semantic review and release-specific checks remain open.
+Commit `b7e6630` passed [engine CI](https://github.com/brajesh31-dev/CelRift-UI/actions/runs/49005521662): 203 tracked files, 74 syntax checks, zero errors. [Local package](https://github.com/brajesh31-dev/CelRift-UI/actions/runs/49005521694) and [cross-browser checks](https://github.com/brajesh31-dev/CelRift-UI/actions/runs/49005521676) also passed. The duplicate full engine copy is intentional. The later authorized Pages preview deployment passed [run 49006807744](https://github.com/brajesh31-dev/CelRift-UI/actions/runs/49006807744). Phase A completion is determined by the automated acceptance gates below; release-specific checks remain independent.
+
+## Automated Phase A completion criteria
+
+The maintainer requested automated-only Phase A closure. The engine workflow now runs for every main push and pull request. The phase is complete when the exact candidate passes the following gates:
+
+- All tracked regular files inventoried, hashed, checked against the Git index and classified by format; no unclassified file types.
+- JavaScript/MJS, Python, JSON and Bash syntax checks; strict TypeScript consumer compilation.
+- HTML document structure, inline script parsing and inline JSON; CSS parser checks; YAML/CFF parse with duplicate-key detection; SVG XML parsing; Markdown parsing and tracked local links.
+- WebP and GIF verification and full frame decoding; duplicate files reported (intentional shared engine copies are retained).
+- Component/registry/manifest/export alignment, generated engine consistency, regression tests, documentation/SEO and legal notice checks.
+- Existing browser, package consumer and security evidence recorded by exact commit. No requirement for a manual code review.
+
+The format checker reports HTML parser recovery diagnostics separately; it is not a formal HTML or accessibility conformance validator. Automated tests cannot prove every possible input, eliminate all vulnerabilities or independently establish rights in artwork. Further implementation and release phases retain their own acceptance criteria.
