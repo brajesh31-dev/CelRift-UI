@@ -1,28 +1,115 @@
 # CelRift-UI
 
-**Development preview** · **Not published**. The private publication guard is enabled.
+![CelRift emblem](favicon.svg)
 
-CelRift-UI provides 60 animated Web Components powered by CelRiftFX. **Brajesh Kumar** is the author and maintainer of CelRift-UI.
+**Motion is part of the interface, not an afterthought.**
 
-## Local preview
+A browser-native collection of anime-inspired controls, cinematic feedback and interactive motion primitives, powered by the CelRiftFX engine.
 
-From the project root, run the following command with Python 3.
+**Development preview** · **Not published** · The private publication guard remains enabled.
 
-~~~sh
-python -m http.server 8000 --bind 127.0.0.1
+[Explore the live showcase](https://brajesh31-dev.github.io/CelRift-UI/) · [Browse the components](#components) · [Quickstart](#quickstart) · [Technical documentation](docs/README.md)
+
+| Component library | Interactive demos | Motion collection | Runtime |
+| :---: | :---: | :---: | :---: |
+| **60 controls** | **61 demos** | **38 lettering specimens** | **Browser-native** |
+| 30 classic + 30 expanded | Live interactive examples | Vector motion artwork | No declared runtime dependencies |
+
+## The experience
+
+CelRift-UI brings expressive motion to real interface interactions: a button acknowledges an action, a slider responds to movement, a dialog enters the scene, and a notification conveys feedback. Application code remains responsible for the actual action and its outcome.
+
+| Explore | What to expect |
+| --- | --- |
+| [Button](https://brajesh31-dev.github.io/CelRift-UI/button/) | Expressive confirmation and completion effects |
+| [Slider](https://brajesh31-dev.github.io/CelRift-UI/slider/) | Responsive spring-driven range interaction |
+| [Dialog](https://brajesh31-dev.github.io/CelRift-UI/dialog/) | Animated modal entry and dismissal |
+| [Animated carousel](https://brajesh31-dev.github.io/CelRift-UI/animated-carousel/) | Motion-enhanced navigation between items |
+| [Motion lab and lettering](https://brajesh31-dev.github.io/CelRift-UI/) | Shared motion tuning and vector specimens |
+
+Read the [classic choreography guide](docs/CLASSIC-CHOREOGRAPHY.md) for the design language that connects the original and expanded collections.
+
+## Quickstart
+
+### Try a standalone component
+
+This example uses the public development showcase script. It is a moving preview URL, not an immutable release.
+
+~~~html
+<script src="https://brajesh31-dev.github.io/CelRift-UI/button/button.js"></script>
+<celrift-button>Confirm</celrift-button>
 ~~~
 
-Open the [gallery](http://127.0.0.1:8000/gallery/) to try all components or the [button demo](http://127.0.0.1:8000/button/) to inspect one control.
+To build a production application, use a reviewed source commit or a verified versioned artifact and retain applicable notices.
 
-## Development
+### Work from source
 
-Start with the [technical documentation](docs/README.md) and [verification guide](docs/VERIFICATION.md). See the [license](LICENSE) and [notice](NOTICE.md) before distribution. The package is private.
+~~~sh
+git clone https://github.com/brajesh31-dev/CelRift-UI.git
+cd CelRift-UI
+python3 -m http.server 8000 --bind 127.0.0.1
+~~~
+
+Open [the local preview](http://127.0.0.1:8000/). The source checkout supports individual scripts, a shared module entry and local package packing. See [installation](docs/INSTALLATION.md) and [getting started](docs/GETTING-STARTED.md).
+
+## Architecture
+
+| Layer | Purpose |
+| --- | --- |
+| [CelRiftFX](docs/ANIMATION-ENGINE.md) | Springs, scheduling, canvas effects and adaptive motion quality |
+| [Component system](docs/COMPONENT-SYSTEM.md) | Custom elements, native properties, events and styling hooks |
+| [TypeScript API](docs/TYPESCRIPT-API.md) | Typed component subpaths and event contracts |
+| [Build system](docs/BUILD-SYSTEM.md) | Synchronized standalone scripts, shared bundles and generated metadata |
+| [Showcase](docs/SHOWCASE.md) | Component discovery, shareable filters, snippets and detail pages |
+
+The library uses browser custom elements rather than requiring a particular frontend framework. Effects are separate from application state and are not evidence of real transaction, authentication or backend success.
+
+## Framework integration
+
+Local package consumer fixtures cover vanilla/Vite, React, Vue, Svelte, Angular and Lit. The library is browser-only at runtime; server-rendered applications should register elements on the client. See [framework examples and compatibility boundaries](docs/FRAMEWORKS.md).
+
+## Developer resources
+
+| Start building | Engineering reference |
+| --- | --- |
+| [Component API](docs/COMPONENT-API.md) | [Architecture](docs/ARCHITECTURE.md) |
+| [Theming](docs/THEMING.md) | [Engine API](docs/ENGINE-API.md) |
+| [Integration](docs/INTEGRATION.md) | [Performance](docs/PERFORMANCE.md) |
+| [Troubleshooting](docs/TROUBLESHOOTING.md) | [Runtime hardening](docs/RUNTIME-HARDENING.md) |
+| [Custom Elements Manifest](custom-elements.json) | [Regression testing](docs/TESTING.md) |
+| [AI-assisted development](docs/AI-INTEGRATION.md) | [Verification](docs/VERIFICATION.md) |
+
+## Verification
+
+~~~sh
+npm test
+node tools/check-readme.mjs
+node tools/check-docs.mjs
+npm run check:types
+npm run check:notices
+~~~
+
+[GitHub Actions](https://github.com/brajesh31-dev/CelRift-UI/actions) records automated source, engine, gallery, browser, framework, packaging and security checks. Automated results are specific to each commit and do not replace physical-device or assistive-technology certification.
+
+## Distribution status
+
+| Channel | Current scope |
+| --- | --- |
+| GitHub Pages | Public development showcase |
+| Source and standalone scripts | Available in the checkout and development preview |
+| Local package and archives | Private candidate artifacts |
+| Component registry | Hosted registry build; see installer verification limits |
+| npm, public npm CDNs and GitHub Releases | Not represented as published |
+
+See [distribution](docs/DISTRIBUTION.md), [release process](docs/RELEASE-PROCESS.md) and [release requirements](docs/RELEASE-BLOCKERS.md) before distributing a public package.
+
+## Community and project maintenance
+
+[Contributing](CONTRIBUTING.md) · [Security](SECURITY.md) · [Support](SUPPORT.md) · [Code of conduct](CODE_OF_CONDUCT.md) · [Roadmap](docs/ROADMAP.md) · [Changelog](CHANGELOG.md)
 
 ## License and reuse
 
-Copyright (c) 2026 Brajesh Kumar. The [MIT License](LICENSE) permits personal and commercial use of covered material. Keep the copyright and permission notices with copies or substantial portions. See the [usage notice](NOTICE.md) for bundling guidance and the limits of this preview.
-
-Run `npm run check:notices` to verify license and notice delivery.
+Copyright (c) 2026 Brajesh Kumar. The [MIT License](LICENSE) permits personal and commercial use of covered material. Keep copyright and permission notices with copies or substantial portions. See the [usage notice](NOTICE.md) for bundling guidance and the limits of this preview.
 
 ## Components
 
