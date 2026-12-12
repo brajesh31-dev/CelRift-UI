@@ -33,3 +33,9 @@ Extract the browser ZIP preserving its directory hierarchy and serve it using a 
 The local distribution workflow builds the archives twice, verifies exact source-byte correspondence and the checksums, and proves a deliberately corrupted copy is rejected. The separate existing local staging workflow verifies browser routes, offline package installation and package export resolution; the package-manager and framework workflows exercise local consumers. See [release process](RELEASE-PROCESS.md) for the additional publication gates.
 
 The builder does not create Git tags, GitHub Releases, CDN objects, public registry versions or signing keys. Preserve LICENSE and NOTICE.md in every distribution.
+
+## Phase N package acceptance
+
+The package allowlist explicitly includes each component guide, the project emblem and changelog. The prepack command runs the static test suite, README validation and technical documentation checks. The package-manager fixture installs the local tarball with npm, pnpm, Yarn or Bun, compares installed files to archived bytes, verifies all 62 exported paths and rejects internal or undocumented package subpaths. It also confirms that the archive has no runtime dependency graph or install lifecycle hooks.
+
+For the npm consumer, the fixture compiles both public TypeScript contract files from the disposable installed application with the pinned TypeScript 5.9.3 compiler, using NodeNext and Bundler module resolution. Compiler provisioning may require network access for test tooling; the CelRift package installation itself uses a local tarball. Reproduce with npm run check:package, or set PACKAGE_MANAGER to pnpm, yarn or bun for their respective fixtures. Check actual CI logs before declaring acceptance.
