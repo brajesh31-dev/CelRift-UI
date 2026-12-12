@@ -1,0 +1,65 @@
+"""Read-only defensive checks; no registry or external service access."""
+import ast
+import hashlib
+import json
+import re
+import subprocess
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+def git(*args):
+    return subprocess.check_output(['git', *args], cwd=ROOT)
+def ck(condition, message):
+    assert condition, message
+    print('PASS', message, flush=True)
+
+entries = git('ls-files', '--stage', '-z').decode().split('\0')
+paths = []
+for entry in filter(None, entries):
+    info, path = entry.split('\t', 1)
+    mode, blob, stage = info.split()
+    p = ROOT / path
+    assert stage == '0' and mode in ('100644', '100755') and p.is_file() and not p.is_symlink(), path
+    assert git('hash-object', '--', path).decode().strip() == blob, 'Working file differs from index: '+path
+    paths.append(path)
+ck(len(paths) == len(set(paths)), f'{len(paths)} tracked regular files match Git index')
+pkg = json.loads((ROOT/'package.json').read_text())
+ck(pkg.get('private') is True, 'private package guard')
+for key in ('dependencies','optionalDependencies','peerDependencies','devDependencies','bundledDependencies','bundleDependencies'):
+    ck(not pkg.get(key), 'no declared '+key)
+ck(not any(Path(p).name in ('package-lock.json','npm-shrinkwrap.json','yarn.lock','pnpm-lock.yaml') for p in paths),'no tracked Node dependency lockfile; npm audit not applicable to a dependency graph here')
+# High-confidence patterns only; never print a detected secret or its value.
+patterns = [re.compile(x) for x in (
+    r'-----BEGIN (?:RSA |EC |OPENSSH |DSA )?PRIVATE KEY-----',
+    r'\bgh[pousr]_[A-Za-z0-9]{30,}\b',
+    r'\bgithub_pat_[A-Za-z0-9_]{40,}\b',
+    r'\b(?:AKIA|ASIA)[A-Z0-9]{16}\b',
+    r'\bxox[baprs]-[0-9A-Za-z-]{20,}\b',
+)]
+suspects=[]
+sinks={}
+text_ext={'.js','.mjs','.py','.sh','.html','.json','.yml','.yaml','.md','.txt','.css','.svg','.toml'}
+for path in paths:
+    p=ROOT/path
+    assert not re.search(r'(^|/)(?:\.env(?:\..*)?|id_rsa|id_ed25519|credentials\.json)(?:$|/)',path,re.I), 'Potential credential file path: '+path
+    if p.suffix.lower() not in text_ext: continue
+    source=p.read_text(encoding='utf-8')
+    if path!='tools/check-defensive.py' and any(rx.search(source) for rx in patterns):
+        suspects.append(path)
+    if p.suffix=='.py':
+        ast.parse(source,filename=path)
+    if p.suffix in ('.js','.mjs','.html') and re.search(r'\b(?:innerHTML|outerHTML|insertAdjacentHTML|eval\s*\(|new\s+Function\s*\()',source):
+        sinks[path]=True
+ck(not suspects,'no high-confidence credential-pattern matches in tracked text; paths only if flagged: '+str(suspects))
+ck(True,'Python source syntax parsed without executing modules')
+print('REVIEW_SINK_PATHS '+json.dumps(sorted(sinks)),flush=True)
+workflows=[p for p in paths if p.startswith('.github/workflows/') and p.endswith(('.yml','.yaml'))]
+for p in workflows:
+    source=(ROOT/p).read_text()
+    for action in re.findall(r'^\s*(?:-\s*)?uses:\s*([^\s#]+)',source,re.M):
+        assert re.fullmatch(r'[^@\s]+@[a-f0-9]{40}',action),p+': unpinned action'
+    assert not re.search(r'^\s+(?:contents|packages|pages|id-token):\s*write\s*$',source,re.M),p+': unexpected write permission'
+    assert 'persist-credentials: false' in source,p+': checkout credentials not disabled'
+    assert not re.search(r'actions/(?:deploy-pages|upload-pages-artifact|configure-pages)@|gh\s+api\s+--method\s+POST|(?:npm|pnpm)\s+publish\b|gh\s+release\s+create\b',source),p+': active publication path'
+ck(True,f'{len(workflows)} workflows: pinned actions, checkout credentials disabled and no detected publication steps')
+print('DEFENSIVE_SCOPE static pattern checks only; no vulnerability certification, secret history scan, remote advisories or OS dependency audit',flush=True)
