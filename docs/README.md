@@ -1,0 +1,31 @@
+# Technical documentation
+
+Engineering reference for the existing CelRift-UI development preview. These guides describe implemented behavior and recorded limitations, not independent release clearance.
+
+| Guide | Scope |
+| --- | --- |
+| [ARCHITECTURE](ARCHITECTURE.md) | System architecture |
+| [INSTALLATION](INSTALLATION.md) | Installation and environment setup |
+| [GETTING STARTED](GETTING-STARTED.md) | Getting started |
+| [DEVELOPMENT](DEVELOPMENT.md) | Development workflow |
+| [ANIMATION ENGINE](ANIMATION-ENGINE.md) | CelRiftFX animation engine internals |
+| [COMPONENT SYSTEM](COMPONENT-SYSTEM.md) | Component system |
+| [BUILD SYSTEM](BUILD-SYSTEM.md) | Build system and generated assets |
+| [THEMING](THEMING.md) | Theming and customization |
+| [PERFORMANCE](PERFORMANCE.md) | Performance engineering |
+| [INTEGRATION](INTEGRATION.md) | Application integration |
+| [DEPLOYMENT](DEPLOYMENT.md) | Deployment architecture |
+| [TROUBLESHOOTING](TROUBLESHOOTING.md) | Troubleshooting |
+| [COMPATIBILITY](COMPATIBILITY.md) | Browser and environment compatibility |
+| [FAQ](FAQ.md) | Frequently asked questions |
+| [ROADMAP](ROADMAP.md) | Engineering roadmap |
+
+[Project README](../README.md) · [License](../LICENSE) · [Provenance](../NOTICE.md)
+
+[Component API reference](COMPONENT-API.md) · [Engine API reference](ENGINE-API.md) · [Machine-readable API contract](api-contract.json)
+
+[Contribution policy](../CONTRIBUTING.md) · [Security policy](../SECURITY.md) · [Community conduct](../CODE_OF_CONDUCT.md) · [Support](../SUPPORT.md)
+
+## Verification and release readiness
+
+[verification guide](VERIFICATION.md) · [Copyright and release status](RELEASE-BLOCKERS.md) · [Rights inventory](release-rights-inventory.json) · [Metadata draft](repository-metadata-draft.json)
