@@ -1,6 +1,8 @@
 # CelRift-UI
 
-![CelRift emblem](favicon.svg)
+![CelRift-UI — interface in motion](docs/visuals/hero.svg)
+
+![MIT license, native Web Components, TypeScript, CelRiftFX and private preview](docs/visuals/badges.svg)
 
 **Motion is part of the interface, not an afterthought.**
 
@@ -16,6 +18,10 @@ A browser-native collection of anime-inspired controls, cinematic feedback and i
 | 30 classic + 30 expanded | Live interactive examples | Vector motion artwork | No declared runtime dependencies |
 
 ## The experience
+
+![Four illustrated interaction studies: button impact, slider spring, dialog entry and carousel flow](docs/visuals/motion-studies.svg)
+
+*Illustrated motion concepts, not screenshots. Follow the links below to see the actual live controls.*
 
 CelRift-UI brings expressive motion to real interface interactions: a button acknowledges an action, a slider responds to movement, a dialog enters the scene, and a notification conveys feedback. Application code remains responsible for the actual action and its outcome.
 
@@ -52,6 +58,16 @@ python3 -m http.server 8000 --bind 127.0.0.1
 
 Open [the local preview](http://127.0.0.1:8000/). The source checkout supports individual scripts, a shared module entry and local package packing. See [installation](docs/INSTALLATION.md) and [getting started](docs/GETTING-STARTED.md).
 
+### Install with the shadcn registry
+
+From a configured consumer project:
+
+~~~sh
+npx shadcn@4.24.1 add https://brajesh31-dev.github.io/CelRift-UI/r/button.json
+~~~
+
+Serve the installed public directory, load the standalone script and retain the accompanying LICENSE and NOTICE.md. These are native custom elements, not React-specific components. See the [registry installation guide](docs/REGISTRY.md) for multiple components, shared notices, overwrite behavior and acceptance tests.
+
 ## Architecture
 
 | Layer | Purpose |
@@ -69,6 +85,8 @@ The library uses browser custom elements rather than requiring a particular fron
 Local package consumer fixtures cover vanilla/Vite, React, Vue, Svelte, Angular and Lit. The library is browser-only at runtime; server-rendered applications should register elements on the client. See [framework examples and compatibility boundaries](docs/FRAMEWORKS.md).
 
 ## Developer resources
+
+[Documentation map](docs/README.md) · [Registry installation](docs/REGISTRY.md) · [AI context](llms.txt) · [Full AI API catalogue](llms-full.txt)
 
 | Start building | Engineering reference |
 | --- | --- |
@@ -98,7 +116,7 @@ npm run check:notices
 | GitHub Pages | Public development showcase |
 | Source and standalone scripts | Available in the checkout and development preview |
 | Local package and archives | Private candidate artifacts |
-| Component registry | Hosted registry build; see installer verification limits |
+| Component registry | Hosted source registry; see the installation and acceptance guide |
 | npm, public npm CDNs and GitHub Releases | Not represented as published |
 
 See [distribution](docs/DISTRIBUTION.md), [release process](docs/RELEASE-PROCESS.md) and [release requirements](docs/RELEASE-BLOCKERS.md) before distributing a public package.
@@ -106,6 +124,10 @@ See [distribution](docs/DISTRIBUTION.md), [release process](docs/RELEASE-PROCESS
 ## Community and project maintenance
 
 [Contributing](CONTRIBUTING.md) · [Security](SECURITY.md) · [Support](SUPPORT.md) · [Code of conduct](CODE_OF_CONDUCT.md) · [Roadmap](docs/ROADMAP.md) · [Changelog](CHANGELOG.md)
+
+## Maintainer
+
+**Brajesh Kumar** · [GitHub profile](https://github.com/brajesh31-dev)
 
 ## License and reuse
 
