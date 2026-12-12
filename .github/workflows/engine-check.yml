@@ -1,0 +1,43 @@
+name: CelRiftFX engine verification
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - '**/*.md'
+      - '.github/ISSUE_TEMPLATE/**'
+      - 'docs/**'
+      - 'core.js'
+      - '**/*.js'
+      - 'tools/**'
+      - 'registry.json'
+      - 'package.json'
+      - '.github/workflows/engine-check.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  engine:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Checkout exact commit
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Check Node
+        run: node --version
+      - name: Run engine regression tests
+        run: node tools/test-engine.mjs
+      - name: Verify generated builds, structure and branding
+        run: npm test
+      - name: Verify README catalog and links
+        run: node tools/check-readme.mjs
+      - name: Verify technical documentation
+        run: node tools/check-docs.mjs
+      - name: Defensive source and dependency review
+        run: python3 tools/check-defensive.py
+      - name: Verify tracing file safeguards
+        run: python3 tools/test-trace.py
