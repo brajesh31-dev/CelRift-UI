@@ -5,9 +5,9 @@
 | Path | Appropriate use |
 | --- | --- |
 | Standalone script | One or a few controls in local HTML |
-| Browser module entry | Browser-only app using the full set from the source checkout |
-| Gallery bundles | Internal showcase loading; not an independently tested consumer API |
-| Registry package | Planned; private guard and consumer validation outstanding |
+| Browser module entry | Browser-only app using the optimized shared-engine distribution |
+| Gallery bundles | Generated implementation shared by the browser module entry and showcase |
+| Registry package | Locally packed consumer tested; public registry publication remains disabled |
 
 Use the documented script tag and relative source path in a local checkout. Do not claim a working public npm command. Retain supplied copyright and permission notices and review [NOTICE.md](../NOTICE.md).
 
@@ -38,3 +38,7 @@ Use name only on controls whose guides document form association. Check reset, d
 ## Verification
 
 Test keyboard navigation, focus recovery, reduced motion and clipboard failure where relevant. Verify the component's specific [guide](../README.md) and [compatibility](COMPATIBILITY.md). Package consumer testing and broader distribution remain later phases.
+
+## Typed API
+
+The full module has a TypeScript declaration entry and each of the 30 component subpaths includes its own declaration. These describe the selected documented API; they do not imply server execution, complete JSX wrapper support or exhaustive typed event detail. See the [Custom Elements Manifest](../custom-elements.json) and [API contract](api-contract.json).

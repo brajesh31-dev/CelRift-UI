@@ -108,7 +108,10 @@
     "notify-stack/notify-stack.d.ts",
     "popover/popover.d.ts",
     "sortable/sortable.d.ts",
-    "dial/dial.d.ts"
+    "dial/dial.d.ts",
+    "site/components-1.js",
+    "site/components-2.js",
+    "site/components-3.js"
   ],
   "scripts": {
     "build": "node tools/build.mjs",

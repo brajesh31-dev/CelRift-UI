@@ -39,34 +39,8 @@ Brajesh Kumar is the sole listed author of CelRift-UI. He confirms that he creat
 
 The MIT terms apply to the code, documentation and included artwork to the extent the author holds the relevant rights. Keep any applicable third-party notices when combining CelRift-UI with other software.
 */
-// Browser-only: load all thirty standalone components.
-import './accordion/accordion.js';
-import './agent-status/agent-status.js';
-import './button/button.js';
-import './checkbox/checkbox.js';
-import './command/command.js';
-import './composer/composer.js';
-import './copy/copy.js';
-import './dial/dial.js';
-import './dialog/dialog.js';
-import './dropzone/dropzone.js';
-import './hold-button/hold-button.js';
-import './input/input.js';
-import './notify-stack/notify-stack.js';
-import './otp/otp.js';
-import './popover/popover.js';
-import './progress/progress.js';
-import './pull-refresh/pull-refresh.js';
-import './radio/radio.js';
-import './rating/rating.js';
-import './segmented/segmented.js';
-import './select/select.js';
-import './slider/slider.js';
-import './sortable/sortable.js';
-import './star-rating/star-rating.js';
-import './stepper/stepper.js';
-import './swipe-deck/swipe-deck.js';
-import './tabs/tabs.js';
-import './toast/toast.js';
-import './toggle/toggle.js';
-import './tooltip/tooltip.js';
+// Browser-only full-library entry. Use a single canonical engine and generated component bundles.
+import './core.js';
+import './site/components-1.js';
+import './site/components-2.js';
+import './site/components-3.js';

@@ -1,6 +1,6 @@
 # Performance
 
-The gallery shares the animation engine across components. Each standalone script includes its own engine so a page can load a single control independently. Compare the payload of the gallery with the combined size of the standalone files when evaluating changes to the build.
+The gallery and full browser module entry share the animation engine across components. Each standalone script includes its own engine so a page can load a single control independently. Compare the payload of the gallery with the combined size of the standalone files when evaluating changes to the build.
 
 ## Runtime guidance
 
@@ -19,3 +19,5 @@ Use a local HTTP server with caching disabled. Keep the viewport, motion prefere
 ## Limitations
 
 Initial load measurements cannot predict frame rate during sustained interactions. Profile scrolling, repeated animation triggers and component removal on physical devices. Check memory retention and idle CPU use after closing the gallery. See the [verification guide](VERIFICATION.md) for additional checks.
+
+The optimized full-library entry imports core.js and the three generated bundles instead of importing all embedded-engine standalone scripts. Individual subpath imports continue to be self-contained. Compare uncompressed and compressed bytes, and measure the real network and execution cost rather than treating source-byte reductions as a guaranteed page-speed improvement.

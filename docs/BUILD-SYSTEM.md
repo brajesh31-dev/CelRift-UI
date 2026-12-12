@@ -9,7 +9,7 @@ The library uses a dependency-free Node build script rather than a bundler depen
 3. For each registered component, examine its implementation outside the embedded core and include detected string-literal word keys.
 4. Replace the uniquely paired core markers; embed the WebP data URI between toggle frame markers.
 5. Synchronize the complete skill core.
-6. Remove the embedded core blocks from the gallery implementations and group them in registry order into three ten-component bundles.
+6. Remove the embedded core blocks from the shared implementations and group them in registry order into three ten-component bundles used by the gallery and full browser module entry.
 7. Finish validating every source before writing changed copies.
 
 ~~~sh
@@ -36,3 +36,7 @@ npm test checks structure, generated consistency, engine, SEO and notices. The s
 ## License and usage notice
 
 Run npm run build after editing LICENSE or NOTICE.md. The build stamps both files into the core, module entry and gallery bundles. Standalone scripts and the skill copy inherit the core header. Run npm run check:notices to verify all 36 scripts and 30 registry downloads. This check verifies delivery only. Source and artwork review remains separate.
+
+## API metadata
+
+The custom elements manifest derives from the machine-readable contract and verifies each registered class. Run `npm run build:manifest` after changing the API contract, and `npm run check:manifest` to detect stale metadata. Public declaration files are checked with the pinned TypeScript consumer fixture in engine CI.
