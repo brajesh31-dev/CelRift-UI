@@ -33,3 +33,7 @@ See [runtime hardening](RUNTIME-HARDENING.md) for the targeted literal-data, nat
 ## Phase L showcase
 
 See [showcase experience](SHOWCASE.md) for the quickstart, shareable filters and detail navigation acceptance tests.
+
+## Phase M documentation visuals and Phase O registry installation
+
+The README links three checked-in original SVG visuals: a hero, status badge strip and illustrated interaction studies. They are intentionally diagrams, not fabricated browser screenshots. The gallery suite captures actual screenshots on the runner as browser evidence. The [registry installation guide](REGISTRY.md) describes the pinned shadcn CLI test. Run python3 tools/check-registry-install.py in the Playwright environment. The local distribution workflow runs it against all 60 registry items; the Pages workflow compares each deployed payload with the exact source commit using tools/check-live-registry.py. See the actual CI outcomes for acceptance.
