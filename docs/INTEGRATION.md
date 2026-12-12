@@ -37,7 +37,7 @@ Use name only on controls whose guides document form association. Check reset, d
 
 ## Verification
 
-Test keyboard navigation, focus recovery, reduced motion and clipboard failure where relevant. Verify the component's specific [guide](../README.md) and [compatibility](COMPATIBILITY.md). Package consumer testing and broader distribution remain later phases.
+Test keyboard navigation, focus recovery, reduced motion and clipboard failure where relevant. Verify the component's specific [guide](../README.md) and [compatibility](COMPATIBILITY.md). Local package consumer fixtures are implemented; check current CI results. Public distribution remains gated.
 
 ## Typed API
 
