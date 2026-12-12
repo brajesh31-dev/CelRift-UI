@@ -1,0 +1,19 @@
+# Local tooling and dependencies
+.vercel/
+node_modules/
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+
+# Local build and test output
+dist/
+coverage/
+playwright-report/
+test-results/
+*.tgz
+*.log
+
+# OS/editor files
+.DS_Store
+Thumbs.db
