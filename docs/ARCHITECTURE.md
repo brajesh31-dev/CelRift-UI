@@ -1,6 +1,6 @@
 # System architecture
 
-CelRift-UI is a browser-native library of 30 custom elements with 31 gallery demos. It has no declared runtime dependencies or backend. The application owns business data and actual operations; the controls expose local state and events. The CelRiftFX layer decorates those operations without being their source of truth.
+CelRift-UI is a browser-native library of 60 custom elements with 61 gallery demos. It has no declared runtime dependencies or backend. The application owns business data and actual operations; the controls expose local state and events. The CelRiftFX layer decorates those operations without being their source of truth.
 
 ## Logical layers
 
