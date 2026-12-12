@@ -28,7 +28,7 @@ flowchart TD
 
 ## Initialization and ownership
 
-A standalone script includes an embedded engine and its component implementation. The first compatible engine initializes the global; subsequent embedded cores register their lettering definitions and reuse it. The browser module entry and gallery both load the complete core once, then three generated bundles in registry order. Individual package subpaths retain their independent standalone scripts. The module entry does not execute on the server. Do not use both gallery bundles and standalone scripts unnecessarily.
+A standalone script includes an embedded engine and its component implementation. The first compatible engine initializes the global; subsequent embedded cores register their lettering definitions and reuse it. The browser module entry and gallery both load the complete core once, then six generated bundles in registry order. Individual package subpaths retain their independent standalone scripts. The module entry does not execute on the server. Do not use both gallery bundles and standalone scripts unnecessarily.
 
 The base class creates an open shadow root; on initial connection it renders and sets up the control. On disconnect it removes its frame callback and releases associated back layers. Application event listeners and data remain application responsibilities. The native and custom control semantics are not interchangeable in every case; review each component's API and form behavior.
 
