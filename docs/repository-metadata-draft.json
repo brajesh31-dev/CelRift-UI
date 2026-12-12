@@ -1,0 +1,33 @@
+{
+  "repository": "brajesh31-dev/CelRift-UI",
+  "status": "draft-not-applied",
+  "description": "CelRift-UI development preview: 30 anime-inspired animated Web Components and the CelRiftFX motion engine. Maintained by Brajesh Kumar.",
+  "homepage": "https://brajesh31-dev.github.io/CelRift-UI/",
+  "topics": [
+    "celrift-ui",
+    "celriftfx",
+    "web-components",
+    "custom-elements",
+    "ui-components",
+    "component-library",
+    "javascript",
+    "frontend",
+    "animation",
+    "motion-design",
+    "anime-inspired",
+    "css",
+    "canvas",
+    "zero-dependencies",
+    "interactive-demo",
+    "accessibility",
+    "responsive-design",
+    "brajesh31",
+    "brajesh31-dev",
+    "brajesh-kumar"
+  ],
+  "applicationGates": [
+    "authorized-repository-settings-write",
+    "live-homepage-verification"
+  ],
+  "notes": "Draft only. Topics describe project scope, not accessibility certification or search ranking. Do not apply before release gates are resolved."
+}
