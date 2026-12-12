@@ -29,3 +29,5 @@ Engineering reference for the existing CelRift-UI development preview. These gui
 ## Verification and release readiness
 
 [verification guide](VERIFICATION.md) · [Copyright and release status](RELEASE-BLOCKERS.md) · [Rights inventory](release-rights-inventory.json) · [Metadata draft](repository-metadata-draft.json)
+
+[Phase A repository audit](audits/REPOSITORY-AUDIT.md) · [Repository audit utility](../tools/audit-repository.mjs)
