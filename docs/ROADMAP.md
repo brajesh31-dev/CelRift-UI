@@ -2,7 +2,7 @@
 
 ## Component behavior
 
-Keep all 30 components usable as standalone scripts and through the package entry point. Check each component against its [API contract](COMPONENT-API.md). Exercise keyboard navigation, focus restoration, disabled states and event delivery. For form controls, include reset behavior and validation. Test each example both on its detail page and inside the gallery.
+Keep all 60 components usable as standalone scripts and through the package entry point. Check each component against its [API contract](COMPONENT-API.md). Exercise keyboard navigation, focus restoration, disabled states and event delivery. For form controls, include reset behavior and validation. Test each example both on its detail page and inside the gallery.
 
 ## Accessibility and browser coverage
 
@@ -14,4 +14,10 @@ Measure the cost of loading a single component and the full gallery separately. 
 
 ## Distribution
 
-Review the [release requirements](RELEASE-BLOCKERS.md) before publishing any package or deploying the showcase. Confirm that generated files and registry downloads include all applicable notices. Test the package from a clean consumer project and verify its public exports. Keep the private package setting and indexing restrictions until the release review is complete.
+Review the [release requirements](RELEASE-BLOCKERS.md) before publishing any package or promoting the existing development showcase to a stable release. Confirm that generated files and registry downloads include all applicable notices. Test the package from a clean consumer project and verify its public exports. Keep the private package setting and indexing restrictions until the release review is complete.
+
+## Development milestones and remaining work
+
+The current preview contains 30 classic and 30 expanded components, 61 interactive demos, typed subpath exports, framework consumer fixtures, reproducible local distribution archives, cross-engine regression tests and a public development showcase. The [changelog](../CHANGELOG.md) records implementation milestones; the [verification guide](VERIFICATION.md) explains how to reproduce the gates. Green automated checks do not establish independent accessibility certification or public release clearance.
+
+Next, verify documentation consistency, installer behavior, repository metadata, and the separately authorized public release channels. Keep npm publication disabled until the release gates and publishing identity are verified. Follow the [release process](RELEASE-PROCESS.md) and record the exact published artifact and channel results after any release.
