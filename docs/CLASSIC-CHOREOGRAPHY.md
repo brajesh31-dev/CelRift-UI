@@ -1,6 +1,6 @@
 # Classic choreography for the Phase F components
 
-The original 30 components are unchanged. The 30 newer components share the classic CelRiftFX visual grammar, not an identical animation. The source of truth is [the profile inventory](../tools/classic-motion-profiles.json) and [the embedded choreography implementation](../tools/classic-choreography.js). The build stamps these into each standalone script and rebuilds the three gallery bundles, preserving zero runtime dependencies.
+The choreography expansion preserves the existing classic 30 components. The 30 newer components share the classic CelRiftFX visual grammar, not an identical animation. The source of truth is [the profile inventory](../tools/classic-motion-profiles.json) and [the embedded choreography implementation](../tools/classic-choreography.js). The build stamps these into each standalone script and rebuilds the six gallery bundles, preserving zero runtime dependencies.
 
 Each activated sequence uses engine springs, anticipation wedges, a mode-specific contact beat, vector lettering, secondary dust and a settle. Effects use the existing canvas engine, quality controls and motion presets. Native semantics and state updates remain independent of the animation. Passive display components use pointer entry or a link activation instead of pretending to be buttons. Loading indicators retain their own stepped loops; particles remain opt-in. Reduced motion bypasses the spring and canvas sequence.
 
