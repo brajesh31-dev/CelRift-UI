@@ -1,0 +1,451 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>CelRift-UI | Animated Web Components</title>
+<meta name="description" content="Anime-inspired Web Components and CelRiftFX: 30 components, 31 interactive demos and a motion playground. Development preview maintained by Brajesh Kumar (brajesh31-dev).">
+<meta name="robots" content="noindex, nofollow">
+<link rel="canonical" href="https://brajesh31-dev.github.io/CelRift-UI/">
+<meta property="og:title" content="CelRift-UI | Animated Web Components">
+<meta property="og:description" content="Anime-inspired Web Components and CelRiftFX: 30 components, 31 interactive demos and a motion playground. Development preview maintained by Brajesh Kumar (brajesh31-dev).">
+<meta property="og:url" content="https://brajesh31-dev.github.io/CelRift-UI/">
+<meta property="og:site_name" content="CelRift-UI">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="CelRift-UI | Animated Web Components">
+<meta name="twitter:description" content="Anime-inspired Web Components and CelRiftFX: 30 components, 31 interactive demos and a motion playground. Development preview maintained by Brajesh Kumar (brajesh31-dev).">
+<meta name="author" content="Brajesh Kumar">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareSourceCode",
+  "name": "CelRift-UI",
+  "description": "Anime-inspired Web Components and CelRiftFX: 30 components, 31 interactive demos and a motion playground. Development preview maintained by Brajesh Kumar (brajesh31-dev).",
+  "url": "https://brajesh31-dev.github.io/CelRift-UI/",
+  "codeRepository": "https://github.com/brajesh31-dev/CelRift-UI",
+  "programmingLanguage": "JavaScript",
+  "version": "0.1.0",
+  "author": {
+    "@type": "Person",
+    "name": "Brajesh Kumar",
+    "url": "https://github.com/brajesh31-dev"
+  },
+  "maintainer": {
+    "@type": "Person",
+    "name": "Brajesh Kumar",
+    "url": "https://github.com/brajesh31-dev"
+  }
+}
+</script>
+<link rel="icon" href="./favicon.svg">
+
+
+
+
+
+
+<link rel="stylesheet" href="./site/showcase.css">
+</head>
+<body>
+<a class="skip-link" href="#library">Skip to components</a>
+<div class="wrap">
+  <nav class="site-nav" aria-label="Main navigation">
+    <a class="wordmark" href="./"><b aria-hidden="true">C/</b>CelRift<span style="color:#5d41bd">UI</span></a>
+    <div class="nav-links"><a href="#library">Components</a><a href="#playground">Motion lab</a><a href="#effects">Lettering</a><a href="#quickstart">Quickstart</a></div>
+    <div class="nav-actions"><a class="pill" href="./README.md">Docs</a><a class="pill" href="https://github.com/brajesh31-dev/CelRift-UI">GitHub ↗</a></div>
+  </nav>
+  <header class="hero">
+    <div class="hero-content">
+      <p class="eyebrow">CELRIFT UI / DEVELOPMENT PREVIEW</p>
+      <h1>Interfaces that <span>come alive.</span></h1>
+      <p class="lede">Anime-inspired Web Components with spring-driven motion, hand-drawn effects and expressive interaction. Thirty standalone controls, each with zero runtime dependencies.</p>
+      <div class="links"><a class="pill primary" href="#library">Explore components ↓</a><a class="pill" href="#quickstart">Start building ↗</a></div>
+    </div>
+    <div class="hero-art">
+      <button type="button" class="pill art-action" id="hero-fx">Play impact ✦</button>
+      <div class="orbit" aria-hidden="true"><div class="impact-mark"><span>C/</span></div></div>
+      <div class="art-label">CELRIFT FX / 001<span>SPRINGS · INK · MOTION</span></div>
+    </div>
+  </header>
+  <section class="stats" aria-label="Library statistics">
+    <div><strong>30</strong><span>Standalone components</span></div><div><strong>31</strong><span>Interactive demos</span></div><div><strong>38</strong><span>Vector SFX words</span></div><div><strong>0</strong><span>Runtime dependencies</span></div>
+  </section>
+  <main id="library" tabindex="-1">
+    <div class="section-heading"><div><p class="eyebrow">01 / Component library</p><h2>Find your next interaction.</h2><p>Try each component in place, filter by purpose, or open a dedicated demo and API reference.</p></div><a class="pill" href="./registry.json">View registry ↗</a></div>
+    <section class="library-toolbar" aria-label="Find components">
+      <div class="search-row"><div class="field"><label for="component-search">Search components</label><input id="component-search" type="search" placeholder="Search by name, tag or purpose…" autocomplete="off"></div>
+        <div class="field category-field"><label for="component-category">Category</label><select id="component-category"><option value="all">All categories</option><option value="inputs">Inputs &amp; forms</option><option value="navigation">Navigation &amp; overlays</option><option value="feedback">Feedback &amp; status</option><option value="interaction">Rich interactions</option></select></div>
+        <button class="pill" type="button" id="reset-filters">Reset filters</button>
+      </div>
+      <div class="filters" role="group" aria-label="Collection">
+        <button class="pill active" type="button" data-filter="all" aria-pressed="true">All demos</button>
+        <button class="pill" type="button" data-filter="v2" aria-pressed="false">Motion collection</button>
+        <button class="pill" type="button" data-filter="v1" aria-pressed="false">Classic collection</button>
+        <button class="pill" type="button" data-filter="sfx" aria-pressed="false">Lettering only</button>
+        <p class="result-count" id="result-count" role="status" aria-atomic="true">31 demos</p>
+      </div>
+    </section>
+    <div class="empty-results" id="empty-results" hidden><p>No demos match those filters.</p><button class="pill" type="button" id="clear-empty">Show all demos</button></div>
+    <div class="sec-head" data-sec="v2"><h2>Motion collection</h2><span>19 expressive controls</span></div>
+    <div class="grid" id="grid-v2" data-sec="v2"></div>
+    <div class="sec-head" data-sec="v1"><h2>Classic collection</h2><span>11 components · 12 demos including button variants</span></div>
+    <section class="grid" id="grid-v1" data-sec="v1"></section>
+    <section class="playground" id="playground" aria-label="Motion playground">
+      <div><p class="eyebrow">02 / Motion lab</p><h2>Make motion yours.</h2><p>Change the shared spring response, effect scale, accent and palette, then try any live component. Settings are local to this page; system reduced motion is respected.</p><p id="motion-status" role="status"></p></div>
+      <div class="control-grid">
+        <label>Effect scale <output id="scale-out">1.0×</output><input id="fx-scale" type="range" min=".5" max="1.5" value="1" step=".1"></label>
+        <label>Spring stiffness <output id="stiffness-out">1.0×</output><input id="fx-stiffness" type="range" min=".5" max="1.5" value="1" step=".1"></label>
+        <label>Palette<select id="fx-theme"><option>Classic Paper</option><option>Manga Ink</option></select></label>
+        <label>Accent<input id="fx-accent" type="color" value="#ff5fa8"></label>
+        <label class="checkline"><input id="fx-twos" type="checkbox" checked> Animate on twos</label>
+        <div class="control-actions"><button type="button" class="pill" id="fx-preview">Test impact</button><button type="button" class="pill" id="fx-reset">Reset motion</button></div>
+      </div>
+    </section>
+    <div class="sec-head" data-sec="sfx" id="effects"><div><p class="eyebrow">03 / Vector lettering</p><h2>Manga sound effects.</h2></div><span>38 brushed vector words — tap to preview</span></div>
+    <section class="sfx-bar" data-sec="sfx" aria-label="Katakana lettering samples"><div class="sfx-grid" id="sfxGrid"></div></section>
+    <section class="install" id="quickstart" aria-label="Install CelRift UI">
+      <p class="eyebrow">04 / Developer quickstart</p><h2>One file. Start anywhere.</h2><p class="install-intro">Use a standalone browser script today. Keep the <a href="./LICENSE">MIT notice</a> when redistributing; the standalone scripts already include it. See <a href="./NOTICE.md">provenance and distribution notices</a>. Package publication and consumer verification are separate release phases.</p>
+      <div class="install-grid">
+        <div class="install-card"><h3>01 / Download a component</h3><p>Download the current Button script from the published showcase. Save it with your page.</p><div class="install-row"><code id="download-command">curl -fL https://brajesh31-dev.github.io/CelRift-UI/button/button.js -o button.js</code><button class="pill" id="copy-download" type="button">Copy command</button></div><p><a href="./button/button.js" download>Download directly</a> · <a href="./button/">Open example</a></p></div>
+        <div class="install-card"><h3>02 / Add the element</h3><p>Put this in an HTML page beside the downloaded script.</p><div class="install-row"><pre id="html-example">&lt;script src="button.js"&gt;&lt;/script&gt;
+&lt;celrift-button&gt;Confirm&lt;/celrift-button&gt;</pre><button class="pill" id="copy-html" type="button">Copy HTML</button></div></div>
+        <div class="install-card"><h3>03 / GitHub package preview</h3><p>This installation route is planned for consumer testing; it is not a verified npm release.</p><div class="install-row"><code id="npm-command">npm install github:brajesh31-dev/CelRift-UI#main</code><button class="pill" id="copy-npm" type="button">Copy command</button></div></div>
+        <div class="install-card"><h3>04 / Build with your tools</h3><p>Use component API documentation, the registry and integration skill to wire UI interactions into your own application. The registry package CLI is not yet verified.</p><p><a href="./README.md">Documentation</a> · <a href="./skills/celrift-ui/SKILL.md">Integration skill</a> · <a href="./llms.txt">LLM reference</a></p></div>
+      </div>
+      <p class="install-status" id="install-status" role="status"></p>
+    </section>
+  </main>
+  <footer class="site-footer"><div><a class="wordmark" href="./"><b aria-hidden="true">C/</b>CelRift UI</a><p>Development preview · Maintained by Brajesh Kumar</p><p>Anime-inspired web components. Original artwork and notices retained.</p></div><div class="footer-links"><a href="./LICENSE">MIT license</a><a href="./making-of/README.md">Artwork provenance</a><a href="./README.md">Docs</a><a href="https://github.com/brajesh31-dev/CelRift-UI">GitHub ↗</a></div></footer>
+</div>
+
+<!-- Shared engine and generated gallery-only component bundles -->
+<script src="./core.js"></script>
+<script src="./site/components-1.js"></script>
+<script src="./site/components-2.js"></script>
+<script src="./site/components-3.js"></script>
+
+<script>
+const REPO = 'brajesh31-dev/CelRift-UI';
+const PUBLIC_SITE = 'https://brajesh31-dev.github.io/CelRift-UI/';
+for (const [button, source] of [['copy-npm','npm-command'],['copy-download','download-command'],['copy-html','html-example']]) document.getElementById(button).addEventListener('click', e => copy(document.getElementById(source).textContent, e.currentTarget, document.getElementById('install-status')));
+
+const V2_ITEMS = [
+  { id: 'dropzone', name: 'Crater Dropzone', tag: 'celrift-dropzone', tall: true, how: 'Drag the sample chip or select a fictional local file.', html: '<celrift-dropzone></celrift-dropzone>' },
+  { id: 'command', name: 'Command Palette', tag: 'celrift-command', tall: true, how: 'Click Open ⌘K (or press ⌘K), pick a row, and execute.', html: '<celrift-command></celrift-command>' },
+  { id: 'agent-status', name: 'AI Agent Status', tag: 'celrift-agent-status', how: 'Tap any state or hit Run turn ▶.', html: '<celrift-agent-status></celrift-agent-status>' },
+  { id: 'select', name: 'Katana Select', tag: 'celrift-select', tall: true, top: true, how: 'Click to slice the seam open, then pick an option.', html: '<celrift-select placeholder="Choose model"><option value="flash">Flash</option><option value="pro">Pro</option><option value="ultra">Ultra</option></celrift-select>' },
+  { id: 'pull-refresh', name: 'Liquid Pull-to-Refresh', tag: 'celrift-pull-refresh', tall: true, top: true, how: 'Drag the Feed card downward and release.', html: '<celrift-pull-refresh></celrift-pull-refresh>' },
+  { id: 'swipe-deck', name: 'Wind-Smear Swipe Deck', tag: 'celrift-swipe-deck', how: 'Drag or flick cards left or right.', html: '<celrift-swipe-deck></celrift-swipe-deck>' },
+  { id: 'stepper', name: 'Kinetic Stepper', tag: 'celrift-stepper', how: 'Tap − or + (or use Arrow keys) to roll digits.', html: '<celrift-stepper value="4"></celrift-stepper>' },
+  { id: 'copy', name: 'Impact Copy Pill', tag: 'celrift-copy', how: 'Click to snap a 2-frame impact flash and copy.', html: '<celrift-copy value="CelRift UI example text"></celrift-copy>' },
+  { id: 'accordion', name: 'Cape-Whip Accordion', tag: 'celrift-accordion', tall: true, top: true, how: 'Click to crack open with curling wind ribbons.', html: '<celrift-accordion heading="Tool trace · 3 steps"></celrift-accordion>' },
+  { id: 'segmented', name: 'Flash-Step Segmented Bar', tag: 'celrift-segmented', how: 'Click any tab to Shunpo dash and skid-brake.', html: '<celrift-segmented options="All,FX,Genga,UI"></celrift-segmented>' },
+  { id: 'composer', name: 'Beam-Launch Composer', tag: 'celrift-composer', tall: true, how: 'Type for key pulses, then hit Enter or ↑ to rocket launch.', html: '<celrift-composer placeholder="Ask anything..."></celrift-composer>' },
+  { id: 'otp', name: 'Combo-Chain OTP', tag: 'celrift-otp', how: 'Type 4 digits or hit Simulate combo for a 4-hit finisher.', html: '<celrift-otp></celrift-otp>' },
+  { id: 'dialog', name: 'Ground-Slam Dialog', tag: 'celrift-dialog', tall: true, how: 'Click Open Dialog for a sky-drop crater slam & blade zip-up.', html: '<celrift-dialog heading="Deploy release?"></celrift-dialog>' },
+  { id: 'hold-button', name: 'Power-Charge Hold', tag: 'celrift-hold-button', how: 'Press & hold (or simulate) until the button shatters.', html: '<celrift-hold-button label="Hold to deploy" done-label="Deployed"></celrift-hold-button>' },
+  { id: 'star-rating', name: 'Combo-Slash Star Rating', tag: 'celrift-star-rating', how: 'Hover to wind-charge, then click 5 for Z-slash + cross-nova.', html: '<celrift-star-rating></celrift-star-rating>' },
+  { id: 'notify-stack', name: 'CelRift Notification Stack', tag: 'celrift-notify-stack', tall: true, how: 'Click + Incoming, dismiss a toast, or hit Clear all.', html: '<celrift-notify-stack></celrift-notify-stack>' },
+  { id: 'popover', name: 'Ninja-Scroll Popover', tag: 'celrift-popover', tall: true, top: true, how: 'Click Actions ▾ to unfurl and roll back into a smoke ring.', html: '<celrift-popover label="Actions"></celrift-popover>' },
+  { id: 'sortable', name: 'Mecha-Lock Sortable List', tag: 'celrift-sortable', tall: true, how: 'Grab & drag any row to sort (or use Arrow keys / Demo swap).', html: '<celrift-sortable></celrift-sortable>' },
+  { id: 'dial', name: 'Overdrive Tachometer Dial', tag: 'celrift-dial', tall: true, how: 'Drag the dial up toward 2.0 MAX or hit Overdrive ▶.', html: '<celrift-dial value="0.4"></celrift-dial>' },
+];
+
+const V1_ITEMS = [
+  { id: 'button', name: 'Primary button', tag: 'celrift-button', how: 'Click it.', html: '<celrift-button data-demo="primary">Confirm</celrift-button>' },
+  { id: 'button', name: 'Secondary button', tag: 'celrift-button', how: 'Click it.', html: '<celrift-button variant="secondary">Cancel</celrift-button>' },
+  { id: 'toggle', name: 'Toggle', tag: 'celrift-toggle', how: 'Flip it, then flip it back.', html: '<celrift-toggle label="Notifications"></celrift-toggle>' },
+  { id: 'slider', name: 'Slider', tag: 'celrift-slider', how: 'Drag it fast, and let go while it is moving.', html: '<celrift-slider value="30" label="Volume"></celrift-slider>' },
+  { id: 'checkbox', name: 'Checkbox', tag: 'celrift-checkbox', how: 'Tick it.', html: '<celrift-checkbox>Remember me</celrift-checkbox>' },
+  { id: 'radio', name: 'Radio', tag: 'celrift-radio', how: 'Pick the other one.', html: '<celrift-radio label="Plan"><option value="a" selected>Option A</option><option value="b">Option B</option></celrift-radio>' },
+  { id: 'input', name: 'Text input', tag: 'celrift-input', how: 'Click it and type.', html: '<celrift-input label="Text" placeholder="Type something"></celrift-input>' },
+  { id: 'tabs', name: 'Tabs', tag: 'celrift-tabs', how: 'Pick another tab, or use the arrow keys.', html: '<celrift-tabs label="Sections"><option>Home</option><option>Profile</option><option>Settings</option></celrift-tabs>' },
+  { id: 'progress', name: 'Progress', tag: 'celrift-progress', how: 'It plays a load by itself, in surges. Click it to start again.', html: '<celrift-progress demo label="Loading"></celrift-progress>', wide: true },
+  { id: 'rating', name: 'Rating', tag: 'celrift-rating', how: 'Give it five.', html: '<celrift-rating label="Rating"></celrift-rating>' },
+  { id: 'toast', name: 'Toast', tag: 'celrift-toast', how: 'Press Save.', html: '<div class="toastwrap"><celrift-button variant="secondary" data-demo="save">Save</celrift-button><celrift-toast></celrift-toast></div>' },
+  { id: 'tooltip', name: 'Tooltip', tag: 'celrift-tooltip', how: 'Hover, focus or tap the button.', html: '<celrift-tooltip text="Helpful hint!"></celrift-tooltip>' },
+];
+
+const WIRE = {
+  button: ['Use <celrift-button>Confirm</celrift-button> where my main button is, and <celrift-button variant="secondary">Cancel</celrift-button> for a quieter one. The text inside is the label.',
+    'Listen for click on the element as usual. For a submit button inside a form, add type="submit". The disabled attribute works like a button\'s.',
+    'When the action has actually succeeded, call el.done() to land a check on the button. Do not call it for a failure.'],
+  toggle: ['Use <celrift-toggle label="..."></celrift-toggle> where my switch is. The label is what a screen reader hears, so name the setting.',
+    'Read el.checked and listen for change. With a name attribute it is sent with its form like a checkbox (value "on", or the value attribute).',
+    'Setting el.checked from code jumps to the end without the animation; only a person flipping it plays it. The drawing is bigger than the switch, so the element keeps a margin around it for the splash.'],
+  slider: ['Use <celrift-slider value="30" label="..."></celrift-slider> where my slider is. min, max, step and unit (shown after the number, "%" by default) work as attributes.',
+    'Read el.value. It fires input while it moves and change when it is let go. With a name attribute it is sent with its form.',
+    'It is 230 pixels wide; set the --celrift-slider-width CSS variable to change that. It keeps 30 pixels above it for the value bubble.'],
+  checkbox: ['Use <celrift-checkbox>Remember me</celrift-checkbox>. The text inside is the label.', 'Read el.checked and listen for change. With a name attribute it is sent with its form like a checkbox.'],
+  radio: ['List the choices as <option>s inside it: <celrift-radio label="Plan"><option value="a" selected>Option A</option><option value="b">Option B</option></celrift-radio>. The label is what a screen reader hears for the group.',
+    'Read el.value and listen for change. With a name attribute it is sent with its form.'],
+  input: ['Use <celrift-input label="..." placeholder="..."></celrift-input> where my text field is. type can be text, email, search, url, tel or password.',
+    'Read and set el.value. It fires input and change like a text input. With a name attribute it is sent with its form.',
+    'It is 230 pixels wide; set the --celrift-input-width CSS variable to change that.'],
+  tabs: ['List the tabs as <option>s inside it: <celrift-tabs label="..."><option value="home">Home</option>...</celrift-tabs>.',
+    'It only draws the tabs. Listen for change (e.detail has index, value and label) and show the matching panel yourself. el.selected is the index; setting it moves the tab without the landing effects.'],
+  progress: ['Put <celrift-progress label="..."></celrift-progress> where my progress bar is. The label is what a screen reader hears, so say what is loading.',
+    'Wire it to my real task: call el.set(n) with progress from 0 to 1 as often as it changes. The bar eases toward the number, so a jump is still ridden. el.set(n, true) goes straight there.',
+    'Listen for the "celrift:done" event and move on from there. It fires once, when the bar itself reaches the end, a moment after my task finishes. el.reset() puts it back to 0.',
+    'With the demo attribute it plays a pretend load on a loop. Do not ship it with that attribute.',
+    'It is 280 pixels wide (set --celrift-progress-width to change it) and keeps 70 pixels above the bar for the cloud and about 110 below for the ground and the percentage.'],
+  rating: ['Use <celrift-rating label="..."></celrift-rating>.', 'Read el.value (0 to 5) and listen for change. Clicking the lit star again clears it. With a name attribute it is sent with its form.'],
+  toast: ['Put <celrift-toast></celrift-toast> where my toasts should appear, and call el.show("Saved") when there is something to say. It is a status region, so the message is read out.',
+    'It stays for the duration attribute (2.6 seconds by default), or until el.hide(). It has a close button.',
+    'The element keeps its place on the page while the toast is hidden. Position it yourself, for example position: fixed; left: 24px; bottom: 24px.'],
+  tooltip: ['Use <celrift-tooltip text="..." label="..."></celrift-tooltip> next to the thing it explains. text is the hint; label is what a screen reader calls the button ("Help" by default).',
+    'It opens on hover, focus and tap, and Escape closes it. Whatever is inside the element replaces the "?" on the button.'],
+  dropzone: ['Use <celrift-dropzone></celrift-dropzone> where my file drop box sits.', 'Listen for change (e.detail.name has the dropped filename).'],
+  command: ['Use <celrift-command></celrift-command> for the ⌘K command palette.', 'Listen for execute (e.detail.item) to run the picked command.'],
+  'agent-status': ['Use <celrift-agent-status></celrift-agent-status> where my AI status pill sits.', 'Set el.state ("idle" | "thinking" | "tool" | "streaming" | "done") or call el.runTurn(), and listen for statechange.'],
+  select: ['List choices as <option>s inside <celrift-select placeholder="Choose model">...</celrift-select>.', 'Read el.value and listen for change (e.detail.value).'],
+  'pull-refresh': ['Use <celrift-pull-refresh></celrift-pull-refresh> above my feed.', 'Listen for refresh (e.detail.count) to trigger a reload.'],
+  'swipe-deck': ['Use <celrift-swipe-deck></celrift-swipe-deck> for a swipeable deck.', 'Listen for swipe (e.detail has dir, index and card).'],
+  stepper: ['Use <celrift-stepper value="4" min="0" max="99"></celrift-stepper>.', 'Read el.value and listen for change (e.detail has value and prev).'],
+  copy: ['Use <celrift-copy value="CelRift UI example text"></celrift-copy> for one-click copy.', 'Listen for copy (e.detail.value).'],
+  accordion: ['Use <celrift-accordion heading="Tool trace · 3 steps"></celrift-accordion>.', 'Listen for toggle (e.detail.open) or toggle the open attribute.'],
+  segmented: ['Use <celrift-segmented options="All,FX,Genga,UI"></celrift-segmented>.', 'Listen for change (e.detail has index and value).'],
+  composer: ['Use <celrift-composer placeholder="Ask anything..."></celrift-composer>.', 'Listen for send (e.detail.text) when the user submits.'],
+  otp: ['Use <celrift-otp></celrift-otp> for a 4-digit PIN/OTP code.', 'Listen for complete (e.detail.code) once all four digits are entered.'],
+  dialog: ['Use <celrift-dialog heading="Deploy release?"></celrift-dialog>.', 'Call el.open() or click the trigger, and listen for open and close (e.detail.reason).'],
+  'hold-button': ['Use <celrift-hold-button label="Hold to deploy" done-label="Deployed"></celrift-hold-button>.', 'Listen for confirm, which fires only after a full hold charge.'],
+  'star-rating': ['Use <celrift-star-rating></celrift-star-rating> for combo-slash 5-star ratings.', 'Read el.value (0 to 5) and listen for change (e.detail.value).'],
+  'notify-stack': ['Use <celrift-notify-stack></celrift-notify-stack> for stacked toast alerts.', 'Call el.incoming("Build passed") to fly in a toast, or el.clearAll() to launch them all.'],
+  popover: ['Use <celrift-popover label="Actions"></celrift-popover> for an action menu.', 'Listen for action (e.detail.action) and toggle (e.detail.open).'],
+  sortable: ['Use <celrift-sortable></celrift-sortable> for direct drag-and-drop sorting (plus Arrow keys).', 'Listen for reorder (e.detail has items, from and to).'],
+  dial: ['Use <celrift-dial value="0.4"></celrift-dial> for an overdrive dial (0 to 2).', 'Read/set el.value, call el.simulateOverdrive(), and listen for change (e.detail.value).'],
+};
+
+const SKILL = { url: new URL('./skills/celrift-ui/SKILL.md', location.href).href, install: `npx skills add ${REPO}` };
+const fileUrl = (id) => new URL(`${id}/${id}.js`, PUBLIC_SITE).href;
+const makePrompt = (it) => [
+  `Add the CelRift ${it.name.toLowerCase()} to my app. It is a single JavaScript file with no dependencies that defines a <${it.tag}> element.`,
+  `1. Get the file from ${fileUrl(it.id)} and save it in my project as ${it.id}.js. Do not rewrite it or split it up.`,
+  `2. Load it with a plain script tag (not type="module").`,
+  ...WIRE[it.id].map((l, i) => `${i + 3}. ${l}`),
+  `${WIRE[it.id].length + 3}. Its effects are drawn on one fixed canvas over the page, so they can fly outside the control. They switch off for prefers-reduced-motion. Customize its design tokens using --celrift-* CSS variables.`,
+  `When you are done, show me where you put it and what listens to it. If something about it needs to look different, tell me instead of editing the effects.`,
+  ``,
+  `The original component development skill is available at: ${SKILL.url}`,
+  `If you can install skills, install it with: ${SKILL.install}`,
+  `Read it before you start. For this job, follow its "Wire it in" and "Check it" sections. If I later ask you to change how it reacts, or to make another control in the same style, use the whole skill.`,
+].join('\n');
+
+const categories = {
+  inputs: ['button','checkbox','radio','input','select','slider','toggle','otp','stepper','dial','rating','star-rating','hold-button'],
+  navigation: ['accordion','tabs','segmented','command','dialog','popover','tooltip'],
+  feedback: ['progress','toast','notify-stack','agent-status'],
+  interaction: ['composer','copy','dropzone','pull-refresh','sortable','swipe-deck']
+};
+const categoryLabels = { inputs: 'Inputs & forms', navigation: 'Navigation & overlays', feedback: 'Feedback & status', interaction: 'Rich interactions' };
+const categoryFor = id => Object.keys(categories).find(key => categories[key].includes(id));
+function mountItems(list, container, isNew) {
+  for (const it of list) {
+    const card = document.createElement('section');
+    card.className = 'card' + (it.wide ? ' wide' : '') + (it.tall ? ' tall' : '') + (it.top ? ' top' : '');
+    card.dataset.category = categoryFor(it.id); card.dataset.collection = isNew ? 'v2' : 'v1'; card.dataset.component = it.id;
+    card.id = 'demo-' + it.id + (it.name === 'Secondary button' ? '-secondary' : '');
+    card.dataset.search = [it.id,it.name,it.tag,it.how,categoryLabels[card.dataset.category]].join(' ').toLowerCase();
+    card.innerHTML = `<p class="category-label">${categoryLabels[card.dataset.category]}</p><h3>${it.name}<span class="tag">&lt;${it.tag}&gt;</span></h3>
+      <p class="how">${it.how}</p>
+      <div class="stage">${it.html}</div>
+      <p class="said" aria-live="polite"></p>
+      <div class="acts"><a class="pill" href="./${it.id}/">Open demo</a><button class="pill" type="button" data-copy="cmd">Copy download</button><button class="pill" type="button" data-copy="html">Copy HTML</button><button class="pill" type="button" data-copy="prompt">AI prompt</button></div>`;
+    card.querySelector('h3').id = card.id + '-heading'; card.setAttribute('aria-labelledby', card.id + '-heading');
+    for (const action of card.querySelectorAll('.acts a,.acts button')) action.setAttribute('aria-label', action.textContent.trim() + ' — ' + it.name);
+    const said = card.querySelector('.said');
+    const installButton = card.querySelector('[data-copy=cmd]');
+    const installCommand = `curl -fL ${fileUrl(it.id)} -o ${it.id}.js`;
+    installButton.dataset.command = installCommand;
+    installButton.title = installCommand;
+    installButton.addEventListener('click', (e) => copy(installCommand, e.currentTarget, said));
+    const scriptTag = '<script src="' + it.id + '.js"><' + '/script>';
+    const markup = it.id === 'toast' ? '<celrift-toast id="notice"></celrift-toast>\n<button type="button" onclick="document.getElementById(\'notice\').show(\'Saved\')">Save</button>' : it.html;
+    const snippet = scriptTag + '\n' + markup;
+    card.querySelector('[data-copy=html]').addEventListener('click', e => copy(snippet, e.currentTarget, said));
+    card.querySelector('[data-copy=prompt]').addEventListener('click', (e) => copy(makePrompt(it), e.currentTarget, said));
+    container.append(card);
+
+    const el = card.querySelector(it.tag), say = (t) => { said.textContent = t; };
+    if (it.tag === 'celrift-button' && el.dataset.demo === 'primary') el.addEventListener('click', () => { say('Clicked'); setTimeout(() => el.done(), 760); });
+    else if (it.tag === 'celrift-button') el.addEventListener('click', () => say('Clicked'));
+    else if (it.tag === 'celrift-toast') card.querySelector('[data-demo=save]').addEventListener('click', () => el.show('Saved successfully!'));
+    else if (it.tag === 'celrift-progress') el.addEventListener('celrift:done', () => say('celrift:done'));
+    else if (it.tag === 'celrift-tabs') el.addEventListener('change', (e) => say(`Tab: ${e.detail.label}`));
+    else if (it.tag === 'celrift-dropzone') el.addEventListener('change', (e) => say(`Dropped: ${e.detail?.name || 'file'}`));
+    else if (it.tag === 'celrift-command') el.addEventListener('execute', (e) => say(`Executed: ${e.detail?.item?.label || e.detail?.item || 'command'}`));
+    else if (it.tag === 'celrift-agent-status') el.addEventListener('statechange', (e) => say(`State: ${e.detail?.state}`));
+    else if (it.tag === 'celrift-select') el.addEventListener('change', (e) => say(`Selected: ${e.detail?.value}`));
+    else if (it.tag === 'celrift-pull-refresh') el.addEventListener('refresh', (e) => say(`Refreshed (#${e.detail?.count})`));
+    else if (it.tag === 'celrift-swipe-deck') el.addEventListener('swipe', (e) => say(`Swiped ${e.detail?.dir > 0 ? 'right' : 'left'}`));
+    else if (it.tag === 'celrift-copy') el.addEventListener('copy', (e) => say(`Copied: ${e.detail?.value}`));
+    else if (it.tag === 'celrift-accordion') el.addEventListener('toggle', (e) => say(e.detail?.open ? 'Opened' : 'Closed'));
+    else if (it.tag === 'celrift-segmented') el.addEventListener('change', (e) => say(`Active: ${e.detail?.value}`));
+    else if (it.tag === 'celrift-composer') el.addEventListener('send', (e) => say('Sample prompt submitted'));
+    else if (it.tag === 'celrift-otp') el.addEventListener('complete', (e) => say('Four digits entered; no authentication performed'));
+    else if (it.tag === 'celrift-dialog') el.addEventListener('close', (e) => say(`Closed (${e.detail?.reason || 'dismiss'})`));
+    else if (it.tag === 'celrift-hold-button') el.addEventListener('confirm', () => say('Confirmed!'));
+    else if (it.tag === 'celrift-star-rating') el.addEventListener('change', (e) => say(`Rated: ${e.detail?.value} / 5`));
+    else if (it.tag === 'celrift-notify-stack') el.addEventListener('clear', () => say('Cleared stack'));
+    else if (it.tag === 'celrift-popover') el.addEventListener('action', (e) => say(`Action: ${e.detail?.action}`));
+    else if (it.tag === 'celrift-sortable') el.addEventListener('reorder', (e) => say(`Order: ${(e.detail?.items || []).map((s) => s.slice(0, 2)).join(' → ')}`));
+    else if (it.tag === 'celrift-dial') el.addEventListener('change', (e) => say(`Dial: ${Number(e.detail?.value ?? el.value).toFixed(1)}`));
+    else el.addEventListener('change', () => say(`change: ${it.tag === 'celrift-toggle' || it.tag === 'celrift-checkbox' ? (el.checked ? 'on' : 'off') : el.value}`));
+  }
+}
+
+mountItems(V2_ITEMS, document.getElementById('grid-v2'), true);
+mountItems(V1_ITEMS, document.getElementById('grid-v1'), false);
+
+// Render interactive 38-word Katakana SFX specimen bar (tap any word to pop it live!)
+(() => {
+  const fx = window.CelRiftFX;
+  if (!fx) return;
+  const ALL_WORDS = [
+    ['dogon',    'ドゴォン!!', 'solid'],
+    ['bashi',    'バシッ!',    'solid'],
+    ['supa',     'スパッ!',    'dotted'],
+    ['bachi',    'バチッ!',    'solid'],
+    ['shubaba',  'シュババ',   'solid'],
+    ['kira',     'キラッ!',    'hollow'],
+    ['shupa',    'シュパッ!',  'solid'],
+    ['patapata', 'パタパタ',   'hollow'],
+    ['pachin',   'パチン!',    'solid'],
+    ['basha',    'バシャッ!',  'solid'],
+    ['hyun',     'ヒュン!',    'solid'],
+    ['kacha',    'カチャッ!',  'solid'],
+    ['kasha',    'カシャッ!',  'solid'],
+    ['basa',     'バサッ!',    'solid'],
+    ['shun',     'シュンッ!',  'solid'],
+    ['kyu',      'キュッ!',    'solid'],
+    ['katakata', 'カタカタ',   'solid'],
+    ['doon',     'ドーン!!',   'solid'],
+    ['ka',       'カッ!',      'solid'],
+    ['zudon',    'ズドン!',    'solid'],
+    ['gigigi',   'ギギギ...',  'solid'],
+    ['zubaan',   'ズバァン!!', 'solid'],
+    ['shakin',   'シャキン!',  'solid'],
+    ['kiraan',   'キラァン!!', 'solid'],
+    ['hyururu',  'ヒュルル!',  'solid'],
+    ['bon',      'ボンッ!!',   'solid'],
+    ['shururu',  'シュルル!',  'solid'],
+    ['fuwa',     'フワッ',     'solid'],
+    ['gachan',   'ガチャン!!', 'solid'],
+    ['byun',     'ビュン!',    'solid'],
+    ['buon',     'ブォン!!',   'solid'],
+    ['dododo',   'ドドド!!',   'solid'],
+    ['don',      'ドン!',      'solid'],
+    ['gogo',     'ゴゴゴゴ',   'solid'],
+    ['kachi',    'カチッ',     'hollow'],
+    ['pon',      'ポン',       'hollow'],
+    ['shu',      'シュッ',     'solid'],
+    ['zuza',     'ズザッ',     'dotted'],
+  ];
+  const grid = document.getElementById('sfxGrid');
+  const paintPreview = btn => {
+    if (btn.dataset.painted === 'true') return;
+    const style = btn.dataset.letterStyle;
+    const opts = style === 'hollow' ? fx.hollow() : style === 'dotted' ? fx.dotted() : {};
+    const src = fx.paint(btn.dataset.word, opts);
+    if (!src) return;
+    const canvas = btn.querySelector('canvas'), ctx = canvas.getContext('2d');
+    if (!ctx) return;
+    const scale = Math.min(canvas.width / src.width, canvas.height / src.height);
+    ctx.clearRect(0,0,canvas.width,canvas.height);
+    ctx.drawImage(src,(canvas.width-src.width*scale)/2,(canvas.height-src.height*scale)/2,src.width*scale,src.height*scale);
+    btn.dataset.painted = 'true';
+  };
+  const observer = typeof IntersectionObserver === 'function' ? new IntersectionObserver(entries => {
+    for (const entry of entries) if (entry.isIntersecting) {
+      paintPreview(entry.target); observer.unobserve(entry.target);
+    }
+  }, {rootMargin:'240px'}) : null;
+  for (const [id, jp, style] of ALL_WORDS) {
+    const btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'sfx-chip';
+    const opts = style === 'hollow' ? fx.hollow() : style === 'dotted' ? fx.dotted() : {};
+    btn.dataset.word = id; btn.dataset.letterStyle = style;
+    const c = document.createElement('canvas'); c.width = 192; c.height = 88;
+    c.setAttribute('aria-hidden','true'); btn.append(c);
+    const lbl = document.createElement('span');
+    lbl.textContent = `${id} · ${jp}`;
+    btn.append(lbl);
+    btn.addEventListener('click', () => {
+      const pt = fx.at(btn, 0.5, 0.2);
+      fx.sfx(id, pt.x, pt.y - 26, { size: 118, ...opts });
+      fx.ticks(pt.x + 42, pt.y - 24, { dir: -0.6, n: 3, r: 4, len: 12 });
+    });
+    grid.append(btn);
+    if (observer) observer.observe(btn); else paintPreview(btn);
+  }
+})();
+
+// Search and collections are independent; clearing restores every preview.
+const filterBtns = [...document.querySelectorAll('[data-filter]')];
+const search = document.getElementById('component-search');
+const category = document.getElementById('component-category');
+let collection = 'all';
+function filterCards() {
+  const q = search.value.trim().toLowerCase().split(/\s+/).filter(Boolean);
+  const cat = category.value;
+  const totals = {v1:0,v2:0};
+  for (const card of document.querySelectorAll('.card')) {
+    const match = collection !== 'sfx' && (collection === 'all' || card.dataset.collection === collection) &&
+      (cat === 'all' || card.dataset.category === cat) && q.every(word => card.dataset.search.includes(word));
+    card.hidden = !match;
+    if (match) totals[card.dataset.collection]++;
+  }
+  for (const key of ['v1','v2']) document.querySelectorAll('[data-sec="'+key+'"]').forEach(el => el.hidden = !totals[key]);
+  const letters = collection === 'sfx' || (collection === 'all' && !q.length && cat === 'all');
+  document.querySelectorAll('[data-sec="sfx"]').forEach(el => el.hidden = !letters);
+  const count = totals.v1 + totals.v2;
+  document.getElementById('empty-results').hidden = collection === 'sfx' || count > 0;
+  document.getElementById('result-count').textContent = collection === 'sfx' ? '38 lettering samples' : count + ' of 31 demos';
+  for (const btn of filterBtns) { const active = btn.dataset.filter === collection; btn.classList.toggle('active',active); btn.setAttribute('aria-pressed',String(active)); }
+}
+for (const btn of filterBtns) btn.addEventListener('click', () => { collection=btn.dataset.filter; if(collection==='sfx'){search.value='';category.value='all';} filterCards(); });
+search.addEventListener('input',()=>{if(collection==='sfx')collection='all';filterCards();});
+category.addEventListener('change',()=>{if(collection==='sfx')collection='all';filterCards();});
+function resetFilters(){ search.value='';category.value='all';collection='all';filterCards(); }
+document.getElementById('reset-filters').addEventListener('click',resetFilters);
+document.getElementById('clear-empty').addEventListener('click',()=>{resetFilters();search.focus();});
+for(const href of ['#library','#effects']) for(const link of document.querySelectorAll('a[href="'+href+'"]'))link.addEventListener('click',resetFilters);
+filterCards();
+
+const fx = window.CelRiftFX;
+const scale = document.getElementById('fx-scale'), stiffness = document.getElementById('fx-stiffness');
+const theme = document.getElementById('fx-theme'), accent = document.getElementById('fx-accent'), twos = document.getElementById('fx-twos');
+const motionStatus = document.getElementById('motion-status');
+function updateMotion() {
+  if (!fx) return;
+  Object.assign(fx.tune,{fxScale:Number(scale.value),stiffness:Number(stiffness.value),theme:theme.value,accent:accent.value,onTwos:twos.checked});
+  fx.applyTune();
+  document.documentElement.style.setProperty('--celrift-dim', theme.value === 'Manga Ink' ? '#555764' : '#595574');
+  document.getElementById('scale-out').textContent=Number(scale.value).toFixed(1)+'×';
+  document.getElementById('stiffness-out').textContent=Number(stiffness.value).toFixed(1)+'×';
+  motionStatus.textContent=fx.calm?'Reduced motion is enabled in your system settings.':'Motion settings apply to the live components on this page.';
+}
+for(const input of [scale,stiffness,theme,accent,twos])input.addEventListener('input',updateMotion);
+document.getElementById('fx-reset').addEventListener('click',()=>{scale.value='1';stiffness.value='1';theme.value='Classic Paper';accent.value='#ff5fa8';twos.checked=true;updateMotion();});
+function impact(event){
+  if(!fx || fx.calm){motionStatus.textContent='Reduced motion: impact animation skipped.';return;}
+  const pt=fx.at(event.currentTarget);fx.burst(pt.x,pt.y,{r:42});fx.kira(pt.x+25,pt.y-18,{r:15});fx.sfx('don',pt.x,pt.y-50,{size:88});
+}
+document.getElementById('fx-preview').addEventListener('click',impact);
+document.getElementById('hero-fx').addEventListener('click',impact);
+matchMedia('(prefers-reduced-motion: reduce)').addEventListener?.('change',updateMotion);
+updateMotion();
+
+async function copy(text, btn, said) {
+  let ok = false;
+  try { await navigator.clipboard.writeText(text); ok = true; } catch {
+    const t = Object.assign(document.createElement('textarea'), { value: text }); t.style.cssText = 'position:fixed;opacity:0'; document.body.append(t); t.select();
+    try { ok = document.execCommand('copy'); } catch {} t.remove();
+  }
+  said.textContent = ok ? (btn.dataset.copy === 'prompt' ? 'Prompt copied' : btn.dataset.copy === 'html' || btn.id === 'copy-html' ? 'HTML copied' : 'Command copied') : 'Clipboard unavailable. Copy the displayed command or open the component demo.';
+}
+</script>
+</body>
+</html>
