@@ -33,3 +33,5 @@ Engineering reference for the existing CelRift-UI development preview. These gui
 [Phase A repository audit](audits/REPOSITORY-AUDIT.md) · [Repository audit utility](../tools/audit-repository.mjs)
 
 [Custom Elements Manifest](../custom-elements.json) — machine-readable component discovery.
+
+[Distribution channels](DISTRIBUTION.md) — source, Pages, package and component registry paths.

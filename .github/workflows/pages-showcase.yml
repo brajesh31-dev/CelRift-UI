@@ -56,6 +56,10 @@ jobs:
           print('Staged',sum(p.is_file() for p in stage.rglob('*')),'tracked preview files')
           (stage/'version.json').write_text(json.dumps({'commit':subprocess.check_output(['git','rev-parse','HEAD'],text=True).strip()})+'\n')
           PY
+      - name: Build hosted component registry with pinned CLI
+        run: |
+          npx --yes shadcn@4.24.1 build --output _pages/r
+          python3 tools/check-hosted-registry.py _pages/r
       - name: Upload Pages artifact
         uses: actions/upload-pages-artifact@56afc609e74202658d3ffba0e8f6dda462b719fa
         with:
@@ -84,7 +88,7 @@ jobs:
           base="${PAGE_URL%/}"
           curl -fsSL --retry 5 --retry-delay 3 "$base/" -o /tmp/celrift-home.html
           grep -q 'CelRift-UI' /tmp/celrift-home.html
-          for route in core.js site/showcase.css gallery/ button/ toggle/ slider/ registry.json custom-elements.json LICENSE NOTICE.md; do
+          for route in core.js site/showcase.css gallery/ button/ toggle/ slider/ registry.json custom-elements.json r/registry.json r/button.json LICENSE NOTICE.md; do
             curl -fsSL --retry 3 "$base/$route" -o /dev/null
           done
           curl -fsSL --retry 5 "$base/version.json" | python3 -c 'import json,os,sys; assert json.load(sys.stdin)["commit"]==os.environ["GITHUB_SHA"]'
