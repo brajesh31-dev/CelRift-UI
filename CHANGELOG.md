@@ -2,6 +2,19 @@
 
 ## Unreleased
 
+### Expanded library and tooling
+
+- Expanded the catalog from 30 to 60 components and the showcase from 31 to 61 interactive demos.
+- Reworked the 30 new components with classic motion profiles and native CelRiftFX spring choreography.
+- Extended TypeScript declarations, structured event contracts and manifest coverage to all 60 component subpaths.
+- Expanded local consumer fixtures to React, Vue, Svelte, Angular, Lit and vanilla/Vite, with client registration and SSR guard checks.
+- Added reproducible private archives and SHA-256 checksum manifests.
+- Added cross-engine lifecycle, duplicate-registration and boundary-contract regression matrices, native focus checks and repeated-effect stress tests.
+- Improved showcase filters, shareable URLs, per-component quickstart snippets and detail resource links.
+- Redesigned the project README and synchronized current component counts across engineering guides.
+
+### Earlier development work
+
 - Shared surface styling, focus helper, hidden-state and reduced-motion improvements for all 30 components; targeted canvas and detach/reconnect fixes.
 
 - Adaptive canvas rendering with automatic and fixed quality modes, motion presets, bounded cache and scheduler callback isolation.
