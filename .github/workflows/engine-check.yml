@@ -29,6 +29,8 @@ jobs:
           persist-credentials: false
       - name: Check Node
         run: node --version
+      - name: Audit tracked inventory and source syntax
+        run: node tools/audit-repository.mjs
       - name: Run engine regression tests
         run: node tools/test-engine.mjs
       - name: Verify generated builds, structure and branding
