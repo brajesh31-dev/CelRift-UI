@@ -11,7 +11,7 @@ From a source checkout, serve the project over HTTP and load the standalone comp
 <celrift-button>Confirm</celrift-button>
 ~~~
 
-The public Pages path is a moving development preview, not an immutable release. For a production system, vendor a reviewed commit or versioned release artifact and retain the MIT license and usage notice. The full module entry loads one engine and three generated component bundles. Single component package subpaths remain self-contained.
+The public Pages path is a moving development preview, not an immutable release. For a production system, vendor a reviewed commit or versioned release artifact and retain the MIT license and usage notice. The full module entry loads one engine and six generated component bundles. Single component package subpaths remain self-contained.
 
 ## Local npm tarball
 
@@ -19,7 +19,7 @@ From a reviewed checkout run `npm test`, then `npm pack`. Install the resulting 
 
 ## shadcn source and hosted registry
 
-The root registry.json declares the 30 independent scripts and their associated license and notice. The pinned CLI builds hosted static JSON into the Pages staging directory. Each item payload is verified against the corresponding source files before deployment.
+The root registry.json declares the 60 independent scripts and their associated license and notice. The pinned CLI builds hosted static JSON into the Pages staging directory. Each item payload is verified against the corresponding source files before deployment.
 
 After the hosted deployment succeeds, the intended install command for a configured shadcn consumer is:
 
@@ -34,3 +34,5 @@ Alternatively the GitHub registry address is `brajesh31-dev/CelRift-UI/button`. 
 jsDelivr, UNPKG and esm.sh distribution requires public npm publication or a separately tested GitHub-based URL. Do not advertise a working npm CDN URL until the exact version resolves. GitHub Packages requires a scoped package and appropriate authentication; treat it as an optional independent release. Downloadable GitHub release assets must match the source commit and checksum manifest.
 
 See [installation](INSTALLATION.md), [integration](INTEGRATION.md), [release status](RELEASE-BLOCKERS.md) and [license](../LICENSE).
+
+For private candidate archives, see [local distribution artifacts](LOCAL-ARTIFACTS.md). All public publication channels remain gated.

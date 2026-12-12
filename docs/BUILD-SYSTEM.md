@@ -9,7 +9,7 @@ The library uses a dependency-free Node build script rather than a bundler depen
 3. For each registered component, examine its implementation outside the embedded core and include detected string-literal word keys.
 4. Replace the uniquely paired core markers; embed the WebP data URI between toggle frame markers.
 5. Synchronize the complete skill core.
-6. Remove the embedded core blocks from the shared implementations and group them in registry order into three ten-component bundles used by the gallery and full browser module entry.
+6. Remove the embedded core blocks from the shared implementations and group them in registry order into six ten-component bundles used by the gallery and full browser module entry.
 7. Finish validating every source before writing changed copies.
 
 ~~~sh
@@ -31,12 +31,16 @@ Use the documented write flag only for an intentional, reviewed artwork update. 
 
 ## Integrity checks
 
-npm test checks structure, generated consistency, engine, SEO and notices. The structure audit validates exports, registry, public directories, import order and local references. The notice check validates the root license and package legal files; the notice audit reports copyright and permission-text presence across 36 runtime scripts without claiming release clearance. See [verification guide](VERIFICATION.md) and [release requirements](RELEASE-BLOCKERS.md). Neither successful generation nor tests establish independent asset clearance; preserve [NOTICE.md](../NOTICE.md).
+npm test checks structure, generated consistency, engine, SEO and notices. The structure audit validates exports, registry, public directories, import order and local references. The notice check validates the root license and package legal files; the notice audit reports copyright and permission-text presence across 69 runtime scripts without claiming release clearance. See [verification guide](VERIFICATION.md) and [release requirements](RELEASE-BLOCKERS.md). Neither successful generation nor tests establish independent asset clearance; preserve [NOTICE.md](../NOTICE.md).
 
 ## License and usage notice
 
-Run npm run build after editing LICENSE or NOTICE.md. The build stamps both files into the core, module entry and gallery bundles. Standalone scripts and the skill copy inherit the core header. Run npm run check:notices to verify all 36 scripts and 30 registry downloads. This check verifies delivery only. Source and artwork review remains separate.
+Run npm run build after editing LICENSE or NOTICE.md. The build stamps both files into the core, module entry and gallery bundles. Standalone scripts and the skill copy inherit the core header. Run npm run check:notices to verify all 69 scripts and 60 registry downloads. This check verifies delivery only. Source and artwork review remains separate.
 
 ## API metadata
 
 The custom elements manifest derives from the machine-readable contract and verifies each registered class. Run `npm run build:manifest` after changing the API contract, and `npm run check:manifest` to detect stale metadata. Public declaration files are checked with the pinned TypeScript consumer fixture in engine CI.
+
+## Reproducible local artifacts
+
+See [local distribution artifacts](LOCAL-ARTIFACTS.md) for the deterministic ZIP and offline npm tarball builder, SHA-256 manifest and double-build gate.

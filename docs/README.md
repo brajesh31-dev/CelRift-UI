@@ -43,3 +43,5 @@ Engineering reference for the existing CelRift-UI development preview. These gui
 [Component enhancement audit](audits/COMPONENT-ENHANCEMENTS.md) — shared features, targeted fixes and automated acceptance tests.
 
 [TypeScript API](TYPESCRIPT-API.md) · [Classic choreography](CLASSIC-CHOREOGRAPHY.md)
+
+[Local distribution artifacts](LOCAL-ARTIFACTS.md) — reproducible private archives and checksum manifest.

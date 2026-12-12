@@ -8,7 +8,7 @@ The public GitHub Pages site is a development preview. The local package remains
 
 1. Freeze a candidate commit and confirm Git status, generated files and API contracts.
 2. Run engine, component, cross-browser, gallery, live Pages, package, framework, accessibility, registry and security checks. Review failures and known limitations.
-3. Pack the exact candidate; verify allowlisted files, exports, licenses, TypeScript declarations and clean consumers. Record tarball SHA-256 and source commit.
+3. Pack the exact candidate; verify allowlisted files, exports, licenses, TypeScript declarations and clean consumers. Record tarball SHA-256 and source commit. Use the [local artifact builder](LOCAL-ARTIFACTS.md) to verify reproducibility and generate the browser and component archives before any publication.
 4. Verify package name availability and authorized npm ownership; confirm any npm trusted-publishing configuration before enabling a release workflow. Never place tokens in source, documentation or chat.
 5. Choose a semantic version and distinguish beta/RC from stable. Use the same version in package metadata, tags, changelog and artifacts.
 6. Approve a release-specific change to the publication guard, then publish via an authorized workflow or account.
