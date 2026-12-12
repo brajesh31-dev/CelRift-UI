@@ -1,0 +1,93 @@
+"""Cross-engine local preview and API contract smoke test. No external requests."""
+import json
+import os
+import threading
+from functools import partial
+from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
+from pathlib import Path
+from urllib.parse import urlsplit
+from playwright.sync_api import sync_playwright
+
+ROOT=Path(__file__).resolve().parents[1]
+CONTRACT=json.loads((ROOT/'docs/api-contract.json').read_text())
+NAMES=[c['name'] for c in CONTRACT['components']]
+SERVER=ThreadingHTTPServer(('127.0.0.1',0),partial(SimpleHTTPRequestHandler,directory=str(ROOT)))
+threading.Thread(target=SERVER.serve_forever,daemon=True).start()
+BASE=f'http://127.0.0.1:{SERVER.server_port}/'
+def ck(ok,msg):
+    assert ok,msg
+    print('PASS',msg,flush=True)
+
+def audit(page, kind, width, motion):
+    page.goto(BASE,wait_until='load')
+    page.wait_for_function("""names=>names.every(n=>document.querySelector('celrift-'+n)?.ready)""",arg=NAMES)
+    result=page.evaluate("""contract=>{
+      const failures=[];
+      for(const c of contract.components){
+        const tag='celrift-'+c.name,el=document.querySelector(tag),ctor=customElements.get(tag);
+        if(!el||!ctor||!customElements.get('sakuga-'+c.name)){failures.push(tag+' registration');continue;}
+        if(JSON.stringify([...(ctor.observedAttributes||[])].sort())!==JSON.stringify([...c.observedAttributes].sort()))failures.push(tag+' observedAttributes');
+        for(const key of c.properties)if(!(key in el))failures.push(tag+' property '+key);
+        for(const key of c.methods)if(typeof el[key]!=='function')failures.push(tag+' method '+key);
+      }
+      const fx=window.CelRiftFX;
+      if(!fx||window[contract.engine.alias]!==fx)failures.push('engine identity');
+      else{
+        for(const key of contract.engine.methods)if(typeof fx[key]!=='function')failures.push('engine method '+key);
+        for(const key of contract.engine.properties)if(!(key in fx))failures.push('engine property '+key);
+      }
+      return {failures,cards:document.querySelectorAll('#grid-v1 > .card,#grid-v2 > .card').length,words:document.querySelectorAll('.sfx-chip').length,calm:fx?.calm,scroll:document.documentElement.scrollWidth,width:document.documentElement.clientWidth};
+    }""",CONTRACT)
+    label=f'{kind} {width} {motion}'
+    ck(not result['failures'],label+' all 30 API contracts and aliases: '+str(result['failures']))
+    ck(result['cards']==31 and result['words']==38,label+' gallery inventory')
+    ck(result['calm']==(motion=='reduce'),label+' reduced-motion state')
+    ck(result['scroll']<=result['width']+2,label+' gallery horizontal geometry '+str(result))
+    page.locator('#component-search').fill('notification stack')
+    ck(page.locator('#demo-notify-stack').is_visible() and page.locator('#result-count').inner_text()=='1 of 31 demos',label+' filter')
+    page.locator('#reset-filters').click()
+    ck(page.locator('#result-count').inner_text()=='31 of 31 demos',label+' reset')
+    page.goto(BASE+'slider/',wait_until='load')
+    page.wait_for_function("document.querySelector('celrift-slider').ready")
+    page.evaluate("""()=>{const el=document.querySelector('celrift-slider');el.value=30;window.inputs=0;el.addEventListener('input',()=>window.inputs++);}""")
+    page.locator('celrift-slider input').focus()
+    page.keyboard.press('ArrowRight')
+    ck(page.evaluate("document.querySelector('celrift-slider').valueAsNumber===31&&window.inputs>0"),label+' slider keyboard value/event')
+    page.goto(BASE+'progress/',wait_until='load')
+    page.wait_for_function("document.querySelector('celrift-progress').ready")
+    page.evaluate("""()=>{const el=document.querySelector('celrift-progress');el.removeAttribute('demo');el.reset();el.paused=false;window.completions=0;el.addEventListener('celrift:done',()=>window.completions++);el.set(1,true);}""")
+    page.wait_for_function("document.querySelector('celrift-progress').done && window.completions===1",timeout=8000)
+    ck(page.evaluate("window.completions===1"),label+' progress completion example')
+    if motion=='reduce':
+        for n in NAMES:
+            for suffix in ('','?embed=1'):
+                page.goto(BASE+n+'/'+suffix,wait_until='load')
+                page.wait_for_function("n=>document.querySelector('celrift-'+n)?.ready",arg=n)
+                state=page.evaluate("""n=>({ready:document.querySelector('celrift-'+n).ready,embed:document.documentElement.classList.contains('embed'),shell:!!document.querySelector('.detail-nav'),scroll:document.documentElement.scrollWidth,width:document.documentElement.clientWidth})""",n)
+                ck(state['ready'] and state['embed']==bool(suffix) and state['shell']!=bool(suffix) and state['scroll']<=state['width']+2,label+' '+n+(' embed' if suffix else ' detail')+' '+str(state))
+
+try:
+    kind=os.environ.get('BROWSER','chromium')
+    assert kind in ('chromium','firefox','webkit'),kind
+    with sync_playwright() as p:
+        browser=getattr(p,kind).launch()
+        print('BROWSER_VERSION '+kind+' '+browser.version,flush=True)
+        for width,height in ((390,844),(1440,900)):
+            for motion in ('reduce','no-preference'):
+                context=browser.new_context(viewport={'width':width,'height':height},reduced_motion=motion,has_touch=width==390,service_workers='block')
+                external=[];errors=[];failed=[]
+                def route(r):
+                    url=urlsplit(r.request.url)
+                    if url.scheme in ('http','https') and (url.hostname!='127.0.0.1' or url.port!=SERVER.server_port):
+                        external.append(url.hostname);r.abort()
+                    else:r.continue_()
+                context.route('**/*',route)
+                page=context.new_page()
+                page.on('pageerror',lambda e:errors.append(str(e)))
+                page.on('response',lambda response:failed.append(response.url) if response.url.startswith(BASE) and response.status>=400 else None)
+                audit(page,kind,width,motion)
+                ck(not errors and not failed and not external,f'{kind} {width} {motion} browser/local-resource/network checks: {errors} {failed} {external}')
+                context.close()
+        browser.close()
+finally:
+    SERVER.shutdown()
