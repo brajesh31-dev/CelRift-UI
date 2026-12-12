@@ -28,8 +28,7 @@ MODES=['vanilla','react','vue','svelte','angular','lit']
 # Shared integration only uses documented APIs; framework code owns the lifecycle.
 BRIDGE="""import type { CelRiftPaginationElement, CelRiftTagInputElement, CelRiftSliderElement } from 'celrift-ui';
 type FixtureWindow = Window & { events: number; pages: number[]; tags: string[][]; disposed: number; detached?: CelRiftPaginationElement; unmount?: () => void | Promise<void> };
-export const state=window as FixtureWindow;
-state.events=0; state.pages=[]; state.tags=[]; state.disposed=0;
+export const state: FixtureWindow=Object.assign(window,{events:0,pages:[] as number[],tags:[] as string[][],disposed:0});
 export function connect(root: ParentNode): () => void {
   const slider=root.querySelector('celrift-slider') as CelRiftSliderElement | null;
   const pagination=root.querySelector('celrift-pagination') as CelRiftPaginationElement | null;
