@@ -1,0 +1,27 @@
+name: Local staging and package consumer review
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  review:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Confirm defensive source and build checks
+        run: |
+          python3 tools/check-defensive.py
+          npm test
+      - name: Install test-only tooling
+        run: |
+          python3 -m venv .venv
+          .venv/bin/python -m pip install playwright==1.56.0
+          .venv/bin/python -m pip check
+          .venv/bin/python -m playwright install --with-deps chromium
+      - name: Stage and pack only in a temporary local directory
+        run: .venv/bin/python tools/check-local-distribution.py
