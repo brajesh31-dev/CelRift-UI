@@ -16,6 +16,8 @@ COMMANDS={
     'bun':['npx','--yes','--package=bun@1.3.4','--','bun','install','--ignore-scripts','--no-progress'],
 }
 assert MANAGER in COMMANDS
+if MANAGER=='npm':
+    subprocess.run(['npm','run','prepack'],cwd=ROOT,check=True)
 with tempfile.TemporaryDirectory(prefix='celrift-package-manager-') as tmp:
     tmp=Path(tmp)
     meta=json.loads(subprocess.check_output(['npm','pack','--offline','--ignore-scripts','--json','--pack-destination',str(tmp)],cwd=ROOT,text=True))[0]
