@@ -550,6 +550,399 @@
         "change"
       ],
       "notes": "0–2 in 0.1 increments."
+    },
+    {
+      "name": "breadcrumb",
+      "observedAttributes": [],
+      "properties": [],
+      "methods": [],
+      "events": [],
+      "notes": "Slotted breadcrumb links with a labelled navigation landmark. Development-preview API; no stable-release guarantee."
+    },
+    {
+      "name": "pagination",
+      "observedAttributes": [
+        "page",
+        "total"
+      ],
+      "properties": [
+        "page",
+        "total"
+      ],
+      "methods": [],
+      "events": [
+        "change"
+      ],
+      "notes": "Bounded page navigation with previous and next controls. Development-preview API; no stable-release guarantee."
+    },
+    {
+      "name": "avatar",
+      "observedAttributes": [
+        "name"
+      ],
+      "properties": [],
+      "methods": [],
+      "events": [],
+      "notes": "Initials avatar with an accessible display name. Development-preview API; no stable-release guarantee."
+    },
+    {
+      "name": "badge",
+      "observedAttributes": [],
+      "properties": [],
+      "methods": [],
+      "events": [],
+      "notes": "Compact slotted status badge. Development-preview API; no stable-release guarantee."
+    },
+    {
+      "name": "card",
+      "observedAttributes": [],
+      "properties": [],
+      "methods": [],
+      "events": [],
+      "notes": "Slotted content card with a distinct heading. Development-preview API; no stable-release guarantee."
+    },
+    {
+      "name": "alert",
+      "observedAttributes": [],
+      "properties": [],
+      "methods": [
+        "show"
+      ],
+      "events": [
+        "dismiss"
+      ],
+      "notes": "Dismissible status alert with a programmatic show method. Development-preview API; no stable-release guarantee."
+    },
+    {
+      "name": "navigation-menu",
+      "observedAttributes": [
+        "value"
+      ],
+      "properties": [
+        "value"
+      ],
+      "methods": [],
+      "events": [
+        "change"
+      ],
+      "notes": "Select a navigation destination. Development-preview API; no stable-release guarantee."
+    },
+    {
+      "name": "sidebar",
+      "observedAttributes": [
+        "open"
+      ],
+      "properties": [
+        "open"
+      ],
+      "methods": [],
+      "events": [
+        "toggle"
+      ],
+      "notes": "Expandable sidebar with slotted links. Development-preview API; no stable-release guarantee."
+    },
+    {
+      "name": "dock",
+      "observedAttributes": [
+        "value"
+      ],
+      "properties": [
+        "value"
+      ],
+      "methods": [],
+      "events": [
+        "change"
+      ],
+      "notes": "Compact animated application switcher. Development-preview API; no stable-release guarantee."
+    },
+    {
+      "name": "bottom-navigation",
+      "observedAttributes": [
+        "value"
+      ],
+      "properties": [
+        "value"
+      ],
+      "methods": [],
+      "events": [
+        "change"
+      ],
+      "notes": "Responsive bottom navigation with active destination. Development-preview API; no stable-release guarantee."
+    },
+    {
+      "name": "data-table",
+      "observedAttributes": [
+        "rows"
+      ],
+      "properties": [
+        "rows"
+      ],
+      "methods": [],
+      "events": [
+        "sort"
+      ],
+      "notes": "Sortable two-column table with configurable string pairs. Development-preview API; no stable-release guarantee."
+    },
+    {
+      "name": "timeline",
+      "observedAttributes": [],
+      "properties": [],
+      "methods": [],
+      "events": [],
+      "notes": "Ordered timeline with slotted list items. Development-preview API; no stable-release guarantee."
+    },
+    {
+      "name": "stat-counter",
+      "observedAttributes": [
+        "value",
+        "label"
+      ],
+      "properties": [
+        "value"
+      ],
+      "methods": [],
+      "events": [],
+      "notes": "Formatted numeric display that animates on updates. Development-preview API; no stable-release guarantee."
+    },
+    {
+      "name": "drawer",
+      "observedAttributes": [],
+      "properties": [
+        "open"
+      ],
+      "methods": [
+        "show",
+        "close"
+      ],
+      "events": [
+        "toggle"
+      ],
+      "notes": "Native modal side drawer with Escape and focus restoration. Development-preview API; no stable-release guarantee."
+    },
+    {
+      "name": "skeleton",
+      "observedAttributes": [],
+      "properties": [],
+      "methods": [],
+      "events": [],
+      "notes": "Decorative loading placeholder; provide a separate accessible loading label. Development-preview API; no stable-release guarantee."
+    },
+    {
+      "name": "spinner",
+      "observedAttributes": [
+        "label"
+      ],
+      "properties": [],
+      "methods": [],
+      "events": [],
+      "notes": "Accessible loading status with a reduced-motion fallback. Development-preview API; no stable-release guarantee."
+    },
+    {
+      "name": "hover-card",
+      "observedAttributes": [],
+      "properties": [
+        "open"
+      ],
+      "methods": [],
+      "events": [
+        "toggle"
+      ],
+      "notes": "Disclosure card usable with keyboard and touch. Development-preview API; no stable-release guarantee."
+    },
+    {
+      "name": "context-menu",
+      "observedAttributes": [],
+      "properties": [
+        "open"
+      ],
+      "methods": [
+        "show",
+        "close"
+      ],
+      "events": [
+        "action"
+      ],
+      "notes": "Context menu with keyboard navigation and action events. Development-preview API; no stable-release guarantee."
+    },
+    {
+      "name": "date-picker",
+      "observedAttributes": [
+        "value",
+        "disabled",
+        "label"
+      ],
+      "properties": [
+        "value",
+        "disabled"
+      ],
+      "methods": [],
+      "events": [
+        "input",
+        "change"
+      ],
+      "notes": "Native date selection with value and disabled state. Development-preview API; no stable-release guarantee."
+    },
+    {
+      "name": "color-picker",
+      "observedAttributes": [
+        "value",
+        "disabled",
+        "label"
+      ],
+      "properties": [
+        "value",
+        "disabled"
+      ],
+      "methods": [],
+      "events": [
+        "input",
+        "change"
+      ],
+      "notes": "Native color selection with input and change events. Development-preview API; no stable-release guarantee."
+    },
+    {
+      "name": "combobox",
+      "observedAttributes": [
+        "value",
+        "disabled",
+        "label"
+      ],
+      "properties": [
+        "value",
+        "disabled"
+      ],
+      "methods": [],
+      "events": [
+        "input",
+        "change"
+      ],
+      "notes": "Editable native suggestion field with browser-provided suggestions. Development-preview API; no stable-release guarantee."
+    },
+    {
+      "name": "textarea",
+      "observedAttributes": [
+        "value",
+        "disabled",
+        "label"
+      ],
+      "properties": [
+        "value",
+        "disabled"
+      ],
+      "methods": [],
+      "events": [
+        "input",
+        "change"
+      ],
+      "notes": "Multiline input with controlled value and disabled state. Development-preview API; no stable-release guarantee."
+    },
+    {
+      "name": "range-slider",
+      "observedAttributes": [
+        "low",
+        "high",
+        "disabled"
+      ],
+      "properties": [
+        "low",
+        "high"
+      ],
+      "methods": [],
+      "events": [
+        "input",
+        "change"
+      ],
+      "notes": "Two native keyboard-operable range inputs with constrained bounds. Development-preview API; no stable-release guarantee."
+    },
+    {
+      "name": "tag-input",
+      "observedAttributes": [
+        "tags"
+      ],
+      "properties": [
+        "tags"
+      ],
+      "methods": [
+        "add"
+      ],
+      "events": [
+        "change"
+      ],
+      "notes": "Add and remove unique tags with keyboard support. Development-preview API; no stable-release guarantee."
+    },
+    {
+      "name": "animated-text",
+      "observedAttributes": [],
+      "properties": [],
+      "methods": [
+        "replay"
+      ],
+      "events": [],
+      "notes": "Replayable text entrance without changing accessible text. Development-preview API; no stable-release guarantee."
+    },
+    {
+      "name": "morphing-card",
+      "observedAttributes": [
+        "expanded"
+      ],
+      "properties": [
+        "expanded"
+      ],
+      "methods": [],
+      "events": [
+        "toggle"
+      ],
+      "notes": "Expandable card with animated shape and semantic disclosure. Development-preview API; no stable-release guarantee."
+    },
+    {
+      "name": "spotlight",
+      "observedAttributes": [],
+      "properties": [],
+      "methods": [],
+      "events": [],
+      "notes": "Pointer-following decorative light with static reduced-motion appearance. Development-preview API; no stable-release guarantee."
+    },
+    {
+      "name": "particle-field",
+      "observedAttributes": [],
+      "properties": [
+        "playing"
+      ],
+      "methods": [],
+      "events": [
+        "toggle"
+      ],
+      "notes": "Opt-in bounded particle animation with pause and reduced-motion support. Development-preview API; no stable-release guarantee."
+    },
+    {
+      "name": "magnetic-button",
+      "observedAttributes": [
+        "disabled"
+      ],
+      "properties": [
+        "disabled"
+      ],
+      "methods": [],
+      "events": [
+        "activate"
+      ],
+      "notes": "Native button with bounded pointer attraction and keyboard activation. Development-preview API; no stable-release guarantee."
+    },
+    {
+      "name": "animated-carousel",
+      "observedAttributes": [
+        "items",
+        "index"
+      ],
+      "properties": [
+        "items",
+        "index"
+      ],
+      "methods": [],
+      "events": [
+        "change"
+      ],
+      "notes": "User-controlled carousel with keyboard navigation and no autoplay. Development-preview API; no stable-release guarantee."
     }
   ],
   "engine": {

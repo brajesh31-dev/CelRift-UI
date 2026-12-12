@@ -34,7 +34,7 @@ try:
     standalone=[item['name']+'/'+item['name']+'.js' for item in json.loads((ROOT/'registry.json').read_text())['items']]
     before=scripts(BASE) if BASE else scripts(ROOT,standalone)
     comparison_kind='comparison_checkout' if BASE else 'current_standalone_static_only'
-    ck(before['requests']==30 and after['requests']==4,'shared engine reduces 30 script files to 4')
+    ck(after['requests']==7 and (BASE is not None or before['requests']==60),'shared engine uses seven script files for sixty components')
     ck(after['bytes']<before['bytes']*.35,'script byte budget below 35% of comparison payload')
     urls={'before':serve(BASE),'after':serve(ROOT)} if BASE else {'after':serve(ROOT)}
     print('COMPARISON_KIND '+comparison_kind,flush=True)
@@ -53,7 +53,7 @@ try:
                     errors=[]
                     page.on('pageerror',lambda e:errors.append(str(e)))
                     page.goto(urls[key],wait_until='load')
-                    page.wait_for_function("document.querySelectorAll('#grid-v1>.card,#grid-v2>.card').length===31")
+                    page.wait_for_function("n=>document.querySelectorAll('#grid-v1>.card,#grid-v2>.card').length===n",arg=61 if key=='after' else len(json.loads((BASE/'registry.json').read_text())['items'])+1)
                     metrics={m['name']:m['value'] for m in session.send('Performance.getMetrics')['metrics']}
                     nav=page.evaluate("performance.getEntriesByType('navigation')[0].toJSON()")
                     # Raw decoded resource bytes; local HTTP has no compression.

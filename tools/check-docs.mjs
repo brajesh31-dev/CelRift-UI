@@ -56,7 +56,7 @@ for(const c of apiContract.components){
   assert.ok(read('docs/COMPONENT-API.md').includes('../'+c.name+'/README.md'),c.name+' API link');
 }
 for(const path of ['CONTRIBUTING.md','SECURITY.md','CODE_OF_CONDUCT.md','SUPPORT.md','.github/ISSUE_TEMPLATE/bug_report.md','.github/pull_request_template.md']) assert.ok(existsSync(join(root,path)),path+' community file missing');
-console.log('PASS: 30 API contract entries, engine reference and community/security document inventory');
+console.log('PASS: 60 API contract entries, engine reference and community/security document inventory');
 
 const rightsReview=JSON.parse(read('docs/release-rights-inventory.json'));
 assert.equal(rightsReview.status,'author-declared');
@@ -64,7 +64,7 @@ assert.equal(rightsReview.declaration.author,packageMeta.author);
 assert.equal(rightsReview.declaration.assetAndToolCount,rightsReview.assetAndToolReview.length);
 assert.equal(rightsReview.noticeDeliveryCleared,true);
 assert.equal(rightsReview.assetAndToolReview.length,22);
-assert.equal(rightsReview.runtimeScriptsForReview.length,36);
-assert.equal(rightsReview.registryEntriesForReview.length,30);
+assert.equal(rightsReview.runtimeScriptsForReview.length,69);
+assert.equal(rightsReview.registryEntriesForReview.length,60);
 for(const f of [...rightsReview.assetAndToolReview,...rightsReview.runtimeScriptsForReview,...rightsReview.otherReviewPaths]) assert.ok(existsSync(join(root,f.path)),'Missing rights-review path '+f.path);
 console.log('PASS: author declaration and notice inventory');

@@ -49,8 +49,8 @@ def audit(page, kind, width, motion):
       return {failures,cards:document.querySelectorAll('#grid-v1 > .card,#grid-v2 > .card').length,words:document.querySelectorAll('.sfx-chip').length,calm:fx?.calm,scroll:document.documentElement.scrollWidth,width:document.documentElement.clientWidth};
     }""",CONTRACT)
     label=f'{kind} {width} {motion}'
-    ck(not result['failures'],label+' all 30 API contracts: '+str(result['failures']))
-    ck(result['cards']==31 and result['words']==38,label+' gallery inventory')
+    ck(not result['failures'],label+' all 60 API contracts: '+str(result['failures']))
+    ck(result['cards']==61 and result['words']==38,label+' gallery inventory')
     ck(result['calm']==(motion=='reduce'),label+' reduced-motion state')
     ck(result['scroll']<=result['width']+2,label+' gallery horizontal geometry '+str(result))
     quality=page.evaluate("""()=>{
@@ -83,9 +83,9 @@ def audit(page, kind, width, motion):
         }""")
         ck(state['high']>state['low']>0 and state['pixels']<=8000000 and state['errors']==0,label+' real high-DPI canvas budget '+str(state))
     page.locator('#component-search').fill('notification stack')
-    ck(page.locator('#demo-notify-stack').is_visible() and page.locator('#result-count').inner_text()=='1 of 31 demos',label+' filter')
+    ck(page.locator('#demo-notify-stack').is_visible() and page.locator('#result-count').inner_text()=='1 of 61 demos',label+' filter')
     page.locator('#reset-filters').click()
-    ck(page.locator('#result-count').inner_text()=='31 of 31 demos',label+' reset')
+    ck(page.locator('#result-count').inner_text()=='61 of 61 demos',label+' reset')
     page.goto(BASE+'slider/',wait_until='load')
     page.wait_for_function("document.querySelector('celrift-slider').ready")
     page.evaluate("""()=>{const el=document.querySelector('celrift-slider');el.value=30;window.inputs=0;el.addEventListener('input',()=>window.inputs++);}""")

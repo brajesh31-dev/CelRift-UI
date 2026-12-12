@@ -7,7 +7,7 @@ ROOT=Path(__file__).resolve().parents[1]
 OUTPUT=Path(sys.argv[1]).resolve()
 SOURCE=json.loads((ROOT/'registry.json').read_text(encoding='utf-8'))
 NAMES={item['name'] for item in SOURCE['items']}
-assert len(NAMES)==30
+assert len(NAMES)==60
 assert {p.name for p in OUTPUT.glob('*.json')}=={'registry.json',*(n+'.json' for n in NAMES)}
 catalog=json.loads((OUTPUT/'registry.json').read_text(encoding='utf-8'))
 assert {i['name'] for i in catalog['items']}==NAMES
@@ -22,4 +22,4 @@ for item in SOURCE['items']:
         assert f['target']==original[f['path']]['target'] and f['type']==original[f['path']]['type']
         assert f['content'].rstrip('\n')==p.read_text(encoding='utf-8').rstrip('\n'),f['path']+' hosted content differs'
     print('PASS hosted registry '+item['name']+' — source, license and notice')
-print('PASS 30 hosted registry entries and catalog')
+print('PASS 60 hosted registry entries and catalog')

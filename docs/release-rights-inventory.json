@@ -118,6 +118,105 @@
     },
     {
       "path": "tooltip/tooltip.js"
+    },
+    {
+      "path": "breadcrumb/breadcrumb.js"
+    },
+    {
+      "path": "pagination/pagination.js"
+    },
+    {
+      "path": "avatar/avatar.js"
+    },
+    {
+      "path": "badge/badge.js"
+    },
+    {
+      "path": "card/card.js"
+    },
+    {
+      "path": "alert/alert.js"
+    },
+    {
+      "path": "navigation-menu/navigation-menu.js"
+    },
+    {
+      "path": "sidebar/sidebar.js"
+    },
+    {
+      "path": "dock/dock.js"
+    },
+    {
+      "path": "bottom-navigation/bottom-navigation.js"
+    },
+    {
+      "path": "data-table/data-table.js"
+    },
+    {
+      "path": "timeline/timeline.js"
+    },
+    {
+      "path": "stat-counter/stat-counter.js"
+    },
+    {
+      "path": "drawer/drawer.js"
+    },
+    {
+      "path": "skeleton/skeleton.js"
+    },
+    {
+      "path": "spinner/spinner.js"
+    },
+    {
+      "path": "hover-card/hover-card.js"
+    },
+    {
+      "path": "context-menu/context-menu.js"
+    },
+    {
+      "path": "date-picker/date-picker.js"
+    },
+    {
+      "path": "color-picker/color-picker.js"
+    },
+    {
+      "path": "combobox/combobox.js"
+    },
+    {
+      "path": "textarea/textarea.js"
+    },
+    {
+      "path": "range-slider/range-slider.js"
+    },
+    {
+      "path": "tag-input/tag-input.js"
+    },
+    {
+      "path": "animated-text/animated-text.js"
+    },
+    {
+      "path": "morphing-card/morphing-card.js"
+    },
+    {
+      "path": "spotlight/spotlight.js"
+    },
+    {
+      "path": "particle-field/particle-field.js"
+    },
+    {
+      "path": "magnetic-button/magnetic-button.js"
+    },
+    {
+      "path": "animated-carousel/animated-carousel.js"
+    },
+    {
+      "path": "site/components-4.js"
+    },
+    {
+      "path": "site/components-5.js"
+    },
+    {
+      "path": "site/components-6.js"
     }
   ],
   "registryEntriesForReview": [
@@ -150,7 +249,37 @@
     "notify-stack",
     "popover",
     "sortable",
-    "dial"
+    "dial",
+    "breadcrumb",
+    "pagination",
+    "avatar",
+    "badge",
+    "card",
+    "alert",
+    "navigation-menu",
+    "sidebar",
+    "dock",
+    "bottom-navigation",
+    "data-table",
+    "timeline",
+    "stat-counter",
+    "drawer",
+    "skeleton",
+    "spinner",
+    "hover-card",
+    "context-menu",
+    "date-picker",
+    "color-picker",
+    "combobox",
+    "textarea",
+    "range-slider",
+    "tag-input",
+    "animated-text",
+    "morphing-card",
+    "spotlight",
+    "particle-field",
+    "magnetic-button",
+    "animated-carousel"
   ],
   "otherReviewPaths": [
     {

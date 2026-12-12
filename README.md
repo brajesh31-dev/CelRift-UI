@@ -2,7 +2,7 @@
 
 **Development preview** · **Not published**. The private publication guard is enabled.
 
-CelRift-UI provides 30 animated Web Components powered by CelRiftFX. **Brajesh Kumar** is the author and maintainer of CelRift-UI.
+CelRift-UI provides 60 animated Web Components powered by CelRiftFX. **Brajesh Kumar** is the author and maintainer of CelRift-UI.
 
 ## Local preview
 
@@ -58,3 +58,33 @@ Run `npm run check:notices` to verify license and notice delivery.
 | [Ninja-Scroll Popover](popover/index.html) | `celrift-popover` | popover | [API](popover/README.md) |
 | [Mecha-Lock Sortable List](sortable/index.html) | `celrift-sortable` | sortable | [API](sortable/README.md) |
 | [Overdrive Dial](dial/index.html) | `celrift-dial` | dial | [API](dial/README.md) |
+| [Breadcrumb](breadcrumb/index.html) | `celrift-breadcrumb` | navigation | [API](breadcrumb/README.md) |
+| [Pagination](pagination/index.html) | `celrift-pagination` | navigation | [API](pagination/README.md) |
+| [Avatar](avatar/index.html) | `celrift-avatar` | interaction | [API](avatar/README.md) |
+| [Badge](badge/index.html) | `celrift-badge` | interaction | [API](badge/README.md) |
+| [Card](card/index.html) | `celrift-card` | interaction | [API](card/README.md) |
+| [Alert](alert/index.html) | `celrift-alert` | feedback | [API](alert/README.md) |
+| [Navigation Menu](navigation-menu/index.html) | `celrift-navigation-menu` | navigation | [API](navigation-menu/README.md) |
+| [Sidebar](sidebar/index.html) | `celrift-sidebar` | navigation | [API](sidebar/README.md) |
+| [Dock](dock/index.html) | `celrift-dock` | navigation | [API](dock/README.md) |
+| [Bottom Navigation](bottom-navigation/index.html) | `celrift-bottom-navigation` | navigation | [API](bottom-navigation/README.md) |
+| [Data Table](data-table/index.html) | `celrift-data-table` | interaction | [API](data-table/README.md) |
+| [Timeline](timeline/index.html) | `celrift-timeline` | interaction | [API](timeline/README.md) |
+| [Stat Counter](stat-counter/index.html) | `celrift-stat-counter` | interaction | [API](stat-counter/README.md) |
+| [Drawer](drawer/index.html) | `celrift-drawer` | navigation | [API](drawer/README.md) |
+| [Skeleton](skeleton/index.html) | `celrift-skeleton` | feedback | [API](skeleton/README.md) |
+| [Spinner](spinner/index.html) | `celrift-spinner` | feedback | [API](spinner/README.md) |
+| [Hover Card](hover-card/index.html) | `celrift-hover-card` | navigation | [API](hover-card/README.md) |
+| [Context Menu](context-menu/index.html) | `celrift-context-menu` | navigation | [API](context-menu/README.md) |
+| [Date Picker](date-picker/index.html) | `celrift-date-picker` | inputs | [API](date-picker/README.md) |
+| [Color Picker](color-picker/index.html) | `celrift-color-picker` | inputs | [API](color-picker/README.md) |
+| [Combobox](combobox/index.html) | `celrift-combobox` | inputs | [API](combobox/README.md) |
+| [Textarea](textarea/index.html) | `celrift-textarea` | inputs | [API](textarea/README.md) |
+| [Range Slider](range-slider/index.html) | `celrift-range-slider` | inputs | [API](range-slider/README.md) |
+| [Tag Input](tag-input/index.html) | `celrift-tag-input` | inputs | [API](tag-input/README.md) |
+| [Animated Text](animated-text/index.html) | `celrift-animated-text` | interaction | [API](animated-text/README.md) |
+| [Morphing Card](morphing-card/index.html) | `celrift-morphing-card` | interaction | [API](morphing-card/README.md) |
+| [Spotlight](spotlight/index.html) | `celrift-spotlight` | interaction | [API](spotlight/README.md) |
+| [Particle Field](particle-field/index.html) | `celrift-particle-field` | interaction | [API](particle-field/README.md) |
+| [Magnetic Button](magnetic-button/index.html) | `celrift-magnetic-button` | interaction | [API](magnetic-button/README.md) |
+| [Animated Carousel](animated-carousel/index.html) | `celrift-animated-carousel` | interaction | [API](animated-carousel/README.md) |

@@ -24,7 +24,7 @@ SHA=subprocess.check_output(['git','rev-parse','HEAD'],cwd=ROOT,text=True).strip
 TRACKED=set(subprocess.check_output(['git','ls-files','-z'],cwd=ROOT).decode().rstrip('\0').split('\0'))
 ROOT_FILES={'.nojekyll','index.html','favicon.svg','LICENSE','NOTICE.md','README.md','core.js','celrift-ui.js','registry.json','custom-elements.json','celrift-ui.d.ts','core.d.ts','llms.txt','package.json','SECURITY.md','CONTRIBUTING.md','CODE_OF_CONDUCT.md','SUPPORT.md'}
 DIRS=set(NAMES)|{'gallery','making-of','art','skills','docs','site','types'}
-RUNTIME=['core.js','skills/celrift-ui/core.js','celrift-ui.js',*[f'site/components-{i}.js' for i in (1,2,3)],*[f'{n}/{n}.js' for n in NAMES]]
+RUNTIME=['core.js','skills/celrift-ui/core.js','celrift-ui.js',*[f'site/components-{i}.js' for i in range(1,7)],*[f'{n}/{n}.js' for n in NAMES]]
 REVIEW=json.loads((ROOT/'docs/release-rights-inventory.json').read_text(encoding='utf-8'))
 REVIEW_PATHS=[item['path'] for item in REVIEW['assetAndToolReview']]
 def ck(ok,msg):
@@ -89,7 +89,7 @@ def browser_check(root,mode):
                 page.wait_for_function("names=>names.every(n=>document.querySelector('celrift-'+n)?.ready&&customElements.get('celrift-'+n))",arg=NAMES)
                 ck(page.evaluate("window.CelRiftFX?.version===2"),f'{mode} {width}: shared CelRiftFX engine')
                 if mode=='stage':
-                    ck(page.evaluate("document.querySelectorAll('#grid-v1>.card,#grid-v2>.card').length===31"),f'{mode} {width}: all 31 demos')
+                    ck(page.evaluate("document.querySelectorAll('#grid-v1>.card,#grid-v2>.card').length===61"),f'{mode} {width}: all 61 demos')
                     for n in NAMES:
                         page.goto(base+n+'/',wait_until='load')
                         page.wait_for_function("n=>document.querySelector('celrift-'+n)?.ready",arg=n)
@@ -107,7 +107,7 @@ def browser_check(root,mode):
     finally:server.shutdown()
 
 ck(PKG.get('private') is True,'package publication guard retained')
-ck(len(NAMES)==30,'30 registry components')
+ck(len(NAMES)==60,'60 registry components')
 with tempfile.TemporaryDirectory(prefix='celrift-local-review-') as tmp:
     tmp=Path(tmp)
     stage=tmp/'stage'/'CelRift-UI';stage.mkdir(parents=True)
@@ -130,7 +130,7 @@ with tempfile.TemporaryDirectory(prefix='celrift-local-review-') as tmp:
     metadata=json.loads(run(['npm','pack','--offline','--ignore-scripts','--json','--pack-destination',str(packdir)]))[0]
     tarpath=packdir/metadata['filename']
     # npm pack includes README files in included component directories.
-    # Permit only the exact reviewed 30 component guides, not arbitrary extras.
+    # Permit only the exact reviewed 60 component guides, not arbitrary extras.
     expected=set(PKG['files'])|{'package.json'}|{f'{n}/README.md' for n in NAMES}
     contents={}
     with tarfile.open(tarpath,'r:gz') as tf:

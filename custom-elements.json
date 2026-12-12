@@ -1726,6 +1726,1270 @@
           }
         }
       ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "breadcrumb/breadcrumb.js",
+      "declarations": [
+        {
+          "kind": "class",
+          "name": "CelRiftBreadcrumb",
+          "tagName": "celrift-breadcrumb",
+          "customElement": true,
+          "description": "Slotted breadcrumb links with a labelled navigation landmark. Development-preview API; no stable-release guarantee.",
+          "members": [],
+          "attributes": [],
+          "events": [],
+          "superclass": {
+            "name": "HTMLElement",
+            "package": "lib.dom"
+          }
+        }
+      ],
+      "exports": [
+        {
+          "kind": "custom-element-definition",
+          "name": "celrift-breadcrumb",
+          "declaration": {
+            "name": "CelRiftBreadcrumb",
+            "module": "breadcrumb/breadcrumb.js"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "pagination/pagination.js",
+      "declarations": [
+        {
+          "kind": "class",
+          "name": "CelRiftPagination",
+          "tagName": "celrift-pagination",
+          "customElement": true,
+          "description": "Bounded page navigation with previous and next controls. Development-preview API; no stable-release guarantee.",
+          "members": [
+            {
+              "kind": "field",
+              "name": "page"
+            },
+            {
+              "kind": "field",
+              "name": "total"
+            }
+          ],
+          "attributes": [
+            {
+              "name": "page"
+            },
+            {
+              "name": "total"
+            }
+          ],
+          "events": [
+            {
+              "name": "change"
+            }
+          ],
+          "superclass": {
+            "name": "HTMLElement",
+            "package": "lib.dom"
+          }
+        }
+      ],
+      "exports": [
+        {
+          "kind": "custom-element-definition",
+          "name": "celrift-pagination",
+          "declaration": {
+            "name": "CelRiftPagination",
+            "module": "pagination/pagination.js"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "avatar/avatar.js",
+      "declarations": [
+        {
+          "kind": "class",
+          "name": "CelRiftAvatar",
+          "tagName": "celrift-avatar",
+          "customElement": true,
+          "description": "Initials avatar with an accessible display name. Development-preview API; no stable-release guarantee.",
+          "members": [],
+          "attributes": [
+            {
+              "name": "name"
+            }
+          ],
+          "events": [],
+          "superclass": {
+            "name": "HTMLElement",
+            "package": "lib.dom"
+          }
+        }
+      ],
+      "exports": [
+        {
+          "kind": "custom-element-definition",
+          "name": "celrift-avatar",
+          "declaration": {
+            "name": "CelRiftAvatar",
+            "module": "avatar/avatar.js"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "badge/badge.js",
+      "declarations": [
+        {
+          "kind": "class",
+          "name": "CelRiftBadge",
+          "tagName": "celrift-badge",
+          "customElement": true,
+          "description": "Compact slotted status badge. Development-preview API; no stable-release guarantee.",
+          "members": [],
+          "attributes": [],
+          "events": [],
+          "superclass": {
+            "name": "HTMLElement",
+            "package": "lib.dom"
+          }
+        }
+      ],
+      "exports": [
+        {
+          "kind": "custom-element-definition",
+          "name": "celrift-badge",
+          "declaration": {
+            "name": "CelRiftBadge",
+            "module": "badge/badge.js"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "card/card.js",
+      "declarations": [
+        {
+          "kind": "class",
+          "name": "CelRiftCard",
+          "tagName": "celrift-card",
+          "customElement": true,
+          "description": "Slotted content card with a distinct heading. Development-preview API; no stable-release guarantee.",
+          "members": [],
+          "attributes": [],
+          "events": [],
+          "superclass": {
+            "name": "HTMLElement",
+            "package": "lib.dom"
+          }
+        }
+      ],
+      "exports": [
+        {
+          "kind": "custom-element-definition",
+          "name": "celrift-card",
+          "declaration": {
+            "name": "CelRiftCard",
+            "module": "card/card.js"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "alert/alert.js",
+      "declarations": [
+        {
+          "kind": "class",
+          "name": "CelRiftAlert",
+          "tagName": "celrift-alert",
+          "customElement": true,
+          "description": "Dismissible status alert with a programmatic show method. Development-preview API; no stable-release guarantee.",
+          "members": [
+            {
+              "kind": "method",
+              "name": "show"
+            }
+          ],
+          "attributes": [],
+          "events": [
+            {
+              "name": "dismiss"
+            }
+          ],
+          "superclass": {
+            "name": "HTMLElement",
+            "package": "lib.dom"
+          }
+        }
+      ],
+      "exports": [
+        {
+          "kind": "custom-element-definition",
+          "name": "celrift-alert",
+          "declaration": {
+            "name": "CelRiftAlert",
+            "module": "alert/alert.js"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "navigation-menu/navigation-menu.js",
+      "declarations": [
+        {
+          "kind": "class",
+          "name": "CelRiftNavigationMenu",
+          "tagName": "celrift-navigation-menu",
+          "customElement": true,
+          "description": "Select a navigation destination. Development-preview API; no stable-release guarantee.",
+          "members": [
+            {
+              "kind": "field",
+              "name": "value"
+            }
+          ],
+          "attributes": [
+            {
+              "name": "value"
+            }
+          ],
+          "events": [
+            {
+              "name": "change"
+            }
+          ],
+          "superclass": {
+            "name": "HTMLElement",
+            "package": "lib.dom"
+          }
+        }
+      ],
+      "exports": [
+        {
+          "kind": "custom-element-definition",
+          "name": "celrift-navigation-menu",
+          "declaration": {
+            "name": "CelRiftNavigationMenu",
+            "module": "navigation-menu/navigation-menu.js"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "sidebar/sidebar.js",
+      "declarations": [
+        {
+          "kind": "class",
+          "name": "CelRiftSidebar",
+          "tagName": "celrift-sidebar",
+          "customElement": true,
+          "description": "Expandable sidebar with slotted links. Development-preview API; no stable-release guarantee.",
+          "members": [
+            {
+              "kind": "field",
+              "name": "open"
+            }
+          ],
+          "attributes": [
+            {
+              "name": "open"
+            }
+          ],
+          "events": [
+            {
+              "name": "toggle"
+            }
+          ],
+          "superclass": {
+            "name": "HTMLElement",
+            "package": "lib.dom"
+          }
+        }
+      ],
+      "exports": [
+        {
+          "kind": "custom-element-definition",
+          "name": "celrift-sidebar",
+          "declaration": {
+            "name": "CelRiftSidebar",
+            "module": "sidebar/sidebar.js"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "dock/dock.js",
+      "declarations": [
+        {
+          "kind": "class",
+          "name": "CelRiftDock",
+          "tagName": "celrift-dock",
+          "customElement": true,
+          "description": "Compact animated application switcher. Development-preview API; no stable-release guarantee.",
+          "members": [
+            {
+              "kind": "field",
+              "name": "value"
+            }
+          ],
+          "attributes": [
+            {
+              "name": "value"
+            }
+          ],
+          "events": [
+            {
+              "name": "change"
+            }
+          ],
+          "superclass": {
+            "name": "HTMLElement",
+            "package": "lib.dom"
+          }
+        }
+      ],
+      "exports": [
+        {
+          "kind": "custom-element-definition",
+          "name": "celrift-dock",
+          "declaration": {
+            "name": "CelRiftDock",
+            "module": "dock/dock.js"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "bottom-navigation/bottom-navigation.js",
+      "declarations": [
+        {
+          "kind": "class",
+          "name": "CelRiftBottomNavigation",
+          "tagName": "celrift-bottom-navigation",
+          "customElement": true,
+          "description": "Responsive bottom navigation with active destination. Development-preview API; no stable-release guarantee.",
+          "members": [
+            {
+              "kind": "field",
+              "name": "value"
+            }
+          ],
+          "attributes": [
+            {
+              "name": "value"
+            }
+          ],
+          "events": [
+            {
+              "name": "change"
+            }
+          ],
+          "superclass": {
+            "name": "HTMLElement",
+            "package": "lib.dom"
+          }
+        }
+      ],
+      "exports": [
+        {
+          "kind": "custom-element-definition",
+          "name": "celrift-bottom-navigation",
+          "declaration": {
+            "name": "CelRiftBottomNavigation",
+            "module": "bottom-navigation/bottom-navigation.js"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "data-table/data-table.js",
+      "declarations": [
+        {
+          "kind": "class",
+          "name": "CelRiftDataTable",
+          "tagName": "celrift-data-table",
+          "customElement": true,
+          "description": "Sortable two-column table with configurable string pairs. Development-preview API; no stable-release guarantee.",
+          "members": [
+            {
+              "kind": "field",
+              "name": "rows"
+            }
+          ],
+          "attributes": [
+            {
+              "name": "rows"
+            }
+          ],
+          "events": [
+            {
+              "name": "sort"
+            }
+          ],
+          "superclass": {
+            "name": "HTMLElement",
+            "package": "lib.dom"
+          }
+        }
+      ],
+      "exports": [
+        {
+          "kind": "custom-element-definition",
+          "name": "celrift-data-table",
+          "declaration": {
+            "name": "CelRiftDataTable",
+            "module": "data-table/data-table.js"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "timeline/timeline.js",
+      "declarations": [
+        {
+          "kind": "class",
+          "name": "CelRiftTimeline",
+          "tagName": "celrift-timeline",
+          "customElement": true,
+          "description": "Ordered timeline with slotted list items. Development-preview API; no stable-release guarantee.",
+          "members": [],
+          "attributes": [],
+          "events": [],
+          "superclass": {
+            "name": "HTMLElement",
+            "package": "lib.dom"
+          }
+        }
+      ],
+      "exports": [
+        {
+          "kind": "custom-element-definition",
+          "name": "celrift-timeline",
+          "declaration": {
+            "name": "CelRiftTimeline",
+            "module": "timeline/timeline.js"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "stat-counter/stat-counter.js",
+      "declarations": [
+        {
+          "kind": "class",
+          "name": "CelRiftStatCounter",
+          "tagName": "celrift-stat-counter",
+          "customElement": true,
+          "description": "Formatted numeric display that animates on updates. Development-preview API; no stable-release guarantee.",
+          "members": [
+            {
+              "kind": "field",
+              "name": "value"
+            }
+          ],
+          "attributes": [
+            {
+              "name": "value"
+            },
+            {
+              "name": "label"
+            }
+          ],
+          "events": [],
+          "superclass": {
+            "name": "HTMLElement",
+            "package": "lib.dom"
+          }
+        }
+      ],
+      "exports": [
+        {
+          "kind": "custom-element-definition",
+          "name": "celrift-stat-counter",
+          "declaration": {
+            "name": "CelRiftStatCounter",
+            "module": "stat-counter/stat-counter.js"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "drawer/drawer.js",
+      "declarations": [
+        {
+          "kind": "class",
+          "name": "CelRiftDrawer",
+          "tagName": "celrift-drawer",
+          "customElement": true,
+          "description": "Native modal side drawer with Escape and focus restoration. Development-preview API; no stable-release guarantee.",
+          "members": [
+            {
+              "kind": "field",
+              "name": "open"
+            },
+            {
+              "kind": "method",
+              "name": "show"
+            },
+            {
+              "kind": "method",
+              "name": "close"
+            }
+          ],
+          "attributes": [],
+          "events": [
+            {
+              "name": "toggle"
+            }
+          ],
+          "superclass": {
+            "name": "HTMLElement",
+            "package": "lib.dom"
+          }
+        }
+      ],
+      "exports": [
+        {
+          "kind": "custom-element-definition",
+          "name": "celrift-drawer",
+          "declaration": {
+            "name": "CelRiftDrawer",
+            "module": "drawer/drawer.js"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "skeleton/skeleton.js",
+      "declarations": [
+        {
+          "kind": "class",
+          "name": "CelRiftSkeleton",
+          "tagName": "celrift-skeleton",
+          "customElement": true,
+          "description": "Decorative loading placeholder; provide a separate accessible loading label. Development-preview API; no stable-release guarantee.",
+          "members": [],
+          "attributes": [],
+          "events": [],
+          "superclass": {
+            "name": "HTMLElement",
+            "package": "lib.dom"
+          }
+        }
+      ],
+      "exports": [
+        {
+          "kind": "custom-element-definition",
+          "name": "celrift-skeleton",
+          "declaration": {
+            "name": "CelRiftSkeleton",
+            "module": "skeleton/skeleton.js"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "spinner/spinner.js",
+      "declarations": [
+        {
+          "kind": "class",
+          "name": "CelRiftSpinner",
+          "tagName": "celrift-spinner",
+          "customElement": true,
+          "description": "Accessible loading status with a reduced-motion fallback. Development-preview API; no stable-release guarantee.",
+          "members": [],
+          "attributes": [
+            {
+              "name": "label"
+            }
+          ],
+          "events": [],
+          "superclass": {
+            "name": "HTMLElement",
+            "package": "lib.dom"
+          }
+        }
+      ],
+      "exports": [
+        {
+          "kind": "custom-element-definition",
+          "name": "celrift-spinner",
+          "declaration": {
+            "name": "CelRiftSpinner",
+            "module": "spinner/spinner.js"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "hover-card/hover-card.js",
+      "declarations": [
+        {
+          "kind": "class",
+          "name": "CelRiftHoverCard",
+          "tagName": "celrift-hover-card",
+          "customElement": true,
+          "description": "Disclosure card usable with keyboard and touch. Development-preview API; no stable-release guarantee.",
+          "members": [
+            {
+              "kind": "field",
+              "name": "open"
+            }
+          ],
+          "attributes": [],
+          "events": [
+            {
+              "name": "toggle"
+            }
+          ],
+          "superclass": {
+            "name": "HTMLElement",
+            "package": "lib.dom"
+          }
+        }
+      ],
+      "exports": [
+        {
+          "kind": "custom-element-definition",
+          "name": "celrift-hover-card",
+          "declaration": {
+            "name": "CelRiftHoverCard",
+            "module": "hover-card/hover-card.js"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "context-menu/context-menu.js",
+      "declarations": [
+        {
+          "kind": "class",
+          "name": "CelRiftContextMenu",
+          "tagName": "celrift-context-menu",
+          "customElement": true,
+          "description": "Context menu with keyboard navigation and action events. Development-preview API; no stable-release guarantee.",
+          "members": [
+            {
+              "kind": "field",
+              "name": "open"
+            },
+            {
+              "kind": "method",
+              "name": "show"
+            },
+            {
+              "kind": "method",
+              "name": "close"
+            }
+          ],
+          "attributes": [],
+          "events": [
+            {
+              "name": "action"
+            }
+          ],
+          "superclass": {
+            "name": "HTMLElement",
+            "package": "lib.dom"
+          }
+        }
+      ],
+      "exports": [
+        {
+          "kind": "custom-element-definition",
+          "name": "celrift-context-menu",
+          "declaration": {
+            "name": "CelRiftContextMenu",
+            "module": "context-menu/context-menu.js"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "date-picker/date-picker.js",
+      "declarations": [
+        {
+          "kind": "class",
+          "name": "CelRiftDatePicker",
+          "tagName": "celrift-date-picker",
+          "customElement": true,
+          "description": "Native date selection with value and disabled state. Development-preview API; no stable-release guarantee.",
+          "members": [
+            {
+              "kind": "field",
+              "name": "value"
+            },
+            {
+              "kind": "field",
+              "name": "disabled"
+            }
+          ],
+          "attributes": [
+            {
+              "name": "value"
+            },
+            {
+              "name": "disabled"
+            },
+            {
+              "name": "label"
+            }
+          ],
+          "events": [
+            {
+              "name": "input"
+            },
+            {
+              "name": "change"
+            }
+          ],
+          "superclass": {
+            "name": "HTMLElement",
+            "package": "lib.dom"
+          }
+        }
+      ],
+      "exports": [
+        {
+          "kind": "custom-element-definition",
+          "name": "celrift-date-picker",
+          "declaration": {
+            "name": "CelRiftDatePicker",
+            "module": "date-picker/date-picker.js"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "color-picker/color-picker.js",
+      "declarations": [
+        {
+          "kind": "class",
+          "name": "CelRiftColorPicker",
+          "tagName": "celrift-color-picker",
+          "customElement": true,
+          "description": "Native color selection with input and change events. Development-preview API; no stable-release guarantee.",
+          "members": [
+            {
+              "kind": "field",
+              "name": "value"
+            },
+            {
+              "kind": "field",
+              "name": "disabled"
+            }
+          ],
+          "attributes": [
+            {
+              "name": "value"
+            },
+            {
+              "name": "disabled"
+            },
+            {
+              "name": "label"
+            }
+          ],
+          "events": [
+            {
+              "name": "input"
+            },
+            {
+              "name": "change"
+            }
+          ],
+          "superclass": {
+            "name": "HTMLElement",
+            "package": "lib.dom"
+          }
+        }
+      ],
+      "exports": [
+        {
+          "kind": "custom-element-definition",
+          "name": "celrift-color-picker",
+          "declaration": {
+            "name": "CelRiftColorPicker",
+            "module": "color-picker/color-picker.js"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "combobox/combobox.js",
+      "declarations": [
+        {
+          "kind": "class",
+          "name": "CelRiftCombobox",
+          "tagName": "celrift-combobox",
+          "customElement": true,
+          "description": "Editable native suggestion field with browser-provided suggestions. Development-preview API; no stable-release guarantee.",
+          "members": [
+            {
+              "kind": "field",
+              "name": "value"
+            },
+            {
+              "kind": "field",
+              "name": "disabled"
+            }
+          ],
+          "attributes": [
+            {
+              "name": "value"
+            },
+            {
+              "name": "disabled"
+            },
+            {
+              "name": "label"
+            }
+          ],
+          "events": [
+            {
+              "name": "input"
+            },
+            {
+              "name": "change"
+            }
+          ],
+          "superclass": {
+            "name": "HTMLElement",
+            "package": "lib.dom"
+          }
+        }
+      ],
+      "exports": [
+        {
+          "kind": "custom-element-definition",
+          "name": "celrift-combobox",
+          "declaration": {
+            "name": "CelRiftCombobox",
+            "module": "combobox/combobox.js"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "textarea/textarea.js",
+      "declarations": [
+        {
+          "kind": "class",
+          "name": "CelRiftTextarea",
+          "tagName": "celrift-textarea",
+          "customElement": true,
+          "description": "Multiline input with controlled value and disabled state. Development-preview API; no stable-release guarantee.",
+          "members": [
+            {
+              "kind": "field",
+              "name": "value"
+            },
+            {
+              "kind": "field",
+              "name": "disabled"
+            }
+          ],
+          "attributes": [
+            {
+              "name": "value"
+            },
+            {
+              "name": "disabled"
+            },
+            {
+              "name": "label"
+            }
+          ],
+          "events": [
+            {
+              "name": "input"
+            },
+            {
+              "name": "change"
+            }
+          ],
+          "superclass": {
+            "name": "HTMLElement",
+            "package": "lib.dom"
+          }
+        }
+      ],
+      "exports": [
+        {
+          "kind": "custom-element-definition",
+          "name": "celrift-textarea",
+          "declaration": {
+            "name": "CelRiftTextarea",
+            "module": "textarea/textarea.js"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "range-slider/range-slider.js",
+      "declarations": [
+        {
+          "kind": "class",
+          "name": "CelRiftRangeSlider",
+          "tagName": "celrift-range-slider",
+          "customElement": true,
+          "description": "Two native keyboard-operable range inputs with constrained bounds. Development-preview API; no stable-release guarantee.",
+          "members": [
+            {
+              "kind": "field",
+              "name": "low"
+            },
+            {
+              "kind": "field",
+              "name": "high"
+            }
+          ],
+          "attributes": [
+            {
+              "name": "low"
+            },
+            {
+              "name": "high"
+            },
+            {
+              "name": "disabled"
+            }
+          ],
+          "events": [
+            {
+              "name": "input"
+            },
+            {
+              "name": "change"
+            }
+          ],
+          "superclass": {
+            "name": "HTMLElement",
+            "package": "lib.dom"
+          }
+        }
+      ],
+      "exports": [
+        {
+          "kind": "custom-element-definition",
+          "name": "celrift-range-slider",
+          "declaration": {
+            "name": "CelRiftRangeSlider",
+            "module": "range-slider/range-slider.js"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "tag-input/tag-input.js",
+      "declarations": [
+        {
+          "kind": "class",
+          "name": "CelRiftTagInput",
+          "tagName": "celrift-tag-input",
+          "customElement": true,
+          "description": "Add and remove unique tags with keyboard support. Development-preview API; no stable-release guarantee.",
+          "members": [
+            {
+              "kind": "field",
+              "name": "tags"
+            },
+            {
+              "kind": "method",
+              "name": "add"
+            }
+          ],
+          "attributes": [
+            {
+              "name": "tags"
+            }
+          ],
+          "events": [
+            {
+              "name": "change"
+            }
+          ],
+          "superclass": {
+            "name": "HTMLElement",
+            "package": "lib.dom"
+          }
+        }
+      ],
+      "exports": [
+        {
+          "kind": "custom-element-definition",
+          "name": "celrift-tag-input",
+          "declaration": {
+            "name": "CelRiftTagInput",
+            "module": "tag-input/tag-input.js"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "animated-text/animated-text.js",
+      "declarations": [
+        {
+          "kind": "class",
+          "name": "CelRiftAnimatedText",
+          "tagName": "celrift-animated-text",
+          "customElement": true,
+          "description": "Replayable text entrance without changing accessible text. Development-preview API; no stable-release guarantee.",
+          "members": [
+            {
+              "kind": "method",
+              "name": "replay"
+            }
+          ],
+          "attributes": [],
+          "events": [],
+          "superclass": {
+            "name": "HTMLElement",
+            "package": "lib.dom"
+          }
+        }
+      ],
+      "exports": [
+        {
+          "kind": "custom-element-definition",
+          "name": "celrift-animated-text",
+          "declaration": {
+            "name": "CelRiftAnimatedText",
+            "module": "animated-text/animated-text.js"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "morphing-card/morphing-card.js",
+      "declarations": [
+        {
+          "kind": "class",
+          "name": "CelRiftMorphingCard",
+          "tagName": "celrift-morphing-card",
+          "customElement": true,
+          "description": "Expandable card with animated shape and semantic disclosure. Development-preview API; no stable-release guarantee.",
+          "members": [
+            {
+              "kind": "field",
+              "name": "expanded"
+            }
+          ],
+          "attributes": [
+            {
+              "name": "expanded"
+            }
+          ],
+          "events": [
+            {
+              "name": "toggle"
+            }
+          ],
+          "superclass": {
+            "name": "HTMLElement",
+            "package": "lib.dom"
+          }
+        }
+      ],
+      "exports": [
+        {
+          "kind": "custom-element-definition",
+          "name": "celrift-morphing-card",
+          "declaration": {
+            "name": "CelRiftMorphingCard",
+            "module": "morphing-card/morphing-card.js"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "spotlight/spotlight.js",
+      "declarations": [
+        {
+          "kind": "class",
+          "name": "CelRiftSpotlight",
+          "tagName": "celrift-spotlight",
+          "customElement": true,
+          "description": "Pointer-following decorative light with static reduced-motion appearance. Development-preview API; no stable-release guarantee.",
+          "members": [],
+          "attributes": [],
+          "events": [],
+          "superclass": {
+            "name": "HTMLElement",
+            "package": "lib.dom"
+          }
+        }
+      ],
+      "exports": [
+        {
+          "kind": "custom-element-definition",
+          "name": "celrift-spotlight",
+          "declaration": {
+            "name": "CelRiftSpotlight",
+            "module": "spotlight/spotlight.js"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "particle-field/particle-field.js",
+      "declarations": [
+        {
+          "kind": "class",
+          "name": "CelRiftParticleField",
+          "tagName": "celrift-particle-field",
+          "customElement": true,
+          "description": "Opt-in bounded particle animation with pause and reduced-motion support. Development-preview API; no stable-release guarantee.",
+          "members": [
+            {
+              "kind": "field",
+              "name": "playing"
+            }
+          ],
+          "attributes": [],
+          "events": [
+            {
+              "name": "toggle"
+            }
+          ],
+          "superclass": {
+            "name": "HTMLElement",
+            "package": "lib.dom"
+          }
+        }
+      ],
+      "exports": [
+        {
+          "kind": "custom-element-definition",
+          "name": "celrift-particle-field",
+          "declaration": {
+            "name": "CelRiftParticleField",
+            "module": "particle-field/particle-field.js"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "magnetic-button/magnetic-button.js",
+      "declarations": [
+        {
+          "kind": "class",
+          "name": "CelRiftMagneticButton",
+          "tagName": "celrift-magnetic-button",
+          "customElement": true,
+          "description": "Native button with bounded pointer attraction and keyboard activation. Development-preview API; no stable-release guarantee.",
+          "members": [
+            {
+              "kind": "field",
+              "name": "disabled"
+            }
+          ],
+          "attributes": [
+            {
+              "name": "disabled"
+            }
+          ],
+          "events": [
+            {
+              "name": "activate"
+            }
+          ],
+          "superclass": {
+            "name": "HTMLElement",
+            "package": "lib.dom"
+          }
+        }
+      ],
+      "exports": [
+        {
+          "kind": "custom-element-definition",
+          "name": "celrift-magnetic-button",
+          "declaration": {
+            "name": "CelRiftMagneticButton",
+            "module": "magnetic-button/magnetic-button.js"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "animated-carousel/animated-carousel.js",
+      "declarations": [
+        {
+          "kind": "class",
+          "name": "CelRiftAnimatedCarousel",
+          "tagName": "celrift-animated-carousel",
+          "customElement": true,
+          "description": "User-controlled carousel with keyboard navigation and no autoplay. Development-preview API; no stable-release guarantee.",
+          "members": [
+            {
+              "kind": "field",
+              "name": "items"
+            },
+            {
+              "kind": "field",
+              "name": "index"
+            }
+          ],
+          "attributes": [
+            {
+              "name": "items"
+            },
+            {
+              "name": "index"
+            }
+          ],
+          "events": [
+            {
+              "name": "change"
+            }
+          ],
+          "superclass": {
+            "name": "HTMLElement",
+            "package": "lib.dom"
+          }
+        }
+      ],
+      "exports": [
+        {
+          "kind": "custom-element-definition",
+          "name": "celrift-animated-carousel",
+          "declaration": {
+            "name": "CelRiftAnimatedCarousel",
+            "module": "animated-carousel/animated-carousel.js"
+          }
+        }
+      ]
     }
   ]
 }

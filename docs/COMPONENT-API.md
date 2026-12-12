@@ -1,6 +1,6 @@
 # Component API reference
 
-Source-derived integration surface for the current preview. The observed attributes are those declared for dynamic updates; other initial markup attributes are described in the individual guides. Properties/methods are selected implementation entry points, not every internal member or a stable-release guarantee. Events are observed or documented interaction events; the inventory test checks surface presence, not all event semantics. All 30 components retain the celrift- prefix and compatible legacy registrations. See the individual guides for detailed arguments and examples.
+Source-derived integration surface for the current preview. The observed attributes are those declared for dynamic updates; other initial markup attributes are described in the individual guides. Properties/methods are selected implementation entry points, not every internal member or a stable-release guarantee. Events are observed or documented interaction events; the inventory test checks surface presence, not all event semantics. All 60 components use the celrift- prefix. See the individual guides for detailed arguments and examples.
 
 | Component | Observed attributes | Selected properties | Methods | Events | Constraints |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -34,6 +34,36 @@ Source-derived integration surface for the current preview. The observed attribu
 | [popover](../popover/README.md) | `label` | — | `open`, `close` | `action`, `toggle` | Action label and open state in event detail. |
 | [sortable](../sortable/README.md) | — | — | `simulateSwap` | `reorder` | Demo items, from/to indices; keyboard/pointer reorder. |
 | [dial](../dial/README.md) | `value`, `label` | `value` | `setValue`, `simulateOverdrive` | `change` | 0–2 in 0.1 increments. |
+| [breadcrumb](../breadcrumb/README.md) | — | — | — | — | Slotted breadcrumb links with a labelled navigation landmark. |
+| [pagination](../pagination/README.md) | `page`, `total` | `page`, `total` | — | `change` | Bounded page navigation with previous and next controls. |
+| [avatar](../avatar/README.md) | `name` | — | — | — | Initials avatar with an accessible display name. |
+| [badge](../badge/README.md) | — | — | — | — | Compact slotted status badge. |
+| [card](../card/README.md) | — | — | — | — | Slotted content card with a distinct heading. |
+| [alert](../alert/README.md) | — | — | `show` | `dismiss` | Dismissible status alert with a programmatic show method. |
+| [navigation-menu](../navigation-menu/README.md) | `value` | `value` | — | `change` | Select a navigation destination. |
+| [sidebar](../sidebar/README.md) | `open` | `open` | — | `toggle` | Expandable sidebar with slotted links. |
+| [dock](../dock/README.md) | `value` | `value` | — | `change` | Compact animated application switcher. |
+| [bottom-navigation](../bottom-navigation/README.md) | `value` | `value` | — | `change` | Responsive bottom navigation with active destination. |
+| [data-table](../data-table/README.md) | `rows` | `rows` | — | `sort` | Sortable two-column table with configurable string pairs. |
+| [timeline](../timeline/README.md) | — | — | — | — | Ordered timeline with slotted list items. |
+| [stat-counter](../stat-counter/README.md) | `value`, `label` | `value` | — | — | Formatted numeric display that animates on updates. |
+| [drawer](../drawer/README.md) | — | `open` | `show`, `close` | `toggle` | Native modal side drawer with Escape and focus restoration. |
+| [skeleton](../skeleton/README.md) | — | — | — | — | Decorative loading placeholder; provide a separate accessible loading label. |
+| [spinner](../spinner/README.md) | `label` | — | — | — | Accessible loading status with a reduced-motion fallback. |
+| [hover-card](../hover-card/README.md) | — | `open` | — | `toggle` | Disclosure card usable with keyboard and touch. |
+| [context-menu](../context-menu/README.md) | — | `open` | `show`, `close` | `action` | Context menu with keyboard navigation and action events. |
+| [date-picker](../date-picker/README.md) | `value`, `disabled`, `label` | `value`, `disabled` | — | `input`, `change` | Native date selection with value and disabled state. |
+| [color-picker](../color-picker/README.md) | `value`, `disabled`, `label` | `value`, `disabled` | — | `input`, `change` | Native color selection with input and change events. |
+| [combobox](../combobox/README.md) | `value`, `disabled`, `label` | `value`, `disabled` | — | `input`, `change` | Editable native suggestion field with browser-provided suggestions. |
+| [textarea](../textarea/README.md) | `value`, `disabled`, `label` | `value`, `disabled` | — | `input`, `change` | Multiline input with controlled value and disabled state. |
+| [range-slider](../range-slider/README.md) | `low`, `high`, `disabled` | `low`, `high` | — | `input`, `change` | Two native keyboard-operable range inputs with constrained bounds. |
+| [tag-input](../tag-input/README.md) | `tags` | `tags` | `add` | `change` | Add and remove unique tags with keyboard support. |
+| [animated-text](../animated-text/README.md) | — | — | `replay` | — | Replayable text entrance without changing accessible text. |
+| [morphing-card](../morphing-card/README.md) | `expanded` | `expanded` | — | `toggle` | Expandable card with animated shape and semantic disclosure. |
+| [spotlight](../spotlight/README.md) | — | — | — | — | Pointer-following decorative light with static reduced-motion appearance. |
+| [particle-field](../particle-field/README.md) | — | `playing` | — | `toggle` | Opt-in bounded particle animation with pause and reduced-motion support. |
+| [magnetic-button](../magnetic-button/README.md) | `disabled` | `disabled` | — | `activate` | Native button with bounded pointer attraction and keyboard activation. |
+| [animated-carousel](../animated-carousel/README.md) | `items`, `index` | `items`, `index` | — | `change` | User-controlled carousel with keyboard navigation and no autoplay. |
 
 ## Example verification
 

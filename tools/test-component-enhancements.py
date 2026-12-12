@@ -1,4 +1,4 @@
-"""Automated Phase E acceptance: all 30 standalone components and failure cases."""
+"""Automated Phase E acceptance: all 60 standalone components and failure cases."""
 import json
 from pathlib import Path
 from playwright.sync_api import sync_playwright
@@ -87,4 +87,4 @@ with sync_playwright() as p:
     assert page.locator('celrift-dropzone .ghost').count()==0 and not errors,errors
     page.close()
     browser.close()
-print('PASS all 30 component enhancement gates and five targeted regressions',flush=True)
+print('PASS all 60 component enhancement gates and five targeted regressions',flush=True)

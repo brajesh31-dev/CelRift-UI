@@ -180,3 +180,63 @@ export interface CelRiftDialElement extends CelRiftComponentElement {
   setValue(v: number, withFx?: boolean, scrubbing?: boolean): void;
   simulateOverdrive(): void;
 }
+
+export interface CelRiftBreadcrumbElement extends CelRiftComponentElement {}
+
+export interface CelRiftPaginationElement extends CelRiftComponentElement { page: number; readonly total: number; }
+
+export interface CelRiftAvatarElement extends CelRiftComponentElement {}
+
+export interface CelRiftBadgeElement extends CelRiftComponentElement {}
+
+export interface CelRiftCardElement extends CelRiftComponentElement {}
+
+export interface CelRiftAlertElement extends CelRiftComponentElement { show(): void; }
+
+export interface CelRiftNavigationMenuElement extends CelRiftComponentElement { value: string; }
+
+export interface CelRiftSidebarElement extends CelRiftComponentElement { open: boolean; }
+
+export interface CelRiftDockElement extends CelRiftComponentElement { value: string; }
+
+export interface CelRiftBottomNavigationElement extends CelRiftComponentElement { value: string; }
+
+export interface CelRiftDataTableElement extends CelRiftComponentElement { rows: string[][]; }
+
+export interface CelRiftTimelineElement extends CelRiftComponentElement {}
+
+export interface CelRiftStatCounterElement extends CelRiftComponentElement { value: number; }
+
+export interface CelRiftDrawerElement extends CelRiftComponentElement { readonly open: boolean; show(): void; close(): void; }
+
+export interface CelRiftSkeletonElement extends CelRiftComponentElement {}
+
+export interface CelRiftSpinnerElement extends CelRiftComponentElement {}
+
+export interface CelRiftHoverCardElement extends CelRiftComponentElement { open: boolean; }
+
+export interface CelRiftContextMenuElement extends CelRiftComponentElement { readonly open: boolean; show(): void; close(refocus?: boolean): void; }
+
+export interface CelRiftDatePickerElement extends CelRiftComponentElement { value: string; disabled: boolean; }
+
+export interface CelRiftColorPickerElement extends CelRiftComponentElement { value: string; disabled: boolean; }
+
+export interface CelRiftComboboxElement extends CelRiftComponentElement { value: string; disabled: boolean; }
+
+export interface CelRiftTextareaElement extends CelRiftComponentElement { value: string; disabled: boolean; }
+
+export interface CelRiftRangeSliderElement extends CelRiftComponentElement { low: number; high: number; }
+
+export interface CelRiftTagInputElement extends CelRiftComponentElement { tags: string[]; add(): void; }
+
+export interface CelRiftAnimatedTextElement extends CelRiftComponentElement { replay(): void; }
+
+export interface CelRiftMorphingCardElement extends CelRiftComponentElement { expanded: boolean; }
+
+export interface CelRiftSpotlightElement extends CelRiftComponentElement {}
+
+export interface CelRiftParticleFieldElement extends CelRiftComponentElement { playing: boolean; }
+
+export interface CelRiftMagneticButtonElement extends CelRiftComponentElement { disabled: boolean; }
+
+export interface CelRiftAnimatedCarouselElement extends CelRiftComponentElement { items: string[]; index: number; }

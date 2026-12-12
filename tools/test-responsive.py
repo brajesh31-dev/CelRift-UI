@@ -63,7 +63,7 @@ try:
             errors=[]
             page.on('pageerror',lambda e:errors.append(str(e)))
             page.goto(base,wait_until='load')
-            page.wait_for_function("document.querySelectorAll('#grid-v1 > .card,#grid-v2 > .card').length===31")
+            page.wait_for_function("document.querySelectorAll('#grid-v1 > .card,#grid-v2 > .card').length===61")
             report=page.evaluate(GEOMETRY,'home')
             ck(report['scroll']<=width+2 and not report['bad'],f'{width}x{height}: gallery geometry {report}')
             if touch:
@@ -73,7 +73,7 @@ try:
                 page.locator('#component-search').fill('sortable')
                 ck(page.locator('#grid-v2 > .card:visible').count()==1,f'{width}x{height}: touch search')
                 page.locator('#reset-filters').tap()
-                ck(page.locator('#grid-v2 > .card:visible,#grid-v1 > .card:visible').count()==31,f'{width}x{height}: touch reset')
+                ck(page.locator('#grid-v2 > .card:visible,#grid-v1 > .card:visible').count()==61,f'{width}x{height}: touch reset')
             if width in (320,667,768,1440):
                 page.screenshot(path=str(OUT/f'gallery-{width}x{height}.png'),animations='disabled')
             # Every standalone route on the smallest phone and a tablet.
@@ -116,7 +116,7 @@ try:
             page=ctx.new_page()
             errors=[];page.on('pageerror',lambda e:errors.append(str(e)))
             page.goto(base,wait_until='load')
-            page.wait_for_function("document.querySelectorAll('#grid-v1 > .card,#grid-v2 > .card').length===31")
+            page.wait_for_function("document.querySelectorAll('#grid-v1 > .card,#grid-v2 > .card').length===61")
             report=page.evaluate(GEOMETRY,'home')
             ck(page.evaluate('devicePixelRatio')==dpr and report['scroll']<=width+2 and not report['bad'],f'{width}x{height} DPR {dpr}: gallery CSS geometry {report}')
             page.screenshot(path=str(OUT/f'gallery-{width}x{height}-dpr{dpr}.png'),animations='disabled')

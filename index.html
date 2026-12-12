@@ -4,24 +4,24 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>CelRift-UI | Animated Web Components</title>
-<meta name="description" content="Anime-inspired Web Components and CelRiftFX: 30 components, 31 interactive demos and a motion playground. Development preview maintained by Brajesh Kumar (brajesh31-dev).">
+<meta name="description" content="Anime-inspired Web Components and CelRiftFX: 60 components, 61 interactive demos and a motion playground. Development preview maintained by Brajesh Kumar (brajesh31-dev).">
 <meta name="robots" content="noindex, nofollow">
 <link rel="canonical" href="https://brajesh31-dev.github.io/CelRift-UI/">
 <meta property="og:title" content="CelRift-UI | Animated Web Components">
-<meta property="og:description" content="Anime-inspired Web Components and CelRiftFX: 30 components, 31 interactive demos and a motion playground. Development preview maintained by Brajesh Kumar (brajesh31-dev).">
+<meta property="og:description" content="Anime-inspired Web Components and CelRiftFX: 60 components, 61 interactive demos and a motion playground. Development preview maintained by Brajesh Kumar (brajesh31-dev).">
 <meta property="og:url" content="https://brajesh31-dev.github.io/CelRift-UI/">
 <meta property="og:site_name" content="CelRift-UI">
 <meta property="og:type" content="website">
 <meta name="twitter:card" content="summary">
 <meta name="twitter:title" content="CelRift-UI | Animated Web Components">
-<meta name="twitter:description" content="Anime-inspired Web Components and CelRiftFX: 30 components, 31 interactive demos and a motion playground. Development preview maintained by Brajesh Kumar (brajesh31-dev).">
+<meta name="twitter:description" content="Anime-inspired Web Components and CelRiftFX: 60 components, 61 interactive demos and a motion playground. Development preview maintained by Brajesh Kumar (brajesh31-dev).">
 <meta name="author" content="Brajesh Kumar">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
   "@type": "SoftwareSourceCode",
   "name": "CelRift-UI",
-  "description": "Anime-inspired Web Components and CelRiftFX: 30 components, 31 interactive demos and a motion playground. Development preview maintained by Brajesh Kumar (brajesh31-dev).",
+  "description": "Anime-inspired Web Components and CelRiftFX: 60 components, 61 interactive demos and a motion playground. Development preview maintained by Brajesh Kumar (brajesh31-dev).",
   "url": "https://brajesh31-dev.github.io/CelRift-UI/",
   "codeRepository": "https://github.com/brajesh31-dev/CelRift-UI",
   "programmingLanguage": "JavaScript",
@@ -69,7 +69,7 @@
     </div>
   </header>
   <section class="stats" aria-label="Library statistics">
-    <div><strong>30</strong><span>Standalone components</span></div><div><strong>31</strong><span>Interactive demos</span></div><div><strong>38</strong><span>Vector SFX words</span></div><div><strong>0</strong><span>Runtime dependencies</span></div>
+    <div><strong>60</strong><span>Standalone components</span></div><div><strong>61</strong><span>Interactive demos</span></div><div><strong>38</strong><span>Vector SFX words</span></div><div><strong>0</strong><span>Runtime dependencies</span></div>
   </section>
   <main id="library" tabindex="-1">
     <div class="section-heading"><div><p class="eyebrow">01 / Component library</p><h2>Find your next interaction.</h2><p>Try each component in place, filter by purpose, or open a dedicated demo and API reference.</p></div><a class="pill" href="./registry.json">View registry ↗</a></div>
@@ -83,7 +83,7 @@
         <button class="pill" type="button" data-filter="v2" aria-pressed="false">Motion collection</button>
         <button class="pill" type="button" data-filter="v1" aria-pressed="false">Classic collection</button>
         <button class="pill" type="button" data-filter="sfx" aria-pressed="false">Lettering only</button>
-        <p class="result-count" id="result-count" role="status" aria-atomic="true">31 demos</p>
+        <p class="result-count" id="result-count" role="status" aria-atomic="true">61 demos</p>
       </div>
     </section>
     <div class="empty-results" id="empty-results" hidden><p>No demos match those filters.</p><button class="pill" type="button" id="clear-empty">Show all demos</button></div>
@@ -124,6 +124,9 @@
 <script src="./site/components-1.js"></script>
 <script src="./site/components-2.js"></script>
 <script src="./site/components-3.js"></script>
+<script src="./site/components-4.js"></script>
+<script src="./site/components-5.js"></script>
+<script src="./site/components-6.js"></script>
 
 <script>
 const REPO = 'brajesh31-dev/CelRift-UI';
@@ -131,6 +134,36 @@ const PUBLIC_SITE = 'https://brajesh31-dev.github.io/CelRift-UI/';
 for (const [button, source] of [['copy-npm','npm-command'],['copy-download','download-command'],['copy-html','html-example']]) document.getElementById(button).addEventListener('click', e => copy(document.getElementById(source).textContent, e.currentTarget, document.getElementById('install-status')));
 
 const V2_ITEMS = [
+  { id: 'breadcrumb', name: "Breadcrumb", tag: 'celrift-breadcrumb', how: "Slotted breadcrumb links with a labelled navigation landmark.", html: "<celrift-breadcrumb><a href=\"#home\">Home</a> / <a href=\"#library\">Library</a> / <span aria-current=\"page\">Component</span></celrift-breadcrumb>" },
+  { id: 'pagination', name: "Pagination", tag: 'celrift-pagination', how: "Bounded page navigation with previous and next controls.", html: "<celrift-pagination page=\"2\" total=\"5\"></celrift-pagination>" },
+  { id: 'avatar', name: "Avatar", tag: 'celrift-avatar', how: "Initials avatar with an accessible display name.", html: "<celrift-avatar name=\"Sample User\"></celrift-avatar>" },
+  { id: 'badge', name: "Badge", tag: 'celrift-badge', how: "Compact slotted status badge.", html: "<celrift-badge>Beta</celrift-badge>" },
+  { id: 'card', name: "Card", tag: 'celrift-card', how: "Slotted content card with a distinct heading.", html: "<celrift-card><strong slot=\"heading\">Project</strong><p>Build something great.</p></celrift-card>" },
+  { id: 'alert', name: "Alert", tag: 'celrift-alert', how: "Dismissible status alert with a programmatic show method.", html: "<celrift-alert>Changes saved.</celrift-alert>" },
+  { id: 'navigation-menu', name: "Navigation Menu", tag: 'celrift-navigation-menu', how: "Select a navigation destination.", html: "<celrift-navigation-menu></celrift-navigation-menu>" },
+  { id: 'sidebar', name: "Sidebar", tag: 'celrift-sidebar', how: "Expandable sidebar with slotted links.", html: "<celrift-sidebar><a href=\"#overview\">Overview</a><a href=\"#projects\">Projects</a></celrift-sidebar>" },
+  { id: 'dock', name: "Dock", tag: 'celrift-dock', how: "Compact animated application switcher.", html: "<celrift-dock></celrift-dock>" },
+  { id: 'bottom-navigation', name: "Bottom Navigation", tag: 'celrift-bottom-navigation', how: "Responsive bottom navigation with active destination.", html: "<celrift-bottom-navigation></celrift-bottom-navigation>" },
+  { id: 'data-table', name: "Data Table", tag: 'celrift-data-table', how: "Sortable two-column table with configurable string pairs.", html: "<celrift-data-table></celrift-data-table>" },
+  { id: 'timeline', name: "Timeline", tag: 'celrift-timeline', how: "Ordered timeline with slotted list items.", html: "<celrift-timeline><li>Plan</li><li>Build</li><li>Verify</li></celrift-timeline>" },
+  { id: 'stat-counter', name: "Stat Counter", tag: 'celrift-stat-counter', how: "Formatted numeric display that animates on updates.", html: "<celrift-stat-counter value=\"42\" label=\"Projects\"></celrift-stat-counter>" },
+  { id: 'drawer', name: "Drawer", tag: 'celrift-drawer', how: "Native modal side drawer with Escape and focus restoration.", html: "<celrift-drawer><h2>Details</h2><p>Drawer content</p></celrift-drawer>" },
+  { id: 'skeleton', name: "Skeleton", tag: 'celrift-skeleton', how: "Decorative loading placeholder; provide a separate accessible loading label.", html: "<celrift-skeleton></celrift-skeleton>" },
+  { id: 'spinner', name: "Spinner", tag: 'celrift-spinner', how: "Accessible loading status with a reduced-motion fallback.", html: "<celrift-spinner></celrift-spinner>" },
+  { id: 'hover-card', name: "Hover Card", tag: 'celrift-hover-card', how: "Disclosure card usable with keyboard and touch.", html: "<celrift-hover-card><p>Additional information is available with keyboard or touch.</p></celrift-hover-card>" },
+  { id: 'context-menu', name: "Context Menu", tag: 'celrift-context-menu', how: "Context menu with keyboard navigation and action events.", html: "<celrift-context-menu></celrift-context-menu>" },
+  { id: 'date-picker', name: "Date Picker", tag: 'celrift-date-picker', how: "Native date selection with value and disabled state.", html: "<celrift-date-picker value=\"2026-12-13\"></celrift-date-picker>" },
+  { id: 'color-picker', name: "Color Picker", tag: 'celrift-color-picker', how: "Native color selection with input and change events.", html: "<celrift-color-picker></celrift-color-picker>" },
+  { id: 'combobox', name: "Combobox", tag: 'celrift-combobox', how: "Editable native suggestion field with browser-provided suggestions.", html: "<celrift-combobox></celrift-combobox>" },
+  { id: 'textarea', name: "Textarea", tag: 'celrift-textarea', how: "Multiline input with controlled value and disabled state.", html: "<celrift-textarea></celrift-textarea>" },
+  { id: 'range-slider', name: "Range Slider", tag: 'celrift-range-slider', how: "Two native keyboard-operable range inputs with constrained bounds.", html: "<celrift-range-slider></celrift-range-slider>" },
+  { id: 'tag-input', name: "Tag Input", tag: 'celrift-tag-input', how: "Add and remove unique tags with keyboard support.", html: "<celrift-tag-input></celrift-tag-input>" },
+  { id: 'animated-text', name: "Animated Text", tag: 'celrift-animated-text', how: "Replayable text entrance without changing accessible text.", html: "<celrift-animated-text>Build in motion</celrift-animated-text>" },
+  { id: 'morphing-card', name: "Morphing Card", tag: 'celrift-morphing-card', how: "Expandable card with animated shape and semantic disclosure.", html: "<celrift-morphing-card><strong slot=\"heading\">CelRift project</strong><p>Additional project details.</p></celrift-morphing-card>" },
+  { id: 'spotlight', name: "Spotlight", tag: 'celrift-spotlight', how: "Pointer-following decorative light with static reduced-motion appearance.", html: "<celrift-spotlight><span>Focus on the details</span></celrift-spotlight>" },
+  { id: 'particle-field', name: "Particle Field", tag: 'celrift-particle-field', how: "Opt-in bounded particle animation with pause and reduced-motion support.", html: "<celrift-particle-field></celrift-particle-field>" },
+  { id: 'magnetic-button', name: "Magnetic Button", tag: 'celrift-magnetic-button', how: "Native button with bounded pointer attraction and keyboard activation.", html: "<celrift-magnetic-button>Launch</celrift-magnetic-button>" },
+  { id: 'animated-carousel', name: "Animated Carousel", tag: 'celrift-animated-carousel', how: "User-controlled carousel with keyboard navigation and no autoplay.", html: "<celrift-animated-carousel></celrift-animated-carousel>" },
   { id: 'dropzone', name: 'Crater Dropzone', tag: 'celrift-dropzone', tall: true, how: 'Drag the sample chip or select a fictional local file.', html: '<celrift-dropzone></celrift-dropzone>' },
   { id: 'command', name: 'Command Palette', tag: 'celrift-command', tall: true, how: 'Click Open ⌘K (or press ⌘K), pick a row, and execute.', html: '<celrift-command></celrift-command>' },
   { id: 'agent-status', name: 'AI Agent Status', tag: 'celrift-agent-status', how: 'Tap any state or hit Run turn ▶.', html: '<celrift-agent-status></celrift-agent-status>' },
@@ -168,6 +201,36 @@ const V1_ITEMS = [
 ];
 
 const WIRE = {
+  "breadcrumb": ["Use <celrift-breadcrumb><a href=\"#home\">Home</a> / <a href=\"#library\">Library</a> / <span aria-current=\"page\">Component</span></celrift-breadcrumb>","Slotted breadcrumb links with a labelled navigation landmark.","See the breadcrumb/README.md guide for attributes, properties and events."],
+  "pagination": ["Use <celrift-pagination page=\"2\" total=\"5\"></celrift-pagination>","Bounded page navigation with previous and next controls.","See the pagination/README.md guide for attributes, properties and events."],
+  "avatar": ["Use <celrift-avatar name=\"Sample User\"></celrift-avatar>","Initials avatar with an accessible display name.","See the avatar/README.md guide for attributes, properties and events."],
+  "badge": ["Use <celrift-badge>Beta</celrift-badge>","Compact slotted status badge.","See the badge/README.md guide for attributes, properties and events."],
+  "card": ["Use <celrift-card><strong slot=\"heading\">Project</strong><p>Build something great.</p></celrift-card>","Slotted content card with a distinct heading.","See the card/README.md guide for attributes, properties and events."],
+  "alert": ["Use <celrift-alert>Changes saved.</celrift-alert>","Dismissible status alert with a programmatic show method.","See the alert/README.md guide for attributes, properties and events."],
+  "navigation-menu": ["Use <celrift-navigation-menu></celrift-navigation-menu>","Select a navigation destination.","See the navigation-menu/README.md guide for attributes, properties and events."],
+  "sidebar": ["Use <celrift-sidebar><a href=\"#overview\">Overview</a><a href=\"#projects\">Projects</a></celrift-sidebar>","Expandable sidebar with slotted links.","See the sidebar/README.md guide for attributes, properties and events."],
+  "dock": ["Use <celrift-dock></celrift-dock>","Compact animated application switcher.","See the dock/README.md guide for attributes, properties and events."],
+  "bottom-navigation": ["Use <celrift-bottom-navigation></celrift-bottom-navigation>","Responsive bottom navigation with active destination.","See the bottom-navigation/README.md guide for attributes, properties and events."],
+  "data-table": ["Use <celrift-data-table></celrift-data-table>","Sortable two-column table with configurable string pairs.","See the data-table/README.md guide for attributes, properties and events."],
+  "timeline": ["Use <celrift-timeline><li>Plan</li><li>Build</li><li>Verify</li></celrift-timeline>","Ordered timeline with slotted list items.","See the timeline/README.md guide for attributes, properties and events."],
+  "stat-counter": ["Use <celrift-stat-counter value=\"42\" label=\"Projects\"></celrift-stat-counter>","Formatted numeric display that animates on updates.","See the stat-counter/README.md guide for attributes, properties and events."],
+  "drawer": ["Use <celrift-drawer><h2>Details</h2><p>Drawer content</p></celrift-drawer>","Native modal side drawer with Escape and focus restoration.","See the drawer/README.md guide for attributes, properties and events."],
+  "skeleton": ["Use <celrift-skeleton></celrift-skeleton>","Decorative loading placeholder; provide a separate accessible loading label.","See the skeleton/README.md guide for attributes, properties and events."],
+  "spinner": ["Use <celrift-spinner></celrift-spinner>","Accessible loading status with a reduced-motion fallback.","See the spinner/README.md guide for attributes, properties and events."],
+  "hover-card": ["Use <celrift-hover-card><p>Additional information is available with keyboard or touch.</p></celrift-hover-card>","Disclosure card usable with keyboard and touch.","See the hover-card/README.md guide for attributes, properties and events."],
+  "context-menu": ["Use <celrift-context-menu></celrift-context-menu>","Context menu with keyboard navigation and action events.","See the context-menu/README.md guide for attributes, properties and events."],
+  "date-picker": ["Use <celrift-date-picker value=\"2026-12-13\"></celrift-date-picker>","Native date selection with value and disabled state.","See the date-picker/README.md guide for attributes, properties and events."],
+  "color-picker": ["Use <celrift-color-picker></celrift-color-picker>","Native color selection with input and change events.","See the color-picker/README.md guide for attributes, properties and events."],
+  "combobox": ["Use <celrift-combobox></celrift-combobox>","Editable native suggestion field with browser-provided suggestions.","See the combobox/README.md guide for attributes, properties and events."],
+  "textarea": ["Use <celrift-textarea></celrift-textarea>","Multiline input with controlled value and disabled state.","See the textarea/README.md guide for attributes, properties and events."],
+  "range-slider": ["Use <celrift-range-slider></celrift-range-slider>","Two native keyboard-operable range inputs with constrained bounds.","See the range-slider/README.md guide for attributes, properties and events."],
+  "tag-input": ["Use <celrift-tag-input></celrift-tag-input>","Add and remove unique tags with keyboard support.","See the tag-input/README.md guide for attributes, properties and events."],
+  "animated-text": ["Use <celrift-animated-text>Build in motion</celrift-animated-text>","Replayable text entrance without changing accessible text.","See the animated-text/README.md guide for attributes, properties and events."],
+  "morphing-card": ["Use <celrift-morphing-card><strong slot=\"heading\">CelRift project</strong><p>Additional project details.</p></celrift-morphing-card>","Expandable card with animated shape and semantic disclosure.","See the morphing-card/README.md guide for attributes, properties and events."],
+  "spotlight": ["Use <celrift-spotlight><span>Focus on the details</span></celrift-spotlight>","Pointer-following decorative light with static reduced-motion appearance.","See the spotlight/README.md guide for attributes, properties and events."],
+  "particle-field": ["Use <celrift-particle-field></celrift-particle-field>","Opt-in bounded particle animation with pause and reduced-motion support.","See the particle-field/README.md guide for attributes, properties and events."],
+  "magnetic-button": ["Use <celrift-magnetic-button>Launch</celrift-magnetic-button>","Native button with bounded pointer attraction and keyboard activation.","See the magnetic-button/README.md guide for attributes, properties and events."],
+  "animated-carousel": ["Use <celrift-animated-carousel></celrift-animated-carousel>","User-controlled carousel with keyboard navigation and no autoplay.","See the animated-carousel/README.md guide for attributes, properties and events."],
   button: ['Use <celrift-button>Confirm</celrift-button> where my main button is, and <celrift-button variant="secondary">Cancel</celrift-button> for a quieter one. The text inside is the label.',
     'Listen for click on the element as usual. For a submit button inside a form, add type="submit". The disabled attribute works like a button\'s.',
     'When the action has actually succeeded, call el.done() to land a check on the button. Do not call it for a failure.'],
@@ -224,7 +287,7 @@ const makePrompt = (it) => [
   `1. Get the file from ${fileUrl(it.id)} and save it in my project as ${it.id}.js. Do not rewrite it or split it up.`,
   `2. Load it with a plain script tag (not type="module").`,
   ...WIRE[it.id].map((l, i) => `${i + 3}. ${l}`),
-  `${WIRE[it.id].length + 3}. Its effects are drawn on one fixed canvas over the page, so they can fly outside the control. They switch off for prefers-reduced-motion. Customize its design tokens using --celrift-* CSS variables.`,
+  `${WIRE[it.id].length + 3}. Effects respect prefers-reduced-motion; some use the shared effects canvas and others use local motion. Customize its design tokens using --celrift-* CSS variables.`,
   `When you are done, show me where you put it and what listens to it. If something about it needs to look different, tell me instead of editing the effects.`,
   ``,
   `The original component development skill is available at: ${SKILL.url}`,
@@ -233,10 +296,10 @@ const makePrompt = (it) => [
 ].join('\n');
 
 const categories = {
-  inputs: ['button','checkbox','radio','input','select','slider','toggle','otp','stepper','dial','rating','star-rating','hold-button'],
-  navigation: ['accordion','tabs','segmented','command','dialog','popover','tooltip'],
-  feedback: ['progress','toast','notify-stack','agent-status'],
-  interaction: ['composer','copy','dropzone','pull-refresh','sortable','swipe-deck']
+  inputs: ['button','checkbox','radio','input','select','slider','toggle','otp','stepper','dial','rating','star-rating','hold-button','date-picker','color-picker','combobox','textarea','range-slider','tag-input'],
+  navigation: ['accordion','tabs','segmented','command','dialog','popover','tooltip','breadcrumb','pagination','navigation-menu','sidebar','dock','bottom-navigation','drawer','hover-card','context-menu'],
+  feedback: ['progress','toast','notify-stack','agent-status','alert','skeleton','spinner'],
+  interaction: ['composer','copy','dropzone','pull-refresh','sortable','swipe-deck','avatar','badge','card','data-table','timeline','stat-counter','animated-text','morphing-card','spotlight','particle-field','magnetic-button','animated-carousel']
 };
 const categoryLabels = { inputs: 'Inputs & forms', navigation: 'Navigation & overlays', feedback: 'Feedback & status', interaction: 'Rich interactions' };
 const categoryFor = id => Object.keys(categories).find(key => categories[key].includes(id));
@@ -291,6 +354,7 @@ function mountItems(list, container, isNew) {
     else if (it.tag === 'celrift-popover') el.addEventListener('action', (e) => say(`Action: ${e.detail?.action}`));
     else if (it.tag === 'celrift-sortable') el.addEventListener('reorder', (e) => say(`Order: ${(e.detail?.items || []).map((s) => s.slice(0, 2)).join(' → ')}`));
     else if (it.tag === 'celrift-dial') el.addEventListener('change', (e) => say(`Dial: ${Number(e.detail?.value ?? el.value).toFixed(1)}`));
+    else if (["breadcrumb","pagination","avatar","badge","card","alert","navigation-menu","sidebar","dock","bottom-navigation","data-table","timeline","stat-counter","drawer","skeleton","spinner","hover-card","context-menu","date-picker","color-picker","combobox","textarea","range-slider","tag-input","animated-text","morphing-card","spotlight","particle-field","magnetic-button","animated-carousel"].includes(it.id)) { for (const kind of ['change','toggle','dismiss','activate','sort','action']) el.addEventListener(kind, () => say('Event: '+kind)); }
     else el.addEventListener('change', () => say(`change: ${it.tag === 'celrift-toggle' || it.tag === 'celrift-checkbox' ? (el.checked ? 'on' : 'off') : el.value}`));
   }
 }
@@ -402,7 +466,7 @@ function filterCards() {
   document.querySelectorAll('[data-sec="sfx"]').forEach(el => el.hidden = !letters);
   const count = totals.v1 + totals.v2;
   document.getElementById('empty-results').hidden = collection === 'sfx' || count > 0;
-  document.getElementById('result-count').textContent = collection === 'sfx' ? '38 lettering samples' : count + ' of 31 demos';
+  document.getElementById('result-count').textContent = collection === 'sfx' ? '38 lettering samples' : count + ' of 61 demos';
   for (const btn of filterBtns) { const active = btn.dataset.filter === collection; btn.classList.toggle('active',active); btn.setAttribute('aria-pressed',String(active)); }
 }
 for (const btn of filterBtns) btn.addEventListener('click', () => { collection=btn.dataset.filter; if(collection==='sfx'){search.value='';category.value='all';} filterCards(); });

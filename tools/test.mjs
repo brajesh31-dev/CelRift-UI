@@ -33,9 +33,9 @@ const type = async (text) => { for (const ch of text) { await send('Input.dispat
 let fails = 0;
 const check = (name, ok, got) => { if (!ok) fails++; console.log(`${ok ? 'ok  ' : 'FAIL'} ${name}${got !== undefined ? `  ->  ${got}` : ''}`); };
 
-check('all thirty elements are defined', await ev(`${JSON.stringify(ALL_TAGS)}.every((n) => customElements.get('celrift-' + n))`));
-check('homepage labels use the branded namespace', await ev("[...document.querySelectorAll('.card h3 .tag')].length === 31 && [...document.querySelectorAll('.card h3 .tag')].every(x => x.textContent.startsWith('<celrift-'))"));
-check('all 31 download buttons contain the correct public standalone URL', await ev("[...document.querySelectorAll('.card')].length === 31 && [...document.querySelectorAll('.card')].every(card => { const b=card.querySelector('[data-copy=cmd]'); const tag=card.querySelector('h3 .tag').textContent; return b.textContent.trim()==='Copy download' && b.dataset.command==='curl -fL https://brajesh31-dev.github.io/CelRift-UI/'+tag.slice(9,-1)+'/'+tag.slice(9,-1)+'.js -o '+tag.slice(9,-1)+'.js'; })"));
+check('all sixty elements are defined', await ev(`${JSON.stringify(ALL_TAGS)}.every((n) => customElements.get('celrift-' + n))`));
+check('homepage labels use the branded namespace', await ev("[...document.querySelectorAll('.card h3 .tag')].length === 61 && [...document.querySelectorAll('.card h3 .tag')].every(x => x.textContent.startsWith('<celrift-'))"));
+check('all 61 download buttons contain the correct public standalone URL', await ev("[...document.querySelectorAll('.card')].length === 61 && [...document.querySelectorAll('.card')].every(card => { const b=card.querySelector('[data-copy=cmd]'); const tag=card.querySelector('h3 .tag').textContent; return b.textContent.trim()==='Copy download' && b.dataset.command==='curl -fL https://brajesh31-dev.github.io/CelRift-UI/'+tag.slice(9,-1)+'/'+tag.slice(9,-1)+'.js -o '+tag.slice(9,-1)+'.js'; })"));
 check('public CSS token is defined', await ev("getComputedStyle(document.documentElement).getPropertyValue('--celrift-ink').trim().length > 0"));
 check('component CSS token override works', await ev("(() => { const el=document.querySelector('celrift-button'); el.style.setProperty('--celrift-card','#123456'); const ok=getComputedStyle(el.shadowRoot.querySelector('.btn')).backgroundColor==='rgb(18, 52, 86)'; el.style.removeProperty('--celrift-card'); return ok; })()"));
 check('one shared v2 core', (await ev('window.CelRiftFX.version')) === 2);

@@ -44,3 +44,6 @@ import './core.js';
 import './site/components-1.js';
 import './site/components-2.js';
 import './site/components-3.js';
+import './site/components-4.js';
+import './site/components-5.js';
+import './site/components-6.js';

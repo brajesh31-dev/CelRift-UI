@@ -953,6 +953,906 @@
         }
       ],
       "docs": "Load /celrift-ui/dial.js with a script tag, then use <celrift-dial value=\"0.4\"></celrift-dial>. Drag or call el.simulateOverdrive(); listen for change. More: https://brajesh31-dev.github.io/CelRift-UI"
+    },
+    {
+      "name": "breadcrumb",
+      "type": "registry:file",
+      "title": "CelRift Breadcrumb",
+      "description": "Slotted breadcrumb links with a labelled navigation landmark.",
+      "author": "Brajesh Kumar",
+      "categories": [
+        "navigation",
+        "animation",
+        "web-components"
+      ],
+      "files": [
+        {
+          "path": "breadcrumb/breadcrumb.js",
+          "type": "registry:file",
+          "target": "~/public/celrift-ui/breadcrumb.js"
+        },
+        {
+          "path": "LICENSE",
+          "type": "registry:file",
+          "target": "~/public/celrift-ui/LICENSE"
+        },
+        {
+          "path": "NOTICE.md",
+          "type": "registry:file",
+          "target": "~/public/celrift-ui/NOTICE.md"
+        }
+      ],
+      "docs": "Load breadcrumb.js as a browser script, then use <celrift-breadcrumb>. Slotted breadcrumb links with a labelled navigation landmark. More: https://brajesh31-dev.github.io/CelRift-UI/breadcrumb/"
+    },
+    {
+      "name": "pagination",
+      "type": "registry:file",
+      "title": "CelRift Pagination",
+      "description": "Bounded page navigation with previous and next controls.",
+      "author": "Brajesh Kumar",
+      "categories": [
+        "navigation",
+        "animation",
+        "web-components"
+      ],
+      "files": [
+        {
+          "path": "pagination/pagination.js",
+          "type": "registry:file",
+          "target": "~/public/celrift-ui/pagination.js"
+        },
+        {
+          "path": "LICENSE",
+          "type": "registry:file",
+          "target": "~/public/celrift-ui/LICENSE"
+        },
+        {
+          "path": "NOTICE.md",
+          "type": "registry:file",
+          "target": "~/public/celrift-ui/NOTICE.md"
+        }
+      ],
+      "docs": "Load pagination.js as a browser script, then use <celrift-pagination>. Bounded page navigation with previous and next controls. More: https://brajesh31-dev.github.io/CelRift-UI/pagination/"
+    },
+    {
+      "name": "avatar",
+      "type": "registry:file",
+      "title": "CelRift Avatar",
+      "description": "Initials avatar with an accessible display name.",
+      "author": "Brajesh Kumar",
+      "categories": [
+        "interaction",
+        "animation",
+        "web-components"
+      ],
+      "files": [
+        {
+          "path": "avatar/avatar.js",
+          "type": "registry:file",
+          "target": "~/public/celrift-ui/avatar.js"
+        },
+        {
+          "path": "LICENSE",
+          "type": "registry:file",
+          "target": "~/public/celrift-ui/LICENSE"
+        },
+        {
+          "path": "NOTICE.md",
+          "type": "registry:file",
+          "target": "~/public/celrift-ui/NOTICE.md"
+        }
+      ],
+      "docs": "Load avatar.js as a browser script, then use <celrift-avatar>. Initials avatar with an accessible display name. More: https://brajesh31-dev.github.io/CelRift-UI/avatar/"
+    },
+    {
+      "name": "badge",
+      "type": "registry:file",
+      "title": "CelRift Badge",
+      "description": "Compact slotted status badge.",
+      "author": "Brajesh Kumar",
+      "categories": [
+        "interaction",
+        "animation",
+        "web-components"
+      ],
+      "files": [
+        {
+          "path": "badge/badge.js",
+          "type": "registry:file",
+          "target": "~/public/celrift-ui/badge.js"
+        },
+        {
+          "path": "LICENSE",
+          "type": "registry:file",
+          "target": "~/public/celrift-ui/LICENSE"
+        },
+        {
+          "path": "NOTICE.md",
+          "type": "registry:file",
+          "target": "~/public/celrift-ui/NOTICE.md"
+        }
+      ],
+      "docs": "Load badge.js as a browser script, then use <celrift-badge>. Compact slotted status badge. More: https://brajesh31-dev.github.io/CelRift-UI/badge/"
+    },
+    {
+      "name": "card",
+      "type": "registry:file",
+      "title": "CelRift Card",
+      "description": "Slotted content card with a distinct heading.",
+      "author": "Brajesh Kumar",
+      "categories": [
+        "interaction",
+        "animation",
+        "web-components"
+      ],
+      "files": [
+        {
+          "path": "card/card.js",
+          "type": "registry:file",
+          "target": "~/public/celrift-ui/card.js"
+        },
+        {
+          "path": "LICENSE",
+          "type": "registry:file",
+          "target": "~/public/celrift-ui/LICENSE"
+        },
+        {
+          "path": "NOTICE.md",
+          "type": "registry:file",
+          "target": "~/public/celrift-ui/NOTICE.md"
+        }
+      ],
+      "docs": "Load card.js as a browser script, then use <celrift-card>. Slotted content card with a distinct heading. More: https://brajesh31-dev.github.io/CelRift-UI/card/"
+    },
+    {
+      "name": "alert",
+      "type": "registry:file",
+      "title": "CelRift Alert",
+      "description": "Dismissible status alert with a programmatic show method.",
+      "author": "Brajesh Kumar",
+      "categories": [
+        "feedback",
+        "animation",
+        "web-components"
+      ],
+      "files": [
+        {
+          "path": "alert/alert.js",
+          "type": "registry:file",
+          "target": "~/public/celrift-ui/alert.js"
+        },
+        {
+          "path": "LICENSE",
+          "type": "registry:file",
+          "target": "~/public/celrift-ui/LICENSE"
+        },
+        {
+          "path": "NOTICE.md",
+          "type": "registry:file",
+          "target": "~/public/celrift-ui/NOTICE.md"
+        }
+      ],
+      "docs": "Load alert.js as a browser script, then use <celrift-alert>. Dismissible status alert with a programmatic show method. More: https://brajesh31-dev.github.io/CelRift-UI/alert/"
+    },
+    {
+      "name": "navigation-menu",
+      "type": "registry:file",
+      "title": "CelRift Navigation Menu",
+      "description": "Select a navigation destination.",
+      "author": "Brajesh Kumar",
+      "categories": [
+        "navigation",
+        "animation",
+        "web-components"
+      ],
+      "files": [
+        {
+          "path": "navigation-menu/navigation-menu.js",
+          "type": "registry:file",
+          "target": "~/public/celrift-ui/navigation-menu.js"
+        },
+        {
+          "path": "LICENSE",
+          "type": "registry:file",
+          "target": "~/public/celrift-ui/LICENSE"
+        },
+        {
+          "path": "NOTICE.md",
+          "type": "registry:file",
+          "target": "~/public/celrift-ui/NOTICE.md"
+        }
+      ],
+      "docs": "Load navigation-menu.js as a browser script, then use <celrift-navigation-menu>. Select a navigation destination. More: https://brajesh31-dev.github.io/CelRift-UI/navigation-menu/"
+    },
+    {
+      "name": "sidebar",
+      "type": "registry:file",
+      "title": "CelRift Sidebar",
+      "description": "Expandable sidebar with slotted links.",
+      "author": "Brajesh Kumar",
+      "categories": [
+        "navigation",
+        "animation",
+        "web-components"
+      ],
+      "files": [
+        {
+          "path": "sidebar/sidebar.js",
+          "type": "registry:file",
+          "target": "~/public/celrift-ui/sidebar.js"
+        },
+        {
+          "path": "LICENSE",
+          "type": "registry:file",
+          "target": "~/public/celrift-ui/LICENSE"
+        },
+        {
+          "path": "NOTICE.md",
+          "type": "registry:file",
+          "target": "~/public/celrift-ui/NOTICE.md"
+        }
+      ],
+      "docs": "Load sidebar.js as a browser script, then use <celrift-sidebar>. Expandable sidebar with slotted links. More: https://brajesh31-dev.github.io/CelRift-UI/sidebar/"
+    },
+    {
+      "name": "dock",
+      "type": "registry:file",
+      "title": "CelRift Dock",
+      "description": "Compact animated application switcher.",
+      "author": "Brajesh Kumar",
+      "categories": [
+        "navigation",
+        "animation",
+        "web-components"
+      ],
+      "files": [
+        {
+          "path": "dock/dock.js",
+          "type": "registry:file",
+          "target": "~/public/celrift-ui/dock.js"
+        },
+        {
+          "path": "LICENSE",
+          "type": "registry:file",
+          "target": "~/public/celrift-ui/LICENSE"
+        },
+        {
+          "path": "NOTICE.md",
+          "type": "registry:file",
+          "target": "~/public/celrift-ui/NOTICE.md"
+        }
+      ],
+      "docs": "Load dock.js as a browser script, then use <celrift-dock>. Compact animated application switcher. More: https://brajesh31-dev.github.io/CelRift-UI/dock/"
+    },
+    {
+      "name": "bottom-navigation",
+      "type": "registry:file",
+      "title": "CelRift Bottom Navigation",
+      "description": "Responsive bottom navigation with active destination.",
+      "author": "Brajesh Kumar",
+      "categories": [
+        "navigation",
+        "animation",
+        "web-components"
+      ],
+      "files": [
+        {
+          "path": "bottom-navigation/bottom-navigation.js",
+          "type": "registry:file",
+          "target": "~/public/celrift-ui/bottom-navigation.js"
+        },
+        {
+          "path": "LICENSE",
+          "type": "registry:file",
+          "target": "~/public/celrift-ui/LICENSE"
+        },
+        {
+          "path": "NOTICE.md",
+          "type": "registry:file",
+          "target": "~/public/celrift-ui/NOTICE.md"
+        }
+      ],
+      "docs": "Load bottom-navigation.js as a browser script, then use <celrift-bottom-navigation>. Responsive bottom navigation with active destination. More: https://brajesh31-dev.github.io/CelRift-UI/bottom-navigation/"
+    },
+    {
+      "name": "data-table",
+      "type": "registry:file",
+      "title": "CelRift Data Table",
+      "description": "Sortable two-column table with configurable string pairs.",
+      "author": "Brajesh Kumar",
+      "categories": [
+        "interaction",
+        "animation",
+        "web-components"
+      ],
+      "files": [
+        {
+          "path": "data-table/data-table.js",
+          "type": "registry:file",
+          "target": "~/public/celrift-ui/data-table.js"
+        },
+        {
+          "path": "LICENSE",
+          "type": "registry:file",
+          "target": "~/public/celrift-ui/LICENSE"
+        },
+        {
+          "path": "NOTICE.md",
+          "type": "registry:file",
+          "target": "~/public/celrift-ui/NOTICE.md"
+        }
+      ],
+      "docs": "Load data-table.js as a browser script, then use <celrift-data-table>. Sortable two-column table with configurable string pairs. More: https://brajesh31-dev.github.io/CelRift-UI/data-table/"
+    },
+    {
+      "name": "timeline",
+      "type": "registry:file",
+      "title": "CelRift Timeline",
+      "description": "Ordered timeline with slotted list items.",
+      "author": "Brajesh Kumar",
+      "categories": [
+        "interaction",
+        "animation",
+        "web-components"
+      ],
+      "files": [
+        {
+          "path": "timeline/timeline.js",
+          "type": "registry:file",
+          "target": "~/public/celrift-ui/timeline.js"
+        },
+        {
+          "path": "LICENSE",
+          "type": "registry:file",
+          "target": "~/public/celrift-ui/LICENSE"
+        },
+        {
+          "path": "NOTICE.md",
+          "type": "registry:file",
+          "target": "~/public/celrift-ui/NOTICE.md"
+        }
+      ],
+      "docs": "Load timeline.js as a browser script, then use <celrift-timeline>. Ordered timeline with slotted list items. More: https://brajesh31-dev.github.io/CelRift-UI/timeline/"
+    },
+    {
+      "name": "stat-counter",
+      "type": "registry:file",
+      "title": "CelRift Stat Counter",
+      "description": "Formatted numeric display that animates on updates.",
+      "author": "Brajesh Kumar",
+      "categories": [
+        "interaction",
+        "animation",
+        "web-components"
+      ],
+      "files": [
+        {
+          "path": "stat-counter/stat-counter.js",
+          "type": "registry:file",
+          "target": "~/public/celrift-ui/stat-counter.js"
+        },
+        {
+          "path": "LICENSE",
+          "type": "registry:file",
+          "target": "~/public/celrift-ui/LICENSE"
+        },
+        {
+          "path": "NOTICE.md",
+          "type": "registry:file",
+          "target": "~/public/celrift-ui/NOTICE.md"
+        }
+      ],
+      "docs": "Load stat-counter.js as a browser script, then use <celrift-stat-counter>. Formatted numeric display that animates on updates. More: https://brajesh31-dev.github.io/CelRift-UI/stat-counter/"
+    },
+    {
+      "name": "drawer",
+      "type": "registry:file",
+      "title": "CelRift Drawer",
+      "description": "Native modal side drawer with Escape and focus restoration.",
+      "author": "Brajesh Kumar",
+      "categories": [
+        "navigation",
+        "animation",
+        "web-components"
+      ],
+      "files": [
+        {
+          "path": "drawer/drawer.js",
+          "type": "registry:file",
+          "target": "~/public/celrift-ui/drawer.js"
+        },
+        {
+          "path": "LICENSE",
+          "type": "registry:file",
+          "target": "~/public/celrift-ui/LICENSE"
+        },
+        {
+          "path": "NOTICE.md",
+          "type": "registry:file",
+          "target": "~/public/celrift-ui/NOTICE.md"
+        }
+      ],
+      "docs": "Load drawer.js as a browser script, then use <celrift-drawer>. Native modal side drawer with Escape and focus restoration. More: https://brajesh31-dev.github.io/CelRift-UI/drawer/"
+    },
+    {
+      "name": "skeleton",
+      "type": "registry:file",
+      "title": "CelRift Skeleton",
+      "description": "Decorative loading placeholder; provide a separate accessible loading label.",
+      "author": "Brajesh Kumar",
+      "categories": [
+        "feedback",
+        "animation",
+        "web-components"
+      ],
+      "files": [
+        {
+          "path": "skeleton/skeleton.js",
+          "type": "registry:file",
+          "target": "~/public/celrift-ui/skeleton.js"
+        },
+        {
+          "path": "LICENSE",
+          "type": "registry:file",
+          "target": "~/public/celrift-ui/LICENSE"
+        },
+        {
+          "path": "NOTICE.md",
+          "type": "registry:file",
+          "target": "~/public/celrift-ui/NOTICE.md"
+        }
+      ],
+      "docs": "Load skeleton.js as a browser script, then use <celrift-skeleton>. Decorative loading placeholder; provide a separate accessible loading label. More: https://brajesh31-dev.github.io/CelRift-UI/skeleton/"
+    },
+    {
+      "name": "spinner",
+      "type": "registry:file",
+      "title": "CelRift Spinner",
+      "description": "Accessible loading status with a reduced-motion fallback.",
+      "author": "Brajesh Kumar",
+      "categories": [
+        "feedback",
+        "animation",
+        "web-components"
+      ],
+      "files": [
+        {
+          "path": "spinner/spinner.js",
+          "type": "registry:file",
+          "target": "~/public/celrift-ui/spinner.js"
+        },
+        {
+          "path": "LICENSE",
+          "type": "registry:file",
+          "target": "~/public/celrift-ui/LICENSE"
+        },
+        {
+          "path": "NOTICE.md",
+          "type": "registry:file",
+          "target": "~/public/celrift-ui/NOTICE.md"
+        }
+      ],
+      "docs": "Load spinner.js as a browser script, then use <celrift-spinner>. Accessible loading status with a reduced-motion fallback. More: https://brajesh31-dev.github.io/CelRift-UI/spinner/"
+    },
+    {
+      "name": "hover-card",
+      "type": "registry:file",
+      "title": "CelRift Hover Card",
+      "description": "Disclosure card usable with keyboard and touch.",
+      "author": "Brajesh Kumar",
+      "categories": [
+        "navigation",
+        "animation",
+        "web-components"
+      ],
+      "files": [
+        {
+          "path": "hover-card/hover-card.js",
+          "type": "registry:file",
+          "target": "~/public/celrift-ui/hover-card.js"
+        },
+        {
+          "path": "LICENSE",
+          "type": "registry:file",
+          "target": "~/public/celrift-ui/LICENSE"
+        },
+        {
+          "path": "NOTICE.md",
+          "type": "registry:file",
+          "target": "~/public/celrift-ui/NOTICE.md"
+        }
+      ],
+      "docs": "Load hover-card.js as a browser script, then use <celrift-hover-card>. Disclosure card usable with keyboard and touch. More: https://brajesh31-dev.github.io/CelRift-UI/hover-card/"
+    },
+    {
+      "name": "context-menu",
+      "type": "registry:file",
+      "title": "CelRift Context Menu",
+      "description": "Context menu with keyboard navigation and action events.",
+      "author": "Brajesh Kumar",
+      "categories": [
+        "navigation",
+        "animation",
+        "web-components"
+      ],
+      "files": [
+        {
+          "path": "context-menu/context-menu.js",
+          "type": "registry:file",
+          "target": "~/public/celrift-ui/context-menu.js"
+        },
+        {
+          "path": "LICENSE",
+          "type": "registry:file",
+          "target": "~/public/celrift-ui/LICENSE"
+        },
+        {
+          "path": "NOTICE.md",
+          "type": "registry:file",
+          "target": "~/public/celrift-ui/NOTICE.md"
+        }
+      ],
+      "docs": "Load context-menu.js as a browser script, then use <celrift-context-menu>. Context menu with keyboard navigation and action events. More: https://brajesh31-dev.github.io/CelRift-UI/context-menu/"
+    },
+    {
+      "name": "date-picker",
+      "type": "registry:file",
+      "title": "CelRift Date Picker",
+      "description": "Native date selection with value and disabled state.",
+      "author": "Brajesh Kumar",
+      "categories": [
+        "inputs",
+        "animation",
+        "web-components"
+      ],
+      "files": [
+        {
+          "path": "date-picker/date-picker.js",
+          "type": "registry:file",
+          "target": "~/public/celrift-ui/date-picker.js"
+        },
+        {
+          "path": "LICENSE",
+          "type": "registry:file",
+          "target": "~/public/celrift-ui/LICENSE"
+        },
+        {
+          "path": "NOTICE.md",
+          "type": "registry:file",
+          "target": "~/public/celrift-ui/NOTICE.md"
+        }
+      ],
+      "docs": "Load date-picker.js as a browser script, then use <celrift-date-picker>. Native date selection with value and disabled state. More: https://brajesh31-dev.github.io/CelRift-UI/date-picker/"
+    },
+    {
+      "name": "color-picker",
+      "type": "registry:file",
+      "title": "CelRift Color Picker",
+      "description": "Native color selection with input and change events.",
+      "author": "Brajesh Kumar",
+      "categories": [
+        "inputs",
+        "animation",
+        "web-components"
+      ],
+      "files": [
+        {
+          "path": "color-picker/color-picker.js",
+          "type": "registry:file",
+          "target": "~/public/celrift-ui/color-picker.js"
+        },
+        {
+          "path": "LICENSE",
+          "type": "registry:file",
+          "target": "~/public/celrift-ui/LICENSE"
+        },
+        {
+          "path": "NOTICE.md",
+          "type": "registry:file",
+          "target": "~/public/celrift-ui/NOTICE.md"
+        }
+      ],
+      "docs": "Load color-picker.js as a browser script, then use <celrift-color-picker>. Native color selection with input and change events. More: https://brajesh31-dev.github.io/CelRift-UI/color-picker/"
+    },
+    {
+      "name": "combobox",
+      "type": "registry:file",
+      "title": "CelRift Combobox",
+      "description": "Editable native suggestion field with browser-provided suggestions.",
+      "author": "Brajesh Kumar",
+      "categories": [
+        "inputs",
+        "animation",
+        "web-components"
+      ],
+      "files": [
+        {
+          "path": "combobox/combobox.js",
+          "type": "registry:file",
+          "target": "~/public/celrift-ui/combobox.js"
+        },
+        {
+          "path": "LICENSE",
+          "type": "registry:file",
+          "target": "~/public/celrift-ui/LICENSE"
+        },
+        {
+          "path": "NOTICE.md",
+          "type": "registry:file",
+          "target": "~/public/celrift-ui/NOTICE.md"
+        }
+      ],
+      "docs": "Load combobox.js as a browser script, then use <celrift-combobox>. Editable native suggestion field with browser-provided suggestions. More: https://brajesh31-dev.github.io/CelRift-UI/combobox/"
+    },
+    {
+      "name": "textarea",
+      "type": "registry:file",
+      "title": "CelRift Textarea",
+      "description": "Multiline input with controlled value and disabled state.",
+      "author": "Brajesh Kumar",
+      "categories": [
+        "inputs",
+        "animation",
+        "web-components"
+      ],
+      "files": [
+        {
+          "path": "textarea/textarea.js",
+          "type": "registry:file",
+          "target": "~/public/celrift-ui/textarea.js"
+        },
+        {
+          "path": "LICENSE",
+          "type": "registry:file",
+          "target": "~/public/celrift-ui/LICENSE"
+        },
+        {
+          "path": "NOTICE.md",
+          "type": "registry:file",
+          "target": "~/public/celrift-ui/NOTICE.md"
+        }
+      ],
+      "docs": "Load textarea.js as a browser script, then use <celrift-textarea>. Multiline input with controlled value and disabled state. More: https://brajesh31-dev.github.io/CelRift-UI/textarea/"
+    },
+    {
+      "name": "range-slider",
+      "type": "registry:file",
+      "title": "CelRift Range Slider",
+      "description": "Two native keyboard-operable range inputs with constrained bounds.",
+      "author": "Brajesh Kumar",
+      "categories": [
+        "inputs",
+        "animation",
+        "web-components"
+      ],
+      "files": [
+        {
+          "path": "range-slider/range-slider.js",
+          "type": "registry:file",
+          "target": "~/public/celrift-ui/range-slider.js"
+        },
+        {
+          "path": "LICENSE",
+          "type": "registry:file",
+          "target": "~/public/celrift-ui/LICENSE"
+        },
+        {
+          "path": "NOTICE.md",
+          "type": "registry:file",
+          "target": "~/public/celrift-ui/NOTICE.md"
+        }
+      ],
+      "docs": "Load range-slider.js as a browser script, then use <celrift-range-slider>. Two native keyboard-operable range inputs with constrained bounds. More: https://brajesh31-dev.github.io/CelRift-UI/range-slider/"
+    },
+    {
+      "name": "tag-input",
+      "type": "registry:file",
+      "title": "CelRift Tag Input",
+      "description": "Add and remove unique tags with keyboard support.",
+      "author": "Brajesh Kumar",
+      "categories": [
+        "inputs",
+        "animation",
+        "web-components"
+      ],
+      "files": [
+        {
+          "path": "tag-input/tag-input.js",
+          "type": "registry:file",
+          "target": "~/public/celrift-ui/tag-input.js"
+        },
+        {
+          "path": "LICENSE",
+          "type": "registry:file",
+          "target": "~/public/celrift-ui/LICENSE"
+        },
+        {
+          "path": "NOTICE.md",
+          "type": "registry:file",
+          "target": "~/public/celrift-ui/NOTICE.md"
+        }
+      ],
+      "docs": "Load tag-input.js as a browser script, then use <celrift-tag-input>. Add and remove unique tags with keyboard support. More: https://brajesh31-dev.github.io/CelRift-UI/tag-input/"
+    },
+    {
+      "name": "animated-text",
+      "type": "registry:file",
+      "title": "CelRift Animated Text",
+      "description": "Replayable text entrance without changing accessible text.",
+      "author": "Brajesh Kumar",
+      "categories": [
+        "interaction",
+        "animation",
+        "web-components"
+      ],
+      "files": [
+        {
+          "path": "animated-text/animated-text.js",
+          "type": "registry:file",
+          "target": "~/public/celrift-ui/animated-text.js"
+        },
+        {
+          "path": "LICENSE",
+          "type": "registry:file",
+          "target": "~/public/celrift-ui/LICENSE"
+        },
+        {
+          "path": "NOTICE.md",
+          "type": "registry:file",
+          "target": "~/public/celrift-ui/NOTICE.md"
+        }
+      ],
+      "docs": "Load animated-text.js as a browser script, then use <celrift-animated-text>. Replayable text entrance without changing accessible text. More: https://brajesh31-dev.github.io/CelRift-UI/animated-text/"
+    },
+    {
+      "name": "morphing-card",
+      "type": "registry:file",
+      "title": "CelRift Morphing Card",
+      "description": "Expandable card with animated shape and semantic disclosure.",
+      "author": "Brajesh Kumar",
+      "categories": [
+        "interaction",
+        "animation",
+        "web-components"
+      ],
+      "files": [
+        {
+          "path": "morphing-card/morphing-card.js",
+          "type": "registry:file",
+          "target": "~/public/celrift-ui/morphing-card.js"
+        },
+        {
+          "path": "LICENSE",
+          "type": "registry:file",
+          "target": "~/public/celrift-ui/LICENSE"
+        },
+        {
+          "path": "NOTICE.md",
+          "type": "registry:file",
+          "target": "~/public/celrift-ui/NOTICE.md"
+        }
+      ],
+      "docs": "Load morphing-card.js as a browser script, then use <celrift-morphing-card>. Expandable card with animated shape and semantic disclosure. More: https://brajesh31-dev.github.io/CelRift-UI/morphing-card/"
+    },
+    {
+      "name": "spotlight",
+      "type": "registry:file",
+      "title": "CelRift Spotlight",
+      "description": "Pointer-following decorative light with static reduced-motion appearance.",
+      "author": "Brajesh Kumar",
+      "categories": [
+        "interaction",
+        "animation",
+        "web-components"
+      ],
+      "files": [
+        {
+          "path": "spotlight/spotlight.js",
+          "type": "registry:file",
+          "target": "~/public/celrift-ui/spotlight.js"
+        },
+        {
+          "path": "LICENSE",
+          "type": "registry:file",
+          "target": "~/public/celrift-ui/LICENSE"
+        },
+        {
+          "path": "NOTICE.md",
+          "type": "registry:file",
+          "target": "~/public/celrift-ui/NOTICE.md"
+        }
+      ],
+      "docs": "Load spotlight.js as a browser script, then use <celrift-spotlight>. Pointer-following decorative light with static reduced-motion appearance. More: https://brajesh31-dev.github.io/CelRift-UI/spotlight/"
+    },
+    {
+      "name": "particle-field",
+      "type": "registry:file",
+      "title": "CelRift Particle Field",
+      "description": "Opt-in bounded particle animation with pause and reduced-motion support.",
+      "author": "Brajesh Kumar",
+      "categories": [
+        "interaction",
+        "animation",
+        "web-components"
+      ],
+      "files": [
+        {
+          "path": "particle-field/particle-field.js",
+          "type": "registry:file",
+          "target": "~/public/celrift-ui/particle-field.js"
+        },
+        {
+          "path": "LICENSE",
+          "type": "registry:file",
+          "target": "~/public/celrift-ui/LICENSE"
+        },
+        {
+          "path": "NOTICE.md",
+          "type": "registry:file",
+          "target": "~/public/celrift-ui/NOTICE.md"
+        }
+      ],
+      "docs": "Load particle-field.js as a browser script, then use <celrift-particle-field>. Opt-in bounded particle animation with pause and reduced-motion support. More: https://brajesh31-dev.github.io/CelRift-UI/particle-field/"
+    },
+    {
+      "name": "magnetic-button",
+      "type": "registry:file",
+      "title": "CelRift Magnetic Button",
+      "description": "Native button with bounded pointer attraction and keyboard activation.",
+      "author": "Brajesh Kumar",
+      "categories": [
+        "interaction",
+        "animation",
+        "web-components"
+      ],
+      "files": [
+        {
+          "path": "magnetic-button/magnetic-button.js",
+          "type": "registry:file",
+          "target": "~/public/celrift-ui/magnetic-button.js"
+        },
+        {
+          "path": "LICENSE",
+          "type": "registry:file",
+          "target": "~/public/celrift-ui/LICENSE"
+        },
+        {
+          "path": "NOTICE.md",
+          "type": "registry:file",
+          "target": "~/public/celrift-ui/NOTICE.md"
+        }
+      ],
+      "docs": "Load magnetic-button.js as a browser script, then use <celrift-magnetic-button>. Native button with bounded pointer attraction and keyboard activation. More: https://brajesh31-dev.github.io/CelRift-UI/magnetic-button/"
+    },
+    {
+      "name": "animated-carousel",
+      "type": "registry:file",
+      "title": "CelRift Animated Carousel",
+      "description": "User-controlled carousel with keyboard navigation and no autoplay.",
+      "author": "Brajesh Kumar",
+      "categories": [
+        "interaction",
+        "animation",
+        "web-components"
+      ],
+      "files": [
+        {
+          "path": "animated-carousel/animated-carousel.js",
+          "type": "registry:file",
+          "target": "~/public/celrift-ui/animated-carousel.js"
+        },
+        {
+          "path": "LICENSE",
+          "type": "registry:file",
+          "target": "~/public/celrift-ui/LICENSE"
+        },
+        {
+          "path": "NOTICE.md",
+          "type": "registry:file",
+          "target": "~/public/celrift-ui/NOTICE.md"
+        }
+      ],
+      "docs": "Load animated-carousel.js as a browser script, then use <celrift-animated-carousel>. User-controlled carousel with keyboard navigation and no autoplay. More: https://brajesh31-dev.github.io/CelRift-UI/animated-carousel/"
     }
   ]
 }

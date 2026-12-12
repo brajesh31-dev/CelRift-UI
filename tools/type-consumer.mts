@@ -32,3 +32,12 @@ window.CelRiftFX?.setQuality('ultra');
 
 const focused: boolean = button.focusControl({preventScroll:true});
 void focused;
+
+const pagination=document.createElement('celrift-pagination');
+pagination.page=2;
+const tags=document.createElement('celrift-tag-input');
+tags.tags=['design'];
+const carousel=document.createElement('celrift-animated-carousel');
+carousel.index=1;
+// @ts-expect-error page is a number
+pagination.page='two';

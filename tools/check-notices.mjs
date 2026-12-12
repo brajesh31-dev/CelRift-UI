@@ -1,7 +1,6 @@
 import { createHash } from 'node:crypto';
 import { existsSync, readFileSync } from 'node:fs';
 import { registry } from './project.mjs';
-import { candidateScripts } from './candidates.mjs';
 
 const failures = [];
 const fail = message => failures.push(message);
@@ -30,13 +29,13 @@ if (pkg.author !== holders[0] || registry.items.some(item => item.author !== pkg
   fail('Package, registry and license attribution differ');
 }
 const required = '/*! CelRift-UI distribution terms\n' + license.trim() + '\n\n' + notice + '\n*/';
-const runtimePaths = ['core.js','skills/celrift-ui/core.js','celrift-ui.js','site/components-1.js','site/components-2.js','site/components-3.js',...registry.items.map(i=>i.name+'/'+i.name+'.js'),...candidateScripts];
+const runtimePaths = ['core.js','skills/celrift-ui/core.js','celrift-ui.js',...Array.from({length:Math.ceil(registry.items.length/10)},(_,i)=>'site/components-'+(i+1)+'.js'),...registry.items.map(i=>i.name+'/'+i.name+'.js')];
 const missing = runtimePaths.filter(path =>
   !readFileSync(path,'utf8').replaceAll('\r\n','\n').includes(required));
 if (missing.length) fail('Incomplete runtime notices (' + missing.length + '): ' + missing.join(', '));
 const omitted = registry.items.filter(item => !item.files.some(file => file.path === 'NOTICE.md' && file.target === '~/public/celrift-ui/NOTICE.md' && file.type === 'registry:file'));
 if (omitted.length) fail('registry.json: NOTICE.md missing from ' + omitted.length + ' entries: ' + omitted.map(item => item.name).join(', '));
-if (registry.items.length !== 30 || new Set(registry.items.map(item => item.name)).size !== 30) fail('Expected 30 distinct component entries');
+if (registry.items.length !== 60 || new Set(registry.items.map(item => item.name)).size !== 60) fail('Expected 60 distinct component entries');
 for (const [key, path] of Object.entries(pkg.exports)) {
   if (typeof path !== 'string' || !existsSync(path)) fail('Missing package export: ' + key);
 }
