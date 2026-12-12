@@ -63,4 +63,10 @@ The maintainer requested automated-only Phase A closure. The engine workflow now
 - Component/registry/manifest/export alignment, generated engine consistency, regression tests, documentation/SEO and legal notice checks.
 - Existing browser, package consumer and security evidence recorded by exact commit. No requirement for a manual code review.
 
-The format checker reports HTML parser recovery diagnostics separately; it is not a formal HTML or accessibility conformance validator. Automated tests cannot prove every possible input, eliminate all vulnerabilities or independently establish rights in artwork. Further implementation and release phases retain their own acceptance criteria.
+The format checker rejects HTML parser recovery diagnostics; it is not a formal HTML or accessibility conformance validator. Automated tests cannot prove every possible input, eliminate all vulnerabilities or independently establish rights in artwork. Further implementation and release phases retain their own acceptance criteria.
+
+## Automated verification evidence
+
+- [Initial expanded audit, commit 6c0fba1](https://github.com/brajesh31-dev/CelRift-UI/actions/runs/49008984005): 254 tracked files classified, 432 local links checked, 33 inline scripts parsed, 19 raster assets and 79 frames decoded. One HTML recovery diagnostic identified an unescaped ampersand in the Copy demo; the follow-up commit fixes it and makes HTML recovery diagnostics a failing gate. All other engine and defensive checks passed.
+- [Prior baseline CodeQL](https://github.com/brajesh31-dev/CelRift-UI/actions/runs/49008444973), [frameworks](https://github.com/brajesh31-dev/CelRift-UI/actions/runs/49008445365), [package managers](https://github.com/brajesh31-dev/CelRift-UI/actions/runs/49008444996), [browser matrix](https://github.com/brajesh31-dev/CelRift-UI/actions/runs/49008444906), [Pages](https://github.com/brajesh31-dev/CelRift-UI/actions/runs/49008444953) and [local package](https://github.com/brajesh31-dev/CelRift-UI/actions/runs/49008444902) completed successfully at commit 80ad7df. Workflow success is not a claim that the security findings list is empty.
+- Final Phase A status is the engine CI result for the exact follow-up commit. The audit runs automatically on subsequent main pushes and pull requests.

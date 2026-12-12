@@ -104,7 +104,7 @@ def inline_js(source, module):
 def audit_html(path, source):
     parser = html5lib.HTMLParser(namespaceHTMLElements=False)
     tree = parser.parse(source)
-    # Report HTML5 recovery diagnostics rather than claim the tolerant parser is a conformance checker.
+    # HTML5 parser recovery is a regression gate, not full standards conformance.
     if parser.errors:
         HTML_RECOVERY.append({'path': path, 'diagnostics': [code for _, code, _ in parser.errors]})
     require(tree.tag == 'html' and tree.find('head') is not None and tree.find('body') is not None, 'missing document structure')
@@ -198,7 +198,7 @@ print(json.dumps({
     'counts': dict(COUNTS),
     'html_parser_recovery_diagnostics': HTML_RECOVERY,
     'errors': ERRORS,
-    'scope': 'Automated classification, decoding, parsing and local references; HTML recovery diagnostics are informational, not standards certification. TypeScript is compiled separately by engine CI.'
+    'scope': 'Automated classification, decoding, parsing and local references; HTML recovery diagnostics fail the audit, but this is not standards certification. TypeScript is compiled separately by engine CI.'
 }, indent=2), flush=True)
-require(not ERRORS and COUNTS['classified_files'] == len(TRACKED), 'tracked-format audit failed')
+require(not ERRORS and not HTML_RECOVERY and COUNTS['classified_files'] == len(TRACKED), 'tracked-format audit failed')
 print('PASS all tracked files classified; format checks, asset decoding, inline scripts and local references', flush=True)
