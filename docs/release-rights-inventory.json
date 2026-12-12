@@ -1,0 +1,357 @@
+{
+  "status": "author-declared",
+  "declaration": {
+    "author": "Brajesh Kumar",
+    "date": "2026-12-12",
+    "source": "The author confirms creating the project code and tools.",
+    "artwork": "The author confirms creating the artwork or generating it through their own account.",
+    "assetAndToolCount": 22,
+    "scope": "Includes all files in assetAndToolReview and their embedded copies."
+  },
+  "independentlyVerified": false,
+  "noticeDeliveryCleared": true,
+  "runtimeScriptsForReview": [
+    {
+      "path": "accordion/accordion.js"
+    },
+    {
+      "path": "agent-status/agent-status.js"
+    },
+    {
+      "path": "button/button.js"
+    },
+    {
+      "path": "celrift-ui.js"
+    },
+    {
+      "path": "checkbox/checkbox.js"
+    },
+    {
+      "path": "command/command.js"
+    },
+    {
+      "path": "composer/composer.js"
+    },
+    {
+      "path": "copy/copy.js"
+    },
+    {
+      "path": "core.js"
+    },
+    {
+      "path": "dial/dial.js"
+    },
+    {
+      "path": "dialog/dialog.js"
+    },
+    {
+      "path": "dropzone/dropzone.js"
+    },
+    {
+      "path": "hold-button/hold-button.js"
+    },
+    {
+      "path": "input/input.js"
+    },
+    {
+      "path": "notify-stack/notify-stack.js"
+    },
+    {
+      "path": "otp/otp.js"
+    },
+    {
+      "path": "popover/popover.js"
+    },
+    {
+      "path": "progress/progress.js"
+    },
+    {
+      "path": "pull-refresh/pull-refresh.js"
+    },
+    {
+      "path": "radio/radio.js"
+    },
+    {
+      "path": "rating/rating.js"
+    },
+    {
+      "path": "segmented/segmented.js"
+    },
+    {
+      "path": "select/select.js"
+    },
+    {
+      "path": "site/components-1.js"
+    },
+    {
+      "path": "site/components-2.js"
+    },
+    {
+      "path": "site/components-3.js"
+    },
+    {
+      "path": "skills/celrift-ui/core.js"
+    },
+    {
+      "path": "slider/slider.js"
+    },
+    {
+      "path": "sortable/sortable.js"
+    },
+    {
+      "path": "star-rating/star-rating.js"
+    },
+    {
+      "path": "stepper/stepper.js"
+    },
+    {
+      "path": "swipe-deck/swipe-deck.js"
+    },
+    {
+      "path": "tabs/tabs.js"
+    },
+    {
+      "path": "toast/toast.js"
+    },
+    {
+      "path": "toggle/toggle.js"
+    },
+    {
+      "path": "tooltip/tooltip.js"
+    }
+  ],
+  "registryEntriesForReview": [
+    "button",
+    "toggle",
+    "slider",
+    "checkbox",
+    "radio",
+    "input",
+    "tabs",
+    "progress",
+    "rating",
+    "toast",
+    "tooltip",
+    "dropzone",
+    "command",
+    "agent-status",
+    "select",
+    "pull-refresh",
+    "swipe-deck",
+    "stepper",
+    "copy",
+    "accordion",
+    "segmented",
+    "composer",
+    "otp",
+    "dialog",
+    "hold-button",
+    "star-rating",
+    "notify-stack",
+    "popover",
+    "sortable",
+    "dial"
+  ],
+  "otherReviewPaths": [
+    {
+      "path": "accordion/index.html"
+    },
+    {
+      "path": "agent-status/index.html"
+    },
+    {
+      "path": "button/index.html"
+    },
+    {
+      "path": "checkbox/index.html"
+    },
+    {
+      "path": "command/index.html"
+    },
+    {
+      "path": "composer/index.html"
+    },
+    {
+      "path": "copy/index.html"
+    },
+    {
+      "path": "dial/index.html"
+    },
+    {
+      "path": "dialog/index.html"
+    },
+    {
+      "path": "dropzone/index.html"
+    },
+    {
+      "path": "favicon.svg"
+    },
+    {
+      "path": "gallery/index.html"
+    },
+    {
+      "path": "hold-button/index.html"
+    },
+    {
+      "path": "index.html"
+    },
+    {
+      "path": "input/index.html"
+    },
+    {
+      "path": "llms.txt"
+    },
+    {
+      "path": "making-of/README.md"
+    },
+    {
+      "path": "making-of/lettering.html"
+    },
+    {
+      "path": "making-of/prompts.md"
+    },
+    {
+      "path": "notify-stack/index.html"
+    },
+    {
+      "path": "otp/index.html"
+    },
+    {
+      "path": "popover/index.html"
+    },
+    {
+      "path": "progress/index.html"
+    },
+    {
+      "path": "pull-refresh/index.html"
+    },
+    {
+      "path": "radio/index.html"
+    },
+    {
+      "path": "rating/index.html"
+    },
+    {
+      "path": "registry.json"
+    },
+    {
+      "path": "segmented/index.html"
+    },
+    {
+      "path": "select/index.html"
+    },
+    {
+      "path": "site/detail.css"
+    },
+    {
+      "path": "site/detail.js"
+    },
+    {
+      "path": "site/showcase.css"
+    },
+    {
+      "path": "skills/celrift-ui/SKILL.md"
+    },
+    {
+      "path": "skills/celrift-ui/look.mjs"
+    },
+    {
+      "path": "skills/celrift-ui/starter.html"
+    },
+    {
+      "path": "slider/index.html"
+    },
+    {
+      "path": "sortable/index.html"
+    },
+    {
+      "path": "star-rating/index.html"
+    },
+    {
+      "path": "stepper/index.html"
+    },
+    {
+      "path": "swipe-deck/index.html"
+    },
+    {
+      "path": "tabs/index.html"
+    },
+    {
+      "path": "toast/index.html"
+    },
+    {
+      "path": "toggle/index.html"
+    },
+    {
+      "path": "tooltip/index.html"
+    }
+  ],
+  "assetAndToolReview": [
+    {
+      "path": "art/words/don.webp"
+    },
+    {
+      "path": "art/words/gogo.webp"
+    },
+    {
+      "path": "art/words/kachi.webp"
+    },
+    {
+      "path": "art/words/pon.webp"
+    },
+    {
+      "path": "art/words/shu.webp"
+    },
+    {
+      "path": "art/words/zuza.webp"
+    },
+    {
+      "path": "making-of/concept/button-keyframes.webp"
+    },
+    {
+      "path": "making-of/concept/kit.webp"
+    },
+    {
+      "path": "making-of/concept/progress-keyframes.webp"
+    },
+    {
+      "path": "making-of/concept/slider-keyframes.webp"
+    },
+    {
+      "path": "making-of/concept/toggle-keyframes.webp"
+    },
+    {
+      "path": "making-of/lettering/lettering.webp"
+    },
+    {
+      "path": "making-of/toggle/final-43.webp"
+    },
+    {
+      "path": "making-of/toggle/first-try.gif"
+    },
+    {
+      "path": "making-of/toggle/part-1-dash.gif"
+    },
+    {
+      "path": "making-of/toggle/part-2-splash.gif"
+    },
+    {
+      "path": "making-of/toggle/part-3-settle.gif"
+    },
+    {
+      "path": "making-of/toggle/sheet-try.webp"
+    },
+    {
+      "path": "toggle/frames.webp"
+    },
+    {
+      "path": "tools/frames.sh"
+    },
+    {
+      "path": "tools/sheet.sh"
+    },
+    {
+      "path": "tools/shot.mjs"
+    }
+  ]
+}
