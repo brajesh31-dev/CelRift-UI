@@ -1,0 +1,958 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry.json",
+  "name": "celrift-ui",
+  "homepage": "https://brajesh31-dev.github.io/CelRift-UI/",
+  "items": [
+    {
+      "name": "button",
+      "type": "registry:file",
+      "title": "CelRift Button",
+      "description": "A button that reacts like an anime impact frame: it squashes when pressed, inverts for one frame on release, and a burst goes off behind it with clouds and ドン!. A secondary variant is quieter. One file, no dependencies, defines <celrift-button>.",
+      "author": "Brajesh Kumar",
+      "categories": [
+        "button",
+        "anime",
+        "animation"
+      ],
+      "files": [
+        {
+          "path": "button/button.js",
+          "type": "registry:file",
+          "target": "~/public/celrift-ui/button.js"
+        },
+        {
+          "path": "LICENSE",
+          "type": "registry:file",
+          "target": "~/public/celrift-ui/LICENSE"
+        },
+        {
+          "path": "NOTICE.md",
+          "type": "registry:file",
+          "target": "~/public/celrift-ui/NOTICE.md"
+        }
+      ],
+      "docs": "CelRift Button is a plain script that registers a custom element. Load /celrift-ui/button.js with a script tag (not a module), then use <celrift-button>Confirm</celrift-button> (variant=\"secondary\" for the quiet one). Listen for click; call el.done() when the action worked to land a check on it. More: https://brajesh31-dev.github.io/CelRift-UI"
+    },
+    {
+      "name": "toggle",
+      "type": "registry:file",
+      "title": "CelRift Toggle",
+      "description": "A switch whose flip is 43 painted frames: the knob smears across, slams into the end, throws up a splash, and the track floods and settles. The frames are inside the file (about 500 KB). One file, no dependencies, defines <celrift-toggle>.",
+      "author": "Brajesh Kumar",
+      "categories": [
+        "switch",
+        "toggle",
+        "anime",
+        "animation"
+      ],
+      "files": [
+        {
+          "path": "toggle/toggle.js",
+          "type": "registry:file",
+          "target": "~/public/celrift-ui/toggle.js"
+        },
+        {
+          "path": "LICENSE",
+          "type": "registry:file",
+          "target": "~/public/celrift-ui/LICENSE"
+        },
+        {
+          "path": "NOTICE.md",
+          "type": "registry:file",
+          "target": "~/public/celrift-ui/NOTICE.md"
+        }
+      ],
+      "docs": "CelRift Toggle is a plain script that registers a custom element. Load /celrift-ui/toggle.js with a script tag (not a module), then use <celrift-toggle label=\"Notifications\"></celrift-toggle>. Read el.checked and listen for change. Works in forms with a name. More: https://brajesh31-dev.github.io/CelRift-UI"
+    },
+    {
+      "name": "slider",
+      "type": "registry:file",
+      "title": "CelRift Slider",
+      "description": "A range slider whose thumb stretches and lags on a spring, with cumulus rolling up behind a fast drag and a crescent thrown ahead on release. One file, no dependencies, defines <celrift-slider>.",
+      "author": "Brajesh Kumar",
+      "categories": [
+        "slider",
+        "input",
+        "anime",
+        "animation"
+      ],
+      "files": [
+        {
+          "path": "slider/slider.js",
+          "type": "registry:file",
+          "target": "~/public/celrift-ui/slider.js"
+        },
+        {
+          "path": "LICENSE",
+          "type": "registry:file",
+          "target": "~/public/celrift-ui/LICENSE"
+        },
+        {
+          "path": "NOTICE.md",
+          "type": "registry:file",
+          "target": "~/public/celrift-ui/NOTICE.md"
+        }
+      ],
+      "docs": "CelRift Slider is a plain script that registers a custom element. Load /celrift-ui/slider.js with a script tag (not a module), then use <celrift-slider value=\"30\" label=\"Volume\"></celrift-slider>, with min, max, step and unit. Read el.value; it fires input and change. Works in forms with a name. More: https://brajesh31-dev.github.io/CelRift-UI"
+    },
+    {
+      "name": "checkbox",
+      "type": "registry:file",
+      "title": "CelRift Checkbox",
+      "description": "A checkbox that slashes: crescents swing round the box, crystals fly, the tick draws itself, and ズザッ lands in dotted letters. One file, no dependencies, defines <celrift-checkbox>.",
+      "author": "Brajesh Kumar",
+      "categories": [
+        "checkbox",
+        "input",
+        "anime",
+        "animation"
+      ],
+      "files": [
+        {
+          "path": "checkbox/checkbox.js",
+          "type": "registry:file",
+          "target": "~/public/celrift-ui/checkbox.js"
+        },
+        {
+          "path": "LICENSE",
+          "type": "registry:file",
+          "target": "~/public/celrift-ui/LICENSE"
+        },
+        {
+          "path": "NOTICE.md",
+          "type": "registry:file",
+          "target": "~/public/celrift-ui/NOTICE.md"
+        }
+      ],
+      "docs": "CelRift Checkbox is a plain script that registers a custom element. Load /celrift-ui/checkbox.js with a script tag (not a module), then use <celrift-checkbox>Remember me</celrift-checkbox>. Read el.checked and listen for change. Works in forms with a name. More: https://brajesh31-dev.github.io/CelRift-UI"
+    },
+    {
+      "name": "radio",
+      "type": "registry:file",
+      "title": "CelRift Radio",
+      "description": "A radio group whose picked dot springs in with a fan of wedges, two puffs and a hollow ポン. One file, no dependencies, defines <celrift-radio>.",
+      "author": "Brajesh Kumar",
+      "categories": [
+        "radio",
+        "input",
+        "anime",
+        "animation"
+      ],
+      "files": [
+        {
+          "path": "radio/radio.js",
+          "type": "registry:file",
+          "target": "~/public/celrift-ui/radio.js"
+        },
+        {
+          "path": "LICENSE",
+          "type": "registry:file",
+          "target": "~/public/celrift-ui/LICENSE"
+        },
+        {
+          "path": "NOTICE.md",
+          "type": "registry:file",
+          "target": "~/public/celrift-ui/NOTICE.md"
+        }
+      ],
+      "docs": "CelRift Radio is a plain script that registers a custom element. Load /celrift-ui/radio.js with a script tag (not a module), then use <celrift-radio label=\"Plan\"><option value=\"a\" selected>Option A</option><option value=\"b\">Option B</option></celrift-radio>. Read el.value and listen for change. Works in forms with a name. More: https://brajesh31-dev.github.io/CelRift-UI"
+    },
+    {
+      "name": "input",
+      "type": "registry:file",
+      "title": "CelRift Input",
+      "description": "A text field that kicks up a puff of dust from the caret on every key. One file, no dependencies, defines <celrift-input>.",
+      "author": "Brajesh Kumar",
+      "categories": [
+        "input",
+        "text",
+        "anime",
+        "animation"
+      ],
+      "files": [
+        {
+          "path": "input/input.js",
+          "type": "registry:file",
+          "target": "~/public/celrift-ui/input.js"
+        },
+        {
+          "path": "LICENSE",
+          "type": "registry:file",
+          "target": "~/public/celrift-ui/LICENSE"
+        },
+        {
+          "path": "NOTICE.md",
+          "type": "registry:file",
+          "target": "~/public/celrift-ui/NOTICE.md"
+        }
+      ],
+      "docs": "CelRift Input is a plain script that registers a custom element. Load /celrift-ui/input.js with a script tag (not a module), then use <celrift-input label=\"Name\" placeholder=\"Type something\"></celrift-input>. Read and set el.value; it fires input and change. Works in forms with a name. More: https://brajesh31-dev.github.io/CelRift-UI"
+    },
+    {
+      "name": "tabs",
+      "type": "registry:file",
+      "title": "CelRift Tabs",
+      "description": "Tabs where the raised tab slides to the one you pick, stretching, and lands with wedges and a puff. One file, no dependencies, defines <celrift-tabs>.",
+      "author": "Brajesh Kumar",
+      "categories": [
+        "tabs",
+        "navigation",
+        "anime",
+        "animation"
+      ],
+      "files": [
+        {
+          "path": "tabs/tabs.js",
+          "type": "registry:file",
+          "target": "~/public/celrift-ui/tabs.js"
+        },
+        {
+          "path": "LICENSE",
+          "type": "registry:file",
+          "target": "~/public/celrift-ui/LICENSE"
+        },
+        {
+          "path": "NOTICE.md",
+          "type": "registry:file",
+          "target": "~/public/celrift-ui/NOTICE.md"
+        }
+      ],
+      "docs": "CelRift Tabs is a plain script that registers a custom element. Load /celrift-ui/tabs.js with a script tag (not a module), then use <celrift-tabs label=\"Sections\"><option>Home</option><option>Profile</option></celrift-tabs>. Listen for change (e.detail: index, value, label) and show the panel yourself. More: https://brajesh31-dev.github.io/CelRift-UI"
+    },
+    {
+      "name": "progress",
+      "type": "registry:file",
+      "title": "CelRift Progress",
+      "description": "A loading bar with a storm cloud riding its leading edge, pebbles lifting off the ground and ゴゴゴゴ; at the end a burst, ドン! and a check. One file, no dependencies, defines <celrift-progress>.",
+      "author": "Brajesh Kumar",
+      "categories": [
+        "progress",
+        "loading",
+        "anime",
+        "animation"
+      ],
+      "files": [
+        {
+          "path": "progress/progress.js",
+          "type": "registry:file",
+          "target": "~/public/celrift-ui/progress.js"
+        },
+        {
+          "path": "LICENSE",
+          "type": "registry:file",
+          "target": "~/public/celrift-ui/LICENSE"
+        },
+        {
+          "path": "NOTICE.md",
+          "type": "registry:file",
+          "target": "~/public/celrift-ui/NOTICE.md"
+        }
+      ],
+      "docs": "CelRift Progress is a plain script that registers a custom element. Load /celrift-ui/progress.js with a script tag (not a module), then use <celrift-progress label=\"Loading\"></celrift-progress>, then el.set(n) with progress from 0 to 1. Listen for celrift:done (fires once). el.reset() for the next task. More: https://brajesh31-dev.github.io/CelRift-UI"
+    },
+    {
+      "name": "rating",
+      "type": "registry:file",
+      "title": "CelRift Rating",
+      "description": "Five stars that pop in one after another, with wedges and a hollow ポン on the last; five gets a burst. One file, no dependencies, defines <celrift-rating>.",
+      "author": "Brajesh Kumar",
+      "categories": [
+        "rating",
+        "input",
+        "anime",
+        "animation"
+      ],
+      "files": [
+        {
+          "path": "rating/rating.js",
+          "type": "registry:file",
+          "target": "~/public/celrift-ui/rating.js"
+        },
+        {
+          "path": "LICENSE",
+          "type": "registry:file",
+          "target": "~/public/celrift-ui/LICENSE"
+        },
+        {
+          "path": "NOTICE.md",
+          "type": "registry:file",
+          "target": "~/public/celrift-ui/NOTICE.md"
+        }
+      ],
+      "docs": "CelRift Rating is a plain script that registers a custom element. Load /celrift-ui/rating.js with a script tag (not a module), then use <celrift-rating label=\"Rating\"></celrift-rating>. Read el.value (0 to 5) and listen for change. Works in forms with a name. More: https://brajesh31-dev.github.io/CelRift-UI"
+    },
+    {
+      "name": "toast",
+      "type": "registry:file",
+      "title": "CelRift Toast",
+      "description": "A notification that streaks in as a smear, lands in dust with ズザッ, wobbles and leaves by shrinking. One file, no dependencies, defines <celrift-toast>.",
+      "author": "Brajesh Kumar",
+      "categories": [
+        "toast",
+        "notification",
+        "anime",
+        "animation"
+      ],
+      "files": [
+        {
+          "path": "toast/toast.js",
+          "type": "registry:file",
+          "target": "~/public/celrift-ui/toast.js"
+        },
+        {
+          "path": "LICENSE",
+          "type": "registry:file",
+          "target": "~/public/celrift-ui/LICENSE"
+        },
+        {
+          "path": "NOTICE.md",
+          "type": "registry:file",
+          "target": "~/public/celrift-ui/NOTICE.md"
+        }
+      ],
+      "docs": "CelRift Toast is a plain script that registers a custom element. Load /celrift-ui/toast.js with a script tag (not a module), then use Put <celrift-toast></celrift-toast> where toasts should appear and call el.show(\"Saved\"). It stays for the duration attribute (2.6 s) or until el.hide(). More: https://brajesh31-dev.github.io/CelRift-UI"
+    },
+    {
+      "name": "tooltip",
+      "type": "registry:file",
+      "title": "CelRift Tooltip",
+      "description": "A help button whose hint springs out like a speech bubble, with puffs and a hollow カチッ. One file, no dependencies, defines <celrift-tooltip>.",
+      "author": "Brajesh Kumar",
+      "categories": [
+        "tooltip",
+        "help",
+        "anime",
+        "animation"
+      ],
+      "files": [
+        {
+          "path": "tooltip/tooltip.js",
+          "type": "registry:file",
+          "target": "~/public/celrift-ui/tooltip.js"
+        },
+        {
+          "path": "LICENSE",
+          "type": "registry:file",
+          "target": "~/public/celrift-ui/LICENSE"
+        },
+        {
+          "path": "NOTICE.md",
+          "type": "registry:file",
+          "target": "~/public/celrift-ui/NOTICE.md"
+        }
+      ],
+      "docs": "CelRift Tooltip is a plain script that registers a custom element. Load /celrift-ui/tooltip.js with a script tag (not a module), then use <celrift-tooltip text=\"Helpful hint!\"></celrift-tooltip>. Opens on hover, focus and tap; Escape closes it. More: https://brajesh31-dev.github.io/CelRift-UI"
+    },
+    {
+      "name": "dropzone",
+      "type": "registry:file",
+      "title": "CelRift Dropzone",
+      "description": "A file dropzone with levitating 3D rocks (ゴゴゴゴ) on hover and a CelRift crater slam (ドゴォン!!) on drop. One file, no dependencies, defines <celrift-dropzone>.",
+      "author": "Brajesh Kumar",
+      "categories": [
+        "upload",
+        "dropzone",
+        "input",
+        "anime",
+        "animation"
+      ],
+      "files": [
+        {
+          "path": "dropzone/dropzone.js",
+          "type": "registry:file",
+          "target": "~/public/celrift-ui/dropzone.js"
+        },
+        {
+          "path": "LICENSE",
+          "type": "registry:file",
+          "target": "~/public/celrift-ui/LICENSE"
+        },
+        {
+          "path": "NOTICE.md",
+          "type": "registry:file",
+          "target": "~/public/celrift-ui/NOTICE.md"
+        }
+      ],
+      "docs": "Load /celrift-ui/dropzone.js with a script tag (not a module), then use <celrift-dropzone></celrift-dropzone>. Listen for change (e.detail.name). More: https://brajesh31-dev.github.io/CelRift-UI"
+    },
+    {
+      "name": "command",
+      "type": "registry:file",
+      "title": "CelRift Command Palette",
+      "description": "A ⌘K command palette that pops open with manga focus lines (バシッ!), slices across rows (スパッ!), and executes with a starburst (ドン!). One file, no dependencies, defines <celrift-command>.",
+      "author": "Brajesh Kumar",
+      "categories": [
+        "command",
+        "palette",
+        "navigation",
+        "anime",
+        "animation"
+      ],
+      "files": [
+        {
+          "path": "command/command.js",
+          "type": "registry:file",
+          "target": "~/public/celrift-ui/command.js"
+        },
+        {
+          "path": "LICENSE",
+          "type": "registry:file",
+          "target": "~/public/celrift-ui/LICENSE"
+        },
+        {
+          "path": "NOTICE.md",
+          "type": "registry:file",
+          "target": "~/public/celrift-ui/NOTICE.md"
+        }
+      ],
+      "docs": "Load /celrift-ui/command.js with a script tag, then use <celrift-command></celrift-command>. Listen for execute (e.detail.item). More: https://brajesh31-dev.github.io/CelRift-UI"
+    },
+    {
+      "name": "agent-status",
+      "type": "registry:file",
+      "title": "CelRift AI Agent Status",
+      "description": "An AI agent status pill cycling from thinking aura (ゴゴゴゴ) to CelRift lightning tool calls (バチッ!), streaming speed-lines (シュババ), and sparkle done (キラッ!). One file, no dependencies, defines <celrift-agent-status>.",
+      "author": "Brajesh Kumar",
+      "categories": [
+        "status",
+        "ai",
+        "badge",
+        "anime",
+        "animation"
+      ],
+      "files": [
+        {
+          "path": "agent-status/agent-status.js",
+          "type": "registry:file",
+          "target": "~/public/celrift-ui/agent-status.js"
+        },
+        {
+          "path": "LICENSE",
+          "type": "registry:file",
+          "target": "~/public/celrift-ui/LICENSE"
+        },
+        {
+          "path": "NOTICE.md",
+          "type": "registry:file",
+          "target": "~/public/celrift-ui/NOTICE.md"
+        }
+      ],
+      "docs": "Load /celrift-ui/agent-status.js with a script tag, then use <celrift-agent-status></celrift-agent-status>. Set el.state or call el.runTurn(); listen for statechange. More: https://brajesh31-dev.github.io/CelRift-UI"
+    },
+    {
+      "name": "select",
+      "type": "registry:file",
+      "title": "CelRift Select",
+      "description": "A dropdown that slices open along the seam with a katana crescent (シュパッ!), fans out on smear frames (パタパタ), and claps shut with a smoke ring (パチン!). One file, no dependencies, defines <celrift-select>.",
+      "author": "Brajesh Kumar",
+      "categories": [
+        "select",
+        "dropdown",
+        "input",
+        "anime",
+        "animation"
+      ],
+      "files": [
+        {
+          "path": "select/select.js",
+          "type": "registry:file",
+          "target": "~/public/celrift-ui/select.js"
+        },
+        {
+          "path": "LICENSE",
+          "type": "registry:file",
+          "target": "~/public/celrift-ui/LICENSE"
+        },
+        {
+          "path": "NOTICE.md",
+          "type": "registry:file",
+          "target": "~/public/celrift-ui/NOTICE.md"
+        }
+      ],
+      "docs": "Load /celrift-ui/select.js with a script tag, then use <celrift-select placeholder=\"Choose model\"><option value=\"flash\">Flash</option></celrift-select>. Read el.value and listen for change. More: https://brajesh31-dev.github.io/CelRift-UI"
+    },
+    {
+      "name": "pull-refresh",
+      "type": "registry:file",
+      "title": "CelRift Pull-to-Refresh",
+      "description": "A feed header that stretches into one elastic liquid silhouette on downward drag and snaps back with surrounding liquid splashes (バシャッ!). One file, no dependencies, defines <celrift-pull-refresh>.",
+      "author": "Brajesh Kumar",
+      "categories": [
+        "refresh",
+        "gesture",
+        "mobile",
+        "anime",
+        "animation"
+      ],
+      "files": [
+        {
+          "path": "pull-refresh/pull-refresh.js",
+          "type": "registry:file",
+          "target": "~/public/celrift-ui/pull-refresh.js"
+        },
+        {
+          "path": "LICENSE",
+          "type": "registry:file",
+          "target": "~/public/celrift-ui/LICENSE"
+        },
+        {
+          "path": "NOTICE.md",
+          "type": "registry:file",
+          "target": "~/public/celrift-ui/NOTICE.md"
+        }
+      ],
+      "docs": "Load /celrift-ui/pull-refresh.js with a script tag, then use <celrift-pull-refresh></celrift-pull-refresh>. Listen for refresh (e.detail.count). More: https://brajesh31-dev.github.io/CelRift-UI"
+    },
+    {
+      "name": "swipe-deck",
+      "type": "registry:file",
+      "title": "CelRift Swipe Deck",
+      "description": "A draggable card stack with dry-brush smear fangs, curling cel wind ribbons, and ヒュン! on flick. One file, no dependencies, defines <celrift-swipe-deck>.",
+      "author": "Brajesh Kumar",
+      "categories": [
+        "cards",
+        "swipe",
+        "gesture",
+        "anime",
+        "animation"
+      ],
+      "files": [
+        {
+          "path": "swipe-deck/swipe-deck.js",
+          "type": "registry:file",
+          "target": "~/public/celrift-ui/swipe-deck.js"
+        },
+        {
+          "path": "LICENSE",
+          "type": "registry:file",
+          "target": "~/public/celrift-ui/LICENSE"
+        },
+        {
+          "path": "NOTICE.md",
+          "type": "registry:file",
+          "target": "~/public/celrift-ui/NOTICE.md"
+        }
+      ],
+      "docs": "Load /celrift-ui/swipe-deck.js with a script tag, then use <celrift-swipe-deck></celrift-swipe-deck>. Listen for swipe (e.detail: dir, index, card). More: https://brajesh31-dev.github.io/CelRift-UI"
+    },
+    {
+      "name": "stepper",
+      "type": "registry:file",
+      "title": "CelRift Stepper",
+      "description": "A kinetic numeric counter whose digits roll on stepped flat-lavender afterimage echoes and motion lines with カチャッ!. One file, no dependencies, defines <celrift-stepper>.",
+      "author": "Brajesh Kumar",
+      "categories": [
+        "stepper",
+        "counter",
+        "input",
+        "anime",
+        "animation"
+      ],
+      "files": [
+        {
+          "path": "stepper/stepper.js",
+          "type": "registry:file",
+          "target": "~/public/celrift-ui/stepper.js"
+        },
+        {
+          "path": "LICENSE",
+          "type": "registry:file",
+          "target": "~/public/celrift-ui/LICENSE"
+        },
+        {
+          "path": "NOTICE.md",
+          "type": "registry:file",
+          "target": "~/public/celrift-ui/NOTICE.md"
+        }
+      ],
+      "docs": "Load /celrift-ui/stepper.js with a script tag, then use <celrift-stepper value=\"4\" min=\"0\" max=\"99\"></celrift-stepper>. Read el.value and listen for change. More: https://brajesh31-dev.github.io/CelRift-UI"
+    },
+    {
+      "name": "copy",
+      "type": "registry:file",
+      "title": "CelRift Copy Pill",
+      "description": "A copy-to-clipboard pill that snaps into a 2-frame B&W impact flash starburst (カシャッ!) with diagonal slashes and 3D debris cubes. One file, no dependencies, defines <celrift-copy>.",
+      "author": "Brajesh Kumar",
+      "categories": [
+        "copy",
+        "clipboard",
+        "button",
+        "anime",
+        "animation"
+      ],
+      "files": [
+        {
+          "path": "copy/copy.js",
+          "type": "registry:file",
+          "target": "~/public/celrift-ui/copy.js"
+        },
+        {
+          "path": "LICENSE",
+          "type": "registry:file",
+          "target": "~/public/celrift-ui/LICENSE"
+        },
+        {
+          "path": "NOTICE.md",
+          "type": "registry:file",
+          "target": "~/public/celrift-ui/NOTICE.md"
+        }
+      ],
+      "docs": "Load /celrift-ui/copy.js with a script tag, then use <celrift-copy value=\"CelRift UI example text\"></celrift-copy>. Listen for copy (e.detail.value). More: https://brajesh31-dev.github.io/CelRift-UI"
+    },
+    {
+      "name": "accordion",
+      "type": "registry:file",
+      "title": "CelRift Accordion",
+      "description": "A folding accordion that cracks open (シュッ!) into a cape-whip unfold with twin curling wind ribbons (バサッ!) and claps shut (パチン!). One file, no dependencies, defines <celrift-accordion>.",
+      "author": "Brajesh Kumar",
+      "categories": [
+        "accordion",
+        "disclosure",
+        "layout",
+        "anime",
+        "animation"
+      ],
+      "files": [
+        {
+          "path": "accordion/accordion.js",
+          "type": "registry:file",
+          "target": "~/public/celrift-ui/accordion.js"
+        },
+        {
+          "path": "LICENSE",
+          "type": "registry:file",
+          "target": "~/public/celrift-ui/LICENSE"
+        },
+        {
+          "path": "NOTICE.md",
+          "type": "registry:file",
+          "target": "~/public/celrift-ui/NOTICE.md"
+        }
+      ],
+      "docs": "Load /celrift-ui/accordion.js with a script tag, then use <celrift-accordion heading=\"Tool trace · 3 steps\"></celrift-accordion>. Listen for toggle (e.detail.open). More: https://brajesh31-dev.github.io/CelRift-UI"
+    },
+    {
+      "name": "segmented",
+      "type": "registry:file",
+      "title": "CelRift Segmented Bar",
+      "description": "A segmented control whose active pill dashes across three Shunpo flat-lavender afterimages (シュンッ!) into a tilted skid-brake (キュッ!). One file, no dependencies, defines <celrift-segmented>.",
+      "author": "Brajesh Kumar",
+      "categories": [
+        "segmented",
+        "tabs",
+        "navigation",
+        "anime",
+        "animation"
+      ],
+      "files": [
+        {
+          "path": "segmented/segmented.js",
+          "type": "registry:file",
+          "target": "~/public/celrift-ui/segmented.js"
+        },
+        {
+          "path": "LICENSE",
+          "type": "registry:file",
+          "target": "~/public/celrift-ui/LICENSE"
+        },
+        {
+          "path": "NOTICE.md",
+          "type": "registry:file",
+          "target": "~/public/celrift-ui/NOTICE.md"
+        }
+      ],
+      "docs": "Load /celrift-ui/segmented.js with a script tag, then use <celrift-segmented options=\"All,FX,Genga,UI\"></celrift-segmented>. Listen for change (e.detail: index, value). More: https://brajesh31-dev.github.io/CelRift-UI"
+    },
+    {
+      "name": "composer",
+      "type": "registry:file",
+      "title": "CelRift AI Composer",
+      "description": "An AI prompt bar with lively keystroke pulses (カタカタ) that ignites its send orb into a vertical cel exhaust rocket launch (ドーン!!) and rising smoke ring. One file, no dependencies, defines <celrift-composer>.",
+      "author": "Brajesh Kumar",
+      "categories": [
+        "composer",
+        "ai",
+        "chat",
+        "input",
+        "anime",
+        "animation"
+      ],
+      "files": [
+        {
+          "path": "composer/composer.js",
+          "type": "registry:file",
+          "target": "~/public/celrift-ui/composer.js"
+        },
+        {
+          "path": "LICENSE",
+          "type": "registry:file",
+          "target": "~/public/celrift-ui/LICENSE"
+        },
+        {
+          "path": "NOTICE.md",
+          "type": "registry:file",
+          "target": "~/public/celrift-ui/NOTICE.md"
+        }
+      ],
+      "docs": "Load /celrift-ui/composer.js with a script tag, then use <celrift-composer placeholder=\"Ask anything...\"></celrift-composer>. Listen for send (e.detail.text). More: https://brajesh31-dev.github.io/CelRift-UI"
+    },
+    {
+      "name": "otp",
+      "type": "registry:file",
+      "title": "CelRift OTP Combo",
+      "description": "A 4-digit PIN/OTP lock where every digit escalates a combo chain with stamp hits (カッ!), lightning links (バチッ!), and a full-row finisher (ドン!). One file, no dependencies, defines <celrift-otp>.",
+      "author": "Brajesh Kumar",
+      "categories": [
+        "otp",
+        "pin",
+        "auth",
+        "input",
+        "anime",
+        "animation"
+      ],
+      "files": [
+        {
+          "path": "otp/otp.js",
+          "type": "registry:file",
+          "target": "~/public/celrift-ui/otp.js"
+        },
+        {
+          "path": "LICENSE",
+          "type": "registry:file",
+          "target": "~/public/celrift-ui/LICENSE"
+        },
+        {
+          "path": "NOTICE.md",
+          "type": "registry:file",
+          "target": "~/public/celrift-ui/NOTICE.md"
+        }
+      ],
+      "docs": "Load /celrift-ui/otp.js with a script tag, then use <celrift-otp></celrift-otp>. Listen for complete (e.detail.code). More: https://brajesh31-dev.github.io/CelRift-UI"
+    },
+    {
+      "name": "dialog",
+      "type": "registry:file",
+      "title": "CelRift Modal Dialog",
+      "description": "A modal dialog that sky-drops (ヒュン!) into a ground-slam crater (ズドン!) and dismisses upward as a unified 3D blade vortex (シュッ!). One file, no dependencies, defines <celrift-dialog>.",
+      "author": "Brajesh Kumar",
+      "categories": [
+        "dialog",
+        "modal",
+        "overlay",
+        "anime",
+        "animation"
+      ],
+      "files": [
+        {
+          "path": "dialog/dialog.js",
+          "type": "registry:file",
+          "target": "~/public/celrift-ui/dialog.js"
+        },
+        {
+          "path": "LICENSE",
+          "type": "registry:file",
+          "target": "~/public/celrift-ui/LICENSE"
+        },
+        {
+          "path": "NOTICE.md",
+          "type": "registry:file",
+          "target": "~/public/celrift-ui/NOTICE.md"
+        }
+      ],
+      "docs": "Load /celrift-ui/dialog.js with a script tag, then use <celrift-dialog heading=\"Deploy release?\"></celrift-dialog>. Call el.open(); listen for open and close. More: https://brajesh31-dev.github.io/CelRift-UI"
+    },
+    {
+      "name": "hold-button",
+      "type": "registry:file",
+      "title": "CelRift Hold-to-Confirm",
+      "description": "A power-charge hold button with inward suction speed lines, levitating 3D rocks (ギギギ...), stress cracks, and a giga shatter burst (ズバァン!!). One file, no dependencies, defines <celrift-hold-button>.",
+      "author": "Brajesh Kumar",
+      "categories": [
+        "button",
+        "hold",
+        "confirm",
+        "anime",
+        "animation"
+      ],
+      "files": [
+        {
+          "path": "hold-button/hold-button.js",
+          "type": "registry:file",
+          "target": "~/public/celrift-ui/hold-button.js"
+        },
+        {
+          "path": "LICENSE",
+          "type": "registry:file",
+          "target": "~/public/celrift-ui/LICENSE"
+        },
+        {
+          "path": "NOTICE.md",
+          "type": "registry:file",
+          "target": "~/public/celrift-ui/NOTICE.md"
+        }
+      ],
+      "docs": "Load /celrift-ui/hold-button.js with a script tag, then use <celrift-hold-button label=\"Hold to deploy\" done-label=\"Deployed\"></celrift-hold-button>. Listen for confirm. More: https://brajesh31-dev.github.io/CelRift-UI"
+    },
+    {
+      "name": "star-rating",
+      "type": "registry:file",
+      "title": "CelRift Combo Star Rating",
+      "description": "A 5-star rating pill with wind-charge hover, a chained hot-pink Z-slash (シャキン!), and a Gainax cross-nova gleam (キラァン!!) on 5 stars. One file, no dependencies, defines <celrift-star-rating>.",
+      "author": "Brajesh Kumar",
+      "categories": [
+        "rating",
+        "stars",
+        "input",
+        "anime",
+        "animation"
+      ],
+      "files": [
+        {
+          "path": "star-rating/star-rating.js",
+          "type": "registry:file",
+          "target": "~/public/celrift-ui/star-rating.js"
+        },
+        {
+          "path": "LICENSE",
+          "type": "registry:file",
+          "target": "~/public/celrift-ui/LICENSE"
+        },
+        {
+          "path": "NOTICE.md",
+          "type": "registry:file",
+          "target": "~/public/celrift-ui/NOTICE.md"
+        }
+      ],
+      "docs": "Load /celrift-ui/star-rating.js with a script tag, then use <celrift-star-rating></celrift-star-rating>. Read el.value (0-5) and listen for change. More: https://brajesh31-dev.github.io/CelRift-UI"
+    },
+    {
+      "name": "notify-stack",
+      "type": "registry:file",
+      "title": "CelRift Notification Stack",
+      "description": "A toast stack where incoming alerts swoop in on corkscrew contrails (ヒュルル!) and Clear All launches every card into tip-aligned bursts (シュババ → ボンッ!!). One file, no dependencies, defines <celrift-notify-stack>.",
+      "author": "Brajesh Kumar",
+      "categories": [
+        "toast",
+        "notifications",
+        "stack",
+        "anime",
+        "animation"
+      ],
+      "files": [
+        {
+          "path": "notify-stack/notify-stack.js",
+          "type": "registry:file",
+          "target": "~/public/celrift-ui/notify-stack.js"
+        },
+        {
+          "path": "LICENSE",
+          "type": "registry:file",
+          "target": "~/public/celrift-ui/LICENSE"
+        },
+        {
+          "path": "NOTICE.md",
+          "type": "registry:file",
+          "target": "~/public/celrift-ui/NOTICE.md"
+        }
+      ],
+      "docs": "Load /celrift-ui/notify-stack.js with a script tag, then use <celrift-notify-stack></celrift-notify-stack>. Call el.incoming(\"Build passed\") or el.clearAll(). More: https://brajesh31-dev.github.io/CelRift-UI"
+    },
+    {
+      "name": "popover",
+      "type": "registry:file",
+      "title": "CelRift Ninja-Scroll Popover",
+      "description": "An action popover that parts seam smoke (ポン) into a 60fps lockstep 3D scroll roller unfurl (シュルル!) and rolls smoothly back up into a hollow O-ring cloud (シュッ!). One file, no dependencies, defines <celrift-popover>.",
+      "author": "Brajesh Kumar",
+      "categories": [
+        "popover",
+        "menu",
+        "dropdown",
+        "anime",
+        "animation"
+      ],
+      "files": [
+        {
+          "path": "popover/popover.js",
+          "type": "registry:file",
+          "target": "~/public/celrift-ui/popover.js"
+        },
+        {
+          "path": "LICENSE",
+          "type": "registry:file",
+          "target": "~/public/celrift-ui/LICENSE"
+        },
+        {
+          "path": "NOTICE.md",
+          "type": "registry:file",
+          "target": "~/public/celrift-ui/NOTICE.md"
+        }
+      ],
+      "docs": "Load /celrift-ui/popover.js with a script tag, then use <celrift-popover label=\"Actions\"></celrift-popover>. Listen for action and toggle. More: https://brajesh31-dev.github.io/CelRift-UI"
+    },
+    {
+      "name": "sortable",
+      "type": "registry:file",
+      "title": "CelRift Mecha-Lock Sortable List",
+      "description": "A direct pointer drag-and-drop sortable list with 3D lift (フワッ), live-tracking hot-pink target brackets, hop-smearing siblings, and a mecha exhaust slam (ガチャン!!). One file, no dependencies, defines <celrift-sortable>.",
+      "author": "Brajesh Kumar",
+      "categories": [
+        "sortable",
+        "drag",
+        "list",
+        "anime",
+        "animation"
+      ],
+      "files": [
+        {
+          "path": "sortable/sortable.js",
+          "type": "registry:file",
+          "target": "~/public/celrift-ui/sortable.js"
+        },
+        {
+          "path": "LICENSE",
+          "type": "registry:file",
+          "target": "~/public/celrift-ui/LICENSE"
+        },
+        {
+          "path": "NOTICE.md",
+          "type": "registry:file",
+          "target": "~/public/celrift-ui/NOTICE.md"
+        }
+      ],
+      "docs": "Load /celrift-ui/sortable.js with a script tag, then use <celrift-sortable></celrift-sortable>. Drag rows or press ArrowUp/Down; listen for reorder. More: https://brajesh31-dev.github.io/CelRift-UI"
+    },
+    {
+      "name": "dial",
+      "type": "registry:file",
+      "title": "CelRift Overdrive Dial",
+      "description": "A draggable overdrive tachometer dial whose needle shakes harder with live sparks and lightning as RPM climbs (ビュン! → ブォン!!), detonating a big Overdrive burst (ドドド!!) and roaring redline shake at MAX. One file, no dependencies, defines <celrift-dial>.",
+      "author": "Brajesh Kumar",
+      "categories": [
+        "dial",
+        "knob",
+        "gauge",
+        "slider",
+        "anime",
+        "animation"
+      ],
+      "files": [
+        {
+          "path": "dial/dial.js",
+          "type": "registry:file",
+          "target": "~/public/celrift-ui/dial.js"
+        },
+        {
+          "path": "LICENSE",
+          "type": "registry:file",
+          "target": "~/public/celrift-ui/LICENSE"
+        },
+        {
+          "path": "NOTICE.md",
+          "type": "registry:file",
+          "target": "~/public/celrift-ui/NOTICE.md"
+        }
+      ],
+      "docs": "Load /celrift-ui/dial.js with a script tag, then use <celrift-dial value=\"0.4\"></celrift-dial>. Drag or call el.simulateOverdrive(); listen for change. More: https://brajesh31-dev.github.io/CelRift-UI"
+    }
+  ]
+}
