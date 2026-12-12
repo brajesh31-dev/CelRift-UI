@@ -58,8 +58,24 @@ for p in workflows:
     source=(ROOT/p).read_text()
     for action in re.findall(r'^\s*(?:-\s*)?uses:\s*([^\s#]+)',source,re.M):
         assert re.fullmatch(r'[^@\s]+@[a-f0-9]{40}',action),p+': unpinned action'
-    assert not re.search(r'^\s+(?:contents|packages|pages|id-token):\s*write\s*$',source,re.M),p+': unexpected write permission'
     assert 'persist-credentials: false' in source,p+': checkout credentials not disabled'
-    assert not re.search(r'actions/(?:deploy-pages|upload-pages-artifact|configure-pages)@|gh\s+api\s+--method\s+POST|(?:npm|pnpm)\s+publish\b|gh\s+release\s+create\b',source),p+': active publication path'
-ck(True,f'{len(workflows)} workflows: pinned actions, checkout credentials disabled and no detected publication steps')
+    assert not re.search(r'^\s+(?:contents|packages):\s*write\s*$',source,re.M),p+': unexpected repository/package write permission'
+    assert not re.search(r'gh\s+api\s+--method\s+POST|(?:npm|pnpm)\s+publish\b|gh\s+release\s+create\b',source),p+': unexpected release publication path'
+    if p=='.github/workflows/pages-showcase.yml':
+        approved={
+            'actions/configure-pages@983d7736d9b0ae728b81ab479565c72886d7745b',
+            'actions/upload-pages-artifact@56afc609e74202658d3ffba0e8f6dda462b719fa',
+            'actions/deploy-pages@d6db90164ac5ed86f2b6aed7e0febac5b3c0c03e',
+            'actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683',
+        }
+        actions=set(re.findall(r'^\s*(?:-\s*)?uses:\s*([^\s#]+)',source,re.M))
+        assert actions<=approved,p+': unapproved Pages action'
+        # A Pages preview deployment is authorized; registry/release publication remains blocked.
+        if 'actions/deploy-pages@' in source:
+            assert 'environment:' in source and 'name: github-pages' in source,p+': missing deployment environment'
+            assert "refs/heads/main" in source,p+': missing main branch gate'
+    else:
+        assert not re.search(r'^\s+(?:pages|id-token):\s*write\s*$',source,re.M),p+': unexpected Pages write permission'
+        assert not re.search(r'actions/(?:deploy-pages|upload-pages-artifact|configure-pages)@',source),p+': unexpected Pages publication path'
+ck(True,f'{len(workflows)} workflows: pinned actions, checkout credentials disabled, Pages-only deployment exception; npm and release publication remain blocked')
 print('DEFENSIVE_SCOPE static pattern checks only; no vulnerability certification, secret history scan, remote advisories or OS dependency audit',flush=True)
