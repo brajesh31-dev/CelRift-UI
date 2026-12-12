@@ -1,0 +1,21 @@
+# Performance
+
+The gallery shares the animation engine across components. Each standalone script includes its own engine so a page can load a single control independently. Compare the payload of the gallery with the combined size of the standalone files when evaluating changes to the build.
+
+## Runtime guidance
+
+- Share the full core on gallery pages; retain independent scripts for small integrations.
+- Defer vector lettering rasterization with IntersectionObserver and preserve an eager fallback.
+- Avoid unnecessary geometry reads and unchanged progress DOM/ARIA updates.
+- Preserve timers and functional completion when offscreen or in reduced motion.
+- Profile before changing the shared animation clock or adding effects.
+
+## Measuring performance
+
+Run the [performance workflow](../.github/workflows/performance-check.yml) or use Python with Playwright and Chromium to run tools/test-performance.py. The default run measures the current gallery and calculates static payload sizes. Set BASELINE_DIR to a separate checkout to compare browser timings under the same conditions.
+
+Use a local HTTP server with caching disabled. Keep the viewport, motion preference, browser version and hardware consistent. Run multiple cold trials and report the spread alongside the median. Treat offline gzip figures as estimates. Network transfer depends on the compression and caching configured by the host.
+
+## Limitations
+
+Initial load measurements cannot predict frame rate during sustained interactions. Profile scrolling, repeated animation triggers and component removal on physical devices. Check memory retention and idle CPU use after closing the gallery. See the [verification guide](VERIFICATION.md) for additional checks.
