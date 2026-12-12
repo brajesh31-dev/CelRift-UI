@@ -2,15 +2,17 @@
 
 > Ordinary UI controls that react like anime: squash and overshoot on springs, and drawn effects (smoke, impact bursts, 3D debris cubes, CelRift contrails, slashes, splashes) with 38 brushed manga sound-effect words, on one canvas over the page. Each is one plain script that registers a custom element: no dependencies, no build step, no other files to fetch. MIT licensed.
 
+Development preview; public npm publication is disabled. Use a reviewed source commit or a verified release artifact for production.
+
 Live gallery: https://brajesh31-dev.github.io/CelRift-UI
 Source: https://github.com/brajesh31-dev/CelRift-UI
 Author and maintainer: Brajesh Kumar (brajesh31-dev). Preserve all applicable copyright and permission notices when redistributing. The author declaration covers the source and included artwork. Provenance: https://github.com/brajesh31-dev/CelRift-UI/blob/main/NOTICE.md
 
-## Drop-in components (30 standalone files)
+## Drop-in components (60 standalone files)
 
 Each is one plain script that registers a custom element. Load it with a script tag, not as a module. Do not rewrite or split the file. Each file carries a copy of the shared v2 core with its own katakana words; the first one loaded initializes window.CelRiftFX and the rest reuse it and register their words, so any mix shares one canvas and one loop.
 
-### New in v2 (19 components)
+### Earlier expanded collection (19 components)
 - [Dropzone](https://brajesh31-dev.github.io/CelRift-UI/dropzone/dropzone.js): File dropzone with levitating 3D rocks (ゴゴゴゴ) and CelRift crater slam (ドゴォン!!). `<celrift-dropzone>`. Listen for `change` (`e.detail.name`). [Docs](https://github.com/brajesh31-dev/CelRift-UI/blob/main/dropzone/README.md)
 - [Command Palette](https://brajesh31-dev.github.io/CelRift-UI/command/command.js): ⌘K palette with focus lines (バシッ!), wrapping slash (スパッ!), and starburst execute (ドン!). `<celrift-command>`. Listen for `execute` (`e.detail.item`). [Docs](https://github.com/brajesh31-dev/CelRift-UI/blob/main/command/README.md)
 - [AI Agent Status](https://brajesh31-dev.github.io/CelRift-UI/agent-status/agent-status.js): Status pill for idle/thinking/tool/streaming/done with aura, CelRift lightning, dry-brush stream, and sparkle done. `<celrift-agent-status>`. Set `el.state` or call `el.runTurn()`; listen for `statechange`. [Docs](https://github.com/brajesh31-dev/CelRift-UI/blob/main/agent-status/README.md)
@@ -48,6 +50,38 @@ Use the standalone JavaScript URLs above. npm and registry CLI installation are 
 
 Colours are `--celrift-*` CSS variables; a page's own `:root` values win. Effects switch off for `prefers-reduced-motion`.
 
+### Expanded collection (30 components)
+- [breadcrumb](https://brajesh31-dev.github.io/CelRift-UI/breadcrumb/breadcrumb.js): `<celrift-breadcrumb>`. Slotted breadcrumb links with a labelled navigation landmark. Development-preview API; no stable-release guarantee. [Docs](https://github.com/brajesh31-dev/CelRift-UI/blob/main/breadcrumb/README.md)
+- [pagination](https://brajesh31-dev.github.io/CelRift-UI/pagination/pagination.js): `<celrift-pagination>`. Bounded page navigation with previous and next controls. Development-preview API; no stable-release guarantee. [Docs](https://github.com/brajesh31-dev/CelRift-UI/blob/main/pagination/README.md)
+- [avatar](https://brajesh31-dev.github.io/CelRift-UI/avatar/avatar.js): `<celrift-avatar>`. Initials avatar with an accessible display name. Development-preview API; no stable-release guarantee. [Docs](https://github.com/brajesh31-dev/CelRift-UI/blob/main/avatar/README.md)
+- [badge](https://brajesh31-dev.github.io/CelRift-UI/badge/badge.js): `<celrift-badge>`. Compact slotted status badge. Development-preview API; no stable-release guarantee. [Docs](https://github.com/brajesh31-dev/CelRift-UI/blob/main/badge/README.md)
+- [card](https://brajesh31-dev.github.io/CelRift-UI/card/card.js): `<celrift-card>`. Slotted content card with a distinct heading. Development-preview API; no stable-release guarantee. [Docs](https://github.com/brajesh31-dev/CelRift-UI/blob/main/card/README.md)
+- [alert](https://brajesh31-dev.github.io/CelRift-UI/alert/alert.js): `<celrift-alert>`. Dismissible status alert with a programmatic show method. Development-preview API; no stable-release guarantee. [Docs](https://github.com/brajesh31-dev/CelRift-UI/blob/main/alert/README.md)
+- [navigation-menu](https://brajesh31-dev.github.io/CelRift-UI/navigation-menu/navigation-menu.js): `<celrift-navigation-menu>`. Select a navigation destination. Development-preview API; no stable-release guarantee. [Docs](https://github.com/brajesh31-dev/CelRift-UI/blob/main/navigation-menu/README.md)
+- [sidebar](https://brajesh31-dev.github.io/CelRift-UI/sidebar/sidebar.js): `<celrift-sidebar>`. Expandable sidebar with slotted links. Development-preview API; no stable-release guarantee. [Docs](https://github.com/brajesh31-dev/CelRift-UI/blob/main/sidebar/README.md)
+- [dock](https://brajesh31-dev.github.io/CelRift-UI/dock/dock.js): `<celrift-dock>`. Compact animated application switcher. Development-preview API; no stable-release guarantee. [Docs](https://github.com/brajesh31-dev/CelRift-UI/blob/main/dock/README.md)
+- [bottom-navigation](https://brajesh31-dev.github.io/CelRift-UI/bottom-navigation/bottom-navigation.js): `<celrift-bottom-navigation>`. Responsive bottom navigation with active destination. Development-preview API; no stable-release guarantee. [Docs](https://github.com/brajesh31-dev/CelRift-UI/blob/main/bottom-navigation/README.md)
+- [data-table](https://brajesh31-dev.github.io/CelRift-UI/data-table/data-table.js): `<celrift-data-table>`. Sortable two-column table with configurable string pairs. Development-preview API; no stable-release guarantee. [Docs](https://github.com/brajesh31-dev/CelRift-UI/blob/main/data-table/README.md)
+- [timeline](https://brajesh31-dev.github.io/CelRift-UI/timeline/timeline.js): `<celrift-timeline>`. Ordered timeline with slotted list items. Development-preview API; no stable-release guarantee. [Docs](https://github.com/brajesh31-dev/CelRift-UI/blob/main/timeline/README.md)
+- [stat-counter](https://brajesh31-dev.github.io/CelRift-UI/stat-counter/stat-counter.js): `<celrift-stat-counter>`. Formatted numeric display that animates on updates. Development-preview API; no stable-release guarantee. [Docs](https://github.com/brajesh31-dev/CelRift-UI/blob/main/stat-counter/README.md)
+- [drawer](https://brajesh31-dev.github.io/CelRift-UI/drawer/drawer.js): `<celrift-drawer>`. Native modal side drawer with Escape and focus restoration. Development-preview API; no stable-release guarantee. [Docs](https://github.com/brajesh31-dev/CelRift-UI/blob/main/drawer/README.md)
+- [skeleton](https://brajesh31-dev.github.io/CelRift-UI/skeleton/skeleton.js): `<celrift-skeleton>`. Decorative loading placeholder; provide a separate accessible loading label. Development-preview API; no stable-release guarantee. [Docs](https://github.com/brajesh31-dev/CelRift-UI/blob/main/skeleton/README.md)
+- [spinner](https://brajesh31-dev.github.io/CelRift-UI/spinner/spinner.js): `<celrift-spinner>`. Accessible loading status with a reduced-motion fallback. Development-preview API; no stable-release guarantee. [Docs](https://github.com/brajesh31-dev/CelRift-UI/blob/main/spinner/README.md)
+- [hover-card](https://brajesh31-dev.github.io/CelRift-UI/hover-card/hover-card.js): `<celrift-hover-card>`. Disclosure card usable with keyboard and touch. Development-preview API; no stable-release guarantee. [Docs](https://github.com/brajesh31-dev/CelRift-UI/blob/main/hover-card/README.md)
+- [context-menu](https://brajesh31-dev.github.io/CelRift-UI/context-menu/context-menu.js): `<celrift-context-menu>`. Context menu with keyboard navigation and action events. Development-preview API; no stable-release guarantee. [Docs](https://github.com/brajesh31-dev/CelRift-UI/blob/main/context-menu/README.md)
+- [date-picker](https://brajesh31-dev.github.io/CelRift-UI/date-picker/date-picker.js): `<celrift-date-picker>`. Native date selection with value and disabled state. Development-preview API; no stable-release guarantee. [Docs](https://github.com/brajesh31-dev/CelRift-UI/blob/main/date-picker/README.md)
+- [color-picker](https://brajesh31-dev.github.io/CelRift-UI/color-picker/color-picker.js): `<celrift-color-picker>`. Native color selection with input and change events. Development-preview API; no stable-release guarantee. [Docs](https://github.com/brajesh31-dev/CelRift-UI/blob/main/color-picker/README.md)
+- [combobox](https://brajesh31-dev.github.io/CelRift-UI/combobox/combobox.js): `<celrift-combobox>`. Editable native suggestion field with browser-provided suggestions. Development-preview API; no stable-release guarantee. [Docs](https://github.com/brajesh31-dev/CelRift-UI/blob/main/combobox/README.md)
+- [textarea](https://brajesh31-dev.github.io/CelRift-UI/textarea/textarea.js): `<celrift-textarea>`. Multiline input with controlled value and disabled state. Development-preview API; no stable-release guarantee. [Docs](https://github.com/brajesh31-dev/CelRift-UI/blob/main/textarea/README.md)
+- [range-slider](https://brajesh31-dev.github.io/CelRift-UI/range-slider/range-slider.js): `<celrift-range-slider>`. Two native keyboard-operable range inputs with constrained bounds. Development-preview API; no stable-release guarantee. [Docs](https://github.com/brajesh31-dev/CelRift-UI/blob/main/range-slider/README.md)
+- [tag-input](https://brajesh31-dev.github.io/CelRift-UI/tag-input/tag-input.js): `<celrift-tag-input>`. Add and remove unique tags with keyboard support. Development-preview API; no stable-release guarantee. [Docs](https://github.com/brajesh31-dev/CelRift-UI/blob/main/tag-input/README.md)
+- [animated-text](https://brajesh31-dev.github.io/CelRift-UI/animated-text/animated-text.js): `<celrift-animated-text>`. Replayable text entrance without changing accessible text. Development-preview API; no stable-release guarantee. [Docs](https://github.com/brajesh31-dev/CelRift-UI/blob/main/animated-text/README.md)
+- [morphing-card](https://brajesh31-dev.github.io/CelRift-UI/morphing-card/morphing-card.js): `<celrift-morphing-card>`. Expandable card with animated shape and semantic disclosure. Development-preview API; no stable-release guarantee. [Docs](https://github.com/brajesh31-dev/CelRift-UI/blob/main/morphing-card/README.md)
+- [spotlight](https://brajesh31-dev.github.io/CelRift-UI/spotlight/spotlight.js): `<celrift-spotlight>`. Pointer-following decorative light with static reduced-motion appearance. Development-preview API; no stable-release guarantee. [Docs](https://github.com/brajesh31-dev/CelRift-UI/blob/main/spotlight/README.md)
+- [particle-field](https://brajesh31-dev.github.io/CelRift-UI/particle-field/particle-field.js): `<celrift-particle-field>`. Opt-in bounded particle animation with pause and reduced-motion support. Development-preview API; no stable-release guarantee. [Docs](https://github.com/brajesh31-dev/CelRift-UI/blob/main/particle-field/README.md)
+- [magnetic-button](https://brajesh31-dev.github.io/CelRift-UI/magnetic-button/magnetic-button.js): `<celrift-magnetic-button>`. Native button with bounded pointer attraction and keyboard activation. Development-preview API; no stable-release guarantee. [Docs](https://github.com/brajesh31-dev/CelRift-UI/blob/main/magnetic-button/README.md)
+- [animated-carousel](https://brajesh31-dev.github.io/CelRift-UI/animated-carousel/animated-carousel.js): `<celrift-animated-carousel>`. User-controlled carousel with keyboard navigation and no autoplay. Development-preview API; no stable-release guarantee. [Docs](https://github.com/brajesh31-dev/CelRift-UI/blob/main/animated-carousel/README.md)
+
 ## The skill
 
 - [celrift-ui skill](https://brajesh31-dev.github.io/CelRift-UI/skills/celrift-ui/SKILL.md): the workflow and rules these were made by. Install with `npx skills add brajesh31-dev/CelRift-UI`.
@@ -63,275 +97,547 @@ Colours are `--celrift-*` CSS variables; a page's own `:root` values win. Effect
 
 # Complete selected component API inventory
 
+Source: https://github.com/brajesh31-dev/CelRift-UI/blob/main/docs/api-contract.json
+
 ## celrift-button
 
-- Attributes: disabled
+- Observed attributes: disabled
 - Properties: primary, disabled
-- Methods: click, done
+- Methods: click, done, focusControl
 - Events: click
 - Behavior: variant controls the initial presentation; done(hold) is explicit visual completion.
 - API guide: https://github.com/brajesh31-dev/CelRift-UI/blob/main/button/README.md
 
 ## celrift-toggle
 
-- Attributes: checked, disabled, label, value
+- Observed attributes: checked, disabled, label, value
 - Properties: checked, disabled, value
-- Methods: flip
+- Methods: flip, focusControl
 - Events: change
 - Behavior: Boolean checked state; default form value on.
 - API guide: https://github.com/brajesh31-dev/CelRift-UI/blob/main/toggle/README.md
 
 ## celrift-slider
 
-- Attributes: value, min, max, step, disabled, label, unit
+- Observed attributes: value, min, max, step, disabled, label, unit
 - Properties: value, valueAsNumber, disabled
-- Methods: none in contract
+- Methods: focusControl
 - Events: input, change
 - Behavior: String value and numeric valueAsNumber; native range constraints.
 - API guide: https://github.com/brajesh31-dev/CelRift-UI/blob/main/slider/README.md
 
 ## celrift-checkbox
 
-- Attributes: checked, disabled, value, label
+- Observed attributes: checked, disabled, value, label
 - Properties: checked, disabled, value
-- Methods: none in contract
+- Methods: focusControl
 - Events: change
 - Behavior: Checked and unchecked affect submitted value.
 - API guide: https://github.com/brajesh31-dev/CelRift-UI/blob/main/checkbox/README.md
 
 ## celrift-radio
 
-- Attributes: value, disabled, label
+- Observed attributes: value, disabled, label
 - Properties: value, disabled
-- Methods: none in contract
+- Methods: focusControl
 - Events: change
 - Behavior: Value selects matching option; read component guide for children.
 - API guide: https://github.com/brajesh31-dev/CelRift-UI/blob/main/radio/README.md
 
 ## celrift-input
 
-- Attributes: value, placeholder, disabled, label
+- Observed attributes: value, placeholder, disabled, label
 - Properties: value, disabled
-- Methods: none in contract
+- Methods: focusControl
 - Events: input, change
 - Behavior: Text value; never infer validity from effects.
 - API guide: https://github.com/brajesh31-dev/CelRift-UI/blob/main/input/README.md
 
 ## celrift-tabs
 
-- Attributes: selected, label
+- Observed attributes: selected, label
 - Properties: selected, value
-- Methods: go
+- Methods: go, focusControl
 - Events: change
 - Behavior: Zero-based selected index; application owns panels.
 - API guide: https://github.com/brajesh31-dev/CelRift-UI/blob/main/tabs/README.md
 
 ## celrift-progress
 
-- Attributes: value, label, demo
+- Observed attributes: value, label, demo
 - Properties: value, done
-- Methods: set, reset
+- Methods: set, reset, focusControl
 - Events: celrift:done
 - Behavior: Normalized 0–1; done is a boolean getter, not button.done().
 - API guide: https://github.com/brajesh31-dev/CelRift-UI/blob/main/progress/README.md
 
 ## celrift-rating
 
-- Attributes: value, disabled, label
+- Observed attributes: value, disabled, label
 - Properties: value, disabled
-- Methods: set
+- Methods: set, focusControl
 - Events: change
 - Behavior: Integer 0–5.
 - API guide: https://github.com/brajesh31-dev/CelRift-UI/blob/main/rating/README.md
 
 ## celrift-toast
 
-- Attributes: none in contract
+- Observed attributes: None listed
 - Properties: open
-- Methods: show, hide
-- Events: none in contract
+- Methods: show, hide, focusControl
+- Events: None listed
 - Behavior: Duration zero supports persistent notification.
 - API guide: https://github.com/brajesh31-dev/CelRift-UI/blob/main/toast/README.md
 
 ## celrift-tooltip
 
-- Attributes: text, label
+- Observed attributes: text, label
 - Properties: open
-- Methods: show, hide
-- Events: none in contract
+- Methods: show, hide, focusControl
+- Events: None listed
 - Behavior: Transient hint; show(false) closes.
 - API guide: https://github.com/brajesh31-dev/CelRift-UI/blob/main/tooltip/README.md
 
 ## celrift-dropzone
 
-- Attributes: label, accept
-- Properties: none in contract
-- Methods: selectFile, reset, dropFile
+- Observed attributes: label, accept
+- Properties: None listed
+- Methods: selectFile, reset, dropFile, focusControl
 - Events: change, fileerror
 - Behavior: Local file only; change detail contains name, file and simulated; no upload.
 - API guide: https://github.com/brajesh31-dev/CelRift-UI/blob/main/dropzone/README.md
 
 ## celrift-command
 
-- Attributes: none in contract
-- Properties: none in contract
-- Methods: cutIn, close, execute
+- Observed attributes: None listed
+- Properties: None listed
+- Methods: cutIn, close, execute, focusControl
 - Events: execute
 - Behavior: Demo action execution; application handles command item.
 - API guide: https://github.com/brajesh31-dev/CelRift-UI/blob/main/command/README.md
 
 ## celrift-agent-status
 
-- Attributes: state
+- Observed attributes: state
 - Properties: state
-- Methods: runTurn, setState
+- Methods: runTurn, setState, focusControl
 - Events: statechange
 - Behavior: idle/thinking/tool/streaming/done; demo only.
 - API guide: https://github.com/brajesh31-dev/CelRift-UI/blob/main/agent-status/README.md
 
 ## celrift-select
 
-- Attributes: value, placeholder, disabled
+- Observed attributes: value, placeholder, disabled
 - Properties: value, disabled
-- Methods: openMenu, close, pick
+- Methods: openMenu, close, pick, focusControl
 - Events: change
 - Behavior: String option value; options supplied as children.
 - API guide: https://github.com/brajesh31-dev/CelRift-UI/blob/main/select/README.md
 
 ## celrift-pull-refresh
 
-- Attributes: none in contract
-- Properties: none in contract
-- Methods: simulatePull
+- Observed attributes: None listed
+- Properties: None listed
+- Methods: simulatePull, focusControl
 - Events: refresh
 - Behavior: Demo count; no server refresh.
 - API guide: https://github.com/brajesh31-dev/CelRift-UI/blob/main/pull-refresh/README.md
 
 ## celrift-swipe-deck
 
-- Attributes: none in contract
-- Properties: none in contract
-- Methods: flick
+- Observed attributes: None listed
+- Properties: None listed
+- Methods: flick, focusControl
 - Events: swipe
 - Behavior: Direction ±1; event includes index and copied card.
 - API guide: https://github.com/brajesh31-dev/CelRift-UI/blob/main/swipe-deck/README.md
 
 ## celrift-stepper
 
-- Attributes: value, min, max, disabled, label
+- Observed attributes: value, min, max, disabled, label
 - Properties: value, min, max
-- Methods: step
+- Methods: step, focusControl
 - Events: change
 - Behavior: Integer clamped to bounds; change detail value and prev.
 - API guide: https://github.com/brajesh31-dev/CelRift-UI/blob/main/stepper/README.md
 
 ## celrift-copy
 
-- Attributes: value, label
+- Observed attributes: value, label
 - Properties: value, label
-- Methods: copy
+- Methods: copy, focusControl
 - Events: copy, copyerror
 - Behavior: Async clipboard operation can fail.
 - API guide: https://github.com/brajesh31-dev/CelRift-UI/blob/main/copy/README.md
 
 ## celrift-accordion
 
-- Attributes: open, heading
+- Observed attributes: open, heading
 - Properties: isOpen
-- Methods: toggle, open, close
+- Methods: toggle, open, close, focusControl
 - Events: toggle
 - Behavior: Toggle detail open; dynamic heading.
 - API guide: https://github.com/brajesh31-dev/CelRift-UI/blob/main/accordion/README.md
 
 ## celrift-segmented
 
-- Attributes: value, label
+- Observed attributes: value, label
 - Properties: items, value
-- Methods: select
+- Methods: select, focusControl
 - Events: change
 - Behavior: Select by index or set matching value; initial options from markup.
 - API guide: https://github.com/brajesh31-dev/CelRift-UI/blob/main/segmented/README.md
 
 ## celrift-composer
 
-- Attributes: placeholder
-- Properties: none in contract
-- Methods: send, simulateSend
+- Observed attributes: placeholder
+- Properties: None listed
+- Methods: send, simulateSend, focusControl
 - Events: send
 - Behavior: Text and simulated flag; no AI or network service.
 - API guide: https://github.com/brajesh31-dev/CelRift-UI/blob/main/composer/README.md
 
 ## celrift-otp
 
-- Attributes: none in contract
-- Properties: none in contract
-- Methods: clearAll, simulateCombo, runDigits
+- Observed attributes: None listed
+- Properties: None listed
+- Methods: clearAll, simulateCombo, runDigits, focusControl
 - Events: complete
 - Behavior: Four-digit demo code; not authentication or secure storage.
 - API guide: https://github.com/brajesh31-dev/CelRift-UI/blob/main/otp/README.md
 
 ## celrift-dialog
 
-- Attributes: heading, open
-- Properties: none in contract
-- Methods: open, close
+- Observed attributes: heading, open
+- Properties: None listed
+- Methods: open, close, focusControl
 - Events: open, close
 - Behavior: Nonmodal; close detail reason; no focus trap.
 - API guide: https://github.com/brajesh31-dev/CelRift-UI/blob/main/dialog/README.md
 
 ## celrift-hold-button
 
-- Attributes: label, done-label, disabled
-- Properties: none in contract
-- Methods: reset, simulateCharge
+- Observed attributes: label, done-label, disabled
+- Properties: None listed
+- Methods: reset, simulateCharge, focusControl
 - Events: confirm
 - Behavior: Hold interaction; confirmation is not business authorization.
 - API guide: https://github.com/brajesh31-dev/CelRift-UI/blob/main/hold-button/README.md
 
 ## celrift-star-rating
 
-- Attributes: value, disabled, label
+- Observed attributes: value, disabled, label
 - Properties: value
-- Methods: rate
+- Methods: rate, focusControl
 - Events: change
 - Behavior: Integer 0–5.
 - API guide: https://github.com/brajesh31-dev/CelRift-UI/blob/main/star-rating/README.md
 
 ## celrift-notify-stack
 
-- Attributes: none in contract
-- Properties: none in contract
-- Methods: incoming, dismissOne, clearAll
+- Observed attributes: None listed
+- Properties: None listed
+- Methods: incoming, dismissOne, clearAll, focusControl
 - Events: clear
 - Behavior: Simulated notifications, not a messaging backend.
 - API guide: https://github.com/brajesh31-dev/CelRift-UI/blob/main/notify-stack/README.md
 
 ## celrift-popover
 
-- Attributes: label
-- Properties: none in contract
-- Methods: open, close
+- Observed attributes: label
+- Properties: None listed
+- Methods: open, close, focusControl
 - Events: action, toggle
 - Behavior: Action label and open state in event detail.
 - API guide: https://github.com/brajesh31-dev/CelRift-UI/blob/main/popover/README.md
 
 ## celrift-sortable
 
-- Attributes: none in contract
-- Properties: none in contract
-- Methods: simulateSwap
+- Observed attributes: None listed
+- Properties: None listed
+- Methods: simulateSwap, focusControl
 - Events: reorder
 - Behavior: Demo items, from/to indices; keyboard/pointer reorder.
 - API guide: https://github.com/brajesh31-dev/CelRift-UI/blob/main/sortable/README.md
 
 ## celrift-dial
 
-- Attributes: value, label
+- Observed attributes: value, label
 - Properties: value
-- Methods: setValue, simulateOverdrive
+- Methods: setValue, simulateOverdrive, focusControl
 - Events: change
 - Behavior: 0–2 in 0.1 increments.
 - API guide: https://github.com/brajesh31-dev/CelRift-UI/blob/main/dial/README.md
+
+## celrift-breadcrumb
+
+- Observed attributes: None listed
+- Properties: None listed
+- Methods: focusControl
+- Events: None listed
+- Behavior: Slotted breadcrumb links with a labelled navigation landmark. Development-preview API; no stable-release guarantee.
+- API guide: https://github.com/brajesh31-dev/CelRift-UI/blob/main/breadcrumb/README.md
+
+## celrift-pagination
+
+- Observed attributes: page, total
+- Properties: page, total
+- Methods: focusControl
+- Events: change
+- Behavior: Bounded page navigation with previous and next controls. Development-preview API; no stable-release guarantee.
+- API guide: https://github.com/brajesh31-dev/CelRift-UI/blob/main/pagination/README.md
+
+## celrift-avatar
+
+- Observed attributes: name
+- Properties: None listed
+- Methods: focusControl
+- Events: None listed
+- Behavior: Initials avatar with an accessible display name. Development-preview API; no stable-release guarantee.
+- API guide: https://github.com/brajesh31-dev/CelRift-UI/blob/main/avatar/README.md
+
+## celrift-badge
+
+- Observed attributes: None listed
+- Properties: None listed
+- Methods: focusControl
+- Events: None listed
+- Behavior: Compact slotted status badge. Development-preview API; no stable-release guarantee.
+- API guide: https://github.com/brajesh31-dev/CelRift-UI/blob/main/badge/README.md
+
+## celrift-card
+
+- Observed attributes: None listed
+- Properties: None listed
+- Methods: focusControl
+- Events: None listed
+- Behavior: Slotted content card with a distinct heading. Development-preview API; no stable-release guarantee.
+- API guide: https://github.com/brajesh31-dev/CelRift-UI/blob/main/card/README.md
+
+## celrift-alert
+
+- Observed attributes: None listed
+- Properties: None listed
+- Methods: show, focusControl
+- Events: dismiss
+- Behavior: Dismissible status alert with a programmatic show method. Development-preview API; no stable-release guarantee.
+- API guide: https://github.com/brajesh31-dev/CelRift-UI/blob/main/alert/README.md
+
+## celrift-navigation-menu
+
+- Observed attributes: value
+- Properties: value
+- Methods: focusControl
+- Events: change
+- Behavior: Select a navigation destination. Development-preview API; no stable-release guarantee.
+- API guide: https://github.com/brajesh31-dev/CelRift-UI/blob/main/navigation-menu/README.md
+
+## celrift-sidebar
+
+- Observed attributes: open
+- Properties: open
+- Methods: focusControl
+- Events: toggle
+- Behavior: Expandable sidebar with slotted links. Development-preview API; no stable-release guarantee.
+- API guide: https://github.com/brajesh31-dev/CelRift-UI/blob/main/sidebar/README.md
+
+## celrift-dock
+
+- Observed attributes: value
+- Properties: value
+- Methods: focusControl
+- Events: change
+- Behavior: Compact animated application switcher. Development-preview API; no stable-release guarantee.
+- API guide: https://github.com/brajesh31-dev/CelRift-UI/blob/main/dock/README.md
+
+## celrift-bottom-navigation
+
+- Observed attributes: value
+- Properties: value
+- Methods: focusControl
+- Events: change
+- Behavior: Responsive bottom navigation with active destination. Development-preview API; no stable-release guarantee.
+- API guide: https://github.com/brajesh31-dev/CelRift-UI/blob/main/bottom-navigation/README.md
+
+## celrift-data-table
+
+- Observed attributes: rows
+- Properties: rows
+- Methods: focusControl
+- Events: sort
+- Behavior: Sortable two-column table with configurable string pairs. Development-preview API; no stable-release guarantee.
+- API guide: https://github.com/brajesh31-dev/CelRift-UI/blob/main/data-table/README.md
+
+## celrift-timeline
+
+- Observed attributes: None listed
+- Properties: None listed
+- Methods: focusControl
+- Events: None listed
+- Behavior: Ordered timeline with slotted list items. Development-preview API; no stable-release guarantee.
+- API guide: https://github.com/brajesh31-dev/CelRift-UI/blob/main/timeline/README.md
+
+## celrift-stat-counter
+
+- Observed attributes: value, label
+- Properties: value
+- Methods: focusControl
+- Events: None listed
+- Behavior: Formatted numeric display that animates on updates. Development-preview API; no stable-release guarantee.
+- API guide: https://github.com/brajesh31-dev/CelRift-UI/blob/main/stat-counter/README.md
+
+## celrift-drawer
+
+- Observed attributes: None listed
+- Properties: open
+- Methods: show, close, focusControl
+- Events: toggle
+- Behavior: Native modal side drawer with Escape and focus restoration. Development-preview API; no stable-release guarantee.
+- API guide: https://github.com/brajesh31-dev/CelRift-UI/blob/main/drawer/README.md
+
+## celrift-skeleton
+
+- Observed attributes: None listed
+- Properties: None listed
+- Methods: focusControl
+- Events: None listed
+- Behavior: Decorative loading placeholder; provide a separate accessible loading label. Development-preview API; no stable-release guarantee.
+- API guide: https://github.com/brajesh31-dev/CelRift-UI/blob/main/skeleton/README.md
+
+## celrift-spinner
+
+- Observed attributes: label
+- Properties: None listed
+- Methods: focusControl
+- Events: None listed
+- Behavior: Accessible loading status with a reduced-motion fallback. Development-preview API; no stable-release guarantee.
+- API guide: https://github.com/brajesh31-dev/CelRift-UI/blob/main/spinner/README.md
+
+## celrift-hover-card
+
+- Observed attributes: None listed
+- Properties: open
+- Methods: focusControl
+- Events: toggle
+- Behavior: Disclosure card usable with keyboard and touch. Development-preview API; no stable-release guarantee.
+- API guide: https://github.com/brajesh31-dev/CelRift-UI/blob/main/hover-card/README.md
+
+## celrift-context-menu
+
+- Observed attributes: None listed
+- Properties: open
+- Methods: show, close, focusControl
+- Events: action
+- Behavior: Context menu with keyboard navigation and action events. Development-preview API; no stable-release guarantee.
+- API guide: https://github.com/brajesh31-dev/CelRift-UI/blob/main/context-menu/README.md
+
+## celrift-date-picker
+
+- Observed attributes: value, disabled, label
+- Properties: value, disabled
+- Methods: focusControl
+- Events: input, change
+- Behavior: Native date selection with value and disabled state. Development-preview API; no stable-release guarantee.
+- API guide: https://github.com/brajesh31-dev/CelRift-UI/blob/main/date-picker/README.md
+
+## celrift-color-picker
+
+- Observed attributes: value, disabled, label
+- Properties: value, disabled
+- Methods: focusControl
+- Events: input, change
+- Behavior: Native color selection with input and change events. Development-preview API; no stable-release guarantee.
+- API guide: https://github.com/brajesh31-dev/CelRift-UI/blob/main/color-picker/README.md
+
+## celrift-combobox
+
+- Observed attributes: value, disabled, label
+- Properties: value, disabled
+- Methods: focusControl
+- Events: input, change
+- Behavior: Editable native suggestion field with browser-provided suggestions. Development-preview API; no stable-release guarantee.
+- API guide: https://github.com/brajesh31-dev/CelRift-UI/blob/main/combobox/README.md
+
+## celrift-textarea
+
+- Observed attributes: value, disabled, label
+- Properties: value, disabled
+- Methods: focusControl
+- Events: input, change
+- Behavior: Multiline input with controlled value and disabled state. Development-preview API; no stable-release guarantee.
+- API guide: https://github.com/brajesh31-dev/CelRift-UI/blob/main/textarea/README.md
+
+## celrift-range-slider
+
+- Observed attributes: low, high, disabled
+- Properties: low, high
+- Methods: focusControl
+- Events: input, change
+- Behavior: Two native keyboard-operable range inputs with constrained bounds. Development-preview API; no stable-release guarantee.
+- API guide: https://github.com/brajesh31-dev/CelRift-UI/blob/main/range-slider/README.md
+
+## celrift-tag-input
+
+- Observed attributes: tags
+- Properties: tags
+- Methods: add, focusControl
+- Events: change
+- Behavior: Add and remove unique tags with keyboard support. Development-preview API; no stable-release guarantee.
+- API guide: https://github.com/brajesh31-dev/CelRift-UI/blob/main/tag-input/README.md
+
+## celrift-animated-text
+
+- Observed attributes: None listed
+- Properties: None listed
+- Methods: replay, focusControl
+- Events: None listed
+- Behavior: Replayable text entrance without changing accessible text. Development-preview API; no stable-release guarantee.
+- API guide: https://github.com/brajesh31-dev/CelRift-UI/blob/main/animated-text/README.md
+
+## celrift-morphing-card
+
+- Observed attributes: expanded
+- Properties: expanded
+- Methods: focusControl
+- Events: toggle
+- Behavior: Expandable card with animated shape and semantic disclosure. Development-preview API; no stable-release guarantee.
+- API guide: https://github.com/brajesh31-dev/CelRift-UI/blob/main/morphing-card/README.md
+
+## celrift-spotlight
+
+- Observed attributes: None listed
+- Properties: None listed
+- Methods: focusControl
+- Events: None listed
+- Behavior: Pointer-following decorative light with static reduced-motion appearance. Development-preview API; no stable-release guarantee.
+- API guide: https://github.com/brajesh31-dev/CelRift-UI/blob/main/spotlight/README.md
+
+## celrift-particle-field
+
+- Observed attributes: None listed
+- Properties: playing
+- Methods: focusControl
+- Events: toggle
+- Behavior: Opt-in bounded particle animation with pause and reduced-motion support. Development-preview API; no stable-release guarantee.
+- API guide: https://github.com/brajesh31-dev/CelRift-UI/blob/main/particle-field/README.md
+
+## celrift-magnetic-button
+
+- Observed attributes: disabled
+- Properties: disabled
+- Methods: focusControl
+- Events: activate
+- Behavior: Native button with bounded pointer attraction and keyboard activation. Development-preview API; no stable-release guarantee.
+- API guide: https://github.com/brajesh31-dev/CelRift-UI/blob/main/magnetic-button/README.md
+
+## celrift-animated-carousel
+
+- Observed attributes: items, index
+- Properties: items, index
+- Methods: focusControl
+- Events: change
+- Behavior: User-controlled carousel with keyboard navigation and no autoplay. Development-preview API; no stable-release guarantee.
+- API guide: https://github.com/brajesh31-dev/CelRift-UI/blob/main/animated-carousel/README.md
 
 # Engine
 
@@ -344,4 +650,4 @@ Engine timer scheduling returns a cancel function; diagnostics returns immutable
 
 Engine rendering modes: auto, high, balanced, low. Motion presets: classic, gentle, energetic. Diagnostics expose effective quality, pixel ratio, cache pixels and callback failures.
 
-All 30 custom elements support focusControl(options?: FocusOptions): boolean and expose the surface CSS part. The hidden attribute suppresses display and focus.
+All 60 custom elements support focusControl(options?: FocusOptions): boolean and expose the surface CSS part. The hidden attribute suppresses display and focus.
