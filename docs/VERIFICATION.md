@@ -21,3 +21,7 @@ In a Git checkout run `node tools/audit-repository.mjs`. For the broader parser 
 ## Phase D animation engine gate
 
 Run npm test for the deterministic engine regression suite, including adaptive quality hysteresis, fixed modes, reduced motion, canvas backing limits, presets, finite springs, callback errors, reentrant advancement and cache budgets. The cross-browser workflow additionally tests actual high-DPI rendering dimensions in normal-motion contexts. The performance workflow measures the shared-engine payload and gallery loading. No physical-device FPS or memory certification is implied.
+
+## Phase J comprehensive regression matrix
+
+See [comprehensive regression testing](TESTING.md) for the multi-instance, mixed-delivery, cross-engine lifecycle and event-boundary tests. The cross-browser workflow runs them on Chromium, Firefox and WebKit. Actual CI logs establish the pass status of each commit.

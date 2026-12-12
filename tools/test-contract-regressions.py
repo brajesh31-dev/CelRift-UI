@@ -1,0 +1,221 @@
+"""Phase J: cross-engine integration, lifecycle and edge-case regressions.
+
+Exercise the actual standalone and shared runtime sources, not mocked custom
+elements. Isolated browser contexts never access external services.
+"""
+import json
+import os
+from pathlib import Path
+from playwright.sync_api import sync_playwright
+
+ROOT=Path(__file__).resolve().parents[1]
+CONTRACT=json.loads((ROOT/'docs/api-contract.json').read_text())
+NAMES=[c['name'] for c in CONTRACT['components']]
+assert len(NAMES)==len(set(NAMES))==60
+SOURCES={n:(ROOT/n/(n+'.js')).read_text(encoding='utf-8') for n in NAMES}
+BROWSER=os.environ.get('BROWSER','chromium')
+assert BROWSER in ('chromium','firefox','webkit')
+
+def context_for(browser,motion):
+    ctx=browser.new_context(viewport={'width':1280,'height':900},reduced_motion=motion,service_workers='block')
+    errors=[];external=[]
+    def route(r):
+        if r.request.url.startswith(('http://','https://')):
+            external.append(r.request.url);r.abort()
+        else:r.continue_()
+    ctx.route('**/*',route)
+    page=ctx.new_page()
+    page.on('pageerror',lambda e:errors.append(str(e)))
+    page.set_content('<main id="fixture"></main>')
+    return ctx,page,errors,external
+
+def script(page,source):
+    page.add_script_tag(content=source)
+
+def wait_ready(page,name):
+    page.wait_for_function("n=>[...document.querySelectorAll('celrift-'+n)].length===2 && [...document.querySelectorAll('celrift-'+n)].every(e=>e.ready)",arg=name,timeout=10000)
+
+def mount(page,name):
+    page.evaluate("""n=>{
+        const host=document.querySelector('#fixture');
+        host.replaceChildren(document.createElement('celrift-'+n),document.createElement('celrift-'+n));
+    }""",name)
+    wait_ready(page,name)
+
+def lifecycle(page,name,motion,delivery):
+    data=page.evaluate("""n=>{
+        const [a,b]=document.querySelectorAll('celrift-'+n),fx=window.CelRiftFX;
+        const root=a.shadowRoot,other=b.shadowRoot,ctor=customElements.get('celrift-'+n);
+        const initial=fx.diagnostics();
+        fx.paused=true;
+        const failures=[];
+        if(a===b||root===other||a.constructor!==ctor||b.constructor!==ctor)failures.push('instance identity');
+        if(!root.querySelector('[part~="surface"]')||!other.querySelector('[part~="surface"]'))failures.push('surface');
+        if(initial.frameCallbacks!==2)failures.push('initial callback count '+initial.frameCallbacks);
+        if(typeof a.focusControl({preventScroll:true})!=='boolean')failures.push('focus contract');
+        a.hidden=true;
+        if(getComputedStyle(a).display!=='none'||a.focusControl()!==false||b.hidden)failures.push('independent hidden state');
+        a.hidden=false;
+        const parent=a.parentNode;
+        for(let i=0;i<3;i++){
+          a.remove();
+          if(fx.diagnostics().frameCallbacks!==1||a.focusControl()!==false)failures.push('detach '+i);
+          parent.prepend(a);
+          if(fx.diagnostics().frameCallbacks!==2||a.shadowRoot!==root||b.shadowRoot!==other)failures.push('reconnect '+i);
+        }
+        // Tick the real engine in a deterministic fixed-step sequence.
+        for(let i=0;i<12;i++)fx.advance(.016);
+        if(fx.diagnostics().callbackErrors!==initial.callbackErrors)failures.push('engine callback failure');
+        parent.replaceChildren();
+        for(let i=0;i<65;i++)fx.advance(.016);
+        const final=fx.diagnostics();
+        if(final.frameCallbacks!==0)failures.push('detached callback count '+final.frameCallbacks);
+        if(final.callbackErrors!==initial.callbackErrors)failures.push('detached engine callback failure');
+        return {failures,calm:fx.calm,version:fx.version,errors:final.callbackErrors};
+    }""",name)
+    assert data['version']==2 and data['calm']==(motion=='reduce') and not data['failures'] and data['errors']==0,(BROWSER,motion,delivery,name,data)
+    print('PASS lifecycle '+BROWSER+' '+motion+' '+delivery+' '+name,flush=True)
+
+def test_delivery(browser,motion,delivery):
+    ctx,page,errors,external=context_for(browser,motion)
+    try:
+        if delivery=='shared':
+            script(page,(ROOT/'core.js').read_text())
+            for i in range(1,7):
+                script(page,(ROOT/'site'/f'components-{i}.js').read_text())
+        ordered=NAMES if motion=='reduce' else list(reversed(NAMES))
+        for n in ordered:
+            if delivery=='standalone':
+                script(page,SOURCES[n])
+            page.evaluate("""n=>{
+                window.savedEngine=window.CelRiftFX;
+                window.savedCtor=customElements.get('celrift-'+n);
+            }""",n)
+            # Loading a standalone script twice (or after the shared entry) must
+            # retain the same global engine and constructor, not register twice.
+            script(page,SOURCES[n])
+            assert page.evaluate("n=>window.savedEngine===window.CelRiftFX && window.savedCtor===customElements.get('celrift-'+n)",n),(delivery,n)
+            mount(page,n)
+            lifecycle(page,n,motion,delivery)
+            assert not errors and not external,(BROWSER,motion,delivery,n,errors,external)
+        assert page.evaluate("names=>names.every(n=>!!customElements.get('celrift-'+n))",NAMES)
+    finally:
+        ctx.close()
+
+def test_edges(browser,motion):
+    ctx,page,errors,external=context_for(browser,motion)
+    try:
+        script(page,(ROOT/'core.js').read_text())
+        for i in range(1,7):
+            script(page,(ROOT/'site'/f'components-{i}.js').read_text())
+        page.evaluate("window.CelRiftFX.paused=true")
+        def pair(n):
+            mount(page,n)
+            page.evaluate("""n=>{
+                const [a,b]=document.querySelectorAll('celrift-'+n);
+                window.a=a;window.b=b;window.events=[];window.otherEvents=[];
+                for(const kind of ['change','input','sort','toggle','activate','action','dismiss']){
+                    a.addEventListener(kind,e=>events.push({type:e.type,detail:e.detail??null,custom:e instanceof CustomEvent,bubbles:e.bubbles,composed:e.composed}));
+                    b.addEventListener(kind,e=>otherEvents.push(e.type));
+                }
+            }""",n)
+            return page.locator('celrift-'+n).first
+        def check(expression,label):
+            assert page.evaluate(expression),(BROWSER,motion,label,page.evaluate("({events,otherEvents})"))
+            print('PASS edge '+BROWSER+' '+motion+' '+label,flush=True)
+        def event(kind,detail,label):
+            data=page.evaluate("events.filter(e=>e.type==="+json.dumps(kind)+"&&e.custom)")
+            assert len(data)==1 and data[0]['detail']==detail and data[0]['bubbles'] and data[0]['composed'],(BROWSER,motion,label,data)
+            check("otherEvents.length===0",label+' instance isolation')
+        def reset():
+            page.evaluate("events.length=0;otherEvents.length=0")
+
+        el=pair('pagination')
+        page.evaluate("a.setAttribute('total','5');a.page=Infinity;b.setAttribute('total','8');b.page=4")
+        check("a.page===5&&b.page===4&&a.shadowRoot.querySelector('[data-step=\"1\"]').disabled",'pagination upper bound')
+        page.evaluate("a.page=-30")
+        check("a.page===1&&a.shadowRoot.querySelector('[data-step=\"-1\"]').disabled",'pagination lower bound')
+        reset();el.get_by_role('button',name='Next page').press('Enter')
+        event('change',{'page':2},'pagination keyboard payload')
+        check("a.page===2&&b.page===4",'pagination state isolation')
+
+        el=pair('tag-input')
+        page.evaluate("a.tags=[' design ','design','',42,'motion'];b.tags=['other']")
+        check("JSON.stringify(a.tags)===JSON.stringify(['design','motion'])",'tag normalization and deduplication')
+        reset();el.get_by_label('Add tag').fill('design');el.get_by_label('Add tag').press('Enter')
+        check("events.filter(e=>e.type==='change'&&e.custom).length===0",'duplicate tag emits no change')
+        el.get_by_label('Add tag').fill('classic');el.get_by_label('Add tag').press('Enter')
+        event('change',{'tags':['design','motion','classic']},'tag addition payload')
+        page.evaluate("events.find(e=>e.type==='change'&&e.custom).detail.tags.push('mutation')")
+        check("!a.tags.includes('mutation')&&b.tags[0]==='other'",'tag event snapshot isolation')
+        reset();el.get_by_role('button',name='Remove motion').click()
+        event('change',{'tags':['design','classic']},'tag removal payload')
+        page.evaluate("a.setAttribute('tags','{broken')")
+        check("a.tags.length===0",'malformed tag JSON fallback')
+
+        el=pair('animated-carousel')
+        page.evaluate("a.items=['One','Two'];a.index=900;b.items=['Other']")
+        check("a.index===1&&b.index===0&&b.shadowRoot.querySelector('button').disabled",'carousel bounds and one-slide disabled state')
+        reset();el.get_by_role('button',name='Next slide').press('Enter')
+        event('change',{'index':0,'value':'One'},'carousel wrap payload')
+        page.evaluate("a.setAttribute('items','invalid JSON');a.index=NaN")
+        check("a.items.length===3&&a.index===0",'carousel malformed JSON and nonfinite index')
+
+        el=pair('range-slider')
+        page.evaluate("a.low=-5;a.high=150;b.low=25;b.high=70")
+        check("a.low===0&&a.high===100&&b.low===25&&b.high===70",'range bounds')
+        page.evaluate("a.low=85;a.high=30")
+        check("a.low===85&&a.high===85",'range ordered bounds')
+        page.evaluate("a.low=35;a.high=70;a.setAttribute('disabled','')")
+        assert el.get_by_label('Minimum').is_disabled(),(BROWSER,motion,'range disabled')
+        page.evaluate("a.removeAttribute('disabled')")
+        reset();el.get_by_label('Minimum').press('ArrowRight')
+        event('input',{'low':36,'high':70},'range input payload')
+        event('change',{'low':36,'high':70},'range change payload')
+        check("b.low===25&&b.high===70",'range state isolation')
+
+        el=pair('data-table')
+        page.evaluate("a.rows=[['Zulu','Ready'],['Alpha','Draft'],['malformed']];b.rows=[['Other','Ready']]")
+        check("a.rows.length===2&&b.rows.length===1",'table row shape filter')
+        reset();el.get_by_role('button',name='Project ↕').press('Enter')
+        event('sort',{'direction':'ascending'},'table sort payload')
+        check("a.shadowRoot.querySelector('tbody td').textContent==='Alpha'&&a.shadowRoot.querySelector('th').getAttribute('aria-sort')==='ascending'&&b.shadowRoot.querySelector('tbody td').textContent==='Other'",'table sort rendering and isolation')
+
+        el=pair('magnetic-button')
+        page.evaluate("a.disabled=true")
+        assert el.get_by_role('button').is_disabled(),(BROWSER,motion,'magnetic disabled')
+        page.evaluate("a.shadowRoot.querySelector('button').click()")
+        check("events.length===0",'disabled magnetic button emits no activation')
+        page.evaluate("a.disabled=false")
+        reset();el.get_by_role('button').press('Enter')
+        event('activate',{},'magnetic activation payload')
+
+        el=pair('alert')
+        reset();el.get_by_role('button',name='Dismiss alert').press('Enter')
+        event('dismiss',{},'alert dismissal payload')
+        check("a.hidden&&!b.hidden",'alert hidden state isolation')
+        page.evaluate("a.show()")
+        check("!a.hidden",'alert show recovery')
+
+        el=pair('particle-field')
+        reset();el.get_by_role('button',name='Play particles').press('Enter')
+        event('toggle',{'playing':True},'particle play payload')
+        page.evaluate("const parent=a.parentNode;a.remove();parent.prepend(a)")
+        check("!a.playing&&!b.playing&&a.shadowRoot.querySelectorAll('.field i').length===16",'particle reconnect stops and does not duplicate particles')
+
+        page.evaluate("document.querySelector('#fixture').replaceChildren();for(let i=0;i<65;i++)CelRiftFX.advance(.016)")
+        check("CelRiftFX.diagnostics().frameCallbacks===0&&CelRiftFX.diagnostics().callbackErrors===0",'edge suite teardown')
+        assert not errors and not external,(BROWSER,motion,errors,external)
+    finally:
+        ctx.close()
+
+with sync_playwright() as p:
+    browser=getattr(p,BROWSER).launch()
+    try:
+        for motion in ('reduce','no-preference'):
+            for delivery in ('standalone','shared'):
+                test_delivery(browser,motion,delivery)
+            test_edges(browser,motion)
+    finally:
+        browser.close()
+print('PASS '+BROWSER+' 240 component lifecycle cases plus both-motion boundary and event regressions',flush=True)

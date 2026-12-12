@@ -27,3 +27,7 @@ jobs:
         env:
           BROWSER: ${{ matrix.browser }}
         run: .venv/bin/python tools/check-cross-browser.py
+      - name: Test multi-instance lifecycle and edge-case contracts
+        env:
+          BROWSER: ${{ matrix.browser }}
+        run: .venv/bin/python tools/test-contract-regressions.py

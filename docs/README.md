@@ -45,3 +45,5 @@ Engineering reference for the existing CelRift-UI development preview. These gui
 [TypeScript API](TYPESCRIPT-API.md) · [Classic choreography](CLASSIC-CHOREOGRAPHY.md)
 
 [Local distribution artifacts](LOCAL-ARTIFACTS.md) — reproducible private archives and checksum manifest.
+
+[Comprehensive regression testing](TESTING.md) — cross-engine lifecycle, delivery and event contract matrix.
