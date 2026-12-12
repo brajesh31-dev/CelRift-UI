@@ -27,3 +27,6 @@ jobs:
           .venv/bin/python -m playwright install --with-deps chromium
       - name: Stage and pack only in a temporary local directory
         run: .venv/bin/python tools/check-local-distribution.py
+
+      - name: Verify all sixty shadcn registry installations and browser registration
+        run: .venv/bin/python tools/check-registry-install.py
