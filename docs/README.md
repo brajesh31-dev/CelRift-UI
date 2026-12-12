@@ -47,3 +47,5 @@ Engineering reference for the existing CelRift-UI development preview. These gui
 [Local distribution artifacts](LOCAL-ARTIFACTS.md) — reproducible private archives and checksum manifest.
 
 [Comprehensive regression testing](TESTING.md) — cross-engine lifecycle, delivery and event contract matrix.
+
+[Runtime hardening](RUNTIME-HARDENING.md) — literal-data handling, native focus and repeated-effects regression tests.

@@ -5,6 +5,7 @@ on:
     paths:
       - 'docs/VERIFICATION.md'
       - 'tools/test-performance.py'
+      - 'tools/test-effect-stress.py'
       - 'site/**'
       - 'index.html'
       - 'core.js'
@@ -27,4 +28,6 @@ jobs:
           .venv/bin/python -m playwright install --with-deps chromium
       - name: Compare raw payload and Chromium metrics
         run: .venv/bin/python tools/test-performance.py
+      - name: Stress real animation effects and verify cleanup
+        run: .venv/bin/python tools/test-effect-stress.py
       # Benchmark numbers are printed in the job log; do not upload source or preview artifacts.

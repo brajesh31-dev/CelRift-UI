@@ -13,3 +13,5 @@ Include the exact commit, browser/runtime version, reproducible minimal steps, e
 ## Defensive development
 
 Prefer local isolated browser tests, read-only CI permissions, pinned Actions and explicit review of any dependencies. No secrets are needed by the preview. A passing test or scanner does not establish absence of vulnerabilities. Keep noindex and the private package guard enabled; noindex is not confidentiality. Preserve required notices and review [NOTICE.md](NOTICE.md) before distribution. Do not deploy or publish until the documented gates are cleared.
+
+The [runtime hardening guide](docs/RUNTIME-HARDENING.md) describes targeted literal-data rendering checks and local test isolation. It is not an exhaustive security certification.

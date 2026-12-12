@@ -222,7 +222,9 @@
     "check:types": "npx --yes --package=typescript@5.9.3 tsc --noEmit --strict --target ES2022 --module NodeNext tools/type-consumer.mts tools/type-contract.mts",
     "check:distribution": "python3 tools/build-distribution.py --check-reproducible",
     "build:distribution": "python3 tools/build-distribution.py",
-    "test:contracts": "python3 tools/test-contract-regressions.py"
+    "test:contracts": "python3 tools/test-contract-regressions.py",
+    "test:hardening": "python3 tools/test-runtime-hardening.py",
+    "test:stress": "python3 tools/test-effect-stress.py"
   },
   "license": "MIT",
   "author": "Brajesh Kumar",

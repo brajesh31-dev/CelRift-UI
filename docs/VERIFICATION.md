@@ -25,3 +25,7 @@ Run npm test for the deterministic engine regression suite, including adaptive q
 ## Phase J comprehensive regression matrix
 
 See [comprehensive regression testing](TESTING.md) for the multi-instance, mixed-delivery, cross-engine lifecycle and event-boundary tests. The cross-browser workflow runs them on Chromium, Firefox and WebKit. Actual CI logs establish the pass status of each commit.
+
+## Phase K runtime hardening
+
+See [runtime hardening](RUNTIME-HARDENING.md) for the targeted literal-data, native keyboard and repeated-effects tests.

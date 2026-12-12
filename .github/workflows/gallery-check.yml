@@ -10,6 +10,7 @@ on:
       - 'tools/test-gallery.py'
       - 'tools/test-responsive.py'
       - 'tools/test-accessibility.py'
+      - 'tools/test-runtime-hardening.py'
       - '**/*.js'
       - '.github/workflows/gallery-check.yml'
   workflow_dispatch:
@@ -36,4 +37,6 @@ jobs:
         run: .venv/bin/python tools/test-responsive.py
       - name: Verify keyboard and accessibility semantics
         run: .venv/bin/python tools/test-accessibility.py
+      - name: Verify literal data and native keyboard semantics
+        run: .venv/bin/python tools/test-runtime-hardening.py
       # Screenshot evidence stays on the runner; no artwork-containing artifacts uploaded during the hold.

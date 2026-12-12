@@ -6,7 +6,7 @@ import { root } from './project.mjs';
 const guides = ["ARCHITECTURE.md","INSTALLATION.md","GETTING-STARTED.md","DEVELOPMENT.md","ANIMATION-ENGINE.md","COMPONENT-SYSTEM.md","BUILD-SYSTEM.md","THEMING.md","PERFORMANCE.md","INTEGRATION.md","DEPLOYMENT.md","TROUBLESHOOTING.md","COMPATIBILITY.md","FAQ.md","ROADMAP.md"];
 const read = p => readFileSync(join(root,p),'utf8');
 const index = read('docs/README.md');
-const all = [...guides.map(n=>'docs/'+n),'docs/README.md','docs/COMPONENT-API.md','docs/ENGINE-API.md','CONTRIBUTING.md','SECURITY.md','CODE_OF_CONDUCT.md','SUPPORT.md','docs/RELEASE-BLOCKERS.md','docs/VERIFICATION.md','docs/FRAMEWORKS.md','docs/TYPESCRIPT-API.md','docs/CLASSIC-CHOREOGRAPHY.md','docs/LOCAL-ARTIFACTS.md','docs/TESTING.md'];
+const all = [...guides.map(n=>'docs/'+n),'docs/README.md','docs/COMPONENT-API.md','docs/ENGINE-API.md','CONTRIBUTING.md','SECURITY.md','CODE_OF_CONDUCT.md','SUPPORT.md','docs/RELEASE-BLOCKERS.md','docs/VERIFICATION.md','docs/FRAMEWORKS.md','docs/TYPESCRIPT-API.md','docs/CLASSIC-CHOREOGRAPHY.md','docs/LOCAL-ARTIFACTS.md','docs/TESTING.md','docs/RUNTIME-HARDENING.md'];
 let links = 0;
 for(const n of guides) assert.ok(index.includes(']('+n+')'),'Missing guide index entry: '+n);
 for(const p of all){
