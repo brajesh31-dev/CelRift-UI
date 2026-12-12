@@ -1,0 +1,40 @@
+# Component API reference
+
+Source-derived integration surface for the current preview. The observed attributes are those declared for dynamic updates; other initial markup attributes are described in the individual guides. Properties/methods are selected implementation entry points, not every internal member or a stable-release guarantee. Events are observed or documented interaction events; the inventory test checks surface presence, not all event semantics. All 30 components retain the celrift- prefix and compatible legacy registrations. See the individual guides for detailed arguments and examples.
+
+| Component | Observed attributes | Selected properties | Methods | Events | Constraints |
+| --- | --- | --- | --- | --- | --- | --- |
+| [button](../button/README.md) | `disabled` | `primary`, `disabled` | `click`, `done` | `click` | variant controls the initial presentation; done(hold) is explicit visual completion. |
+| [toggle](../toggle/README.md) | `checked`, `disabled`, `label`, `value` | `checked`, `disabled`, `value` | `flip` | `change` | Boolean checked state; default form value on. |
+| [slider](../slider/README.md) | `value`, `min`, `max`, `step`, `disabled`, `label`, `unit` | `value`, `valueAsNumber`, `disabled` | — | `input`, `change` | String value and numeric valueAsNumber; native range constraints. |
+| [checkbox](../checkbox/README.md) | `checked`, `disabled`, `value`, `label` | `checked`, `disabled`, `value` | — | `change` | Checked and unchecked affect submitted value. |
+| [radio](../radio/README.md) | `value`, `disabled`, `label` | `value`, `disabled` | — | `change` | Value selects matching option; read component guide for children. |
+| [input](../input/README.md) | `value`, `placeholder`, `disabled`, `label` | `value`, `disabled` | — | `input`, `change` | Text value; never infer validity from effects. |
+| [tabs](../tabs/README.md) | `selected`, `label` | `selected`, `value` | `go` | `change` | Zero-based selected index; application owns panels. |
+| [progress](../progress/README.md) | `value`, `label`, `demo` | `value`, `done` | `set`, `reset` | `celrift:done`, `sakuga:done` | Normalized 0–1; done is a boolean getter, not button.done(). |
+| [rating](../rating/README.md) | `value`, `disabled`, `label` | `value`, `disabled` | `set` | `change` | Integer 0–5. |
+| [toast](../toast/README.md) | — | `open` | `show`, `hide` | — | Duration zero supports persistent notification. |
+| [tooltip](../tooltip/README.md) | `text`, `label` | `open` | `show`, `hide` | — | Transient hint; show(false) closes. |
+| [dropzone](../dropzone/README.md) | `label`, `accept` | — | `selectFile`, `reset`, `dropFile` | `change`, `fileerror` | Local file only; change detail contains name, file and simulated; no upload. |
+| [command](../command/README.md) | — | — | `cutIn`, `close`, `execute` | `execute` | Demo action execution; application handles command item. |
+| [agent-status](../agent-status/README.md) | `state` | `state` | `runTurn`, `setState` | `statechange` | idle/thinking/tool/streaming/done; demo only. |
+| [select](../select/README.md) | `value`, `placeholder`, `disabled` | `value`, `disabled` | `openMenu`, `close`, `pick` | `change` | String option value; options supplied as children. |
+| [pull-refresh](../pull-refresh/README.md) | — | — | `simulatePull` | `refresh` | Demo count; no server refresh. |
+| [swipe-deck](../swipe-deck/README.md) | — | — | `flick` | `swipe` | Direction ±1; event includes index and copied card. |
+| [stepper](../stepper/README.md) | `value`, `min`, `max`, `disabled`, `label` | `value`, `min`, `max` | `step` | `change` | Integer clamped to bounds; change detail value and prev. |
+| [copy](../copy/README.md) | `value`, `label` | `value`, `label` | `copy` | `copy`, `copyerror` | Async clipboard operation can fail. |
+| [accordion](../accordion/README.md) | `open`, `heading` | `isOpen` | `toggle`, `open`, `close` | `toggle` | Toggle detail open; dynamic heading. |
+| [segmented](../segmented/README.md) | `value`, `label` | `items`, `value` | `select` | `change` | Select by index or set matching value; initial options from markup. |
+| [composer](../composer/README.md) | `placeholder` | — | `send`, `simulateSend` | `send` | Text and simulated flag; no AI or network service. |
+| [otp](../otp/README.md) | — | — | `clearAll`, `simulateCombo`, `runDigits` | `complete` | Four-digit demo code; not authentication or secure storage. |
+| [dialog](../dialog/README.md) | `heading`, `open` | — | `open`, `close` | `open`, `close` | Nonmodal; close detail reason; no focus trap. |
+| [hold-button](../hold-button/README.md) | `label`, `done-label`, `disabled` | — | `reset`, `simulateCharge` | `confirm` | Hold interaction; confirmation is not business authorization. |
+| [star-rating](../star-rating/README.md) | `value`, `disabled`, `label` | `value` | `rate` | `change` | Integer 0–5. |
+| [notify-stack](../notify-stack/README.md) | — | — | `incoming`, `dismissOne`, `clearAll` | `clear` | Simulated notifications, not a messaging backend. |
+| [popover](../popover/README.md) | `label` | — | `open`, `close` | `action`, `toggle` | Action label and open state in event detail. |
+| [sortable](../sortable/README.md) | — | — | `simulateSwap` | `reorder` | Demo items, from/to indices; keyboard/pointer reorder. |
+| [dial](../dial/README.md) | `value`, `label` | `value` | `setValue`, `simulateOverdrive` | `change` | 0–2 in 0.1 increments. |
+
+## Example verification
+
+Use a local source checkout and the browser tests. Button click and explicit completion, slider native input and numeric state, progress completion, file chooser, form behavior and other interaction scenarios are covered by the existing suites. The new browser contract test inspects each registered constructor, legacy alias, declared observed attributes, properties and methods. It additionally exercises selected state/event examples. It does not certify every method, payload, compatibility mode or third-party integration. No public package is offered; retain [provenance and notice requirements](../NOTICE.md).
