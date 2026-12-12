@@ -1,0 +1,39 @@
+name: Component interaction verification
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'docs/VERIFICATION.md'
+      - '**/*.js'
+      - 'tools/test-*.py'
+      - 'registry.json'
+      - '.github/workflows/component-check.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  chromium:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - name: Checkout
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Install test-only browser tooling
+        run: |
+          python3 -m venv .venv
+          .venv/bin/python -m pip install playwright==1.56.0
+          .venv/bin/python -m playwright install --with-deps chromium
+          echo "CHROME=$(.venv/bin/python -c 'from playwright.sync_api import sync_playwright; p=sync_playwright().start(); print(p.chromium.executable_path); p.stop()')" >> "$GITHUB_ENV"
+      - name: Run isolated component regression suites
+        run: |
+          set -e
+          for test in tools/test-components.py tools/test-button-dialog.py tools/test-form-controls.py tools/test-select.py tools/test-navigation.py tools/test-feedback.py tools/test-motion.py tools/test-interactions.py; do
+            echo "::group::$test"
+            .venv/bin/python "$test"
+            echo "::endgroup::"
+          done
