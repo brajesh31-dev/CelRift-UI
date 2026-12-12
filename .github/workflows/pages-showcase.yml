@@ -1,0 +1,32 @@
+name: CelRift Pages publication hold
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'docs/VERIFICATION.md'
+      - '**/*.html'
+      - '**/*.js'
+      - '**/*.css'
+      - '**/*.svg'
+      - '**/*.webp'
+      - 'registry.json'
+      - 'package.json'
+      - '.github/workflows/pages-showcase.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  hold:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Verify development guards
+        run: npm test
+      - name: Verify only, no deployment
+        run: echo "No Pages artifact upload, configuration, deployment or branch-build request."
