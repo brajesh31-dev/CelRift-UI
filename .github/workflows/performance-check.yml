@@ -1,0 +1,30 @@
+name: Showcase performance comparison
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'docs/VERIFICATION.md'
+      - 'tools/test-performance.py'
+      - 'site/**'
+      - 'index.html'
+      - 'core.js'
+      - '.github/workflows/performance-check.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  compare:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Install browser tooling
+        run: |
+          python3 -m venv .venv
+          .venv/bin/pip install playwright==1.56.0
+          .venv/bin/python -m playwright install --with-deps chromium
+      - name: Compare raw payload and Chromium metrics
+        run: .venv/bin/python tools/test-performance.py
+      # Benchmark numbers are printed in the job log; do not upload source or preview artifacts.
