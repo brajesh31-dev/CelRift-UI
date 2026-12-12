@@ -266,7 +266,12 @@
     "spotlight/README.md",
     "particle-field/README.md",
     "magnetic-button/README.md",
-    "animated-carousel/README.md"
+    "animated-carousel/README.md",
+    "docs/visuals/hero.svg",
+    "docs/visuals/badges.svg",
+    "docs/visuals/motion-studies.svg",
+    "llms.txt",
+    "llms-full.txt"
   ],
   "scripts": {
     "build": "node tools/build.mjs",
