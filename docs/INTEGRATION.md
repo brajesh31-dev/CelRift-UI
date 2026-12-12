@@ -29,7 +29,7 @@ Use the public value and event contract, not private shadow nodes. For async act
 
 ## Framework considerations
 
-Custom elements are native DOM elements. Load registration in a browser-only lifecycle and wait for customElements.whenDefined before calling methods if registration is asynchronous. Framework event binding and property coercion vary; native addEventListener is a clear integration baseline. SSR must not execute the browser module on the server. React, Vue, Angular and Svelte adapters have not been separately tested in this phase.
+Custom elements are native DOM elements. Load registration in a browser-only lifecycle and wait for customElements.whenDefined before calling methods if registration is asynchronous. Framework event binding and property coercion vary; native addEventListener is a clear integration baseline. SSR must not execute the browser module on the server. See the [framework integration guide](FRAMEWORKS.md) for the local consumer matrix, lifecycle patterns and exact verification boundaries.
 
 ## Forms and data boundaries
 
@@ -41,4 +41,4 @@ Test keyboard navigation, focus recovery, reduced motion and clipboard failure w
 
 ## Typed API
 
-The full module has a TypeScript declaration entry and each of the 30 component subpaths includes its own declaration. These describe the selected documented API; they do not imply server execution, complete JSX wrapper support or exhaustive typed event detail. See the [Custom Elements Manifest](../custom-elements.json) and [API contract](api-contract.json).
+The full module has a TypeScript declaration entry and each of the 60 component subpaths includes its own declaration. These describe the selected documented API; they do not imply server execution or exhaustive framework-specific JSX support. See the [Custom Elements Manifest](../custom-elements.json) and [API contract](api-contract.json).

@@ -41,3 +41,5 @@ Engineering reference for the existing CelRift-UI development preview. These gui
 [Engine and code-quality improvements](audits/ENGINE-QUALITY.md) — Phase B–D implementation and verification scope.
 
 [Component enhancement audit](audits/COMPONENT-ENHANCEMENTS.md) — shared features, targeted fixes and automated acceptance tests.
+
+[TypeScript API](TYPESCRIPT-API.md) · [Classic choreography](CLASSIC-CHOREOGRAPHY.md)
