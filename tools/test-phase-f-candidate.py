@@ -1,8 +1,10 @@
 """Phase F candidate smoke and interaction tests."""
+import json
 from pathlib import Path
 from playwright.sync_api import sync_playwright
 ROOT=Path(__file__).resolve().parents[1]/'phase-f'
-NAMES=["breadcrumb","pagination","avatar","badge","card","alert","navigation-menu","sidebar","dock","bottom-navigation","data-table","timeline","stat-counter","drawer","skeleton","spinner","hover-card","context-menu","date-picker","color-picker","combobox","textarea","range-slider","tag-input","animated-text","morphing-card","spotlight","particle-field","magnetic-button","animated-carousel"]
+NAMES=json.loads((ROOT/'inventory.json').read_text())['components']
+assert len(NAMES)==30 and len(set(NAMES))==30
 with sync_playwright() as p:
     browser=p.chromium.launch()
     for name in NAMES:
@@ -95,7 +97,8 @@ with sync_playwright() as p:
             el.get_by_role('button',name='Next slide').click()
             assert el.evaluate('e=>e.index')==1
             assert el.locator('.slide').inner_text()=='Build'
-        assert not errors,errors
+        assert not errors,(name,errors)
+        print('PASS candidate '+name,flush=True)
         page.close()
     browser.close()
 print('PASS thirty Phase F candidates')

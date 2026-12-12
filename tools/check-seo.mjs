@@ -3,6 +3,7 @@ import { readFileSync, existsSync } from 'node:fs';
 import { join } from 'node:path';
 import { projectFiles } from './project-files.mjs';
 import { root, NAMES } from './project.mjs';
+import { CANDIDATES, candidatePages } from './candidates.mjs';
 
 const read = path => readFileSync(join(root,path),'utf8');
 const routes = [['index.html',''],['gallery/index.html',''],
@@ -15,7 +16,7 @@ const base = pkg.homepage;
 assert.equal(pkg.private,true,'Publication guard must stay enabled');
 assert.equal(routes.length,34,'Expected full preview inventory');
 const tracked = projectFiles().map(entry => entry.path);
-assert.deepEqual(tracked.filter(p=>/\.html?$/i.test(p)).sort(),routes.map(([p])=>p).sort(),'Every tracked HTML page must be audited');
+assert.deepEqual(tracked.filter(p=>/\.html?$/i.test(p)).sort(),[...routes.map(([p])=>p),...candidatePages].sort(),'Every tracked HTML page must be audited');
 assert.ok(!tracked.some(p=>/(^|\/)sitemap[^/]*\.xml(?:\.gz)?$/i.test(p))&&!existsSync(join(root,'sitemap.xml')),'No public sitemap during private preview');
 const canonicalCounts=new Map();
 for(const [path,route] of routes){
@@ -83,6 +84,25 @@ for(const [path,route] of routes){
 assert.equal(canonicalCounts.size,33,'33 distinct canonicals including ancillary pages');
 assert.equal(canonicalCounts.get(base),2,'Only the compatibility redirect shares the homepage canonical');
 assert.ok([...canonicalCounts.entries()].every(([url,count])=>url===base?count===2:count===1),'Unexpected duplicate canonical');
+// Isolated candidate demos are not deployed; do not fabricate public canonical URLs.
+// They must remain noindex/nofollow and must not redirect or identify a public URL.
+for(const n of CANDIDATES){
+  const p='phase-f/'+n+'.html',source=read(p);
+  const h=source.match(/<head>([\s\S]*?)<\/head>/i)?.[1];
+  assert.ok(h&&/^<!doctype html>/i.test(source.trimStart())&&/<html\s+lang="en"/i.test(source),p+': document structure');
+  const tags=[...h.matchAll(/<(meta|link)\b([^>]+)>/gi)].map(m=>({type:m[1].toLowerCase(),attrs:Object.fromEntries([...m[2].matchAll(/([\w:-]+)\s*=\s*(?:"([^"]*)"|'([^']*)'|([^\s"'=<>\x60]+))/g)].map(a=>[a[1].toLowerCase(),a[2]??a[3]??a[4]]))}));
+  const robots=tags.filter(t=>t.type==='meta'&&t.attrs.name?.toLowerCase()==='robots');
+  assert.equal(robots.length,1,p+': exactly one robots directive');
+  assert.deepEqual(robots[0].attrs.content.toLowerCase().split(',').map(x=>x.trim()).sort(),['nofollow','noindex'],p+': candidate guard');
+  assert.ok(!tags.some(t=>t.attrs['http-equiv']?.toLowerCase()==='refresh'||t.attrs.rel?.toLowerCase()==='canonical'||/^(googlebot|bingbot|googlebot-news)$/i.test(t.attrs.name||'')),p+': no redirect, public canonical or crawler override');
+  assert.equal(tags.filter(t=>t.attrs.charset?.toLowerCase()==='utf-8').length,1,p+': UTF-8');
+  assert.equal(tags.filter(t=>t.attrs.name?.toLowerCase()==='viewport'&&/width=device-width/.test(t.attrs.content||'')).length,1,p+': viewport');
+  const title=[...h.matchAll(/<title>([^<]+)<\/title>/gi)];
+  assert.equal(title.length,1,p+': title');
+  assert.ok(!titles.has(title[0][1]),p+': duplicate title');titles.add(title[0][1]);
+  assert.ok(source.includes('<celrift-'+n)&&source.includes('src="'+n+'.js"'),p+': standalone demo wiring');
+}
+console.log('PASS: '+CANDIDATES.length+' isolated candidate HTML documents audited with indexing disabled');
 const draft=process.argv.includes('--sitemap-draft');
 const log=draft?console.error:console.log;
 log('PASS: '+routes.length+' unique metadata sets; canonical and social consistency, preview guards, structured data and package guard');

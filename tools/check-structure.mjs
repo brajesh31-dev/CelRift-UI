@@ -3,6 +3,7 @@ import { readFileSync, existsSync, statSync, readdirSync } from 'node:fs';
 import { join, dirname, resolve, relative, isAbsolute } from 'node:path';
 import { projectFiles } from './project-files.mjs';
 import { root, registry, NAMES, componentPath } from './project.mjs';
+import { CANDIDATES, candidatePages, candidateScripts } from './candidates.mjs';
 
 const read = p => readFileSync(join(root, p), 'utf8').replaceAll('\r\n', '\n');
 const regular = p => existsSync(join(root,p)) && statSync(join(root,p)).isFile();
@@ -43,6 +44,16 @@ for (const [key,target] of Object.entries(pkg.exports)) {
 }
 for (const item of registry.items) for(const file of item.files) safeTrackedFile(file.path,'Registry '+item.name);
 console.log('PASS: '+tracked.length+' project files, portable paths, package allowlist and export integrity');
+// Verify the entire candidate directory without adding unfinished entries to exports.
+const expectedCandidates=['phase-f/README.md','phase-f/inventory.json',...candidatePages,...candidateScripts,...CANDIDATES.map(n=>'phase-f/'+n+'.d.ts')];
+sameSet([...trackedPaths].filter(p=>p.startsWith('phase-f/')),expectedCandidates,'Candidate inventory');
+for(const path of expectedCandidates)safeTrackedFile(path,'Phase F candidate');
+for(const n of CANDIDATES){
+  assert.ok(read('phase-f/'+n+'.js').includes("fx.define('celrift-"+n+"'"),n+' candidate registration');
+  assert.ok(read('phase-f/'+n+'.d.ts').includes("'celrift-"+n+"'"),n+' candidate declaration');
+}
+assert.ok(!pkg.files.some(p=>p.startsWith('phase-f/')),'Candidate unexpectedly packaged');
+console.log('PASS: '+CANDIDATES.length+' complete candidate source/type/demo triplets; package isolation');
 const dirs = readdirSync(root,{withFileTypes:true})
   .filter(e => e.isDirectory() && regular(e.name + '/' + e.name + '.js')).map(e=>e.name);
 sameSet(dirs,NAMES,'Component directories vs registry');
@@ -72,8 +83,8 @@ assert.equal(demos.length,NAMES.length+1,'Expected one extra button variant demo
 assert.equal(demos.filter(n=>n==='button').length,2,'Button variant demos');
 assert.equal(read('skills/celrift-ui/core.js'),read('core.js'),'Skill core synchronization');
 
-const pages=['index.html','gallery/index.html','making-of/lettering.html','skills/celrift-ui/starter.html',...NAMES.map(n=>n+'/index.html')];
-const docs=['README.md','making-of/README.md','making-of/prompts.md',...NAMES.map(n=>n+'/README.md')];
+const pages=['index.html','gallery/index.html','making-of/lettering.html','skills/celrift-ui/starter.html',...NAMES.map(n=>n+'/index.html'),...candidatePages];
+const docs=['README.md','making-of/README.md','making-of/prompts.md',...NAMES.map(n=>n+'/README.md'),'phase-f/README.md'];
 let checked=0;
 function verifyLocal(from,target){
   if (!target || /^(?:[a-z][a-z0-9+.-]*:|\/\/|#)/i.test(target) || target.includes('$'+'{')) return;

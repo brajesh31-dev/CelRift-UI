@@ -1,6 +1,7 @@
 import { createHash } from 'node:crypto';
 import { existsSync, readFileSync } from 'node:fs';
 import { registry } from './project.mjs';
+import { candidateScripts } from './candidates.mjs';
 
 const failures = [];
 const fail = message => failures.push(message);
@@ -29,7 +30,7 @@ if (pkg.author !== holders[0] || registry.items.some(item => item.author !== pkg
   fail('Package, registry and license attribution differ');
 }
 const required = '/*! CelRift-UI distribution terms\n' + license.trim() + '\n\n' + notice + '\n*/';
-const runtimePaths = ['core.js','skills/celrift-ui/core.js','celrift-ui.js','site/components-1.js','site/components-2.js','site/components-3.js',...registry.items.map(i=>i.name+'/'+i.name+'.js')];
+const runtimePaths = ['core.js','skills/celrift-ui/core.js','celrift-ui.js','site/components-1.js','site/components-2.js','site/components-3.js',...registry.items.map(i=>i.name+'/'+i.name+'.js'),...candidateScripts];
 const missing = runtimePaths.filter(path =>
   !readFileSync(path,'utf8').replaceAll('\r\n','\n').includes(required));
 if (missing.length) fail('Incomplete runtime notices (' + missing.length + '): ' + missing.join(', '));
