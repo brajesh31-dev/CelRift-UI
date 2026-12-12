@@ -1,0 +1,15 @@
+# Security policy
+
+## Supported scope
+
+Version 0.1.0 is a development preview, not a supported stable release or production security product. The project provides browser UI controls; its OTP, agent, composer, command, confirmation and file demos do not authenticate users, execute real commands, send prompts or upload files to a backend.
+
+## Report a vulnerability
+
+Use GitHub's private vulnerability reporting for this repository if enabled. If it is unavailable, contact the repository maintainer privately using a verified contact channel on the maintainer's profile. Do not post exploit details, credentials, sensitive files or personal information in a public issue. For a non-sensitive defect, use the issue template. No response-time or remediation SLA is promised.
+
+Include the exact commit, browser/runtime version, reproducible minimal steps, expected and observed behavior, impact, and a redacted sample. Use fictional input. Do not probe systems you do not control.
+
+## Defensive development
+
+Prefer local isolated browser tests, read-only CI permissions, pinned Actions and explicit review of any dependencies. No secrets are needed by the preview. A passing test or scanner does not establish absence of vulnerabilities. Keep noindex and the private package guard enabled; noindex is not confidentiality. Preserve required notices and review [NOTICE.md](NOTICE.md) before distribution. Do not deploy or publish until the documented gates are cleared.
