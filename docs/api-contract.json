@@ -152,8 +152,7 @@
         "reset"
       ],
       "events": [
-        "celrift:done",
-        "sakuga:done"
+        "celrift:done"
       ],
       "notes": "Normalized 0–1; done is a boolean getter, not button.done()."
     },
@@ -544,7 +543,6 @@
       "now",
       "words",
       "paused"
-    ],
-    "alias": "SakugaFX"
+    ]
   }
 }

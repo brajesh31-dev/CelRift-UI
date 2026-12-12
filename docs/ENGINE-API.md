@@ -1,6 +1,6 @@
 # CelRiftFX API reference
 
-The browser global is window.CelRiftFX (version 2); window.SakugaFX aliases the same instance. Standalone scripts reuse a compatible shared engine. Do not access it during server-side rendering.
+The browser global is window.CelRiftFX (version 2). Standalone scripts reuse a compatible shared engine. Do not access it during server-side rendering.
 
 | API | Contract |
 | --- | --- |

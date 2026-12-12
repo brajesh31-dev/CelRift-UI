@@ -2,11 +2,11 @@
 
 ## Current preview
 
-The existing static showcase is hosted at https://brajesh31-dev.github.io/CelRift-UI/. Use the local preview to test changes before scheduling any deployment.
+The development showcase was deployed and HTTP-verified in [Pages run 49006807744](https://github.com/brajesh31-dev/CelRift-UI/actions/runs/49006807744) at https://brajesh31-dev.github.io/CelRift-UI/. Use the local preview to test changes before scheduling any deployment.
 
 ## Pages workflow
 
-The [Pages workflow](../.github/workflows/pages-showcase.yml) is now a read-only publication hold. It runs npm test, but does not configure Pages, upload a Pages artifact, request a legacy build or deploy. Repository-level legacy branch publishing, if enabled, is outside the workflow and must be checked by an authorized administrator; the current integration does not expose that settings operation.
+The [Pages workflow](../.github/workflows/pages-showcase.yml) verifies the checkout, stages allowlisted tracked preview files, uploads a Pages artifact and deploys from main using the github-pages environment. The deploy job verifies the public homepage and selected routes. The workflow uses pinned actions and limits Pages write and identity-token permissions to deployment.
 
 Verify the staged files against the intended build. Check asset URLs under the project subdirectory, load a component page directly and confirm that links back to the gallery resolve. Test in a clean browser profile to avoid cached responses.
 
@@ -20,4 +20,4 @@ See [verification guide](VERIFICATION.md), [metadata draft](repository-metadata-
 
 ## Local staging evidence
 
-The local distribution workflow runs on a disposable runner and logs metadata-only manifests; it deletes the staged tree and tarball. It does not upload source, screenshots or a Pages artifact. The hold remains in effect for both automatic and manual workflow runs.
+The local distribution workflow runs on a disposable runner and logs metadata-only manifests; it deletes the staged tree and tarball. It does not upload source, screenshots or a Pages artifact. That local consumer check is separate from the authorized Pages deployment workflow. npm publication remains disabled.

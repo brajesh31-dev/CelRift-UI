@@ -14,6 +14,8 @@ const syntax = { javascript: 0, json: 0, python: 0, shell: 0 };
 const hashes = new Map();
 const sinks = [];
 const errors = [];
+// Reject obsolete API namespaces in executable browser sources, not legal notices.
+const obsoleteNamespace = new RegExp(['sa','kuga'].join('') + '(?:FX|[-:])','i');
 let bytes = 0;
 const textTypes = new Set(['.js','.mjs','.py','.sh','.html','.css','.json','.md','.txt','.svg','.yml','.yaml']);
 function parse(command,args,path) {
@@ -39,6 +41,7 @@ for(const {path,mode} of files) {
     try { source=new TextDecoder('utf-8',{fatal:true}).decode(data); }
     catch { errors.push(path+': invalid UTF-8'); continue; }
     if(source.includes('\0')) errors.push(path+': NUL in text');
+    if(ext==='.js' && !path.startsWith('tools/') && obsoleteNamespace.test(source)) errors.push(path+': obsolete runtime namespace');
     if(['.js','.mjs','.html'].includes(ext)) {
       // Inventory only: generated blocks and constant markup can be legitimate.
       const hits=[...source.matchAll(/\b(?:innerHTML|outerHTML|insertAdjacentHTML|eval\s*\(|new\s+Function\s*\(|document\.write\s*\()/g)].length;

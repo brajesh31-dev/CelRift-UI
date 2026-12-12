@@ -25,13 +25,13 @@ def audit(page, kind, width, motion):
       const failures=[];
       for(const c of contract.components){
         const tag='celrift-'+c.name,el=document.querySelector(tag),ctor=customElements.get(tag);
-        if(!el||!ctor||!customElements.get('sakuga-'+c.name)){failures.push(tag+' registration');continue;}
+        if(!el||!ctor){failures.push(tag+' registration');continue;}
         if(JSON.stringify([...(ctor.observedAttributes||[])].sort())!==JSON.stringify([...c.observedAttributes].sort()))failures.push(tag+' observedAttributes');
         for(const key of c.properties)if(!(key in el))failures.push(tag+' property '+key);
         for(const key of c.methods)if(typeof el[key]!=='function')failures.push(tag+' method '+key);
       }
       const fx=window.CelRiftFX;
-      if(!fx||window[contract.engine.alias]!==fx)failures.push('engine identity');
+      if(!fx||fx.version!==2)failures.push('engine identity');
       else{
         for(const key of contract.engine.methods)if(typeof fx[key]!=='function')failures.push('engine method '+key);
         for(const key of contract.engine.properties)if(!(key in fx))failures.push('engine property '+key);
@@ -39,7 +39,7 @@ def audit(page, kind, width, motion):
       return {failures,cards:document.querySelectorAll('#grid-v1 > .card,#grid-v2 > .card').length,words:document.querySelectorAll('.sfx-chip').length,calm:fx?.calm,scroll:document.documentElement.scrollWidth,width:document.documentElement.clientWidth};
     }""",CONTRACT)
     label=f'{kind} {width} {motion}'
-    ck(not result['failures'],label+' all 30 API contracts and aliases: '+str(result['failures']))
+    ck(not result['failures'],label+' all 30 API contracts: '+str(result['failures']))
     ck(result['cards']==31 and result['words']==38,label+' gallery inventory')
     ck(result['calm']==(motion=='reduce'),label+' reduced-motion state')
     ck(result['scroll']<=result['width']+2,label+' gallery horizontal geometry '+str(result))

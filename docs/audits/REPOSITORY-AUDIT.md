@@ -47,3 +47,7 @@ The new audit enumerates tracked paths, verifies regular-file modes, reads each 
 3. Complete semantic, security, accessibility and visual reviews as subsequent engineering phases. Re-run the full test matrix on the final candidate before publication.
 
 No npm publication, Pages deployment or GitHub release is part of Phase A.
+
+## Verified baseline results and subsequent preview deployment
+
+Commit `b7e6630` passed [engine CI](https://github.com/brajesh31-dev/CelRift-UI/actions/runs/49005521662): 203 tracked files, 74 syntax checks, zero errors. [Local package](https://github.com/brajesh31-dev/CelRift-UI/actions/runs/49005521694) and [cross-browser checks](https://github.com/brajesh31-dev/CelRift-UI/actions/runs/49005521676) also passed. The duplicate full engine copy is intentional. The later authorized Pages preview deployment passed [run 49006807744](https://github.com/brajesh31-dev/CelRift-UI/actions/runs/49006807744). Manual semantic review and release-specific checks remain open.

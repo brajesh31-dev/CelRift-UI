@@ -11,7 +11,7 @@ Source-derived integration surface for the current preview. The observed attribu
 | [radio](../radio/README.md) | `value`, `disabled`, `label` | `value`, `disabled` | — | `change` | Value selects matching option; read component guide for children. |
 | [input](../input/README.md) | `value`, `placeholder`, `disabled`, `label` | `value`, `disabled` | — | `input`, `change` | Text value; never infer validity from effects. |
 | [tabs](../tabs/README.md) | `selected`, `label` | `selected`, `value` | `go` | `change` | Zero-based selected index; application owns panels. |
-| [progress](../progress/README.md) | `value`, `label`, `demo` | `value`, `done` | `set`, `reset` | `celrift:done`, `sakuga:done` | Normalized 0–1; done is a boolean getter, not button.done(). |
+| [progress](../progress/README.md) | `value`, `label`, `demo` | `value`, `done` | `set`, `reset` | `celrift:done` | Normalized 0–1; done is a boolean getter, not button.done(). |
 | [rating](../rating/README.md) | `value`, `disabled`, `label` | `value`, `disabled` | `set` | `change` | Integer 0–5. |
 | [toast](../toast/README.md) | — | `open` | `show`, `hide` | — | Duration zero supports persistent notification. |
 | [tooltip](../tooltip/README.md) | `text`, `label` | `open` | `show`, `hide` | — | Transient hint; show(false) closes. |

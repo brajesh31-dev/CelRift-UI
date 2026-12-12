@@ -2733,14 +2733,9 @@ class Base extends HTMLElement {
 }
 const define = (tag, cls) => {
   if (!customElements.get(tag)) customElements.define(tag, cls);
-  // Retain legacy custom-element registration for existing integrations.
-  if (tag.startsWith('celrift-')) {
-    const legacy = 'sakuga-' + tag.slice('celrift-'.length);
-    if (!customElements.get(legacy)) customElements.define(legacy, class extends cls {});
-  }
 };
 
-const api = window.CelRiftFX = window.SakugaFX = {
+const api = window.CelRiftFX = {
   version: 2, paused: false, tune, applyTune,
   get P() { return P; }, get calm() { return calm; }, get now() { return now; },
   TAU, clamp, lerp, rnd, out, inn, back, Spring,

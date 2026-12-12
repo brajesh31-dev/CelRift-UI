@@ -86,8 +86,8 @@ def browser_check(root,mode):
                 page.on('pageerror',lambda e:errors.append(str(e)))
                 page.on('response',lambda response:failed.append(response.url) if response.url.startswith(base) and response.status>=400 else None)
                 page.goto(base,wait_until='load')
-                page.wait_for_function("names=>names.every(n=>document.querySelector('celrift-'+n)?.ready&&customElements.get('sakuga-'+n))",arg=NAMES)
-                ck(page.evaluate("window.CelRiftFX===window.SakugaFX&&window.CelRiftFX.version===2"),f'{mode} {width}: shared engine and legacy alias')
+                page.wait_for_function("names=>names.every(n=>document.querySelector('celrift-'+n)?.ready&&customElements.get('celrift-'+n))",arg=NAMES)
+                ck(page.evaluate("window.CelRiftFX?.version===2"),f'{mode} {width}: shared CelRiftFX engine')
                 if mode=='stage':
                     ck(page.evaluate("document.querySelectorAll('#grid-v1>.card,#grid-v2>.card').length===31"),f'{mode} {width}: all 31 demos')
                     for n in NAMES:

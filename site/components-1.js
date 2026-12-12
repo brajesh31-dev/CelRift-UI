@@ -607,7 +607,7 @@ class CelRiftProgress extends fx.Base {
         for (let i = 0; i < 7; i++) { const a = i / 7 * 6.28 + rnd(0.5); puff(R - 70 + Math.cos(a) * 70, b.y + Math.sin(a) * 34, { size: rnd(8, 13), n: 4, vx: Math.cos(a) * 46, vy: Math.sin(a) * 30 - 8, life: rnd(0.6, 1) }); }
         sfx('don', b.x - 26, top - 62, { size: 170, rot: -0.12, life: 1.05 }); }
       this.$('[role="status"]').textContent = this.getAttribute('done-label') || 'Progress complete';
-      this.tag.x = 1.5; this.emit('celrift:done'); this.emit('sakuga:done'); // legacy event alias
+      this.tag.x = 1.5; this.emit('celrift:done');
     } else if (demo && this.doneAt && this.t - this.doneAt > 3.6) this.reset();
     const n = this.doneAt ? 100 : Math.floor(p * 100), key = this.doneAt ? (this.getAttribute('done-label') || 'Complete ✓') : n + '%';
     if (key !== this.lastPct) { this.lastPct = key; this.pct.textContent = key; if (n % 5 === 0 && !this.doneAt) this.tag.x = 1.1; }
