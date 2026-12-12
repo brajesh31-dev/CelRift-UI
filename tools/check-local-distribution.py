@@ -62,19 +62,24 @@ def html_links(stage,paths):
             if not target.is_file():missing.append((name,value,'missing'))
     ck(not missing,'local static HTML src/href targets: '+str(missing))
 def browser_check(root,mode):
-    server=ThreadingHTTPServer(('127.0.0.1',0),partial(SimpleHTTPRequestHandler,directory=str(root)))
+    directory=root.parent if mode=='stage' else root
+    server=ThreadingHTTPServer(('127.0.0.1',0),partial(SimpleHTTPRequestHandler,directory=str(directory)))
     threading.Thread(target=server.serve_forever,daemon=True).start()
-    base=f'http://127.0.0.1:{server.server_port}/'
+    origin=f'http://127.0.0.1:{server.server_port}'
+    prefix=f'/{root.name}/' if mode=='stage' else '/'
+    base=origin+prefix
     try:
         with sync_playwright() as p:
             browser=p.chromium.launch()
             for width in (390,1440):
                 ctx=browser.new_context(viewport={'width':width,'height':900},reduced_motion='reduce',service_workers='block')
-                errors=[];failed=[];external=[]
+                errors=[];failed=[];external=[];outside_stage=[]
                 def route(r):
                     u=urlsplit(r.request.url)
                     if u.scheme in ('http','https') and (u.hostname!='127.0.0.1' or u.port!=server.server_port):
                         external.append(u.hostname);r.abort()
+                    elif u.scheme in ('http','https') and not u.path.startswith(prefix):
+                        outside_stage.append(u.path);r.abort()
                     else:r.continue_()
                 ctx.route('**/*',route)
                 page=ctx.new_page()
@@ -96,7 +101,7 @@ def browser_check(root,mode):
                     page.goto(base+'standalone.html',wait_until='load')
                     page.wait_for_function("document.querySelector('celrift-button')?.ready")
                     ck(page.evaluate("typeof document.querySelector('celrift-button').done==='function'"),f'{mode} {width}: installed standalone button')
-                ck(not errors and not failed and not external,f'{mode} {width}: no page errors, local HTTP failures or external requests {errors} {failed} {external}')
+                ck(not errors and not failed and not external and not outside_stage,f'{mode} {width}: no page errors, HTTP failures or requests outside {prefix} {errors} {failed} {external} {outside_stage}')
                 ctx.close()
             browser.close()
     finally:server.shutdown()
@@ -105,7 +110,7 @@ ck(PKG.get('private') is True,'package publication guard retained')
 ck(len(NAMES)==30,'30 registry components')
 with tempfile.TemporaryDirectory(prefix='celrift-local-review-') as tmp:
     tmp=Path(tmp)
-    stage=tmp/'stage';stage.mkdir()
+    stage=tmp/'stage'/'CelRift-UI';stage.mkdir(parents=True)
     staged={p for p in TRACKED if p in ROOT_FILES or p.split('/')[0] in DIRS}
     ck(ROOT_FILES<=staged,'required root stage files')
     for name in staged:
