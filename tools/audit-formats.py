@@ -1,4 +1,4 @@
-"""Phase A: fail-closed tracked-file format, source, asset and link audit.
+"""Fail-closed tracked-file format, source, asset and link audit.
 
 Uses test-only pinned libraries; reads files but never runs their contents.
 Node --check parses inline JavaScript without executing it.
