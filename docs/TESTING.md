@@ -1,6 +1,6 @@
 # Comprehensive automated regression testing
 
-Phase J adds a cross-browser contract regression layer to the existing component, engine, accessibility, gallery, framework and distribution suites. The suite executes real runtime code in Playwright Chromium, Firefox and WebKit, with no external browser requests.
+The cross-browser contract regression layer adds coverage to the existing component, engine, accessibility, gallery, framework and distribution suites. The suite executes real runtime code in Playwright Chromium, Firefox and WebKit, with no external browser requests.
 
 ## Matrix
 
