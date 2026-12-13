@@ -32,7 +32,7 @@ jobs:
       - name: Run isolated component regression suites
         run: |
           set -e
-          for test in tools/test-components.py tools/test-button-dialog.py tools/test-form-controls.py tools/test-select.py tools/test-navigation.py tools/test-feedback.py tools/test-motion.py tools/test-interactions.py tools/test-component-enhancements.py tools/test-phase-f.py tools/test-classic-choreography.py; do
+          for test in tools/test-components.py tools/test-button-dialog.py tools/test-form-controls.py tools/test-select.py tools/test-navigation.py tools/test-feedback.py tools/test-motion.py tools/test-interactions.py tools/test-component-enhancements.py tools/test-expanded-components.py tools/test-classic-choreography.py; do
             echo "::group::$test"
             .venv/bin/python "$test"
             echo "::endgroup::"
