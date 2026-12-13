@@ -209,6 +209,47 @@ def test_edges(browser,motion):
     finally:
         ctx.close()
 
+def test_expanded_forms(browser,motion):
+    ctx,page,errors,external=context_for(browser,motion)
+    try:
+        for n in ('date-picker','color-picker','combobox','textarea'):
+            script(page,SOURCES[n])
+        result=page.evaluate("""()=>{
+            const fixture=document.querySelector('#fixture');
+            fixture.innerHTML='<form id="expanded"><fieldset><celrift-date-picker name="date" value="2026-01-02"></celrift-date-picker><celrift-color-picker name="color" value="#123456"></celrift-color-picker><celrift-combobox name="project" value="Atlas"></celrift-combobox></fieldset></form><celrift-textarea name="message" form="expanded" value="Initial"></celrift-textarea>';
+            const form=fixture.querySelector('form'), fieldset=form.querySelector('fieldset');
+            const controls=[...fixture.querySelectorAll('celrift-date-picker,celrift-color-picker,celrift-combobox,celrift-textarea')];
+            const values=()=>Object.fromEntries(new FormData(form));
+            const initial=values();
+            let events=0;
+            controls.forEach(e=>{e.addEventListener('input',()=>events++);e.addEventListener('change',()=>events++);});
+            controls.forEach((e,i)=>e.value=['2026-02-03','#abcdef','Bloom','Updated'][i]);
+            const updated=values();
+            fieldset.disabled=true;
+            const disabled=values(), nativeDisabled=controls.slice(0,3).every(e=>e.shadowRoot.querySelector('input').disabled);
+            controls[3].disabled=true;
+            const allDisabled=values();
+            fieldset.disabled=false;controls[3].disabled=false;
+            form.reset();
+            const reset=values(), resetEvents=events;
+            controls[2].formStateRestoreCallback('Restored');
+            const restored=values();
+            const input=controls[2].shadowRoot.querySelector('input');
+            input.value='User edited';input.dispatchEvent(new Event('input',{bubbles:true,composed:true}));
+            const edited=values();
+            fixture.replaceChildren();
+            return {initial,updated,disabled,nativeDisabled,allDisabled,reset,resetEvents,restored,edited,events};
+        }""")
+        assert result['initial']=={'date':'2026-01-02','color':'#123456','project':'Atlas','message':'Initial'},(BROWSER,motion,result)
+        assert result['updated']=={'date':'2026-02-03','color':'#abcdef','project':'Bloom','message':'Updated'},(BROWSER,motion,result)
+        assert result['disabled']=={'message':'Updated'} and result['nativeDisabled'] and result['allDisabled']=={},(BROWSER,motion,result)
+        assert result['reset']==result['initial'] and result['resetEvents']==0,(BROWSER,motion,result)
+        assert result['restored']['project']=='Restored' and result['edited']['project']=='User edited' and result['events']==1,(BROWSER,motion,result)
+        assert not errors and not external,(BROWSER,motion,errors,external)
+        print('PASS expanded form integration '+BROWSER+' '+motion,flush=True)
+    finally:
+        ctx.close()
+
 def audit_lifecycle_observations(browser):
     """Record focused runtime observations; the existing regression assertions remain strict.
 
@@ -274,6 +315,7 @@ with sync_playwright() as p:
             for delivery in ('standalone','shared'):
                 test_delivery(browser,motion,delivery)
             test_edges(browser,motion)
+            test_expanded_forms(browser,motion)
         audit_lifecycle_observations(browser)
     finally:
         browser.close()
