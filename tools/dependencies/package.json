@@ -4,7 +4,7 @@
   "private": true,
   "description": "Pinned development and consumer-test tools only; never part of the published library.",
   "dependencies": {
-    "vite": "6.3.6",
+    "vite": "6.4.5",
     "typescript": "5.9.3",
     "react": "19.1.0",
     "react-dom": "19.1.0",
