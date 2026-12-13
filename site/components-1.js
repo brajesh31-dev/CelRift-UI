@@ -77,7 +77,7 @@ class CelRiftButton extends fx.Base {
   setup() {
     const b = this.b = this.$('.btn');
     b.disabled = this.matches(':disabled');
-    this.ok = new Spring(0, 420, 14); this.seq = 0;
+    this.ok = new Spring(0, 420, 14); this.seq = 0; this.animationTimers = new Set(); this.formTimers = new Set();
     if (!this.primary) {
       this.sq = squashy(b, { low: 0.72, wide: 0.3 });
       b.addEventListener('click', () => { this.sq.s.x = Math.min(this.sq.s.x, 0.8); this.sq.s.v += 4; const c = at(b, 1, 0); ticks(c.x - 8, c.y - 4, { dir: -1.05, n: 3, r: 5, len: 17, fan: 0.36, life: 0.5 }); });
@@ -90,32 +90,61 @@ class CelRiftButton extends fx.Base {
       const type = this.getAttribute('type');
       if (type !== 'submit' && type !== 'reset') return;
       // Wait until the composed click has reached consumer listeners.
-      setTimeout(() => {
-        if (event.defaultPrevented || !this.isConnected || b.disabled) return;
-        const form = this.internals.form;
-        if (!form) return;
+      const form = this.internals.form;
+      const timer = setTimeout(() => {
+        this.formTimers.delete(timer);
+        if (event.defaultPrevented || !this.isConnected || b.disabled || !form || this.internals.form !== form) return;
         if (type === 'submit') HTMLFormElement.prototype.requestSubmit.call(form);
         else HTMLFormElement.prototype.reset.call(form);
       }, 0);
+      this.formTimers.add(timer);
     });
+  }
+  cancelAnimationTimers() {
+    for (const cancel of this.animationTimers || []) cancel();
+    this.animationTimers?.clear();
+  }
+  scheduleAnimation(ms, callback) {
+    if (!this.isConnected) return;
+    const cancel = later(ms, () => {
+      this.animationTimers.delete(cancel);
+      if (this.isConnected) callback();
+    });
+    this.animationTimers.add(cancel);
+  }
+  disconnectedCallback() {
+    super.disconnectedCallback();
+    if (!this.b) return;
+    ++this.seq;
+    this.cancelAnimationTimers();
+    for (const timer of this.formTimers) clearTimeout(timer);
+    this.formTimers.clear();
+    this.b.classList.remove('inv');
+    this.ok.x = this.ok.to = this.ok.v = 0;
+    this.b.style.setProperty('--ok', '0');
+    for (const spring of [this.sq.s, this.sq.pop, this.sq.tilt]) {
+      spring.x = spring.to;
+      spring.v = 0;
+    }
   }
   // the impact: what a click does. You can call it yourself.
   impact() {
-    if (!this.b || !this.primary || this.b.disabled) return;
+    if (!this.isConnected || !this.b || !this.primary || this.b.disabled) return;
+    this.cancelAnimationTimers();
     const b = this.b, sq = this.sq, c = at(b), n = ++this.seq; this.ok.to = 0; this.ok.x = 0;
-    sq.s.x = Math.min(sq.s.x, 0.6); sq.pop.x = 1.24; sq.tilt.x = -5; b.classList.add('inv'); later(190, () => b.classList.remove('inv'));
+    sq.s.x = Math.min(sq.s.x, 0.6); sq.pop.x = 1.24; sq.tilt.x = -5; b.classList.add('inv'); this.scheduleAnimation(190, () => b.classList.remove('inv'));
     burst(c.x, c.y, { r: 98, spikes: 17, life: 0.48, layer: this.back }); shards(c.x, c.y, { n: 11, speed: 260, size: 9, life: 0.95, arc: 6.28, grav: 300 });
       for (const [dx, dy] of [[-1, -0.5], [1, -1], [-1, 0.9], [1, 1]]) puff(c.x + dx * (c.w / 2 + 6), c.y + dy * 26, { size: rnd(12, 16), n: 5, vx: dx * 46, vy: dy * 30 - 6, life: rnd(0.75, 1.05) });
       sfx('don', c.x + 10, c.y - 84, { size: 176, rot: -0.12, life: 1.05 }); ticks(c.x - 96, c.y - 70, { dir: -2.4, n: 2, r: 4, len: 22, life: 0.45 }); ticks(c.x + 110, c.y - 60, { dir: -0.7, n: 2, r: 4, len: 22, life: 0.45 });
-    later(200, () => { if (n !== this.seq) return; sq.s.x = 1.22; wob(c.x - c.w / 2 - 8, c.y, { dir: -1 }); wob(c.x + c.w / 2 + 8, c.y, { dir: 1 });
-      donut(c.x + 6, c.y - 44, { r: 30, vx: 22, vy: -52, life: 1.25 }); later(90, () => donut(c.x + 54, c.y - 50, { r: 18, vx: 34, vy: -40, life: 1.1 })); later(170, () => donut(c.x + 86, c.y - 46, { r: 10, vx: 40, vy: -30, life: 0.95 }));
+    this.scheduleAnimation(200, () => { if (n !== this.seq) return; sq.s.x = 1.22; wob(c.x - c.w / 2 - 8, c.y, { dir: -1 }); wob(c.x + c.w / 2 + 8, c.y, { dir: 1 });
+      donut(c.x + 6, c.y - 44, { r: 30, vx: 22, vy: -52, life: 1.25 }); this.scheduleAnimation(90, () => donut(c.x + 54, c.y - 50, { r: 18, vx: 34, vy: -40, life: 1.1 })); this.scheduleAnimation(170, () => donut(c.x + 86, c.y - 46, { r: 10, vx: 40, vy: -30, life: 0.95 }));
         shards(c.x - 30, c.y + 30, { n: 2, speed: 20, size: 6, dir: Math.PI / 2, arc: 1, grav: 380 }); shards(c.x + 34, c.y + 30, { n: 2, speed: 20, size: 6, dir: Math.PI / 2, arc: 1, grav: 380 }); });
   }
   // a check lands on the button with a glint, and goes after a while. hold is how long it stays, in seconds.
   done(hold = 1.8) {
-    if (!this.primary || !this.b) return; const n = this.seq; this.ok.to = 1; const q = at(this.b, 1, 0);
+    if (!this.isConnected || !this.primary || !this.b) return; const n = this.seq; this.ok.to = 1; const q = at(this.b, 1, 0);
     kira(q.x - 16, q.y + 2, { r: 15, life: 1 }); ticks(q.x - 2, q.y - 12, { dir: -0.8, n: 2, r: 6, len: 12 });
-    if (hold > 0) later(hold * 1000, () => { if (n === this.seq) this.ok.to = 0; });
+    if (hold > 0) this.scheduleAnimation(hold * 1000, () => { if (n === this.seq) this.ok.to = 0; });
   }
   frame(dt) { this.sq.step(dt); if (this.primary) this.b.style.setProperty('--ok', Math.max(0, this.ok.step(dt)).toFixed(3)); }
 }
