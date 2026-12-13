@@ -93,7 +93,14 @@ def build(out):
     tar_name=meta['filename']
     require(safe_path(tar_name) and '/' not in tar_name and tar_name.endswith('.tgz'),'Unexpected npm archive filename')
     tar=out/tar_name
-    require(read_tar(tar)==source,'npm pack contents differ from reviewed source')
+    packed=read_tar(tar)
+    missing=sorted(source.keys()-packed.keys())
+    unexpected=sorted(packed.keys()-source.keys())
+    changed=sorted(name for name in source.keys() & packed.keys() if source[name]!=packed[name])
+    require(not (missing or unexpected or changed),
+            'npm pack contents differ from reviewed source: '+json.dumps({
+                'missing':missing,'unexpected':unexpected,'byte_mismatches':changed
+            },sort_keys=True))
     # Browser archive preserves the full module import layout and all declarations.
     # It intentionally has no demo HTML, workflow files or testing dependencies.
     browser_name=f"celrift-ui-{pkg['version']}-browser.zip"
