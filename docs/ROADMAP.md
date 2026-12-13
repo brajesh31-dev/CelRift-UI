@@ -1,23 +1,39 @@
-# CelRift-UI roadmap
+# Engineering and release roadmap
 
-## Component behavior
+This roadmap supersedes the previous lettered milestones. All work begins with a new assessment of the current repository, including all 60 components, 61 demos and CelRiftFX. Existing functionality and legal notices are preserved. A milestone is closed only when its relevant acceptance gates pass on an identified commit.
 
-Keep all 60 components usable as standalone scripts and through the package entry point. Check each component against its [API contract](COMPONENT-API.md). Exercise keyboard navigation, focus restoration, disabled states and event delivery. For form controls, include reset behavior and validation. Test each example both on its detail page and inside the gallery.
+## Development and release preparation
 
-## Accessibility and browser coverage
+| Milestone | Scope and exit criteria |
+| --- | --- |
+| 01 | Repository hygiene: inventory tracked files, identify unused or duplicate material, preserve necessary generated assets and tests, repair references and verify repository structure. |
+| 02 | Full code audit: inspect source, engine, all component implementations, declarations, demos, styles, assets, tools, configuration, workflows and dependencies; record reproducible findings. |
+| 03 | Defect resolution: fix confirmed findings in severity order, including the current npm archive/source mismatch; add regression coverage and rerun failing checks. |
+| 04 | Architecture and build quality: improve maintainability, deterministic generation, exports, manifest, registry, distribution and dependency controls. |
+| 05 | Motion engine and all components: preserve classic choreography, check interactions, lifecycle, responsiveness, form behavior, fallback, accessibility and performance for each component. |
+| 06 | Showcase and developer experience: improve navigation, discovery, previews, installation examples, copyable snippets, mobile layouts and live route checks. |
+| 07 | Documentation: enhance root README, all component guides, engine/API references, integrations, troubleshooting, community policies, AI context and examples; validate links, counts and code samples. |
+| 08 | Automation and repository quality: strengthen CI, security, workflow permissions, dependency pinning, metadata, caching, release gates and artifact reporting without weakening checks. |
+| 09 | Comprehensive verification: static tests, security, Chromium/Firefox/WebKit, keyboard and reduced motion, framework consumers, package managers, all registry installs, reproducibility and live preview. Record any untested physical-device or assistive-technology coverage. |
+| 10 | Stable release preparation: choose version, review licenses and notices, create exact candidate artifacts, checksum manifest, changelog, migration notes and release notes. Verify publishing identity and channel permissions. Keep publication guarded until authorized. |
 
-Run the [compatibility checks](COMPATIBILITY.md) across desktop and mobile browsers. Test touch input on physical devices. Verify that users can complete interactions when motion is reduced or the canvas context is unavailable. Review focus indicators and text contrast in light, dark and forced color modes. Include screen reader testing before making accessibility claims.
+## Sequential distribution
 
-## Runtime performance
+Each channel is independently verified before advancing to the next. The existing GitHub Pages deployment remains a development preview until stable promotion. Do not advertise unverified package URLs.
 
-Measure the cost of loading a single component and the full gallery separately. Monitor long sessions for retained listeners, detached elements and animation frames that continue after controls are removed. Use the [performance guide](PERFORMANCE.md) to compare results under consistent conditions.
+| Milestone | Channel and gate |
+| --- | --- |
+| 11 | npm: publish the authorized candidate, install the exact public version and test its exports, declarations and browser usage. |
+| 12 | GitHub Packages: configure the authorized scoped package and registry, verify access and installation; retain unscoped npm compatibility. |
+| 13 | jsDelivr: verify exact versioned URLs and script/module delivery. |
+| 14 | UNPKG: verify versioned paths and runtime usage. |
+| 15 | esm.sh: verify browser module imports and supported export paths. |
+| 16 | shadcn registry: verify all 60 published JSON payloads and actual installer consumption. |
+| 17 | GitHub Release: publish the reviewed tag, release notes, checksummed archives and other supported artifacts. |
+| 18 | Stable GitHub Pages: promote the verified showcase and update install guides, metadata and indexing settings. |
+| 19 | Final cross-channel acceptance: repeat clean consumer tests and verify version consistency, links, notices, checksums and documentation. |
+| 20 | Maintenance: issue triage, regression monitoring, dependency updates and follow-up release policy. |
 
-## Distribution
+A package-manager installation of an npm version is not a separate registry publication. CDN distribution generally follows npm publication and requires real URL verification. Any unavailable channel remains explicitly pending; do not substitute a success claim for a failed check.
 
-Review the [release requirements](RELEASE-BLOCKERS.md) before publishing any package or promoting the existing development showcase to a stable release. Confirm that generated files and registry downloads include all applicable notices. Test the package from a clean consumer project and verify its public exports. Keep the private package setting and indexing restrictions until the release review is complete.
-
-## Development milestones and remaining work
-
-The current preview contains 30 classic and 30 expanded components, 61 interactive demos, typed subpath exports, framework consumer fixtures, reproducible local distribution archives, cross-engine regression tests and a public development showcase. The [changelog](../CHANGELOG.md) records implementation milestones; the [verification guide](VERIFICATION.md) explains how to reproduce the gates. Green automated checks do not establish independent accessibility certification or public release clearance.
-
-Next, verify documentation consistency, installer behavior, repository metadata, and the separately authorized public release channels. Keep npm publication disabled until the release gates and publishing identity are verified. Follow the [release process](RELEASE-PROCESS.md) and record the exact published artifact and channel results after any release.
+See the [verification guide](VERIFICATION.md), [testing guide](TESTING.md), [distribution guide](DISTRIBUTION.md), [release process](RELEASE-PROCESS.md) and [release requirements](RELEASE-BLOCKERS.md).
