@@ -212,8 +212,8 @@ def test_edges(browser,motion):
 def audit_lifecycle_observations(browser):
     """Record focused runtime observations; the existing regression assertions remain strict.
 
-    The button teardown and idle scheduling observations identify engineering
-    work rather than asserting a particular implementation must remain broken.
+    Button teardown is a strict regression gate; idle scheduling remains a
+    diagnostic observation until the broader engine optimization is implemented.
     """
     ctx,page,errors,external=context_for(browser,'no-preference')
     try:
@@ -233,6 +233,16 @@ def audit_lifecycle_observations(browser):
             const after=fx.diagnostics();
             for(let i=0;i<180;i++)fx.advance(.016);
             const drained=fx.diagnostics();
+            fixture.append(button);
+            const neutral=button.shadowRoot.querySelector('.btn').style.transform==='' &&
+                !button.shadowRoot.querySelector('.btn').classList.contains('inv');
+            button.click();
+            button.remove();
+            fixture.append(button);
+            fx.advance(.21);
+            const reconnected=fx.diagnostics();
+            button.remove();
+            for(let i=0;i<180;i++)fx.advance(.016);
             const badge=document.createElement('celrift-badge');
             fixture.append(badge);
             for(let i=0;i<120;i++)fx.advance(.016);
@@ -240,10 +250,13 @@ def audit_lifecycle_observations(browser):
             badge.remove();
             fx.advance(.016);
             const end=fx.diagnostics();
-            return {before,detached,after,drained,idle,end,
+            return {before,detached,after,drained,neutral,reconnected,idle,end,
                 delayedWorkAfterDetach:after.pendingTimers>0,
                 idleComponentFrameCallbacks:idle.frameCallbacks};
         }""")
+        assert result['detached']['pendingTimers']==0 and result['after']['pendingTimers']==0,(BROWSER,result)
+        assert result['after']['activeEffects']<=result['detached']['activeEffects'],(BROWSER,result)
+        assert result['neutral'] and result['reconnected']['pendingTimers']==0,(BROWSER,result)
         assert result['end']['frameCallbacks']==0,(BROWSER,result)
         assert result['end']['callbackErrors']==0 and not errors and not external,(BROWSER,result,errors,external)
         print('LIFECYCLE_AUDIT '+BROWSER+' '+json.dumps(result,sort_keys=True),flush=True)
