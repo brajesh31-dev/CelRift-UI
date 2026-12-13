@@ -26,7 +26,7 @@ for(const [path,route] of routes){
   assert.ok(/<html\s+lang="en"/i.test(source),path+': missing document language');
   // Count attributes independently of order and quote style so extra directives
   // cannot evade the exact-format assertions below.
-  const tags=[...h.replace(/<!--[\s\S]*?-->/g,'').matchAll(/<(meta|link)\b([^>]+)>/gi)].map(m=>{
+  const tags=[...h.matchAll(/<!--[\s\S]*?-->|<(meta|link)\b([^>]+)>/gi)].filter(m=>m[1]!==undefined).map(m=>{
     const attrs=Object.fromEntries([...m[2].matchAll(/([\w:-]+)\s*=\s*(?:"([^"]*)"|'([^']*)'|([^\s"'=<>\x60]+))/g)].map(a=>[a[1].toLowerCase(),a[2]??a[3]??a[4]]));
     return {type:m[1].toLowerCase(),attrs};
   });

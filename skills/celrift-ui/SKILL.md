@@ -50,10 +50,10 @@ These are the corrections that came up most.
 
 A component that runs without errors has told you nothing about how it reacts.
 
-1. Serve the folder and run `look.mjs` on the page, with `--act` to press, click or drag at the right moment:
+1. Serve the folder and run `look.mjs` on the page, with `--act` to click a selector at the right moment:
 
    ```sh
-   node look.mjs "http://localhost:8000/starter.html" --select like-button --act "0:document.querySelector('like-button').shadowRoot.querySelector('button').click()" --times 0,0.05,0.12,0.25,0.45,0.8
+   node look.mjs "http://localhost:8000/starter.html" --select like-button --act "0:like-button >>> button" --times 0,0.05,0.12,0.25,0.45,0.8
    ```
 
 2. Open the sheet and read each frame: is the hit frame clear, does anything cover the label, does each effect leave by shrinking, is there a frame where nothing is happening that should be.

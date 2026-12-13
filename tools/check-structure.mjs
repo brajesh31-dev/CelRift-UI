@@ -94,8 +94,10 @@ function verifyLocal(from,target){
   checked++;
 }
 for(const p of pages){
-  const html=read(p).replace(/<!--[\s\S]*?-->/g,'');
-  for(const m of html.matchAll(/<(?:script|link|img|a|iframe|source)\b[^>]*?\b(?:src|href)=["']([^"']+)["']/gi))verifyLocal(p,m[1]);
+  // Consume comments as tokens instead of joining the text around them.
+  for(const m of read(p).matchAll(/<!--[\s\S]*?-->|<(?:script|link|img|a|iframe|source)\b[^>]*?\b(?:src|href)=["']([^"']+)["']/gi)) {
+    if(m[1]!==undefined)verifyLocal(p,m[1]);
+  }
 }
 for(const p of docs){
   const md=read(p).replace(/^(\s*)(?:\x60{3}|~{3})[^\n]*\n[\s\S]*?^\1(?:\x60{3}|~{3})[^\n]*$/gm,'');

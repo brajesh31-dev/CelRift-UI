@@ -91,10 +91,10 @@ for p in workflows:
     assert not re.search(r'gh\s+api\s+--method\s+POST|(?:npm|pnpm)\s+publish\b|gh\s+release\s+create\b',source),p+': unexpected release publication path'
     if p=='.github/workflows/pages-showcase.yml':
         approved={
-            'actions/configure-pages@983d7736d9b0ae728b81ab479565c72886d7745b',
-            'actions/upload-pages-artifact@56afc609e74202658d3ffba0e8f6dda462b719fa',
+            'actions/configure-pages@45bfe0192ca1faeb007ade9deae92b16b8254a0d',
+            'actions/upload-pages-artifact@fc324d3547104276b827a68afc52ff2a11cc49c9',
             'actions/deploy-pages@d6db90164ac5ed86f2b6aed7e0febac5b3c0c03e',
-            'actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683',
+            'actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1',
         }
         actions=set(re.findall(r'^\s*(?:-\s*)?uses:\s*([^\s#]+)',source,re.M))
         assert actions<=approved,p+': unapproved Pages action'

@@ -24,8 +24,35 @@ await send('Emulation.setDeviceMetricsOverride', { width: 390, height: 900, devi
 await send('Emulation.setTouchEmulationEnabled', { enabled: true });
 await send('Page.enable'); await send('Page.navigate', { url: URL_ }); await sleep(2200);
 
-const find = (s) => { const [host, inner] = s.split(' >>> '); return inner ? `document.querySelector(${JSON.stringify(host)}).shadowRoot.querySelector(${JSON.stringify(inner)})` : `document.querySelector(${JSON.stringify(host)})`; };
-const at = async (s, fx = 0.5, fy = 0.5) => JSON.parse(await ev(`(() => { const e = ${find(s)}; e.scrollIntoView({ block: 'center' }); const b = e.getBoundingClientRect(); return JSON.stringify([b.left + b.width * ${fx}, b.top + b.height * ${fy}]); })()`));
+const documentId = (await send('Runtime.evaluate', { expression: 'document' })).result.objectId;
+const elementAction = async (selector, operation, first, second) => {
+  const result=await send('Runtime.callFunctionOn',{
+    objectId:documentId,
+    functionDeclaration:`function(selector,operation,first,second) {
+      const [host,inner]=selector.split(' >>> ');
+      const root=this.querySelector(host);
+      const el=inner ? root.shadowRoot.querySelector(inner) : root;
+      if(!el) throw new Error('Missing tested element');
+      switch(operation){
+        case 'point': {
+          el.scrollIntoView({block:'center'});
+          const b=el.getBoundingClientRect();
+          return [b.left+b.width*first,b.top+b.height*second];
+        }
+        case 'style': return el.style.getPropertyValue(first);
+        case 'attribute': return el.getAttribute(first);
+        case 'focus': el.focus(); return true;
+        case 'text': return el.textContent;
+        default: throw new Error('Unsupported test operation');
+      }
+    }`,
+    arguments:[selector,operation,first??null,second??null].map(value=>({value})),
+    returnByValue:true
+  });
+  if(result.exceptionDetails)throw new Error(result.exceptionDetails.text);
+  return result.result.value;
+};
+const at = (s, fx = 0.5, fy = 0.5) => elementAction(s,'point',fx,fy);
 const touch = (type, x, y) => send('Input.dispatchTouchEvent', { type, touchPoints: type === 'touchEnd' ? [] : [{ x, y }] });
 const tap = async (s, fx, fy) => { const [x, y] = await at(s, fx, fy); await sleep(150); await touch('touchStart', x, y); await touch('touchEnd', x, y); };
 const key = async (k, code) => { await send('Input.dispatchKeyEvent', { type: 'keyDown', key: k, code: k, windowsVirtualKeyCode: code }); await send('Input.dispatchKeyEvent', { type: 'keyUp', key: k, code: k, windowsVirtualKeyCode: code }); };
@@ -42,21 +69,21 @@ check('one shared v2 core', (await ev('window.CelRiftFX.version')) === 2);
 check('all 38 katakana words registered', (await ev('Object.keys(window.CelRiftFX.words).length')) === 38, await ev('Object.keys(window.CelRiftFX.words).length'));
 
 // Classic v1 tests
-{ await tap('celrift-button[data-demo=primary] >>> .btn'); await sleep(1200); check('button: tap fires click and done() lands the check', +(await ev(`${find('celrift-button[data-demo=primary] >>> .btn')}.style.getPropertyValue('--ok')`)) > 0.5); }
+{ await tap('celrift-button[data-demo=primary] >>> .btn'); await sleep(1200); check('button: tap fires click and done() lands the check', +(await elementAction('celrift-button[data-demo=primary] >>> .btn','style','--ok')) > 0.5); }
 { await tap('celrift-toggle >>> .tog'); await sleep(500); check('toggle: tap turns it on', await ev(`document.querySelector('celrift-toggle').checked`));
-  check('toggle: aria-checked follows', (await ev(`${find('celrift-toggle >>> .tog')}.getAttribute('aria-checked')`)) === 'true'); }
+  check('toggle: aria-checked follows', (await elementAction('celrift-toggle >>> .tog','attribute','aria-checked')) === 'true'); }
 { const [x, y] = await at('celrift-slider >>> .sld', 0.2); const [x1] = await at('celrift-slider >>> .sld', 0.9); await sleep(200); await touch('touchStart', x, y);
   for (let i = 1; i <= 10; i++) { await touch('touchMove', x + (x1 - x) * i / 10, y); await sleep(25); } await touch('touchEnd', x1, y); await sleep(400);
   const v = +(await ev(`document.querySelector('celrift-slider').value`)); check('slider: a drag moves it', v > 70, v);
-  await ev(`${find('celrift-slider >>> input')}.focus()`); await key('ArrowLeft', 37); await sleep(200); check('slider: arrow key steps it', +(await ev(`document.querySelector('celrift-slider').value`)) === v - 1); }
+  await elementAction('celrift-slider >>> input','focus'); await key('ArrowLeft', 37); await sleep(200); check('slider: arrow key steps it', +(await ev(`document.querySelector('celrift-slider').value`)) === v - 1); }
 { await tap('celrift-checkbox >>> .box'); await sleep(400); check('checkbox: tap ticks it', await ev(`document.querySelector('celrift-checkbox').checked`)); }
 { await tap('celrift-radio >>> label:nth-child(2) .dot'); await sleep(400); check('radio: tap selects B', (await ev(`document.querySelector('celrift-radio').value`)) === 'b'); }
 { await tap('celrift-input >>> input'); await sleep(200); await type('hey'); await sleep(300); check('input: typing sets the value', (await ev(`document.querySelector('celrift-input').value`)) === 'hey'); }
 { await tap('celrift-tabs >>> button:nth-of-type(3)'); await sleep(500); check('tabs: tap selects the third', (await ev(`document.querySelector('celrift-tabs').selected`)) === 2);
-  await ev(`${find('celrift-tabs >>> button:nth-of-type(3)')}.focus()`); await key('ArrowLeft', 37); await sleep(300); check('tabs: arrow key moves back', (await ev(`document.querySelector('celrift-tabs').selected`)) === 1); }
+  await elementAction('celrift-tabs >>> button:nth-of-type(3)','focus'); await key('ArrowLeft', 37); await sleep(300); check('tabs: arrow key moves back', (await ev(`document.querySelector('celrift-tabs').selected`)) === 1); }
 { await tap('celrift-rating >>> button:nth-child(4)'); await sleep(700); check('rating: tap sets four', (await ev(`document.querySelector('celrift-rating').value`)) === 4); }
 { await at('celrift-progress'); let done = false; for (let i = 0; i < 24 && !done; i++) { await sleep(500); done = await ev(`document.querySelector('celrift-progress').done`); }
-  check('progress: the demo load completes', done, await ev(`${find('celrift-progress >>> .pct')}.textContent`)); }
+  check('progress: the demo load completes', done, await elementAction('celrift-progress >>> .pct','text')); }
 { await tap('[data-demo=save] >>> .btn'); await sleep(900); check('toast: it arrives', await ev(`document.querySelector('celrift-toast').open`)); }
 { await tap('celrift-tooltip >>> .help'); await sleep(600); check('tooltip: tap opens it', await ev(`document.querySelector('celrift-tooltip').open`)); await key('Escape', 27); await sleep(300); check('tooltip: Escape closes it', !(await ev(`document.querySelector('celrift-tooltip').open`))); }
 

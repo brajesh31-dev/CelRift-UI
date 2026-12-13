@@ -19,9 +19,12 @@ const errors = [];
 const obsoleteNamespace = new RegExp(['sa','kuga'].join('') + '(?:FX|[-:])','i');
 let bytes = 0;
 const textTypes = new Set(['.js','.mjs','.ts','.mts','.py','.sh','.html','.css','.json','.md','.txt','.svg','.yml','.yaml','.cff','(extensionless)']);
-function parse(command,args,path) {
-  const result=spawnSync(command,args,{cwd:root,encoding:'utf8',timeout:30000});
-  if(result.error || result.status!==0) errors.push(path+': '+command+' syntax check failed');
+function parse(kind,file,path) {
+  const options={cwd:root,encoding:'utf8',timeout:30000,shell:false};
+  const result=kind==='node' ? spawnSync(process.execPath,['--check',file],options)
+    : kind==='python' ? spawnSync('python3',['-c','import ast, pathlib, sys; p=pathlib.Path(sys.argv[1]); ast.parse(p.read_text(encoding="utf-8"),filename=str(p))',file],options)
+    : spawnSync('bash',['-n','--',file],options);
+  if(result.error || result.status!==0) errors.push(path+': '+kind+' syntax check failed');
 }
 for(const {path,mode} of files) {
   const file=join(root,path);
@@ -52,16 +55,16 @@ for(const {path,mode} of files) {
   }
   if(ext==='.js'||ext==='.mjs') {
     syntax.javascript++;
-    parse(process.execPath,['--check',file],path);
+    parse('node',file,path);
   } else if(ext==='.json') {
     syntax.json++;
     try { JSON.parse(data.toString('utf8')); } catch { errors.push(path+': invalid JSON'); }
   } else if(ext==='.py') {
     syntax.python++;
-    parse('python3',['-c','import ast, pathlib, sys; p=pathlib.Path(sys.argv[1]); ast.parse(p.read_text(encoding="utf-8"),filename=str(p))',file],path);
+    parse('python',file,path);
   } else if(ext==='.sh') {
     syntax.shell++;
-    parse('bash',['-n',file],path);
+    parse('shell',file,path);
   }
 }
 // Inventory potential cleanup candidates, not proof of dead code. Dynamic paths,

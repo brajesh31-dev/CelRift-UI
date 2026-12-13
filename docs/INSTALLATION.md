@@ -10,7 +10,7 @@ The [v1.0.0 GitHub Release](https://github.com/brajesh31-dev/CelRift-UI/releases
 | Local preview | Git, Python 3, modern browser |
 | Build and static checks | Node.js and npm |
 | CDP browser utility | Node 22+ and Chrome/Chromium |
-| Python browser suites | Python 3, virtual environment, Playwright 1.56.0, Chromium |
+| Python browser suites | Python 3, virtual environment, Playwright (pinned in the browser requirements), Chromium |
 | Optional artwork tracing | numpy, potracer, Pillow; see [build guide](BUILD-SYSTEM.md) |
 
 ## Checkout and serve
@@ -41,7 +41,7 @@ The static tools use Node built-ins; there are no declared runtime dependencies.
 
 ~~~sh
 python3 -m venv .venv
-.venv/bin/python -m pip install playwright==1.56.0
+.venv/bin/python -m pip install -r tools/browser-dependencies/requirements.txt
 .venv/bin/python -m playwright install chromium
 .venv/bin/python tools/test-gallery.py
 ~~~

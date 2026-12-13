@@ -14,7 +14,7 @@ jobs:
     timeout-minutes: 15
     steps:
       - name: Checkout
-        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
         with:
           persist-credentials: false
       - name: Install test-only browser tooling
@@ -29,6 +29,15 @@ jobs:
             .venv/bin/python "$test"
             echo "::endgroup::"
           done
+      - name: Verify the selector-only frame recorder
+        run: |
+          set -euo pipefail
+          python3 -m http.server 8131 --bind 127.0.0.1 > "$RUNNER_TEMP/celrift-preview.log" 2>&1 &
+          server=$!
+          trap 'kill "$server"' EXIT
+          curl -fsS --retry 5 --retry-connrefused http://127.0.0.1:8131/checkbox/ -o /dev/null
+          node skills/celrift-ui/look.mjs http://127.0.0.1:8131/checkbox/ --select celrift-checkbox --act '0:celrift-checkbox >>> input' --times 0,0.2 --out "$RUNNER_TEMP/celrift-frames.png"
+          test -s "$RUNNER_TEMP/celrift-frames.png"
       - name: Record commit-scoped verification summary
         if: always()
         env:

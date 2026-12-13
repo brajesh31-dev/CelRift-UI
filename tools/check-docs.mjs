@@ -96,7 +96,7 @@ console.log('PASS: README, engineering guides and AI context agree with all '+co
 const eventRows = apiContract.components.map(c => {
   const types=c.events.map(e => {
     assert.equal(typeof c.eventTypes?.[e],'string',c.name+' event type '+e);
-    return '\x60'+e+'\x60: \x60'+c.eventTypes[e].replace(/\|/g,'\\|')+'\x60';
+    return '\x60'+e+'\x60: \x60'+c.eventTypes[e].replaceAll('\\','\\\\').replaceAll('|','\\|')+'\x60';
   });
   return '| ['+c.name+'](../'+c.name+'/README.md) | '+(types.join('; ')||'—')+' |';
 });
