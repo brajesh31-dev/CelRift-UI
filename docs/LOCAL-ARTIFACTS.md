@@ -1,6 +1,6 @@
 # Local distribution artifacts
 
-The Phase I builder prepares private development candidates from the exact checked-out commit. It is independent of public registries and never uploads or publishes. The package remains marked private.
+The distribution builder prepares private development candidates from the exact checked-out commit. It is independent of public registries and never uploads or publishes. The package remains marked private.
 
 ## Artifact inventory
 
@@ -34,7 +34,7 @@ The local distribution workflow builds the archives twice, verifies exact source
 
 The builder does not create Git tags, GitHub Releases, CDN objects, public registry versions or signing keys. Preserve LICENSE and NOTICE.md in every distribution.
 
-## Phase N package acceptance
+## Package acceptance
 
 The package allowlist explicitly includes each component guide, the project emblem and changelog. The prepack command runs the static test suite, README validation and technical documentation checks. The package-manager fixture installs the local tarball with npm, pnpm, Yarn or Bun, compares installed files to archived bytes, verifies all 62 exported paths and rejects internal or undocumented package subpaths. It also confirms that the archive has no runtime dependency graph or install lifecycle hooks.
 
