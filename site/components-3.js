@@ -1415,7 +1415,7 @@ class CelRiftNotifyStack extends fx.Base {
     const p2x = target.x - 118, p2y = target.y - 14;
     const p3x = target.x,       p3y = target.y;
 
-    celriftContrail((u) => {
+    this.launchContrail((u) => {
       const m = 1 - u;
       const bx = m * m * m * p0x + 3 * m * m * u * p1x + 3 * m * u * u * p2x + u * u * u * p3x;
       const by = m * m * m * p0y + 3 * m * m * u * p1y + 3 * m * u * u * p2y + u * u * u * p3y;
@@ -1446,7 +1446,7 @@ class CelRiftNotifyStack extends fx.Base {
     const r = at(el);
     const endX = r.x + 124, endY = r.y - 92;
 
-    celriftContrail((u) => {
+    this.launchContrail((u) => {
       const loop = Math.sin(u * Math.PI);
       return [
         r.x + (endX - r.x) * u + Math.sin(u * Math.PI * 2) * 24 * loop,
@@ -1499,7 +1499,7 @@ class CelRiftNotifyStack extends fx.Base {
     ];
     rects.forEach((r, i) => {
       const tg = targets[i % targets.length];
-      celriftContrail((u) => {
+      this.launchContrail((u) => {
         const s = Math.sin(u * Math.PI);
         const a = tg.loopSign * u * Math.PI * 1.9;
         const bx = r.x + (tg.ex - r.x) * u + tg.kickX * s * (1 - u * 0.4);
@@ -1541,6 +1541,15 @@ class CelRiftNotifyStack extends fx.Base {
 
   finishClear() { this.clearing = false; this.acts.classList.remove('dim'); this.clearBtn.disabled = this.addBtn.disabled = false; this.renderStack(); }
   disconnectedCallback() { this.cancelEffects(); super.disconnectedCallback(); this.seq++; if (this.ready) this.finishClear(); }
+  launchContrail(evalPt, options = {}) {
+    // Keep logical arrival independent of rendering, but give this component ownership
+    // of the completion timer so removing it cannot retain a stale arrival callback.
+    const { onArrive, ...effectOptions } = options;
+    if (typeof onArrive === 'function') {
+      this.scheduleEffect(fx.calm ? 0 : Math.max(0, (effectOptions.life ?? 0.56) * fx.clamp(effectOptions.flightFrac ?? 0.62) * 1000), onArrive);
+    }
+    celriftContrail(evalPt, effectOptions);
+  }
   scheduleEffect(ms, callback) {
     if (!this.isConnected) return;
     const timers = this.effectTimers ||= new Set();
