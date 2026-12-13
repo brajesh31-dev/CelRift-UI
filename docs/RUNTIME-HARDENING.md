@@ -1,6 +1,6 @@
 # Runtime hardening and accessibility regressions
 
-Phase K adds a targeted browser regression layer for data rendering, native control semantics, focus, and repeated animation cleanup. It complements CodeQL, the defensive tracked-file audit, the existing cross-engine matrix, gallery accessibility checks and local performance comparison.
+A targeted browser regression layer adds coverage for data rendering, native control semantics, focus, and repeated animation cleanup. It complements CodeQL, the defensive tracked-file audit, the existing cross-engine matrix, gallery accessibility checks and local performance comparison.
 
 ## Changes
 
