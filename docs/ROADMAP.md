@@ -72,6 +72,25 @@ The GitHub Release is the trigger for the existing stable npm workflow; do not p
 
 ## Starting status
 
-The prior v1.0.1 release and its recorded checks are a baseline, not acceptance evidence for this new cycle. All phases require fresh verification. The roadmap and Dependabot configuration change are planning and configuration work only. No new version, tag, package, or stable Pages promotion is authorized by this roadmap.
+The prior v1.0.1 release is a historical baseline. Phase A is accepted within its defined repository-foundation scope on the exact audited commit below. Phases B through V require fresh acceptance evidence. No new version, tag, package, or stable Pages promotion is authorized by this roadmap.
+
+### Phase A — repository foundation acceptance
+
+Status: complete on audited commit [5a7ce9e](https://github.com/brajesh31-dev/CelRift-UI/commit/5a7ce9edd305b68655310cfd8fe688fb1f6e1de3). The [engine verification run](https://github.com/brajesh31-dev/CelRift-UI/actions/runs/49171600971) passed every job step, including the tracked inventory, format audit, generated build, package structure and documentation gates.
+
+| Foundation check | Result |
+| --- | --- |
+| Git tree and tracked inventory | 409 blobs, 16,074,856 bytes, all regular 100644 files, no truncated tree. |
+| File classification and syntax | All 409 files classified; source audit reported no errors; format decoding and inline script parsing passed. |
+| Portability and repository hygiene | Portable paths, index integrity and exclusion of tracked local build/dependency outputs passed. |
+| References | 933 local links passed the format audit; the narrower structure check passed 485 references. |
+| Duplicate content | One exact nonempty duplicate group: core.js and skills/celrift-ui/core.js. Keep both; the standalone skill requires its synchronized copy, enforced by the build and structure check. |
+| Unused tool and asset candidates | No files in the tool/asset reference inventory lacked literal references. This is not proof of semantic usage; no safe deletion candidate was established. |
+| Component and package structure | 60 component directories, 61 gallery demos, 62 exports, registry paths, declarations, package allowlist and generated build checks passed. |
+| Configuration and documentation | 12 workflow files, private package guard, README, 15 indexed technical guides, API inventory and notice delivery checks passed. |
+
+Cleanup decision: retain the canonical engine, generated standalone and gallery sources, skill resources, source artwork, test fixtures and engineering guides. No file deletion or runtime source modification is justified by the current foundation evidence. The repository has no identified foundation failure requiring a code fix. Keep dependency vulnerability remediation under Phase J and deeper semantic inspection under Phase B.
+
+The acceptance record itself is a documentation-only follow-up to the audited commit; subsequent CI must be checked separately. No assertion of exhaustive runtime correctness, independent rights verification, or release readiness follows from Phase A.
 
 See [testing](TESTING.md), [distribution](DISTRIBUTION.md), [local artifacts](LOCAL-ARTIFACTS.md), [verification](VERIFICATION.md) and [release requirements](RELEASE-BLOCKERS.md).
