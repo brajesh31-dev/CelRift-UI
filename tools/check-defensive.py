@@ -59,6 +59,11 @@ for p in workflows:
     for action in re.findall(r'^\s*(?:-\s*)?uses:\s*([^\s#]+)',source,re.M):
         assert re.fullmatch(r'[^@\s]+@[a-f0-9]{40}',action),p+': unpinned action'
     assert 'persist-credentials: false' in source,p+': checkout credentials not disabled'
+    assert 'runs-on: ubuntu-24.04' in source and 'runs-on: ubuntu-latest' not in source,p+': runner drift'
+    assert re.search(r'^  push:\s*\n    branches: \[main\]',source,re.M),p+': missing main push verification'
+    assert not re.search(r'^    paths(?:-ignore)?:',source,re.M),p+': incomplete commit coverage'
+    assert 'GITHUB_STEP_SUMMARY' in source and 'JOB_RESULT: ${{ job.status }}' in source,p+': missing commit-scoped result'
+    assert not re.search(r'^\s+continue-on-error:\s*true',source,re.M),p+': unexpected soft failure'
     assert not re.search(r'^\s+(?:contents|packages):\s*write\s*$',source,re.M),p+': unexpected repository/package write permission'
     assert not re.search(r'gh\s+api\s+--method\s+POST|(?:npm|pnpm)\s+publish\b|gh\s+release\s+create\b',source),p+': unexpected release publication path'
     if p=='.github/workflows/pages-showcase.yml':

@@ -1,12 +1,13 @@
 """Cross-engine local preview and API contract smoke test. No external requests."""
 import json
 import os
+import subprocess
 import threading
 from functools import partial
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 from urllib.parse import urlsplit
-from playwright.sync_api import sync_playwright
+from playwright.sync_api import sync_playwright, TimeoutError as PlaywrightTimeout
 
 ROOT=Path(__file__).resolve().parents[1]
 CONTRACT=json.loads((ROOT/'docs/api-contract.json').read_text())
@@ -24,6 +25,21 @@ BASE_PARTS=urlsplit(BASE)
 def ck(ok,msg):
     assert ok,msg
     print('PASS',msg,flush=True)
+
+def verify_live_version(context):
+    if not PUBLIC:
+        return
+    sha=subprocess.check_output(['git','rev-parse','HEAD'],cwd=ROOT,text=True).strip()
+    response=context.request.get(BASE+'version.json',headers={'Cache-Control':'no-cache'},timeout=30000)
+    assert response.ok and response.json()['commit']==sha, 'Live preview commit mismatch'
+
+def wait_ready(page, name):
+    try:
+        page.wait_for_function("n=>document.querySelector('celrift-'+n)?.ready",arg=name)
+    except PlaywrightTimeout:
+        state=page.evaluate("""n=>({path:location.pathname,tag:'celrift-'+n,registered:!!customElements.get('celrift-'+n),present:!!document.querySelector('celrift-'+n),scripts:[...document.scripts].map(s=>s.src).filter(Boolean)})""",name)
+        print('INITIALIZATION_TIMEOUT '+json.dumps(state),flush=True)
+        raise
 
 def audit(page, kind, width, motion):
     page.goto(BASE,wait_until='load')
@@ -101,7 +117,7 @@ def audit(page, kind, width, motion):
         for n in NAMES:
             for suffix in ('','?embed=1'):
                 page.goto(BASE+n+'/'+suffix,wait_until='load')
-                page.wait_for_function("n=>document.querySelector('celrift-'+n)?.ready",arg=n)
+                wait_ready(page,n)
                 state=page.evaluate("""n=>({ready:document.querySelector('celrift-'+n).ready,embed:document.documentElement.classList.contains('embed'),shell:!!document.querySelector('.detail-nav'),scroll:document.documentElement.scrollWidth,width:document.documentElement.clientWidth})""",n)
                 ck(state['ready'] and state['embed']==bool(suffix) and state['shell']!=bool(suffix) and state['scroll']<=state['width']+2,label+' '+n+(' embed' if suffix else ' detail')+' '+str(state))
 
@@ -124,8 +140,15 @@ try:
                 page=context.new_page()
                 page.on('pageerror',lambda e:errors.append(str(e)))
                 page.on('response',lambda response:failed.append(response.url) if response.url.startswith(BASE) and response.status>=400 else None)
-                audit(page,kind,width,motion)
-                ck(not errors and not failed and not external,f'{kind} {width} {motion} browser/local-resource/network checks: {errors} {failed} {external}')
+                page.on('requestfailed',lambda request:failed.append(request.url+' '+str(request.failure)) if request.url.startswith(BASE) else None)
+                try:
+                    verify_live_version(context)
+                    audit(page,kind,width,motion)
+                    verify_live_version(context)
+                    ck(not errors and not failed and not external,f'{kind} {width} {motion} browser/local-resource/network checks: {errors} {failed} {external}')
+                except Exception:
+                    print('BROWSER_FAILURE '+json.dumps({'browser':kind,'width':width,'motion':motion,'url':page.url,'page_errors':errors,'resource_failures':failed,'external_hosts':external}),flush=True)
+                    raise
                 context.close()
         browser.close()
 finally:

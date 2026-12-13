@@ -12,7 +12,7 @@ permissions:
 
 jobs:
   engine:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 15
     steps:
       - name: Checkout exact commit
@@ -46,3 +46,9 @@ jobs:
         run: python3 tools/check-defensive.py
       - name: Verify tracing file safeguards
         run: python3 tools/test-trace.py
+      - name: Record commit-scoped verification summary
+        if: always()
+        env:
+          JOB_RESULT: ${{ job.status }}
+        run: |
+          printf '### Verification result\n\n- Commit: `%s`\n- Job: `%s`\n- Result: **%s**\n' "$GITHUB_SHA" "$GITHUB_JOB" "$JOB_RESULT" >> "$GITHUB_STEP_SUMMARY"

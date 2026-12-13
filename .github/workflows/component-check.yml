@@ -3,12 +3,6 @@ name: Component interaction verification
 on:
   push:
     branches: [main]
-    paths:
-      - 'docs/VERIFICATION.md'
-      - '**/*.js'
-      - 'tools/test-*.py'
-      - 'registry.json'
-      - '.github/workflows/component-check.yml'
   workflow_dispatch:
 
 permissions:
@@ -35,3 +29,9 @@ jobs:
             .venv/bin/python "$test"
             echo "::endgroup::"
           done
+      - name: Record commit-scoped verification summary
+        if: always()
+        env:
+          JOB_RESULT: ${{ job.status }}
+        run: |
+          printf '### Verification result\n\n- Commit: `%s`\n- Job: `%s`\n- Result: **%s**\n' "$GITHUB_SHA" "$GITHUB_JOB" "$JOB_RESULT" >> "$GITHUB_STEP_SUMMARY"

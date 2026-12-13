@@ -38,6 +38,10 @@ The [component workflow](../.github/workflows/component-check.yml) runs eight is
 
 ## Change boundaries
 
-Use atomic commits when generated outputs and consumers must remain synchronized. Documentation-only changes need not trigger a new Pages deployment. Maintain the current preview guards, notices and project attribution. Do not modify repository visibility, publication credentials, or release tags as part of ordinary development. Document failures instead of marking unexecuted tests as passing.
+Use atomic commits when generated outputs and consumers must remain synchronized. Every main push triggers all ten configured workflows, including the Pages preview deployment, for exact-commit acceptance. Maintain the current preview guards, notices and project attribution. Do not modify repository visibility, publication credentials, or release tags as part of ordinary development. Document failures instead of marking unexecuted tests as passing.
 
 See [build system](BUILD-SYSTEM.md), [roadmap](ROADMAP.md), and [provenance](../NOTICE.md).
+
+## CI evidence and runner controls
+
+Workflows run on Ubuntu 24.04 with SHA-pinned actions, bounded job timeouts and read-only repository access except the approved security-analysis and Pages permissions. All main pushes run the complete workflow inventory. Job summaries report the exact commit, job and result, even on a failed test. Screenshots and private package candidates remain runner-local; public package publication is not enabled. The browser verification logs component initialization failures with the route, registration state and resource errors, and checks the hosted commit before and after each viewport/motion run. This does not retry or suppress failed assertions.

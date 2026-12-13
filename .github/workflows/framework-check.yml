@@ -22,3 +22,9 @@ jobs:
           bash tools/install-browser-tests.sh chromium
       - name: Build and exercise local package consumers
         run: .venv/bin/python tools/check-frameworks.py
+      - name: Record commit-scoped verification summary
+        if: always()
+        env:
+          JOB_RESULT: ${{ job.status }}
+        run: |
+          printf '### Verification result\n\n- Commit: `%s`\n- Job: `%s`\n- Result: **%s**\n' "$GITHUB_SHA" "$GITHUB_JOB" "$JOB_RESULT" >> "$GITHUB_STEP_SUMMARY"

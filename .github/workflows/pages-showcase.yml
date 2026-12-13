@@ -65,6 +65,13 @@ jobs:
         with:
           path: _pages
 
+      - name: Record commit-scoped verification summary
+        if: always()
+        env:
+          JOB_RESULT: ${{ job.status }}
+        run: |
+          printf '### Verification result\n\n- Commit: `%s`\n- Job: `%s`\n- Result: **%s**\n' "$GITHUB_SHA" "$GITHUB_JOB" "$JOB_RESULT" >> "$GITHUB_STEP_SUMMARY"
+
   deploy:
     if: github.ref == 'refs/heads/main'
     needs: build
@@ -94,6 +101,13 @@ jobs:
           curl -fsSL --retry 5 "$base/version.json" | python3 -c 'import json,os,sys; assert json.load(sys.stdin)["commit"]==os.environ["GITHUB_SHA"]'
           echo "Verified public preview: $base/"
 
+      - name: Record commit-scoped verification summary
+        if: always()
+        env:
+          JOB_RESULT: ${{ job.status }}
+        run: |
+          printf '### Verification result\n\n- Commit: `%s`\n- Job: `%s`\n- Result: **%s**\n' "$GITHUB_SHA" "$GITHUB_JOB" "$JOB_RESULT" >> "$GITHUB_STEP_SUMMARY"
+
   live-browser:
     if: github.ref == 'refs/heads/main'
     needs: deploy
@@ -115,3 +129,9 @@ jobs:
           CELRIFT_PUBLIC_BASE: https://brajesh31-dev.github.io/CelRift-UI/
           BROWSER: chromium
         run: .venv/bin/python tools/check-cross-browser.py
+      - name: Record commit-scoped verification summary
+        if: always()
+        env:
+          JOB_RESULT: ${{ job.status }}
+        run: |
+          printf '### Verification result\n\n- Commit: `%s`\n- Job: `%s`\n- Result: **%s**\n' "$GITHUB_SHA" "$GITHUB_JOB" "$JOB_RESULT" >> "$GITHUB_STEP_SUMMARY"

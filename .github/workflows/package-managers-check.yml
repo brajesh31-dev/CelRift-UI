@@ -25,3 +25,9 @@ jobs:
         env:
           PACKAGE_MANAGER: ${{ matrix.manager }}
         run: python3 tools/check-package-managers.py
+      - name: Record commit-scoped verification summary
+        if: always()
+        env:
+          JOB_RESULT: ${{ job.status }}
+        run: |
+          printf '### Verification result\n\n- Commit: `%s`\n- Job: `%s`\n- Result: **%s**\n' "$GITHUB_SHA" "$GITHUB_JOB" "$JOB_RESULT" >> "$GITHUB_STEP_SUMMARY"

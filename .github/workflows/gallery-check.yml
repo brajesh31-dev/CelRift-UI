@@ -3,16 +3,6 @@ name: Gallery showcase verification
 on:
   push:
     branches: [main]
-    paths:
-      - 'docs/VERIFICATION.md'
-      - '**/*.html'
-      - 'site/**'
-      - 'tools/test-gallery.py'
-      - 'tools/test-responsive.py'
-      - 'tools/test-accessibility.py'
-      - 'tools/test-runtime-hardening.py'
-      - '**/*.js'
-      - '.github/workflows/gallery-check.yml'
   workflow_dispatch:
 
 permissions:
@@ -38,3 +28,9 @@ jobs:
       - name: Verify literal data and native keyboard semantics
         run: .venv/bin/python tools/test-runtime-hardening.py
       # Screenshot evidence stays on the runner; no artwork-containing artifacts uploaded during the hold.
+      - name: Record commit-scoped verification summary
+        if: always()
+        env:
+          JOB_RESULT: ${{ job.status }}
+        run: |
+          printf '### Verification result\n\n- Commit: `%s`\n- Job: `%s`\n- Result: **%s**\n' "$GITHUB_SHA" "$GITHUB_JOB" "$JOB_RESULT" >> "$GITHUB_STEP_SUMMARY"

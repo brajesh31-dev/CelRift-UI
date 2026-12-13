@@ -2,14 +2,6 @@ name: Showcase performance comparison
 on:
   push:
     branches: [main]
-    paths:
-      - 'docs/VERIFICATION.md'
-      - 'tools/test-performance.py'
-      - 'tools/test-effect-stress.py'
-      - 'site/**'
-      - 'index.html'
-      - 'core.js'
-      - '.github/workflows/performance-check.yml'
   workflow_dispatch:
 permissions:
   contents: read
@@ -29,3 +21,9 @@ jobs:
       - name: Stress real animation effects and verify cleanup
         run: .venv/bin/python tools/test-effect-stress.py
       # Benchmark numbers are printed in the job log; do not upload source or preview artifacts.
+      - name: Record commit-scoped verification summary
+        if: always()
+        env:
+          JOB_RESULT: ${{ job.status }}
+        run: |
+          printf '### Verification result\n\n- Commit: `%s`\n- Job: `%s`\n- Result: **%s**\n' "$GITHUB_SHA" "$GITHUB_JOB" "$JOB_RESULT" >> "$GITHUB_STEP_SUMMARY"
