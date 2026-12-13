@@ -24,3 +24,9 @@ Record browser/version, OS, viewport, motion preference, component name, relevan
 ## Verification
 
 Use npm test for static and engine problems, then the relevant Chromium suite. See [development](DEVELOPMENT.md), [compatibility](COMPATIBILITY.md), and [component guides](../README.md). Do not remove provenance notices or publication safeguards to resolve an unrelated test failure.
+
+## Diagnose event and form problems
+
+If a listener does not run, first wait for registration with customElements.whenDefined and attach the listener to the host. Check the [typed event lookup](COMPONENT-API.md): native input and change events do not necessarily carry CustomEvent detail. Programmatic property assignments may intentionally avoid user interaction events. For form-associated controls, check name, form ownership, disabled fieldsets and the component's reset contract before inspecting private shadow markup.
+
+If a component loses its visual state after removal, reproduce the detach/reconnect sequence without other libraries and compare its current public properties. Delayed effects should not substitute for application timers. Record the exact commit and whether reduced motion changes the reproduction.

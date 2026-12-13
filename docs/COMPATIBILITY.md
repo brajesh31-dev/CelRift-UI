@@ -18,6 +18,6 @@ This document distinguishes evidence from assumptions. CelRift-UI uses native cu
 
 Run the component and gallery suites with a pinned browser version. Check all detail pages and embedded examples at narrow and wide viewport sizes. Exercise pointer, touch and keyboard input separately. Confirm that focus returns to the trigger after dismissing a dialog. Verify progress completion, form submission and reset behavior with reduced motion enabled.
 
-Consult the [regression matrix](TESTING.md) and current CI results for Firefox and WebKit coverage; do not generalize to untested versions or interactions. Device emulation cannot establish behavior on physical hardware. For assistive technology, record the operating system, browser, screen reader and exact interaction tested. Include failures and skipped cases in the report.
+Consult the [regression matrix](TESTING.md) and [commit-specific verification record](VERIFICATION.md) for Firefox and WebKit coverage; do not generalize to untested versions or interactions. Device emulation cannot establish behavior on physical hardware. For assistive technology, record the operating system, browser, screen reader and exact interaction tested. Include failures and skipped cases in the report.
 
 Consult the [verification guide](VERIFICATION.md) for local checks and the [integration guide](INTEGRATION.md) for consumer setup.

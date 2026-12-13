@@ -103,3 +103,12 @@ const eventRows = apiContract.components.map(c => {
 const eventBlock=read('docs/COMPONENT-API.md').split('<!-- event-contract:start -->\n')[1]?.split('\n<!-- event-contract:end -->')[0];
 assert.equal(eventBlock,['| Component | Documented event types |','| --- | --- |',...eventRows].join('\n'),'Typed event reference differs from API contract');
 console.log('PASS: all '+eventRows.length+' component event reference rows match API contract');
+
+// Require a titled guide for every registry item, not just a link in the central API table.
+for (const item of registryMeta.items) {
+  const path=item.name+'/README.md';
+  const guide=read(path);
+  assert.ok(/^# [^\n]+\n/.test(guide),path+': missing title');
+  assert.ok(guide.includes('celrift-'+item.name),path+': missing element tag');
+}
+console.log('PASS: '+registryMeta.items.length+' component guide titles and element tags');

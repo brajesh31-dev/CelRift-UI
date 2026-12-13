@@ -4,7 +4,7 @@ A button that reacts like an anime impact frame. Press it and it squashes flat, 
 
 The secondary variant is quieter: a small squash and three wedges at the corner.
 
-One of thirty standalone component files in this repo. Same idea in each (an ordinary control, anime reactions), different control.
+One of 60 standalone component files in this repository. Same idea in each (an ordinary control, anime reactions), different control.
 
 ## Run it
 
@@ -62,4 +62,4 @@ el.disabled = true;
 
 - **The burst behind it can be clipped.** It is drawn on a canvas inside the element that reaches 160 pixels past each edge; a parent with `overflow: hidden` cuts it off. Everything else is on the page-wide canvas and is not clipped.
 - **One label size.** The padding and the type are fixed; it does not have small or large sizes.
-- **Checked in headless Chromium** with real touch and key events. Not tried in Safari or Firefox, or with a screen reader.
+- **Verification scope:** dedicated Chromium interaction tests and the shared Chromium, Firefox and WebKit API/lifecycle matrix cover documented cases. See [compatibility](../docs/COMPATIBILITY.md) and [verification](../docs/VERIFICATION.md). Physical-device and screen-reader testing are not established.

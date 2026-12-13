@@ -18,3 +18,11 @@ AI coding tools can use these files as ordinary repository context. For tools th
 Request a single component, its documented tag and event, and a browser-only import. Ask the tool to preserve source notices and avoid assumptions about real AI, upload or authorization services. Use fictional values in demos. Validate generated HTML in a browser and compare method names against the component's API guide.
 
 A future MCP integration may expose read-only component discovery and example metadata. It is optional; do not introduce network services into the zero-runtime-dependency component package merely to provide AI integration.
+
+## Review checklist for generated integrations
+
+1. Select a real component from the [API reference](COMPONENT-API.md). Use its documented property types and typed event payloads.
+2. Select one registration path: standalone browser script or browser-only package import from a reviewed local candidate. Do not invent npm release URLs.
+3. Use labels, visible status and native keyboard behavior. Verify reduced motion independently of application success or failure.
+4. Keep application-side data and asynchronous work separate from the visual effects. Never expose credentials in HTML or sample code.
+5. Test generated markup against the actual component and consult the [verification guide](VERIFICATION.md). A generated snippet is not evidence that the integration works.

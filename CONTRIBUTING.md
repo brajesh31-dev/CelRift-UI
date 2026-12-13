@@ -9,7 +9,7 @@ Use a clean Git checkout and record the exact commit under review. Follow [devel
 ## Changes and review
 
 - Explain the defect, the smallest proposed change and expected behavior.
-- Preserve public paths, celrift- names and legacy compatibility aliases.
+- Preserve documented public paths and celrift-prefixed element names; do not introduce obsolete compatibility identifiers.
 - Keep source and generated outputs synchronized only when the applicable source rights are established. Do not edit generated copies by hand.
 - Include an exact commit, test commands, results and known failures. Do not claim unrun tests passed.
 - Keep work reviewable; no force pushes, history rewrites, unrelated changes or deletion of unmerged branches.
