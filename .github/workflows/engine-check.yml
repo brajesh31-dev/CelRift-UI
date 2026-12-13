@@ -26,7 +26,7 @@ jobs:
       - name: Install isolated pinned audit parsers
         run: |
           python3 -m venv .venv
-          .venv/bin/python -m pip install html5lib==1.1 tinycss2==1.4.0 PyYAML==6.0.3 markdown-it-py==4.0.0 Pillow==12.0.0
+          .venv/bin/python -m pip install -r tools/audit-dependencies/requirements.txt
           .venv/bin/python -m pip check
       - name: Audit every tracked format, assets and inline scripts
         run: .venv/bin/python tools/audit-formats.py
@@ -39,7 +39,7 @@ jobs:
       - name: Verify README catalog and links
         run: node tools/check-readme.mjs
       - name: Verify TypeScript consumer against public package declarations
-        run: npx --yes --package=typescript@5.9.3 tsc --noEmit --strict --target ES2022 --module NodeNext tools/type-consumer.mts tools/type-contract.mts
+        run: npm run check:types
       - name: Verify technical documentation
         run: node tools/check-docs.mjs
       - name: Defensive source and dependency review

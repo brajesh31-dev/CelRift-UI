@@ -9,11 +9,13 @@ from pathlib import Path
 
 ROOT=Path(__file__).resolve().parents[1]
 MANAGER=os.environ.get('PACKAGE_MANAGER','npm')
+PINS=json.loads((ROOT/'tools/dependencies/package.json').read_text(encoding='utf-8'))
+TOOLS={**PINS['dependencies'],**PINS['devDependencies']}
 COMMANDS={
     'npm':['npm','install','--offline','--ignore-scripts','--no-audit','--no-fund'],
-    'pnpm':['npx','--yes','--package=pnpm@10.18.3','--','pnpm','install','--offline','--ignore-scripts','--no-frozen-lockfile'],
-    'yarn':['npx','--yes','--package=yarn@1.22.22','--','yarn','install','--offline','--ignore-scripts','--non-interactive'],
-    'bun':['npx','--yes','--package=bun@1.3.4','--','bun','install','--ignore-scripts','--no-progress'],
+    'pnpm':['npx','--yes','--package=pnpm@'+TOOLS['pnpm'],'--','pnpm','install','--offline','--ignore-scripts','--no-frozen-lockfile'],
+    'yarn':['npx','--yes','--package=yarn@'+TOOLS['yarn'],'--','yarn','install','--offline','--ignore-scripts','--non-interactive'],
+    'bun':['npx','--yes','--package=bun@'+TOOLS['bun'],'--','bun','install','--ignore-scripts','--no-progress'],
 }
 assert MANAGER in COMMANDS
 if MANAGER=='npm':
@@ -66,7 +68,7 @@ console.log('PASS '+Object.keys(pkg.exports).length+' package exports and privat
         for name in ('type-consumer.mts','type-contract.mts'):
             shutil.copy2(ROOT/'tools'/name,app/name)
         for mode,module in (('NodeNext','NodeNext'),('Bundler','ESNext')):
-            subprocess.run(['npx','--yes','--package=typescript@5.9.3','--','tsc',
+            subprocess.run(['npx','--yes','--package=typescript@'+TOOLS['typescript'],'--','tsc',
                 '--noEmit','--strict','--target','ES2022','--module',module,
                 '--moduleResolution',mode,'type-consumer.mts','type-contract.mts'],cwd=app,check=True)
             print('PASS installed tarball TypeScript contracts ('+mode+')',flush=True)

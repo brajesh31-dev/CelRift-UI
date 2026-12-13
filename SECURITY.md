@@ -15,3 +15,7 @@ Include the exact commit, browser/runtime version, reproducible minimal steps, e
 Prefer local isolated browser tests, read-only CI permissions, pinned Actions and explicit review of any dependencies. No secrets are needed by the preview. A passing test or scanner does not establish absence of vulnerabilities. Keep noindex and the private package guard enabled; noindex is not confidentiality. Preserve required notices and review [NOTICE.md](NOTICE.md) before distribution. Do not deploy or publish until the documented gates are cleared.
 
 The [runtime hardening guide](docs/RUNTIME-HARDENING.md) describes targeted literal-data rendering checks and local test isolation. It is not an exhaustive security certification.
+
+## Automated dependency maintenance
+
+Dependabot version updates are configured in `.github/dependabot.yml` for GitHub Actions, the library manifest, isolated npm test tooling and Python test requirements. The test manifests are development-only, are consumed by the verification scripts and are excluded from the published library. Keep dependency pins exact. Review update PRs against the engine, browser, framework and package checks before merging; Pages action changes also require reviewing the exact SHA allowlist in `tools/check-defensive.py`. CodeQL runs on changes and weekly. Dependabot alerts and security updates are separate repository-level settings; verify them under Settings > Advanced Security. No scanner guarantees complete vulnerability coverage.

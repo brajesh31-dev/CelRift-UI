@@ -18,7 +18,7 @@ retry() {
   return 1
 }
 python3 -m venv .venv
-retry .venv/bin/python -m pip install playwright==1.56.0
+retry .venv/bin/python -m pip install -r "$(dirname "${BASH_SOURCE[0]}")/browser-dependencies/requirements.txt"
 .venv/bin/python -m pip check
 retry .venv/bin/python -m playwright install "$browser"
 

@@ -12,7 +12,8 @@ from urllib.parse import urlsplit
 from playwright.sync_api import sync_playwright
 
 ROOT = Path(__file__).resolve().parents[1]
-CLI = ['npx', '--yes', 'shadcn@4.24.1']
+PINS = json.loads((ROOT / 'tools/dependencies/package.json').read_text(encoding='utf-8'))
+CLI = ['npx', '--yes', 'shadcn@' + PINS['devDependencies']['shadcn']]
 REGISTRY = json.loads((ROOT / 'registry.json').read_text(encoding='utf-8'))
 NAMES = [item['name'] for item in REGISTRY['items']]
 assert len(NAMES) == len(set(NAMES)) == 60

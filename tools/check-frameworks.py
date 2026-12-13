@@ -66,15 +66,8 @@ with tempfile.TemporaryDirectory(prefix='celrift-frameworks-') as tmp:
     pack=json.loads(subprocess.check_output(['npm','pack','--offline','--ignore-scripts','--json','--pack-destination',str(tmp)],cwd=ROOT,text=True))[0]
     tarball=tmp/pack['filename']
     app=tmp/'consumer';app.mkdir()
-    deps={
-        'celrift-ui':'file:'+str(tarball),'vite':'6.3.6',
-        'typescript':'5.9.3','react':'19.1.0','react-dom':'19.1.0',
-        '@types/react':'19.1.0','@types/react-dom':'19.1.0',
-        'vue':'3.5.13','svelte':'5.38.7','@sveltejs/vite-plugin-svelte':'5.1.1',
-        '@angular/core':'19.2.14','@angular/common':'19.2.14',
-        '@angular/compiler':'19.2.14','@angular/platform-browser':'19.2.14',
-        'rxjs':'7.8.2','zone.js':'0.15.0','lit':'3.3.0'
-    }
+    deps=json.loads((ROOT/'tools/dependencies/package.json').read_text(encoding='utf-8'))['dependencies']
+    deps['celrift-ui']='file:'+str(tarball)
     write(app,'package.json',json.dumps({'name':'celrift-fixtures','private':True,'type':'module','dependencies':deps}))
     run(['npm','install','--ignore-scripts','--no-audit','--no-fund'],app)
     write(app,'bridge.ts',BRIDGE)

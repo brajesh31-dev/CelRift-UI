@@ -1,0 +1,30 @@
+version: 2
+updates:
+  - package-ecosystem: "github-actions"
+    directory: "/"
+    schedule:
+      interval: "daily"
+    open-pull-requests-limit: 10
+  - package-ecosystem: "npm"
+    directory: "/"
+    schedule:
+      interval: "daily"
+    open-pull-requests-limit: 5
+  - package-ecosystem: "npm"
+    directory: "/tools/dependencies"
+    schedule:
+      interval: "daily"
+    open-pull-requests-limit: 10
+    versioning-strategy: "increase"
+    groups:
+      angular:
+        patterns: ["@angular/*"]
+      react:
+        patterns: ["react", "react-dom", "@types/react", "@types/react-dom"]
+      svelte-vite:
+        patterns: ["svelte", "@sveltejs/vite-plugin-svelte", "vite"]
+  - package-ecosystem: "pip"
+    directories: ["/tools/audit-dependencies", "/tools/browser-dependencies"]
+    schedule:
+      interval: "daily"
+    open-pull-requests-limit: 10
