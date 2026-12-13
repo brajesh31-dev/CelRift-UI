@@ -122,10 +122,11 @@ class CelRiftButton extends fx.Base {
     this.b.classList.remove('inv');
     this.ok.x = this.ok.to = this.ok.v = 0;
     this.b.style.setProperty('--ok', '0');
-    for (const spring of [this.sq.s, this.sq.pop, this.sq.tilt]) {
-      spring.x = spring.to;
+    for (const [spring, rest] of [[this.sq.s, 1], [this.sq.pop, 1], [this.sq.tilt, 0]]) {
+      spring.x = spring.to = rest;
       spring.v = 0;
     }
+    this.b.style.transform = '';
   }
   // the impact: what a click does. You can call it yourself.
   impact() {
