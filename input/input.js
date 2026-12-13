@@ -34,7 +34,7 @@ class CelRiftInput extends fx.Base {
   }
   setup() {
     const inp = this.inp = this.$('input'), m = document.createElement('canvas').getContext('2d'); this.s = new Spring(1, 700, 16); this.internals.setFormValue(inp.value); inp.disabled = this.matches(':disabled');
-    inp.addEventListener('focus', () => { const c = at(inp, 1, 0); this.s.x = 1.04; ticks(c.x - 6, c.y - 4, { dir: -1.05, n: 3, r: 5, len: 17, fan: 0.36, life: 0.5 }); });
+    inp.addEventListener('focus', () => { if (fx.calm) return; const c = at(inp, 1, 0); this.s.x = 1.04; ticks(c.x - 6, c.y - 4, { dir: -1.05, n: 3, r: 5, len: 17, fan: 0.36, life: 0.5 }); });
     inp.addEventListener('input', () => {   // every key kicks up a little dust where the caret is
       this.internals.setFormValue(inp.value);
       if (!m || fx.calm) return;
@@ -45,7 +45,8 @@ class CelRiftInput extends fx.Base {
     });
     inp.addEventListener('change', () => this.dispatchEvent(new Event('change', { bubbles: true })));
   }
-  frame(dt) { const y = this.s.step(dt); this.inp.style.transform = Math.abs(y - 1) < 0.0006 ? '' : `scale(${y})`; }
+  disconnectedCallback() { if(this.inp){this.s.x=this.s.to=1;this.s.v=0;this.inp.style.transform='';}super.disconnectedCallback(); }
+  frame(dt) { if(fx.calm){this.s.x=this.s.to=1;this.s.v=0;} const y = this.s.step(dt); this.inp.style.transform = Math.abs(y - 1) < 0.0006 ? '' : `scale(${y})`; }
 }
 fx.define('celrift-input', CelRiftInput);
 }

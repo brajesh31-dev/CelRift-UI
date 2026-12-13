@@ -52,7 +52,7 @@ class CelRiftProgress extends fx.Base {
     this.$('.pause').addEventListener('click', () => { this.paused = !this.paused; this.syncPause(); this.$('[role="status"]').textContent = this.paused ? 'Progress demo paused' : 'Progress demo resumed'; });
   }
   connectedCallback() { super.connectedCallback(); if (this.ready && !this.layer) this.layer = persist((k, tt, dt) => this.paint(tt, dt)); }
-  disconnectedCallback() { super.disconnectedCallback(); if (this.layer) { this.layer.dead = true; this.layer = null; } }
+  disconnectedCallback() { super.disconnectedCallback(); if (this.layer) { this.layer.dead = true; this.layer = null; } this.vis = false; this.spd = this.acc = 0; }
   // the ground, the pebbles, the cloud and the check: drawn every frame on the effects layer
   paint(tt, dt) {
     if (!this.vis || fx.calm || this.paused) return; const g = fx.g, P = fx.P, b = at(this.bar), L = b.x - b.w / 2, R = b.x + b.w / 2, p = this.p, done = this.doneAt, lead = L + 4 + (b.w - 8) * p, cy = b.y, gy = cy + b.h / 2 + 30;
@@ -95,7 +95,7 @@ class CelRiftProgress extends fx.Base {
       if (!this.said && p > 0.3 && p < 0.9) { this.said = true; sfx('gogo', b.x - 34, top - 66, { size: 150, rot: -0.1, life: 2.9 }); ticks(b.x + 52, top - 84, { dir: -0.5, n: 2, r: 4, len: 10, life: 0.6 }); ticks(L + 8, top - 40, { dir: Math.PI + 0.3, n: 2, r: 4, len: 10, life: 0.6 }); }
     }
     if (!this.doneAt && p >= 1) {   // the end: a burst behind the bar, ドン!, clouds all round
-      this.doneAt = this.t;
+      this.doneAt = this.t || Number.EPSILON;
       if (b) { const R = b.x + b.w / 2, top = b.y - b.h / 2; burst(R - 74, b.y, { r: 92, spikes: 15, life: 0.5, layer: this.back }); burst(R - 60, b.y, { r: 40, life: 0.3 }); shards(R - 60, b.y, { n: 11, speed: 270, size: 7, life: 0.9, arc: 6.28 });
         for (let i = 0; i < 7; i++) { const a = i / 7 * 6.28 + rnd(0.5); puff(R - 70 + Math.cos(a) * 70, b.y + Math.sin(a) * 34, { size: rnd(8, 13), n: 4, vx: Math.cos(a) * 46, vy: Math.sin(a) * 30 - 8, life: rnd(0.6, 1) }); }
         sfx('don', b.x - 26, top - 62, { size: 170, rot: -0.12, life: 1.05 }); }

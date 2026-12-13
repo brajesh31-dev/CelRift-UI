@@ -213,7 +213,7 @@ class CelRiftToggle extends fx.Base {
   }
   // what a click does: flip it and play the drawing
   flip() {
-    if (!this.b || this.b.disabled) return; const on = !this.checked;
+    if (!this.isConnected || !this.b || this.b.disabled) return; const on = !this.checked;
     this.flipping = true; this.checked = on; this.flipping = false;
     this.seq = on ? ON : OFF; this.pos = fx.calm ? this.seq.length - 1 : 0; this.acc = 0; this.draw(this.cur());
     this.dispatchEvent(new Event('change', { bubbles: true }));
@@ -223,7 +223,12 @@ class CelRiftToggle extends fx.Base {
     const img = getSheet(); if (!this.c || !img.complete || !img.naturalWidth) return;
     this.c.clearRect(0, 0, FW, FH); this.c.drawImage(img, (i % COLS) * FW, Math.floor(i / COLS) * FH, FW, FH, 0, 0, FW, FH); this.shown = i;
   }
+  disconnectedCallback() {
+    if(this.b){this.seq=[this.checked?N-1:0];this.pos=this.acc=0;this.draw(this.cur());}
+    super.disconnectedCallback();
+  }
   frame(dt) {
+    if(fx.calm&&this.pos<this.seq.length-1){this.pos=this.seq.length-1;this.acc=0;}
     if (this.pos < this.seq.length - 1) { this.acc += dt * FPS; while (this.acc >= 1 && this.pos < this.seq.length - 1) { this.acc -= 1; this.pos++; } }
     if (this.cur() !== this.shown) this.draw(this.cur());
   }
@@ -495,7 +500,7 @@ class CelRiftInput extends fx.Base {
   }
   setup() {
     const inp = this.inp = this.$('input'), m = document.createElement('canvas').getContext('2d'); this.s = new Spring(1, 700, 16); this.internals.setFormValue(inp.value); inp.disabled = this.matches(':disabled');
-    inp.addEventListener('focus', () => { const c = at(inp, 1, 0); this.s.x = 1.04; ticks(c.x - 6, c.y - 4, { dir: -1.05, n: 3, r: 5, len: 17, fan: 0.36, life: 0.5 }); });
+    inp.addEventListener('focus', () => { if (fx.calm) return; const c = at(inp, 1, 0); this.s.x = 1.04; ticks(c.x - 6, c.y - 4, { dir: -1.05, n: 3, r: 5, len: 17, fan: 0.36, life: 0.5 }); });
     inp.addEventListener('input', () => {   // every key kicks up a little dust where the caret is
       this.internals.setFormValue(inp.value);
       if (!m || fx.calm) return;
@@ -506,7 +511,8 @@ class CelRiftInput extends fx.Base {
     });
     inp.addEventListener('change', () => this.dispatchEvent(new Event('change', { bubbles: true })));
   }
-  frame(dt) { const y = this.s.step(dt); this.inp.style.transform = Math.abs(y - 1) < 0.0006 ? '' : `scale(${y})`; }
+  disconnectedCallback() { if(this.inp){this.s.x=this.s.to=1;this.s.v=0;this.inp.style.transform='';}super.disconnectedCallback(); }
+  frame(dt) { if(fx.calm){this.s.x=this.s.to=1;this.s.v=0;} const y = this.s.step(dt); this.inp.style.transform = Math.abs(y - 1) < 0.0006 ? '' : `scale(${y})`; }
 }
 fx.define('celrift-input', CelRiftInput);
 }
@@ -642,7 +648,7 @@ class CelRiftProgress extends fx.Base {
     this.$('.pause').addEventListener('click', () => { this.paused = !this.paused; this.syncPause(); this.$('[role="status"]').textContent = this.paused ? 'Progress demo paused' : 'Progress demo resumed'; });
   }
   connectedCallback() { super.connectedCallback(); if (this.ready && !this.layer) this.layer = persist((k, tt, dt) => this.paint(tt, dt)); }
-  disconnectedCallback() { super.disconnectedCallback(); if (this.layer) { this.layer.dead = true; this.layer = null; } }
+  disconnectedCallback() { super.disconnectedCallback(); if (this.layer) { this.layer.dead = true; this.layer = null; } this.vis = false; this.spd = this.acc = 0; }
   // the ground, the pebbles, the cloud and the check: drawn every frame on the effects layer
   paint(tt, dt) {
     if (!this.vis || fx.calm || this.paused) return; const g = fx.g, P = fx.P, b = at(this.bar), L = b.x - b.w / 2, R = b.x + b.w / 2, p = this.p, done = this.doneAt, lead = L + 4 + (b.w - 8) * p, cy = b.y, gy = cy + b.h / 2 + 30;
@@ -685,7 +691,7 @@ class CelRiftProgress extends fx.Base {
       if (!this.said && p > 0.3 && p < 0.9) { this.said = true; sfx('gogo', b.x - 34, top - 66, { size: 150, rot: -0.1, life: 2.9 }); ticks(b.x + 52, top - 84, { dir: -0.5, n: 2, r: 4, len: 10, life: 0.6 }); ticks(L + 8, top - 40, { dir: Math.PI + 0.3, n: 2, r: 4, len: 10, life: 0.6 }); }
     }
     if (!this.doneAt && p >= 1) {   // the end: a burst behind the bar, ドン!, clouds all round
-      this.doneAt = this.t;
+      this.doneAt = this.t || Number.EPSILON;
       if (b) { const R = b.x + b.w / 2, top = b.y - b.h / 2; burst(R - 74, b.y, { r: 92, spikes: 15, life: 0.5, layer: this.back }); burst(R - 60, b.y, { r: 40, life: 0.3 }); shards(R - 60, b.y, { n: 11, speed: 270, size: 7, life: 0.9, arc: 6.28 });
         for (let i = 0; i < 7; i++) { const a = i / 7 * 6.28 + rnd(0.5); puff(R - 70 + Math.cos(a) * 70, b.y + Math.sin(a) * 34, { size: rnd(8, 13), n: 4, vx: Math.cos(a) * 46, vy: Math.sin(a) * 30 - 8, life: rnd(0.6, 1) }); }
         sfx('don', b.x - 26, top - 62, { size: 170, rot: -0.12, life: 1.05 }); }
@@ -806,7 +812,7 @@ class CelRiftToast extends fx.Base {
   }
   // show a message. It stays for the duration attribute (2.6 seconds by default), or until hide().
   show(text) {
-    if (!this.toast) return;
+    if (!this.toast || !this.isConnected) return;
     this.returnFocus = this.root.activeElement ? this.returnFocus : document.activeElement;
     this.msg.textContent = String(text ?? this.getAttribute('message') ?? 'Saved successfully!');
     this.status.textContent = this.msg.textContent;
@@ -823,7 +829,7 @@ class CelRiftToast extends fx.Base {
     if (fx.calm) { this.finishHide(); return; }
     const c = at(this.toast); puff(c.x, c.y, { size: 9, n: 4, life: 0.5 });
   }
-  finishHide() { this.state = 0; this.toast.classList.remove('on'); this.toast.style.transform = ''; this.status.textContent = ''; }
+  finishHide() { this.state = 0; this.toast.classList.remove('on'); this.toast.style.transform = ''; this.status.textContent = ''; this.sx.x=this.sx.to=-280;this.sx.v=0;this.ss.x=this.ss.to=1;this.ss.v=0; }
   disconnectedCallback() { super.disconnectedCallback(); if (this.toast) this.finishHide(); this.returnFocus = null; }
   frame(dt) {
     this.t += dt; if (!this.state) return;

@@ -26,7 +26,7 @@ class CelRiftToast extends fx.Base {
   }
   // show a message. It stays for the duration attribute (2.6 seconds by default), or until hide().
   show(text) {
-    if (!this.toast) return;
+    if (!this.toast || !this.isConnected) return;
     this.returnFocus = this.root.activeElement ? this.returnFocus : document.activeElement;
     this.msg.textContent = String(text ?? this.getAttribute('message') ?? 'Saved successfully!');
     this.status.textContent = this.msg.textContent;
@@ -43,7 +43,7 @@ class CelRiftToast extends fx.Base {
     if (fx.calm) { this.finishHide(); return; }
     const c = at(this.toast); puff(c.x, c.y, { size: 9, n: 4, life: 0.5 });
   }
-  finishHide() { this.state = 0; this.toast.classList.remove('on'); this.toast.style.transform = ''; this.status.textContent = ''; }
+  finishHide() { this.state = 0; this.toast.classList.remove('on'); this.toast.style.transform = ''; this.status.textContent = ''; this.sx.x=this.sx.to=-280;this.sx.v=0;this.ss.x=this.ss.to=1;this.ss.v=0; }
   disconnectedCallback() { super.disconnectedCallback(); if (this.toast) this.finishHide(); this.returnFocus = null; }
   frame(dt) {
     this.t += dt; if (!this.state) return;

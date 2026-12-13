@@ -56,7 +56,7 @@ class CelRiftToggle extends fx.Base {
   }
   // what a click does: flip it and play the drawing
   flip() {
-    if (!this.b || this.b.disabled) return; const on = !this.checked;
+    if (!this.isConnected || !this.b || this.b.disabled) return; const on = !this.checked;
     this.flipping = true; this.checked = on; this.flipping = false;
     this.seq = on ? ON : OFF; this.pos = fx.calm ? this.seq.length - 1 : 0; this.acc = 0; this.draw(this.cur());
     this.dispatchEvent(new Event('change', { bubbles: true }));
@@ -66,7 +66,12 @@ class CelRiftToggle extends fx.Base {
     const img = getSheet(); if (!this.c || !img.complete || !img.naturalWidth) return;
     this.c.clearRect(0, 0, FW, FH); this.c.drawImage(img, (i % COLS) * FW, Math.floor(i / COLS) * FH, FW, FH, 0, 0, FW, FH); this.shown = i;
   }
+  disconnectedCallback() {
+    if(this.b){this.seq=[this.checked?N-1:0];this.pos=this.acc=0;this.draw(this.cur());}
+    super.disconnectedCallback();
+  }
   frame(dt) {
+    if(fx.calm&&this.pos<this.seq.length-1){this.pos=this.seq.length-1;this.acc=0;}
     if (this.pos < this.seq.length - 1) { this.acc += dt * FPS; while (this.acc >= 1 && this.pos < this.seq.length - 1) { this.acc -= 1; this.pos++; } }
     if (this.cur() !== this.shown) this.draw(this.cur());
   }

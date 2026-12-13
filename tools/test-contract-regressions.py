@@ -414,6 +414,74 @@ def test_interrupted_classic_choreography(browser):
         finally:
             ctx.close()
 
+def test_remaining_classic_controls(browser,motion):
+    """Check the four controls without component-owned delayed timers."""
+    for n in ('toggle','input','progress','toast'):
+        ctx,page,errors,external=context_for(browser,motion)
+        try:
+            script(page,SOURCES[n])
+            result=page.evaluate("""n=>{
+                const fixture=document.querySelector('#fixture'),fx=window.CelRiftFX;
+                fx.paused=true;
+                const el=document.createElement('celrift-'+n);fixture.append(el);
+                let stable=false,events=0;
+                if(n==='toggle'){
+                    el.flip();const checked=el.checked;
+                    el.remove();fixture.append(el);fx.advance(.016);
+                    stable=el.checked===checked&&el.seq.length===1&&el.pos===0&&el.b.getAttribute('aria-checked')===String(checked);
+                }else if(n==='input'){
+                    el.value='Preserved input';el.focusControl();fx.advance(.016);
+                    const calmOK=!fx.calm||el.inp.style.transform==='';
+                    el.remove();fixture.append(el);fx.advance(.016);
+                    stable=calmOK&&el.value==='Preserved input'&&el.inp.style.transform===''&&el.s.v===0;
+                }else if(n==='progress'){
+                    el.addEventListener('celrift:done',()=>events++);
+                    el.set(1,true);fx.advance(0);fx.advance(0);
+                    el.remove();fixture.append(el);fx.advance(.016);
+                    stable=el.done&&el.box.getAttribute('aria-valuenow')==='100'&&events===1;
+                }else if(n==='toast'){
+                    el.show('Sample');el.remove();
+                    el.show('Detached message');
+                    fixture.append(el);fx.advance(.016);
+                    stable=!el.open&&el.status.textContent===''&&el.toast.style.transform==='';
+                }
+                el.remove();for(let i=0;i<180;i++)fx.advance(.016);
+                return {stable,diagnostics:fx.diagnostics()};
+            }""",n)
+            assert result['stable'] and result['diagnostics']['frameCallbacks']==0 and result['diagnostics']['pendingTimers']==0 and result['diagnostics']['callbackErrors']==0,(BROWSER,motion,n,result)
+            assert not errors and not external,(BROWSER,motion,n,errors,external)
+            print('PASS remaining classic controls '+BROWSER+' '+motion+' '+n,flush=True)
+        finally:
+            ctx.close()
+
+def test_canvas_unavailable(browser,motion):
+    """All sixty shared-engine elements render and tear down without a 2D canvas."""
+    ctx,page,errors,external=context_for(browser,motion)
+    try:
+        page.evaluate("HTMLCanvasElement.prototype.getContext=()=>null")
+        script(page,(ROOT/'core.js').read_text())
+        for i in range(1,7):
+            script(page,(ROOT/'site'/f'components-{i}.js').read_text())
+        result=page.evaluate("""names=>{
+            const fixture=document.querySelector('#fixture'),fx=window.CelRiftFX;
+            fx.paused=true;
+            const controls=names.map(n=>document.createElement('celrift-'+n));
+            fixture.append(...controls);
+            const ready=controls.every(e=>e.ready&&e.shadowRoot.querySelector('[part~="surface"]'));
+            const toggle=controls[names.indexOf('toggle')],input=controls[names.indexOf('input')];
+            toggle.flip();input.value='Fallback';
+            const fallback=toggle.b.hasAttribute('data-fallback')&&toggle.checked&&input.value==='Fallback';
+            for(let i=0;i<20;i++)fx.advance(.016);
+            fixture.replaceChildren();for(let i=0;i<180;i++)fx.advance(.016);
+            return {ready,fallback,count:controls.length,diagnostics:fx.diagnostics()};
+        }""",NAMES)
+        assert result['ready'] and result['fallback'] and result['count']==60,(BROWSER,motion,result)
+        assert result['diagnostics']['frameCallbacks']==0 and result['diagnostics']['pendingTimers']==0 and result['diagnostics']['callbackErrors']==0,(BROWSER,motion,result)
+        assert not errors and not external,(BROWSER,motion,errors,external)
+        print('PASS all 60 canvas-unavailable controls '+BROWSER+' '+motion,flush=True)
+    finally:
+        ctx.close()
+
 def audit_lifecycle_observations(browser):
     """Record focused runtime observations; the existing regression assertions remain strict.
 
@@ -481,6 +549,8 @@ with sync_playwright() as p:
             test_edges(browser,motion)
             test_expanded_forms(browser,motion)
             test_navigation_choices(browser,motion)
+            test_remaining_classic_controls(browser,motion)
+            test_canvas_unavailable(browser,motion)
         test_classic_delayed_effect_cleanup(browser)
         test_interrupted_classic_choreography(browser)
         audit_lifecycle_observations(browser)
