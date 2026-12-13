@@ -3,7 +3,7 @@
 // → dramatic anime heel-dig skid-brake tilt + curling spiral brake dust wave + 3D perspective mini-cubes (キュッ!) → pink sparkle lock
 (() => {
 function component(fx) {
-const { Spring, clamp, later, at, esc, afterimageDash, brakeDust, celriftCubes, puff, kira, sfx } = fx;
+const { Spring, clamp, at, esc, afterimageDash, brakeDust, celriftCubes, puff, kira, sfx } = fx;
 
 class CelRiftSegmented extends fx.Base {
   static delegates = true;
@@ -118,7 +118,7 @@ class CelRiftSegmented extends fx.Base {
   select(i, quiet = false) {
     if (!this.btns || !Number.isInteger(i) || i < 0 || i >= this.btns.length || i === this.idx) return;
     const prev = this.idx;
-    const n = ++this.seq;
+    this.cancelEffects(); const n = ++this.seq;
     this.idx = i;
     const dir = i > prev ? 1 : -1;
     const fromRect = at(this.btns[prev]);
@@ -144,7 +144,7 @@ class CelRiftSegmented extends fx.Base {
     sfx('shun', fromRect.x + dir * 20, fromRect.y - 54, { size: 108, rot: -0.10 * dir, life: 0.095 });
 
     // Beat 3: SHUNPO FLASH-STEP! Hide dark thumb briefly so 3 bold overlapping flat-lavender capsules + wide pink shark-fin wedges & stacked navy speed needles shine cleanly!
-    later(72, () => {
+    this.scheduleEffect(72, () => {
       if (n !== this.seq) return;
       this.thumb.classList.add('vanish');
       this.bulletMode = 0;
@@ -155,7 +155,7 @@ class CelRiftSegmented extends fx.Base {
     });
 
     // Beat 4: SKID BRAKE! Dark pill snaps back leaning dramatically back into a heel-dig brake (46° tilt rising slightly over the track) + giant curling spiral brake dust wave + 3 crisp 3D cubes + キュッ!
-    later(172, () => {
+    this.scheduleEffect(172, () => {
       if (n !== this.seq) return;
       this.thumb.classList.remove('vanish');
       this.bar.classList.remove('dashing');
@@ -175,13 +175,30 @@ class CelRiftSegmented extends fx.Base {
     });
 
     // Beat 5: LOCKED! Clean crisp pill + twin hot-pink sparkles on the shoulder!
-    later(375, () => {
+    this.scheduleEffect(375, () => {
       if (n !== this.seq) return;
       kira(toRect.x + toRect.w * 0.38, toRect.y - 16, { r: 16, life: 0.76 });
-      later(55, () => kira(toRect.x + toRect.w * 0.54, toRect.y - 28, { r: 9.5, life: 0.62 }));
+      this.scheduleEffect(55, () => kira(toRect.x + toRect.w * 0.54, toRect.y - 28, { r: 9.5, life: 0.62 }));
     });
 
     this.emit('change', { index: i, value: this.items[i] });
+  }
+
+  scheduleEffect(ms, callback) {
+    if (!this.isConnected) return;
+    const timers = this.effectTimers ||= new Set();
+    const cancel = fx.later(ms, () => {
+      timers.delete(cancel);
+      if (this.isConnected) callback();
+    });
+    timers.add(cancel);
+  }
+  cancelEffects() { for (const cancel of this.effectTimers || []) cancel(); this.effectTimers?.clear(); }
+  connectedCallback() { super.connectedCallback(); if(this.ready&&this.btns&&!this.dash){this.snapThumb(this.idx);this.tx.v=this.tw.v=0;} }
+  disconnectedCallback() {
+    this.cancelEffects();++this.seq;
+    if(this.thumb){this.dash=null;this.bulletMode=0;this.thumb.classList.remove('vanish');this.bar.classList.remove('dashing');this.ghosts.forEach(el=>el.style.opacity='0');for(const [sp,v] of [[this.ty,0],[this.sx,1],[this.sy,1],[this.rot,0]]){sp.x=sp.to=v;sp.v=0;}}
+    super.disconnectedCallback();
   }
 
   frame(dt) {

@@ -45,7 +45,7 @@ The MIT terms apply to the code, documentation and included artwork to the exten
 // → dramatic anime heel-dig skid-brake tilt + curling spiral brake dust wave + 3D perspective mini-cubes (キュッ!) → pink sparkle lock
 (() => {
 function component(fx) {
-const { Spring, clamp, later, at, esc, afterimageDash, brakeDust, celriftCubes, puff, kira, sfx } = fx;
+const { Spring, clamp, at, esc, afterimageDash, brakeDust, celriftCubes, puff, kira, sfx } = fx;
 
 class CelRiftSegmented extends fx.Base {
   static delegates = true;
@@ -160,7 +160,7 @@ class CelRiftSegmented extends fx.Base {
   select(i, quiet = false) {
     if (!this.btns || !Number.isInteger(i) || i < 0 || i >= this.btns.length || i === this.idx) return;
     const prev = this.idx;
-    const n = ++this.seq;
+    this.cancelEffects(); const n = ++this.seq;
     this.idx = i;
     const dir = i > prev ? 1 : -1;
     const fromRect = at(this.btns[prev]);
@@ -186,7 +186,7 @@ class CelRiftSegmented extends fx.Base {
     sfx('shun', fromRect.x + dir * 20, fromRect.y - 54, { size: 108, rot: -0.10 * dir, life: 0.095 });
 
     // Beat 3: SHUNPO FLASH-STEP! Hide dark thumb briefly so 3 bold overlapping flat-lavender capsules + wide pink shark-fin wedges & stacked navy speed needles shine cleanly!
-    later(72, () => {
+    this.scheduleEffect(72, () => {
       if (n !== this.seq) return;
       this.thumb.classList.add('vanish');
       this.bulletMode = 0;
@@ -197,7 +197,7 @@ class CelRiftSegmented extends fx.Base {
     });
 
     // Beat 4: SKID BRAKE! Dark pill snaps back leaning dramatically back into a heel-dig brake (46° tilt rising slightly over the track) + giant curling spiral brake dust wave + 3 crisp 3D cubes + キュッ!
-    later(172, () => {
+    this.scheduleEffect(172, () => {
       if (n !== this.seq) return;
       this.thumb.classList.remove('vanish');
       this.bar.classList.remove('dashing');
@@ -217,13 +217,30 @@ class CelRiftSegmented extends fx.Base {
     });
 
     // Beat 5: LOCKED! Clean crisp pill + twin hot-pink sparkles on the shoulder!
-    later(375, () => {
+    this.scheduleEffect(375, () => {
       if (n !== this.seq) return;
       kira(toRect.x + toRect.w * 0.38, toRect.y - 16, { r: 16, life: 0.76 });
-      later(55, () => kira(toRect.x + toRect.w * 0.54, toRect.y - 28, { r: 9.5, life: 0.62 }));
+      this.scheduleEffect(55, () => kira(toRect.x + toRect.w * 0.54, toRect.y - 28, { r: 9.5, life: 0.62 }));
     });
 
     this.emit('change', { index: i, value: this.items[i] });
+  }
+
+  scheduleEffect(ms, callback) {
+    if (!this.isConnected) return;
+    const timers = this.effectTimers ||= new Set();
+    const cancel = fx.later(ms, () => {
+      timers.delete(cancel);
+      if (this.isConnected) callback();
+    });
+    timers.add(cancel);
+  }
+  cancelEffects() { for (const cancel of this.effectTimers || []) cancel(); this.effectTimers?.clear(); }
+  connectedCallback() { super.connectedCallback(); if(this.ready&&this.btns&&!this.dash){this.snapThumb(this.idx);this.tx.v=this.tw.v=0;} }
+  disconnectedCallback() {
+    this.cancelEffects();++this.seq;
+    if(this.thumb){this.dash=null;this.bulletMode=0;this.thumb.classList.remove('vanish');this.bar.classList.remove('dashing');this.ghosts.forEach(el=>el.style.opacity='0');for(const [sp,v] of [[this.ty,0],[this.sx,1],[this.sy,1],[this.rot,0]]){sp.x=sp.to=v;sp.v=0;}}
+    super.disconnectedCallback();
   }
 
   frame(dt) {
@@ -265,7 +282,7 @@ component(window.CelRiftFX);
 // → cleared input + graceful S-curve smoke wisp flowing into a wavy cel smoke ring
 (() => {
 function component(fx) {
-const { Spring, later, at, esc, ignitionFlare, beamJet, smokeRingWisp, celriftCubes, ticks, sfx } = fx;
+const { Spring, at, esc, ignitionFlare, beamJet, smokeRingWisp, celriftCubes, ticks, sfx } = fx;
 
 class CelRiftComposer extends fx.Base {
   static delegates = true;
@@ -343,10 +360,10 @@ class CelRiftComposer extends fx.Base {
 
   simulateSend() {
     if (!this.inp || this.launching || this.inp.value.trim()) return;
-    const n = ++this.seq;
+    this.cancelEffects(); const n = ++this.seq;
     this.inp.value = 'Build v2 FX';
     this.onType();
-    later(180, () => {
+    this.scheduleEffect(180, () => {
       if (n !== this.seq || this.inp.value !== 'Build v2 FX') return;
       this.send(true);
     });
@@ -355,7 +372,7 @@ class CelRiftComposer extends fx.Base {
   send(fromDemo = false) {
     if (!this.inp || this.launching) return;
     const text = this.inp.value.trim(); if (!text) return;
-    const n = fromDemo ? this.seq : ++this.seq;
+    if(!fromDemo)this.cancelEffects(); const n = fromDemo ? this.seq : ++this.seq;
     this.inp.value = '';
     if (fx.calm) { this.emit('send', { text, simulated: fromDemo }); return; }
     this.launching = true;
@@ -370,7 +387,7 @@ class CelRiftComposer extends fx.Base {
     ignitionFlare(s.x, s.y + 2, { r: 80, life: 0.20 });
 
     // Beat 4: BEAM LAUNCH! Massive symmetrical base clouds + 3D launch pedestal + tapered cel exhaust beam + front/back 3D shockwave ring + blazing pink nose flames + crisp ↑ orb + flanking 3D cubes + ドーン!!
-    later(135, () => {
+    this.scheduleEffect(135, () => {
       if (n !== this.seq) return;
       this.sendBtn.classList.remove('ignite');
       this.sendBtn.classList.add('gone');
@@ -384,7 +401,7 @@ class CelRiftComposer extends fx.Base {
     });
 
     // Beat 5: CLEARED! Reset input, pop ↑ button cleanly back into socket, release single graceful S-tail cel smoke ring wisp!
-    later(610, () => {
+    this.scheduleEffect(610, () => {
       if (n !== this.seq) return;
       this.launching = false;
       this.sendBtn.classList.remove('gone', 'ignite');
@@ -396,6 +413,22 @@ class CelRiftComposer extends fx.Base {
     });
 
     this.emit('send', { text, simulated: fromDemo });
+  }
+
+  scheduleEffect(ms, callback) {
+    if (!this.isConnected) return;
+    const timers = this.effectTimers ||= new Set();
+    const cancel = fx.later(ms, () => {
+      timers.delete(cancel);
+      if (this.isConnected) callback();
+    });
+    timers.add(cancel);
+  }
+  cancelEffects() { for (const cancel of this.effectTimers || []) cancel(); this.effectTimers?.clear(); }
+  disconnectedCallback() {
+    this.cancelEffects();++this.seq;
+    if(this.sendBtn){this.launching=false;this.sendBtn.classList.remove('gone','ignite');for(const [sp,v] of [[this.barSy,1],[this.btnY,0],[this.btnSx,1],[this.btnSy,1],[this.btnSc,1]]){sp.x=sp.to=v;sp.v=0;}this.bar.style.transform='';this.sendBtn.style.transform='';}
+    super.disconnectedCallback();
   }
 
   frame(dt) {
@@ -417,7 +450,7 @@ component(window.CelRiftFX);
 // → 4th-digit full-row electric CelRift starburst finisher (ドン!) → verified badge & sparkles
 (() => {
 function component(fx) {
-const { Spring, later, at, focusLines, animeBolt, inkBurst, celriftCubes, puff, ticks, kira, sfx } = fx;
+const { Spring, at, focusLines, animeBolt, inkBurst, celriftCubes, puff, ticks, kira, sfx } = fx;
 
 class CelRiftOtp extends fx.Base {
   static delegates = true;
@@ -492,7 +525,7 @@ class CelRiftOtp extends fx.Base {
     this.$('.demo-btn').addEventListener('click', () => this.simulateCombo());
   }
 
-  invalidate() { ++this.seq; this.$('[role="status"]').textContent = ''; this.cells.forEach(c => c.classList.remove('hot','done')); this.badge.classList.remove('show'); this.badgeSc.x = this.badgeSc.to = 0; }
+  invalidate() { this.cancelEffects(); ++this.seq; this.$('[role="status"]').textContent = ''; this.cells.forEach(c => c.classList.remove('hot','done')); this.badge.classList.remove('show'); this.badgeSc.x = this.badgeSc.to = 0; }
   clearAll() {
     if (!this.inputs) return; this.invalidate();
     this.inputs.forEach((inp, i) => {
@@ -512,7 +545,7 @@ class CelRiftOtp extends fx.Base {
     code = String(code).replace(/\D/g, '').slice(0,4);
     const n = ++this.seq;
     Array.from(code).forEach((_, i) => {
-      later(i * 220, () => {
+      this.scheduleEffect(i * 220, () => {
         if (n !== this.seq) return;
         this.inputs[i].value = code[i];
         this.hit(i);
@@ -566,7 +599,7 @@ class CelRiftOtp extends fx.Base {
       sfx('don', r.x + 4, r.y - 78, { size: 152, rot: -0.07, life: 0.29 });
 
       // Beat 5: ENTRY COMPLETE (not authentication)! Clean lavender locked row + hot-pink circular checkmark badge + 4 framing hot-pink sparkles (matching concept-k Panel 5!)
-      later(360, () => {
+      this.scheduleEffect(360, () => {
         if (n !== this.seq) return;
         this.cells.forEach((cell) => { cell.classList.remove('hot'); cell.classList.add('done'); });
         this.badge.classList.add('show');
@@ -574,11 +607,33 @@ class CelRiftOtp extends fx.Base {
         kira(first.x - 14, first.y - 42, { r: 17, life: 0.85 });
         kira(last.x + 22,  last.y - 36,  { r: 12, life: 0.78 });
         kira(first.x - 18, first.y + 42, { r: 11, life: 0.76 });
-        later(55, () => kira(last.x + 12, last.y + 44, { r: 15, life: 0.82 }));
+        this.scheduleEffect(55, () => kira(last.x + 12, last.y + 44, { r: 15, life: 0.82 }));
       });
       const code = this.inputs.map((x) => x.value).join('');
       this.emit('complete', { code });
     }
+  }
+
+  scheduleEffect(ms, callback) {
+    if (!this.isConnected) return;
+    const timers = this.effectTimers ||= new Set();
+    const cancel = fx.later(ms, () => {
+      timers.delete(cancel);
+      if (this.isConnected) callback();
+    });
+    timers.add(cancel);
+  }
+  cancelEffects() { for (const cancel of this.effectTimers || []) cancel(); this.effectTimers?.clear(); }
+  disconnectedCallback() {
+    this.cancelEffects();++this.seq;
+    if(this.inputs){
+      const filled=this.inputs.every(i=>/^\d$/.test(i.value));
+      this.$('[role="status"]').textContent=filled?'Four digits entered. Code ready for validation.':'';
+      this.cells.forEach(c=>{c.classList.remove('hot');c.classList.toggle('done',filled);c.style.transform='';});
+      this.badge.classList.toggle('show',filled);this.badgeSc.x=this.badgeSc.to=filled?1:0;this.badgeSc.v=0;
+      for(const sp of [...this.sy,...this.pop]){sp.x=sp.to=1;sp.v=0;}
+    }
+    super.disconnectedCallback();
   }
 
   frame(dt) {
@@ -601,7 +656,7 @@ component(window.CelRiftFX);
 // → calm flat readable modal → narrow 3D blade zipping straight up pulling a sleek tapered cel vortex tail out of a circular floor cloud ring (シュッ!)
 (() => {
 function component(fx) {
-const { Spring, clamp, later, at, esc, smearTrail, groundSlamSmoke, dialogZipDismiss, celriftCubes, sfx } = fx;
+const { Spring, clamp, at, esc, smearTrail, groundSlamSmoke, dialogZipDismiss, celriftCubes, sfx } = fx;
 
 class CelRiftDialog extends fx.Base {
   static delegates = true;
@@ -739,7 +794,7 @@ class CelRiftDialog extends fx.Base {
   open() {
     if (!this.modal) { this.setAttribute('open', ''); return; }
     if (this._open) return;
-    const n = ++this.seq;
+    this.cancelEffects(); const n = ++this.seq;
     this._open = true;
     this.setAttribute('open', '');
     this.trig.setAttribute('aria-expanded', 'true');
@@ -765,7 +820,7 @@ class CelRiftDialog extends fx.Base {
     sfx('hyun', c.x - 102, c.y - 118, { size: 104, rot: -0.14, life: 0.14 });
 
     // Beat 3: GROUND SLAM! Heavy inward-sagging pancake squash + towering symmetrical smoke plumes curling up past top corners + jagged hot-pink bolts + soaring 3D cubes + ズドン!
-    later(145, () => {
+    this.scheduleEffect(145, () => {
       if (n !== this.seq) return;
       this.modal.classList.remove('fly');
       this.sx.x = 1.24; this.sx.to = 1;
@@ -783,7 +838,7 @@ class CelRiftDialog extends fx.Base {
       sfx('zudon', c.x, c.y - 160, { size: 156, rot: -0.06, life: 0.38 });
 
       // Reveal crisp readable UI copy cleanly right as the pancake rebounds into Beat 4 (settled)!
-      later(95, () => { if (n === this.seq) { this.modal.classList.remove('smear'); if (this.root.activeElement === this.modal) this.$('.cancel').focus(); } });
+      this.scheduleEffect(95, () => { if (n === this.seq) { this.modal.classList.remove('smear'); if (this.root.activeElement === this.modal) this.$('.cancel').focus(); } });
     });
 
     this.emit('open');
@@ -792,7 +847,7 @@ class CelRiftDialog extends fx.Base {
   close(reason = 'close') {
     if (!this.modal) { this.removeAttribute('open'); return; }
     if (!this._open) return;
-    const n = ++this.seq;
+    this.cancelEffects(); const n = ++this.seq;
     this._open = false;
     this.removeAttribute('open');
     this.trig.setAttribute('aria-expanded', 'false'); this.trig.tabIndex = 0;
@@ -808,6 +863,22 @@ class CelRiftDialog extends fx.Base {
     sfx('shu', c.x + 86, c.y - 10, { size: 96, rot: -0.06, life: 0.36 });
 
     this.emit('close', { reason });
+  }
+
+  scheduleEffect(ms, callback) {
+    if (!this.isConnected) return;
+    const timers = this.effectTimers ||= new Set();
+    const cancel = fx.later(ms, () => {
+      timers.delete(cancel);
+      if (this.isConnected) callback();
+    });
+    timers.add(cancel);
+  }
+  cancelEffects() { for (const cancel of this.effectTimers || []) cancel(); this.effectTimers?.clear(); }
+  disconnectedCallback() {
+    this.cancelEffects();++this.seq;
+    if(this.modal){this.modal.classList.remove('fly','smear');this.modal.classList.toggle('vis',this._open);for(const [sp,v] of [[this.my,0],[this.sx,1],[this.sy,1],[this.rx,0],[this.ry,0],[this.bow,0]]){sp.x=sp.to=v;sp.v=0;}this.modal.style.transform='';this.drawChrome(0,0);}
+    super.disconnectedCallback();
   }
 
   frame(dt) {
@@ -833,7 +904,7 @@ component(window.CelRiftFX);
 // → deployed (calm white "✓ Deployed" + twin pink sparkles)
 (() => {
 function component(fx) {
-const { Spring, clamp, rnd, later, at, esc, suctionLines, inkBurst, ring, smokePlume, celriftCubes, pebble, shards, ticks, kira, sfx } = fx;
+const { Spring, clamp, rnd, at, esc, suctionLines, inkBurst, ring, smokePlume, celriftCubes, pebble, shards, ticks, kira, sfx } = fx;
 
 class CelRiftHoldButton extends fx.Base {
   static delegates = true;
@@ -931,9 +1002,17 @@ class CelRiftHoldButton extends fx.Base {
     this.attributeChangedCallback('disabled');
   }
 
-  disconnectedCallback() { super.disconnectedCallback(); if (this.ready && (this.holding || this.demoing)) this.reset(); }
+  disconnectedCallback() {
+    this.cancelEffects();++this.seq;
+    if(this.ready){
+      if(this.holding||this.demoing)this.reset();
+      if(this.done){this.btn.classList.remove('inv','crit');this.btn.classList.add('done');this.fill.style.width='0%';this.txt.textContent=this.doneLabel;}
+      for(const sp of [this.sy,this.pop]){sp.x=sp.to=1;sp.v=0;}
+    }
+    super.disconnectedCallback();
+  }
   reset() {
-    this.seq++;
+    this.cancelEffects(); this.seq++;
     this.holding = false;
     this.demoing = false;
     this.done = false;
@@ -951,7 +1030,7 @@ class CelRiftHoldButton extends fx.Base {
     this.demoing = true;
     this.sfxDone = { gigigi: false, crit: false };
     // Drive smoothly from 0% → 60% → 95% → 100% release over ~0.58s (matches 5-beat storyboard cleanly!)
-    later(10, () => { if (n === this.seq) this.holding = true; });
+    this.scheduleEffect(10, () => { if (n === this.seq) this.holding = true; });
   }
 
   triggerRelease() {
@@ -976,7 +1055,7 @@ class CelRiftHoldButton extends fx.Base {
     sfx('zubaan', c.x + 2, c.y - 84, { size: 158, rot: -0.07, life: 0.28 });
 
     // Beat 5: DEPLOYED! Clean calm white button ("✓ Deployed") + twin hot-pink sparkles top-right & bottom-left!
-    later(320, () => {
+    this.scheduleEffect(320, () => {
       if (n !== this.seq) return;
       this.btn.classList.remove('inv');
       this.btn.classList.add('done');
@@ -987,11 +1066,22 @@ class CelRiftHoldButton extends fx.Base {
       kira(topR.x + 12, topR.y - 6,  { r: 19, life: 0.85 });
       kira(topR.x - 10, topR.y - 24, { r: 10, life: 0.70 });
       kira(botL.x - 14, botL.y + 10, { r: 14, life: 0.80 });
-      later(60, () => kira(botL.x + 10, botL.y + 22, { r: 8.5, life: 0.64 }));
+      this.scheduleEffect(60, () => kira(botL.x + 10, botL.y + 22, { r: 8.5, life: 0.64 }));
     });
 
     this.emit('confirm');
   }
+
+  scheduleEffect(ms, callback) {
+    if (!this.isConnected) return;
+    const timers = this.effectTimers ||= new Set();
+    const cancel = fx.later(ms, () => {
+      timers.delete(cancel);
+      if (this.isConnected) callback();
+    });
+    timers.add(cancel);
+  }
+  cancelEffects() { for (const cancel of this.effectTimers || []) cancel(); this.effectTimers?.clear(); }
 
   frame(dt) {
     if (this.holding && !this.done) {
@@ -1042,7 +1132,7 @@ component(window.CelRiftFX);
 // → rated (clean filled hot-pink stars + twin top-right sparkles)
 (() => {
 function component(fx) {
-const { Spring, clamp, out, inn, later, at, add, P, zSlash, starNova, puff, shards, kira, sfx } = fx;
+const { Spring, clamp, out, inn, at, add, P, zSlash, starNova, puff, shards, kira, sfx } = fx;
 
 const STAR_D = 'M12 1.8l3.1 6.3 7 1-5 4.9 1.2 7L12 17.7 5.7 21l1.2-7-5-4.9 7-1z';
 
@@ -1135,10 +1225,10 @@ class CelRiftStarRating extends fx.Base {
   // Programmatic full 5-beat demo sequence (hover → Z-slash chain → 5-star nova → clean rated)
   simulateFiveStar() {
     if (!this.stars || this.matches(':disabled')) return;
-    const n = ++this.seq;
+    this.cancelEffects(); const n = ++this.seq;
     this._val = 0; this._hov = 0; this.sync();
     this.hover(4);
-    later(180, () => {
+    this.scheduleEffect(180, () => {
       if (n !== this.seq) return;
       this.rate(5, true, true);
     });
@@ -1147,7 +1237,7 @@ class CelRiftStarRating extends fx.Base {
   rate(val, withFx = true, fromDemo = false) {
     if (!this.stars || (withFx && this.matches(':disabled'))) return;
     val = clamp(Math.round(+val || 0),0,5);
-    const n = fromDemo ? this.seq : ++this.seq;
+    if(!fromDemo)this.cancelEffects(); const n = fromDemo ? this.seq : ++this.seq;
     this._hov = 0;
     this._val = val; this.sync();
     if (!withFx || fx.calm) { if (withFx) this.emit('change', { value: val }); return; }
@@ -1161,7 +1251,7 @@ class CelRiftStarRating extends fx.Base {
     sfx('shakin', c.x + 2, c.y - 68, { size: 122, rot: -0.09, life: 0.20 });
 
     // Beat 4: STAMP + 5-STAR GAINAX CROSS-NOVA GLEAM!
-    later(210, () => {
+    this.scheduleEffect(210, () => {
       if (n !== this.seq) return;
       this._val = val;
       this.sync();
@@ -1181,16 +1271,28 @@ class CelRiftStarRating extends fx.Base {
       }
 
       // Beat 5: CLEAN RATED! Settled crisp pill + twin delicate hot-pink sparkles at top-right!
-      later(320, () => {
+      this.scheduleEffect(320, () => {
         if (n !== this.seq) return;
         const tr = at(this.pill, 1, 0);
         kira(tr.x - 4, tr.y - 14, { r: 14, life: 0.80 });
-        later(55, () => kira(tr.x + 12, tr.y - 2, { r: 8.5, life: 0.65 }));
+        this.scheduleEffect(55, () => kira(tr.x + 12, tr.y - 2, { r: 8.5, life: 0.65 }));
       });
     });
 
     this.emit('change', { value: val });
   }
+
+  scheduleEffect(ms, callback) {
+    if (!this.isConnected) return;
+    const timers = this.effectTimers ||= new Set();
+    const cancel = fx.later(ms, () => {
+      timers.delete(cancel);
+      if (this.isConnected) callback();
+    });
+    timers.add(cancel);
+  }
+  cancelEffects() { for (const cancel of this.effectTimers || []) cancel(); this.effectTimers?.clear(); }
+  disconnectedCallback() { this.cancelEffects();++this.seq;if(this.stars){this._hov=0;this.sync();for(const sp of [this.sy,this.pop]){sp.x=sp.to=1;sp.v=0;}this.pill.style.transform='';}super.disconnectedCallback(); }
 
   frame(dt) {
     const y = this.sy.step(dt), p = this.pop.step(dt);
@@ -1212,7 +1314,7 @@ component(window.CelRiftFX);
 // Clear All launches each real DOM toast from its exact (x, y, w, h, 0°) along 3 intersecting corkscrew contrails straight into synchronized mid-air bursts right at the missiles' tips!
 (() => {
 function component(fx) {
-const { Spring, later, at, esc, celriftContrail, smokePlume, inkBurst, celriftCubes, smokeRingWisp, kira, sfx } = fx;
+const { Spring, at, esc, celriftContrail, smokePlume, inkBurst, celriftCubes, smokeRingWisp, kira, sfx } = fx;
 
 const SEED = ['Build passed', 'PR #42 merged', 'Deploy ready'];
 const EXTRA = ['Tests green', 'PR #43 merged', 'Release v2.1', 'Build passed'];
@@ -1295,7 +1397,7 @@ class CelRiftNotifyStack extends fx.Base {
   incoming(label = 'Tests green') {
     if (!this.ready || !this.isConnected || this.clearing) return;
     label = String(label);
-    const n = ++this.seq;
+    this.cancelEffects(); const n = ++this.seq;
     // Reserve slot 0 immediately (invisible placeholder) so siblings glide smoothly down from their exact old slots AND we have exact pixel landing coordinates!
     const focused = this.root.activeElement?.classList.contains('toast') ? Number(this.root.activeElement.dataset.i) : -1;
     this.items = [label, ...this.items].slice(0, 3);
@@ -1372,7 +1474,7 @@ class CelRiftNotifyStack extends fx.Base {
   // smoothly foreshortening into flaming missiles & detonating 3 synchronized bursts on the EXACT rAF arrival frame!
   clearAll() {
     if (!this.ready || !this.isConnected || this.clearing || !this.items.length) return;
-    const n = ++this.seq;
+    this.cancelEffects(); const n = ++this.seq;
     const focused = this.root.activeElement === this.clearBtn || this.root.activeElement?.classList.contains('toast');
     this.status.textContent = 'All notifications cleared';
     if (fx.calm) { this.items = []; this.renderStack(); if (focused) this.addBtn.focus(); this.emit('clear'); return; }
@@ -1419,7 +1521,7 @@ class CelRiftNotifyStack extends fx.Base {
           sfx('bon', c.x + 2, c.y + 62, { size: 132, rot: -0.06, life: 0.28 });
 
           // Smoothly glide "All caught up" into view as the smoke bursts finish clearing!
-          later(230, () => {
+          this.scheduleEffect(230, () => {
             if (n !== this.seq) return;
             this.finishClear(); if (focused) this.addBtn.focus();
             this.emptyEl.classList.add('show');
@@ -1438,7 +1540,18 @@ class CelRiftNotifyStack extends fx.Base {
   }
 
   finishClear() { this.clearing = false; this.acts.classList.remove('dim'); this.clearBtn.disabled = this.addBtn.disabled = false; this.renderStack(); }
-  disconnectedCallback() { super.disconnectedCallback(); this.seq++; if (this.ready) this.finishClear(); }
+  disconnectedCallback() { this.cancelEffects(); super.disconnectedCallback(); this.seq++; if (this.ready) this.finishClear(); }
+  scheduleEffect(ms, callback) {
+    if (!this.isConnected) return;
+    const timers = this.effectTimers ||= new Set();
+    const cancel = fx.later(ms, () => {
+      timers.delete(cancel);
+      if (this.isConnected) callback();
+    });
+    timers.add(cancel);
+  }
+  cancelEffects() { for (const cancel of this.effectTimers || []) cancel(); this.effectTimers?.clear(); }
+
   frame(dt) {
     if (fx.calm) { if (this.clearing) { this.seq++; this.finishClear(); } const ghost = this.$('.ghost'); if (ghost) { ghost.classList.remove('ghost'); ghost.disabled = false; } for (const el of this.rowEls) el.style.transform = ''; this.emptyEl.style.transform = ''; return; }
     for (let i = 0; i < (this.rowEls?.length || 0); i++) {
@@ -1462,7 +1575,7 @@ component(window.CelRiftFX);
 // closing continuously rolls the real popover UP from bottom to top into a thickening 3D cylinder that pops into a hollow O-ring smoke cloud (trigger button never blinks away!)
 (() => {
 function component(fx) {
-const { Spring, clamp, back, inn, later, at, esc, add, P, puff, scrollUnfurl, scrollRollShut, kira, sfx } = fx;
+const { Spring, clamp, back, inn, at, esc, add, P, puff, scrollUnfurl, scrollRollShut, kira, sfx } = fx;
 
 class CelRiftPopover extends fx.Base {
   static delegates = true;
@@ -1534,7 +1647,7 @@ class CelRiftPopover extends fx.Base {
 
   open(focus = 0) {
     if (!this.trig || this._open) return;
-    const n = ++this.seq;
+    this.cancelEffects(); const n = ++this.seq;
     this._open = true;
     this.trig.setAttribute('aria-expanded', 'true');
     if (fx.calm) { this.pop.classList.add('vis','ready'); this.pop.inert = false; this.setClip(1); if (focus) this.items[focus < 0 ? this.items.length - 1 : 0].focus(); this.emit('toggle', { open: true }); return; }
@@ -1579,7 +1692,7 @@ class CelRiftPopover extends fx.Base {
         kira(bl.x - 10, bl.y + 6, { r: 11, life: 0.28 });
       },
     });
-    later(125, () => {
+    this.scheduleEffect(125, () => {
       if (n !== this.seq || !this._open) return;
       sfx('shururu', pr.x, topY + pr.h + 36, { size: 96, rot: -0.06, life: 0.24 });
     });
@@ -1589,7 +1702,7 @@ class CelRiftPopover extends fx.Base {
 
   close() {
     if (!this._open) return;
-    const n = ++this.seq;
+    this.cancelEffects(); const n = ++this.seq;
     this._open = false;
     this.trig.setAttribute('aria-expanded', 'false');
     if (this.pop.contains(this.root.activeElement)) this.trig.focus(); this.pop.inert = true;
@@ -1615,12 +1728,28 @@ class CelRiftPopover extends fx.Base {
         this.pop.classList.remove('vis');
       },
     });
-    later(150, () => {
+    this.scheduleEffect(150, () => {
       if (n !== this.seq) return;
       sfx('shu', pr.x, topY + 102, { size: 96, rot: -0.07, life: 0.24 });
     });
 
     this.emit('toggle', { open: false });
+  }
+
+  scheduleEffect(ms, callback) {
+    if (!this.isConnected) return;
+    const timers = this.effectTimers ||= new Set();
+    const cancel = fx.later(ms, () => {
+      timers.delete(cancel);
+      if (this.isConnected) callback();
+    });
+    timers.add(cancel);
+  }
+  cancelEffects() { for (const cancel of this.effectTimers || []) cancel(); this.effectTimers?.clear(); }
+  disconnectedCallback() {
+    this.cancelEffects();++this.seq;
+    if(this.pop){this._open=false;this.trig.setAttribute('aria-expanded','false');this.pop.inert=true;this.pop.classList.remove('vis','ready');this.setClip(0);this.tsy.x=this.tsy.to=1;this.tsy.v=0;this.trig.style.transform='';}
+    super.disconnectedCallback();
   }
 
   frame(dt) {
@@ -1640,7 +1769,7 @@ component(window.CelRiftFX);
 // then release to slam-lock into the slot with symmetrical twin horizontal exhaust steam jets, 4 corner pink starburst wedges, 3D cubes & ガチャン!!
 (() => {
 function component(fx) {
-const { Spring, clamp, later, at, esc, mechaExhaust, celriftCubes, puff, windRibbon, kira, sfx } = fx;
+const { Spring, clamp, at, esc, mechaExhaust, celriftCubes, puff, windRibbon, kira, sfx } = fx;
 
 const DEFAULT_ROWS = ['01 · Keyframes', '02 · In-betweens', '03 · Compositing'];
 const SLOT_H = 58; // 48px row + 10px gap
@@ -1843,7 +1972,7 @@ class CelRiftSortable extends fx.Base {
   commitMechaLock(fromIdx, toIdx, startX = 0, startY = 0, refocus = false) {
     if (!this.ready || !this.isConnected || !Number.isInteger(fromIdx) || !Number.isInteger(toIdx) || fromIdx === toIdx || fromIdx < 0 || toIdx < 0 || fromIdx >= this.items.length || toIdx >= this.items.length) return;
     this.swapping = false; this.br.classList.remove('show');
-    const n = ++this.seq;
+    this.cancelEffects(); const n = ++this.seq;
     const [moved] = this.items.splice(fromIdx, 1);
     this.items.splice(toIdx, 0, moved);
     this.rebuildRows();
@@ -1862,7 +1991,7 @@ class CelRiftSortable extends fx.Base {
     celriftCubes(rl.x, at(this.rowEls[this.rowEls.length - 1]).y + 38, { n: 3, speed: 125, size: 10.5, life: 0.29, grav: 160, spread: 64, dir: 1.55, arc: 1.4, focal: 175 });
     sfx('gachan', rl.x + 2, at(this.rowEls[0]).y - 54, { size: 138, rot: -0.07, life: 0.28 });
 
-    later(320, () => {
+    this.scheduleEffect(320, () => {
       if (!this.isConnected || n !== this.seq || !this.rowEls[toIdx] || fx.calm) return;
       const rDone = at(this.rowEls[toIdx]);
       kira(rDone.x + rDone.w * 0.5 + 10, rDone.y - 16, { r: 17, life: 0.85 });
@@ -1878,7 +2007,7 @@ class CelRiftSortable extends fx.Base {
     if (!this.ready || !this.isConnected || this.drag || this.swapping) return;
     if (!Number.isInteger(fromIdx) || !Number.isInteger(toIdx) || fromIdx === toIdx || fromIdx < 0 || toIdx < 0 || fromIdx >= this.items.length || toIdx >= this.items.length) return;
     if (fx.calm) { this.commitMechaLock(fromIdx, toIdx, 0, 0, refocus); return; }
-    this.swapping = true; const n = ++this.seq;
+    this.cancelEffects(); this.swapping = true; const n = ++this.seq;
     const a = this.rowEls[fromIdx], b = this.rowEls[toIdx];
     const ra = at(a), rb = at(b);
     const dy = (toIdx - fromIdx) * SLOT_H;
@@ -1892,7 +2021,7 @@ class CelRiftSortable extends fx.Base {
     sfx('fuwa', ra.x + 8, ra.y - 48, { size: 82, rot: -0.08, life: 0.17, col: fx.P.shade });
 
     // Beat 3: DRAG ACROSS + SWAP SMEAR + PINK BRACKETS!
-    later(185, () => {
+    this.scheduleEffect(185, () => {
       if (n !== this.seq) return;
       b.classList.add('hop');
       this.ry[fromIdx].to = dy * 0.78;
@@ -1906,7 +2035,7 @@ class CelRiftSortable extends fx.Base {
     });
 
     // Beat 4 → 5: MECHA LOCK SLAM!
-    later(375, () => {
+    this.scheduleEffect(375, () => {
       if (n !== this.seq) return;
       this.br.classList.remove('show');
       const residualY = this.ry[fromIdx].x - dy;
@@ -1918,7 +2047,18 @@ class CelRiftSortable extends fx.Base {
     this.br.classList.remove('show');
     for (let i = 0; i < this.rowEls.length; i++) { this.rowEls[i].classList.remove('lifted', 'hop'); for (const s of [this.rx[i], this.ry[i], this.rrot[i]]) { s.x = s.to = s.v = 0; } this.rsy[i].x = this.rsy[i].to = 1; this.rsy[i].v = 0; this.rowEls[i].style.transform = ''; }
   }
-  disconnectedCallback() { super.disconnectedCallback(); this.seq++; this.drag = null; this.swapping = false; if (this.rowEls) this.resetRows(); }
+  disconnectedCallback() { this.cancelEffects(); super.disconnectedCallback(); this.seq++; this.drag = null; this.swapping = false; if (this.rowEls) this.resetRows(); }
+  scheduleEffect(ms, callback) {
+    if (!this.isConnected) return;
+    const timers = this.effectTimers ||= new Set();
+    const cancel = fx.later(ms, () => {
+      timers.delete(cancel);
+      if (this.isConnected) callback();
+    });
+    timers.add(cancel);
+  }
+  cancelEffects() { for (const cancel of this.effectTimers || []) cancel(); this.effectTimers?.clear(); }
+
   frame(dt) {
     if (fx.calm && !this.drag) { this.resetRows(); return; }
     for (let i = 0; i < this.rowEls.length; i++) {
@@ -1946,7 +2086,7 @@ component(window.CelRiftFX);
 // with sustained fierce redline needle shake & live sparks at 2.0 · MAX! Works on BOTH direct gauge scrubbing AND preset buttons!
 (() => {
 function component(fx) {
-const { Spring, clamp, later, at, animeBolt, dialBackfire, inkBurst, celriftCubes, puff, lines, ticks, kira, sfx } = fx;
+const { Spring, clamp, at, animeBolt, dialBackfire, inkBurst, celriftCubes, puff, lines, ticks, kira, sfx } = fx;
 
 const MIN_ANG = -124, MAX_ANG = 124; // degrees from 12 o'clock (-124° lower-left → +124° lower-right)
 const degToRad = (d) => ((d - 90) * Math.PI) / 180;
@@ -2082,22 +2222,22 @@ class CelRiftDial extends fx.Base {
       const u = clamp((deg - MIN_ANG) / (MAX_ANG - MIN_ANG));
       return Math.round(u * 20) / 10;
     };
-    let down = false;
+    this.pointerDown = false;
     this.gauge.addEventListener('pointerdown', (e) => {
       if (e.button !== 0) return;
-      down = true;
+      this.pointerDown = true;
       this.seq++;
       try { this.gauge.setPointerCapture(e.pointerId); } catch {}
       this.setValue(fromPtr(e), true);
     });
     this.gauge.addEventListener('pointermove', (e) => {
-      if (!down) return;
+      if (!this.pointerDown) return;
       const v = fromPtr(e);
       if (v !== this._val) this.setValue(v, true, true);
     });
-    this.gauge.addEventListener('pointerup', () => { down = false; });
-    this.gauge.addEventListener('pointercancel', () => { down = false; });
-    this.gauge.addEventListener('lostpointercapture', () => { down = false; });
+    this.gauge.addEventListener('pointerup', () => { this.pointerDown = false; });
+    this.gauge.addEventListener('pointercancel', () => { this.pointerDown = false; });
+    this.gauge.addEventListener('lostpointercapture', () => { this.pointerDown = false; });
     this.gauge.addEventListener('keydown', e => { const d = {ArrowLeft:-0.1,ArrowDown:-0.1,ArrowRight:0.1,ArrowUp:0.1,PageDown:-0.5,PageUp:0.5}[e.key]; if (d === undefined && !['Home','End'].includes(e.key)) return; e.preventDefault(); ++this.seq; this.setValue(e.key === 'Home' ? 0 : e.key === 'End' ? 2 : this.value+d,true); });
     this.gauge.setAttribute('aria-label',this.getAttribute('label') || 'Overdrive dial'); this.setValue(this._val,false);
   }
@@ -2186,7 +2326,7 @@ class CelRiftDial extends fx.Base {
   simulateOverdrive() {
     if (!this.gauge) return;
     if (fx.calm) { ++this.seq; this.setValue(2, false); return; }
-    const n = ++this.seq;
+    this.cancelEffects(); const n = ++this.seq;
     this._burstCd = 0;
     this._burstShake = 0;
     this.setValue(0.4, false);
@@ -2194,7 +2334,7 @@ class CelRiftDial extends fx.Base {
     const c = at(this.gauge);
 
     // Beat 2: WHIP TURN! Sweeping needle + curved multi-frame flat-lavender smear fan + ビュン!
-    later(20, () => {
+    this.scheduleEffect(20, () => {
       if (n !== this.seq) return;
       this.setValue(1.3, false);
       this.ang.to = this.valToAng(1.3);
@@ -2205,23 +2345,23 @@ class CelRiftDial extends fx.Base {
     });
 
     // Beat 3: APPROACHING OVERDRIVE / REDLINE (1.8 · Turbo)! Active needle shake + hot-pink lightning bolts + ブォン!!
-    later(205, () => {
+    this.scheduleEffect(205, () => {
       if (n !== this.seq) return;
       this.setValue(1.8, true);
     });
 
     // Beat 4: MASSIVE OVERDRIVE BURST (2.0 · MAX)! Double starburst + 4 plumes + roaring flames + shockwave + 4 bolts + 8 3D cubes + ドドド!!
-    later(445, () => {
+    this.scheduleEffect(445, () => {
       if (n !== this.seq) return;
       this._burstCd = 0;
       this.setValue(2.0, true);
     });
 
     // Beat 5: OVERDRIVE ACTIVE! Needle keeps shaking fiercely at 2.0 · MAX with live crackling sparks + hot-pink glints!
-    later(845, () => {
+    this.scheduleEffect(845, () => {
       if (n !== this.seq) return;
       kira(c.x + 74, c.y - 52, { r: 17, life: 0.85 });
-      later(55, () => {
+      this.scheduleEffect(55, () => {
         if (n !== this.seq) return;
         kira(c.x + 92, c.y - 30, { r: 9.5, life: 0.72 });
       });
@@ -2261,6 +2401,22 @@ class CelRiftDial extends fx.Base {
       // WARMING UP / REVVING (0.95 .. 1.35): subtle energetic ticks & tiny steam puff
       ticks(tipX, tipY, { n: 2, dir: rad, r: 4, len: 11, fan: 0.7, life: 0.14 });
     }
+  }
+
+  scheduleEffect(ms, callback) {
+    if (!this.isConnected) return;
+    const timers = this.effectTimers ||= new Set();
+    const cancel = fx.later(ms, () => {
+      timers.delete(cancel);
+      if (this.isConnected) callback();
+    });
+    timers.add(cancel);
+  }
+  cancelEffects() { for (const cancel of this.effectTimers || []) cancel(); this.effectTimers?.clear(); }
+  disconnectedCallback() {
+    this.cancelEffects();++this.seq;this.pointerDown=false;
+    if(this.ang){this.ang.x=this.ang.to=this.valToAng(this._val);this.ang.v=0;this.trailAng=this.ang.x;this._burstShake=this._fxAcc=0;for(const sp of [this.sy,this.pop]){sp.x=sp.to=1;sp.v=0;}}
+    super.disconnectedCallback();
   }
 
   frame(dt) {

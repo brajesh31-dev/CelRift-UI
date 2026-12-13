@@ -5,7 +5,7 @@
 // → deployed (calm white "✓ Deployed" + twin pink sparkles)
 (() => {
 function component(fx) {
-const { Spring, clamp, rnd, later, at, esc, suctionLines, inkBurst, ring, smokePlume, celriftCubes, pebble, shards, ticks, kira, sfx } = fx;
+const { Spring, clamp, rnd, at, esc, suctionLines, inkBurst, ring, smokePlume, celriftCubes, pebble, shards, ticks, kira, sfx } = fx;
 
 class CelRiftHoldButton extends fx.Base {
   static delegates = true;
@@ -103,9 +103,17 @@ class CelRiftHoldButton extends fx.Base {
     this.attributeChangedCallback('disabled');
   }
 
-  disconnectedCallback() { super.disconnectedCallback(); if (this.ready && (this.holding || this.demoing)) this.reset(); }
+  disconnectedCallback() {
+    this.cancelEffects();++this.seq;
+    if(this.ready){
+      if(this.holding||this.demoing)this.reset();
+      if(this.done){this.btn.classList.remove('inv','crit');this.btn.classList.add('done');this.fill.style.width='0%';this.txt.textContent=this.doneLabel;}
+      for(const sp of [this.sy,this.pop]){sp.x=sp.to=1;sp.v=0;}
+    }
+    super.disconnectedCallback();
+  }
   reset() {
-    this.seq++;
+    this.cancelEffects(); this.seq++;
     this.holding = false;
     this.demoing = false;
     this.done = false;
@@ -123,7 +131,7 @@ class CelRiftHoldButton extends fx.Base {
     this.demoing = true;
     this.sfxDone = { gigigi: false, crit: false };
     // Drive smoothly from 0% → 60% → 95% → 100% release over ~0.58s (matches 5-beat storyboard cleanly!)
-    later(10, () => { if (n === this.seq) this.holding = true; });
+    this.scheduleEffect(10, () => { if (n === this.seq) this.holding = true; });
   }
 
   triggerRelease() {
@@ -148,7 +156,7 @@ class CelRiftHoldButton extends fx.Base {
     sfx('zubaan', c.x + 2, c.y - 84, { size: 158, rot: -0.07, life: 0.28 });
 
     // Beat 5: DEPLOYED! Clean calm white button ("✓ Deployed") + twin hot-pink sparkles top-right & bottom-left!
-    later(320, () => {
+    this.scheduleEffect(320, () => {
       if (n !== this.seq) return;
       this.btn.classList.remove('inv');
       this.btn.classList.add('done');
@@ -159,11 +167,22 @@ class CelRiftHoldButton extends fx.Base {
       kira(topR.x + 12, topR.y - 6,  { r: 19, life: 0.85 });
       kira(topR.x - 10, topR.y - 24, { r: 10, life: 0.70 });
       kira(botL.x - 14, botL.y + 10, { r: 14, life: 0.80 });
-      later(60, () => kira(botL.x + 10, botL.y + 22, { r: 8.5, life: 0.64 }));
+      this.scheduleEffect(60, () => kira(botL.x + 10, botL.y + 22, { r: 8.5, life: 0.64 }));
     });
 
     this.emit('confirm');
   }
+
+  scheduleEffect(ms, callback) {
+    if (!this.isConnected) return;
+    const timers = this.effectTimers ||= new Set();
+    const cancel = fx.later(ms, () => {
+      timers.delete(cancel);
+      if (this.isConnected) callback();
+    });
+    timers.add(cancel);
+  }
+  cancelEffects() { for (const cancel of this.effectTimers || []) cancel(); this.effectTimers?.clear(); }
 
   frame(dt) {
     if (this.holding && !this.done) {

@@ -5,7 +5,7 @@
 // → rated (clean filled hot-pink stars + twin top-right sparkles)
 (() => {
 function component(fx) {
-const { Spring, clamp, out, inn, later, at, add, P, zSlash, starNova, puff, shards, kira, sfx } = fx;
+const { Spring, clamp, out, inn, at, add, P, zSlash, starNova, puff, shards, kira, sfx } = fx;
 
 const STAR_D = 'M12 1.8l3.1 6.3 7 1-5 4.9 1.2 7L12 17.7 5.7 21l1.2-7-5-4.9 7-1z';
 
@@ -98,10 +98,10 @@ class CelRiftStarRating extends fx.Base {
   // Programmatic full 5-beat demo sequence (hover → Z-slash chain → 5-star nova → clean rated)
   simulateFiveStar() {
     if (!this.stars || this.matches(':disabled')) return;
-    const n = ++this.seq;
+    this.cancelEffects(); const n = ++this.seq;
     this._val = 0; this._hov = 0; this.sync();
     this.hover(4);
-    later(180, () => {
+    this.scheduleEffect(180, () => {
       if (n !== this.seq) return;
       this.rate(5, true, true);
     });
@@ -110,7 +110,7 @@ class CelRiftStarRating extends fx.Base {
   rate(val, withFx = true, fromDemo = false) {
     if (!this.stars || (withFx && this.matches(':disabled'))) return;
     val = clamp(Math.round(+val || 0),0,5);
-    const n = fromDemo ? this.seq : ++this.seq;
+    if(!fromDemo)this.cancelEffects(); const n = fromDemo ? this.seq : ++this.seq;
     this._hov = 0;
     this._val = val; this.sync();
     if (!withFx || fx.calm) { if (withFx) this.emit('change', { value: val }); return; }
@@ -124,7 +124,7 @@ class CelRiftStarRating extends fx.Base {
     sfx('shakin', c.x + 2, c.y - 68, { size: 122, rot: -0.09, life: 0.20 });
 
     // Beat 4: STAMP + 5-STAR GAINAX CROSS-NOVA GLEAM!
-    later(210, () => {
+    this.scheduleEffect(210, () => {
       if (n !== this.seq) return;
       this._val = val;
       this.sync();
@@ -144,16 +144,28 @@ class CelRiftStarRating extends fx.Base {
       }
 
       // Beat 5: CLEAN RATED! Settled crisp pill + twin delicate hot-pink sparkles at top-right!
-      later(320, () => {
+      this.scheduleEffect(320, () => {
         if (n !== this.seq) return;
         const tr = at(this.pill, 1, 0);
         kira(tr.x - 4, tr.y - 14, { r: 14, life: 0.80 });
-        later(55, () => kira(tr.x + 12, tr.y - 2, { r: 8.5, life: 0.65 }));
+        this.scheduleEffect(55, () => kira(tr.x + 12, tr.y - 2, { r: 8.5, life: 0.65 }));
       });
     });
 
     this.emit('change', { value: val });
   }
+
+  scheduleEffect(ms, callback) {
+    if (!this.isConnected) return;
+    const timers = this.effectTimers ||= new Set();
+    const cancel = fx.later(ms, () => {
+      timers.delete(cancel);
+      if (this.isConnected) callback();
+    });
+    timers.add(cancel);
+  }
+  cancelEffects() { for (const cancel of this.effectTimers || []) cancel(); this.effectTimers?.clear(); }
+  disconnectedCallback() { this.cancelEffects();++this.seq;if(this.stars){this._hov=0;this.sync();for(const sp of [this.sy,this.pop]){sp.x=sp.to=1;sp.v=0;}this.pill.style.transform='';}super.disconnectedCallback(); }
 
   frame(dt) {
     const y = this.sy.step(dt), p = this.pop.step(dt);

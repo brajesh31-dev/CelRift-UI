@@ -2,7 +2,7 @@
 // → 4th-digit full-row electric CelRift starburst finisher (ドン!) → verified badge & sparkles
 (() => {
 function component(fx) {
-const { Spring, later, at, focusLines, animeBolt, inkBurst, celriftCubes, puff, ticks, kira, sfx } = fx;
+const { Spring, at, focusLines, animeBolt, inkBurst, celriftCubes, puff, ticks, kira, sfx } = fx;
 
 class CelRiftOtp extends fx.Base {
   static delegates = true;
@@ -77,7 +77,7 @@ class CelRiftOtp extends fx.Base {
     this.$('.demo-btn').addEventListener('click', () => this.simulateCombo());
   }
 
-  invalidate() { ++this.seq; this.$('[role="status"]').textContent = ''; this.cells.forEach(c => c.classList.remove('hot','done')); this.badge.classList.remove('show'); this.badgeSc.x = this.badgeSc.to = 0; }
+  invalidate() { this.cancelEffects(); ++this.seq; this.$('[role="status"]').textContent = ''; this.cells.forEach(c => c.classList.remove('hot','done')); this.badge.classList.remove('show'); this.badgeSc.x = this.badgeSc.to = 0; }
   clearAll() {
     if (!this.inputs) return; this.invalidate();
     this.inputs.forEach((inp, i) => {
@@ -97,7 +97,7 @@ class CelRiftOtp extends fx.Base {
     code = String(code).replace(/\D/g, '').slice(0,4);
     const n = ++this.seq;
     Array.from(code).forEach((_, i) => {
-      later(i * 220, () => {
+      this.scheduleEffect(i * 220, () => {
         if (n !== this.seq) return;
         this.inputs[i].value = code[i];
         this.hit(i);
@@ -151,7 +151,7 @@ class CelRiftOtp extends fx.Base {
       sfx('don', r.x + 4, r.y - 78, { size: 152, rot: -0.07, life: 0.29 });
 
       // Beat 5: ENTRY COMPLETE (not authentication)! Clean lavender locked row + hot-pink circular checkmark badge + 4 framing hot-pink sparkles (matching concept-k Panel 5!)
-      later(360, () => {
+      this.scheduleEffect(360, () => {
         if (n !== this.seq) return;
         this.cells.forEach((cell) => { cell.classList.remove('hot'); cell.classList.add('done'); });
         this.badge.classList.add('show');
@@ -159,11 +159,33 @@ class CelRiftOtp extends fx.Base {
         kira(first.x - 14, first.y - 42, { r: 17, life: 0.85 });
         kira(last.x + 22,  last.y - 36,  { r: 12, life: 0.78 });
         kira(first.x - 18, first.y + 42, { r: 11, life: 0.76 });
-        later(55, () => kira(last.x + 12, last.y + 44, { r: 15, life: 0.82 }));
+        this.scheduleEffect(55, () => kira(last.x + 12, last.y + 44, { r: 15, life: 0.82 }));
       });
       const code = this.inputs.map((x) => x.value).join('');
       this.emit('complete', { code });
     }
+  }
+
+  scheduleEffect(ms, callback) {
+    if (!this.isConnected) return;
+    const timers = this.effectTimers ||= new Set();
+    const cancel = fx.later(ms, () => {
+      timers.delete(cancel);
+      if (this.isConnected) callback();
+    });
+    timers.add(cancel);
+  }
+  cancelEffects() { for (const cancel of this.effectTimers || []) cancel(); this.effectTimers?.clear(); }
+  disconnectedCallback() {
+    this.cancelEffects();++this.seq;
+    if(this.inputs){
+      const filled=this.inputs.every(i=>/^\d$/.test(i.value));
+      this.$('[role="status"]').textContent=filled?'Four digits entered. Code ready for validation.':'';
+      this.cells.forEach(c=>{c.classList.remove('hot');c.classList.toggle('done',filled);c.style.transform='';});
+      this.badge.classList.toggle('show',filled);this.badgeSc.x=this.badgeSc.to=filled?1:0;this.badgeSc.v=0;
+      for(const sp of [...this.sy,...this.pop]){sp.x=sp.to=1;sp.v=0;}
+    }
+    super.disconnectedCallback();
   }
 
   frame(dt) {

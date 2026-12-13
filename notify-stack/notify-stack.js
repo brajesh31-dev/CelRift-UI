@@ -3,7 +3,7 @@
 // Clear All launches each real DOM toast from its exact (x, y, w, h, 0°) along 3 intersecting corkscrew contrails straight into synchronized mid-air bursts right at the missiles' tips!
 (() => {
 function component(fx) {
-const { Spring, later, at, esc, celriftContrail, smokePlume, inkBurst, celriftCubes, smokeRingWisp, kira, sfx } = fx;
+const { Spring, at, esc, celriftContrail, smokePlume, inkBurst, celriftCubes, smokeRingWisp, kira, sfx } = fx;
 
 const SEED = ['Build passed', 'PR #42 merged', 'Deploy ready'];
 const EXTRA = ['Tests green', 'PR #43 merged', 'Release v2.1', 'Build passed'];
@@ -86,7 +86,7 @@ class CelRiftNotifyStack extends fx.Base {
   incoming(label = 'Tests green') {
     if (!this.ready || !this.isConnected || this.clearing) return;
     label = String(label);
-    const n = ++this.seq;
+    this.cancelEffects(); const n = ++this.seq;
     // Reserve slot 0 immediately (invisible placeholder) so siblings glide smoothly down from their exact old slots AND we have exact pixel landing coordinates!
     const focused = this.root.activeElement?.classList.contains('toast') ? Number(this.root.activeElement.dataset.i) : -1;
     this.items = [label, ...this.items].slice(0, 3);
@@ -163,7 +163,7 @@ class CelRiftNotifyStack extends fx.Base {
   // smoothly foreshortening into flaming missiles & detonating 3 synchronized bursts on the EXACT rAF arrival frame!
   clearAll() {
     if (!this.ready || !this.isConnected || this.clearing || !this.items.length) return;
-    const n = ++this.seq;
+    this.cancelEffects(); const n = ++this.seq;
     const focused = this.root.activeElement === this.clearBtn || this.root.activeElement?.classList.contains('toast');
     this.status.textContent = 'All notifications cleared';
     if (fx.calm) { this.items = []; this.renderStack(); if (focused) this.addBtn.focus(); this.emit('clear'); return; }
@@ -210,7 +210,7 @@ class CelRiftNotifyStack extends fx.Base {
           sfx('bon', c.x + 2, c.y + 62, { size: 132, rot: -0.06, life: 0.28 });
 
           // Smoothly glide "All caught up" into view as the smoke bursts finish clearing!
-          later(230, () => {
+          this.scheduleEffect(230, () => {
             if (n !== this.seq) return;
             this.finishClear(); if (focused) this.addBtn.focus();
             this.emptyEl.classList.add('show');
@@ -229,7 +229,18 @@ class CelRiftNotifyStack extends fx.Base {
   }
 
   finishClear() { this.clearing = false; this.acts.classList.remove('dim'); this.clearBtn.disabled = this.addBtn.disabled = false; this.renderStack(); }
-  disconnectedCallback() { super.disconnectedCallback(); this.seq++; if (this.ready) this.finishClear(); }
+  disconnectedCallback() { this.cancelEffects(); super.disconnectedCallback(); this.seq++; if (this.ready) this.finishClear(); }
+  scheduleEffect(ms, callback) {
+    if (!this.isConnected) return;
+    const timers = this.effectTimers ||= new Set();
+    const cancel = fx.later(ms, () => {
+      timers.delete(cancel);
+      if (this.isConnected) callback();
+    });
+    timers.add(cancel);
+  }
+  cancelEffects() { for (const cancel of this.effectTimers || []) cancel(); this.effectTimers?.clear(); }
+
   frame(dt) {
     if (fx.calm) { if (this.clearing) { this.seq++; this.finishClear(); } const ghost = this.$('.ghost'); if (ghost) { ghost.classList.remove('ghost'); ghost.disabled = false; } for (const el of this.rowEls) el.style.transform = ''; this.emptyEl.style.transform = ''; return; }
     for (let i = 0; i < (this.rowEls?.length || 0); i++) {

@@ -3,7 +3,7 @@
 // closing continuously rolls the real popover UP from bottom to top into a thickening 3D cylinder that pops into a hollow O-ring smoke cloud (trigger button never blinks away!)
 (() => {
 function component(fx) {
-const { Spring, clamp, back, inn, later, at, esc, add, P, puff, scrollUnfurl, scrollRollShut, kira, sfx } = fx;
+const { Spring, clamp, back, inn, at, esc, add, P, puff, scrollUnfurl, scrollRollShut, kira, sfx } = fx;
 
 class CelRiftPopover extends fx.Base {
   static delegates = true;
@@ -75,7 +75,7 @@ class CelRiftPopover extends fx.Base {
 
   open(focus = 0) {
     if (!this.trig || this._open) return;
-    const n = ++this.seq;
+    this.cancelEffects(); const n = ++this.seq;
     this._open = true;
     this.trig.setAttribute('aria-expanded', 'true');
     if (fx.calm) { this.pop.classList.add('vis','ready'); this.pop.inert = false; this.setClip(1); if (focus) this.items[focus < 0 ? this.items.length - 1 : 0].focus(); this.emit('toggle', { open: true }); return; }
@@ -120,7 +120,7 @@ class CelRiftPopover extends fx.Base {
         kira(bl.x - 10, bl.y + 6, { r: 11, life: 0.28 });
       },
     });
-    later(125, () => {
+    this.scheduleEffect(125, () => {
       if (n !== this.seq || !this._open) return;
       sfx('shururu', pr.x, topY + pr.h + 36, { size: 96, rot: -0.06, life: 0.24 });
     });
@@ -130,7 +130,7 @@ class CelRiftPopover extends fx.Base {
 
   close() {
     if (!this._open) return;
-    const n = ++this.seq;
+    this.cancelEffects(); const n = ++this.seq;
     this._open = false;
     this.trig.setAttribute('aria-expanded', 'false');
     if (this.pop.contains(this.root.activeElement)) this.trig.focus(); this.pop.inert = true;
@@ -156,12 +156,28 @@ class CelRiftPopover extends fx.Base {
         this.pop.classList.remove('vis');
       },
     });
-    later(150, () => {
+    this.scheduleEffect(150, () => {
       if (n !== this.seq) return;
       sfx('shu', pr.x, topY + 102, { size: 96, rot: -0.07, life: 0.24 });
     });
 
     this.emit('toggle', { open: false });
+  }
+
+  scheduleEffect(ms, callback) {
+    if (!this.isConnected) return;
+    const timers = this.effectTimers ||= new Set();
+    const cancel = fx.later(ms, () => {
+      timers.delete(cancel);
+      if (this.isConnected) callback();
+    });
+    timers.add(cancel);
+  }
+  cancelEffects() { for (const cancel of this.effectTimers || []) cancel(); this.effectTimers?.clear(); }
+  disconnectedCallback() {
+    this.cancelEffects();++this.seq;
+    if(this.pop){this._open=false;this.trig.setAttribute('aria-expanded','false');this.pop.inert=true;this.pop.classList.remove('vis','ready');this.setClip(0);this.tsy.x=this.tsy.to=1;this.tsy.v=0;this.trig.style.transform='';}
+    super.disconnectedCallback();
   }
 
   frame(dt) {

@@ -4,7 +4,7 @@
 // → cleared input + graceful S-curve smoke wisp flowing into a wavy cel smoke ring
 (() => {
 function component(fx) {
-const { Spring, later, at, esc, ignitionFlare, beamJet, smokeRingWisp, celriftCubes, ticks, sfx } = fx;
+const { Spring, at, esc, ignitionFlare, beamJet, smokeRingWisp, celriftCubes, ticks, sfx } = fx;
 
 class CelRiftComposer extends fx.Base {
   static delegates = true;
@@ -82,10 +82,10 @@ class CelRiftComposer extends fx.Base {
 
   simulateSend() {
     if (!this.inp || this.launching || this.inp.value.trim()) return;
-    const n = ++this.seq;
+    this.cancelEffects(); const n = ++this.seq;
     this.inp.value = 'Build v2 FX';
     this.onType();
-    later(180, () => {
+    this.scheduleEffect(180, () => {
       if (n !== this.seq || this.inp.value !== 'Build v2 FX') return;
       this.send(true);
     });
@@ -94,7 +94,7 @@ class CelRiftComposer extends fx.Base {
   send(fromDemo = false) {
     if (!this.inp || this.launching) return;
     const text = this.inp.value.trim(); if (!text) return;
-    const n = fromDemo ? this.seq : ++this.seq;
+    if(!fromDemo)this.cancelEffects(); const n = fromDemo ? this.seq : ++this.seq;
     this.inp.value = '';
     if (fx.calm) { this.emit('send', { text, simulated: fromDemo }); return; }
     this.launching = true;
@@ -109,7 +109,7 @@ class CelRiftComposer extends fx.Base {
     ignitionFlare(s.x, s.y + 2, { r: 80, life: 0.20 });
 
     // Beat 4: BEAM LAUNCH! Massive symmetrical base clouds + 3D launch pedestal + tapered cel exhaust beam + front/back 3D shockwave ring + blazing pink nose flames + crisp ↑ orb + flanking 3D cubes + ドーン!!
-    later(135, () => {
+    this.scheduleEffect(135, () => {
       if (n !== this.seq) return;
       this.sendBtn.classList.remove('ignite');
       this.sendBtn.classList.add('gone');
@@ -123,7 +123,7 @@ class CelRiftComposer extends fx.Base {
     });
 
     // Beat 5: CLEARED! Reset input, pop ↑ button cleanly back into socket, release single graceful S-tail cel smoke ring wisp!
-    later(610, () => {
+    this.scheduleEffect(610, () => {
       if (n !== this.seq) return;
       this.launching = false;
       this.sendBtn.classList.remove('gone', 'ignite');
@@ -135,6 +135,22 @@ class CelRiftComposer extends fx.Base {
     });
 
     this.emit('send', { text, simulated: fromDemo });
+  }
+
+  scheduleEffect(ms, callback) {
+    if (!this.isConnected) return;
+    const timers = this.effectTimers ||= new Set();
+    const cancel = fx.later(ms, () => {
+      timers.delete(cancel);
+      if (this.isConnected) callback();
+    });
+    timers.add(cancel);
+  }
+  cancelEffects() { for (const cancel of this.effectTimers || []) cancel(); this.effectTimers?.clear(); }
+  disconnectedCallback() {
+    this.cancelEffects();++this.seq;
+    if(this.sendBtn){this.launching=false;this.sendBtn.classList.remove('gone','ignite');for(const [sp,v] of [[this.barSy,1],[this.btnY,0],[this.btnSx,1],[this.btnSy,1],[this.btnSc,1]]){sp.x=sp.to=v;sp.v=0;}this.bar.style.transform='';this.sendBtn.style.transform='';}
+    super.disconnectedCallback();
   }
 
   frame(dt) {

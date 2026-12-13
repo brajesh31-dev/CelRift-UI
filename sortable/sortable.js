@@ -4,7 +4,7 @@
 // then release to slam-lock into the slot with symmetrical twin horizontal exhaust steam jets, 4 corner pink starburst wedges, 3D cubes & ガチャン!!
 (() => {
 function component(fx) {
-const { Spring, clamp, later, at, esc, mechaExhaust, celriftCubes, puff, windRibbon, kira, sfx } = fx;
+const { Spring, clamp, at, esc, mechaExhaust, celriftCubes, puff, windRibbon, kira, sfx } = fx;
 
 const DEFAULT_ROWS = ['01 · Keyframes', '02 · In-betweens', '03 · Compositing'];
 const SLOT_H = 58; // 48px row + 10px gap
@@ -207,7 +207,7 @@ class CelRiftSortable extends fx.Base {
   commitMechaLock(fromIdx, toIdx, startX = 0, startY = 0, refocus = false) {
     if (!this.ready || !this.isConnected || !Number.isInteger(fromIdx) || !Number.isInteger(toIdx) || fromIdx === toIdx || fromIdx < 0 || toIdx < 0 || fromIdx >= this.items.length || toIdx >= this.items.length) return;
     this.swapping = false; this.br.classList.remove('show');
-    const n = ++this.seq;
+    this.cancelEffects(); const n = ++this.seq;
     const [moved] = this.items.splice(fromIdx, 1);
     this.items.splice(toIdx, 0, moved);
     this.rebuildRows();
@@ -226,7 +226,7 @@ class CelRiftSortable extends fx.Base {
     celriftCubes(rl.x, at(this.rowEls[this.rowEls.length - 1]).y + 38, { n: 3, speed: 125, size: 10.5, life: 0.29, grav: 160, spread: 64, dir: 1.55, arc: 1.4, focal: 175 });
     sfx('gachan', rl.x + 2, at(this.rowEls[0]).y - 54, { size: 138, rot: -0.07, life: 0.28 });
 
-    later(320, () => {
+    this.scheduleEffect(320, () => {
       if (!this.isConnected || n !== this.seq || !this.rowEls[toIdx] || fx.calm) return;
       const rDone = at(this.rowEls[toIdx]);
       kira(rDone.x + rDone.w * 0.5 + 10, rDone.y - 16, { r: 17, life: 0.85 });
@@ -242,7 +242,7 @@ class CelRiftSortable extends fx.Base {
     if (!this.ready || !this.isConnected || this.drag || this.swapping) return;
     if (!Number.isInteger(fromIdx) || !Number.isInteger(toIdx) || fromIdx === toIdx || fromIdx < 0 || toIdx < 0 || fromIdx >= this.items.length || toIdx >= this.items.length) return;
     if (fx.calm) { this.commitMechaLock(fromIdx, toIdx, 0, 0, refocus); return; }
-    this.swapping = true; const n = ++this.seq;
+    this.cancelEffects(); this.swapping = true; const n = ++this.seq;
     const a = this.rowEls[fromIdx], b = this.rowEls[toIdx];
     const ra = at(a), rb = at(b);
     const dy = (toIdx - fromIdx) * SLOT_H;
@@ -256,7 +256,7 @@ class CelRiftSortable extends fx.Base {
     sfx('fuwa', ra.x + 8, ra.y - 48, { size: 82, rot: -0.08, life: 0.17, col: fx.P.shade });
 
     // Beat 3: DRAG ACROSS + SWAP SMEAR + PINK BRACKETS!
-    later(185, () => {
+    this.scheduleEffect(185, () => {
       if (n !== this.seq) return;
       b.classList.add('hop');
       this.ry[fromIdx].to = dy * 0.78;
@@ -270,7 +270,7 @@ class CelRiftSortable extends fx.Base {
     });
 
     // Beat 4 → 5: MECHA LOCK SLAM!
-    later(375, () => {
+    this.scheduleEffect(375, () => {
       if (n !== this.seq) return;
       this.br.classList.remove('show');
       const residualY = this.ry[fromIdx].x - dy;
@@ -282,7 +282,18 @@ class CelRiftSortable extends fx.Base {
     this.br.classList.remove('show');
     for (let i = 0; i < this.rowEls.length; i++) { this.rowEls[i].classList.remove('lifted', 'hop'); for (const s of [this.rx[i], this.ry[i], this.rrot[i]]) { s.x = s.to = s.v = 0; } this.rsy[i].x = this.rsy[i].to = 1; this.rsy[i].v = 0; this.rowEls[i].style.transform = ''; }
   }
-  disconnectedCallback() { super.disconnectedCallback(); this.seq++; this.drag = null; this.swapping = false; if (this.rowEls) this.resetRows(); }
+  disconnectedCallback() { this.cancelEffects(); super.disconnectedCallback(); this.seq++; this.drag = null; this.swapping = false; if (this.rowEls) this.resetRows(); }
+  scheduleEffect(ms, callback) {
+    if (!this.isConnected) return;
+    const timers = this.effectTimers ||= new Set();
+    const cancel = fx.later(ms, () => {
+      timers.delete(cancel);
+      if (this.isConnected) callback();
+    });
+    timers.add(cancel);
+  }
+  cancelEffects() { for (const cancel of this.effectTimers || []) cancel(); this.effectTimers?.clear(); }
+
   frame(dt) {
     if (fx.calm && !this.drag) { this.resetRows(); return; }
     for (let i = 0; i < this.rowEls.length; i++) {

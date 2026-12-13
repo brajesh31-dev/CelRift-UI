@@ -1885,7 +1885,7 @@ component(window.CelRiftFX);
 // → horizontal speed-line row cascade + floating dust puffs → calm open card with pink sparkles (パチン! on close)
 (() => {
 function component(fx) {
-const { Spring, clamp, out, inn, back, later, at, esc, add, P, capeVortex, windSpear, puff, lines, shards, ticks, donut, kira, sfx } = fx;
+const { Spring, clamp, out, inn, back, at, esc, add, P, capeVortex, windSpear, puff, lines, shards, ticks, donut, kira, sfx } = fx;
 
 class CelRiftAccordion extends fx.Base {
   static delegates = true;
@@ -2027,7 +2027,7 @@ class CelRiftAccordion extends fx.Base {
   open() {
     if (!this.hdr) { this.setAttribute("open", ""); return; }
     if (this._open) return;
-    const n = ++this.seq;
+    this.cancelEffects(); const n = ++this.seq;
     this._open = true; this.setAttribute("open", "");
     this.body.inert = false; this.body.removeAttribute("aria-hidden");
     this.hdr.setAttribute('aria-expanded', 'true');
@@ -2048,7 +2048,7 @@ class CelRiftAccordion extends fx.Base {
     sfx('shu', c.x - 10, c.y - 54, { size: 96, rot: -0.14, life: 0.095 });
 
     // Beat 3: CAPE-WHIP UNFOLD! Full tall billowing curved SVG cape + inner fold crease + twin OUTWARD spiral wind vortices & floor clouds + bold hot-pink wedges + バサッ!
-    later(105, () => {
+    this.scheduleEffect(105, () => {
       if (n !== this.seq) return;
       this.card.classList.remove('cracking');
       this.card.classList.add('open', 'whip');
@@ -2072,7 +2072,7 @@ class CelRiftAccordion extends fx.Base {
     });
 
     // Beat 4: SETTLE CASCADE! Snap cape flat, cascade rows in with sharp horizontal speed streaks & floating side lavender puffs!
-    later(255, () => {
+    this.scheduleEffect(255, () => {
       if (n !== this.seq) return;
       this.card.classList.remove('whip');
       this.foldP.classList.remove('show');
@@ -2084,7 +2084,7 @@ class CelRiftAccordion extends fx.Base {
     });
 
     this.rows.forEach((row, i) => {
-      later(255 + i * 32, () => {
+      this.scheduleEffect(255 + i * 32, () => {
         if (n !== this.seq) return;
         row.classList.add('in');
         const r = at(row);
@@ -2094,13 +2094,13 @@ class CelRiftAccordion extends fx.Base {
     });
 
     // Beat 5: CALM OPEN! Clean crisp card + hot-pink corner sparkles!
-    later(470, () => {
+    this.scheduleEffect(470, () => {
       if (n !== this.seq) return;
       const topR = at(this.card, 1, 0), botR = at(this.card, 1, 1), topL = at(this.card, 0, 0);
       kira(topL.x - 10, topL.y + 8,  { r: 13, life: 0.78 });
       kira(topR.x + 8,  topR.y + 18, { r: 10, life: 0.72 });
       kira(botR.x + 10, botR.y - 4,  { r: 16, life: 0.88 });
-      later(60, () => kira(botR.x - 8, botR.y + 14, { r: 8.5, life: 0.64 }));
+      this.scheduleEffect(60, () => kira(botR.x - 8, botR.y + 14, { r: 8.5, life: 0.64 }));
     });
 
     this.emit('toggle', { open: true });
@@ -2109,7 +2109,7 @@ class CelRiftAccordion extends fx.Base {
   close() {
     if (!this.hdr) { this.removeAttribute("open"); return; }
     if (!this._open) return;
-    const n = ++this.seq;
+    this.cancelEffects(); const n = ++this.seq;
     this._open = false; this.removeAttribute("open");
     if (this.body.contains(this.root.activeElement)) this.hdr.focus();
     this.body.inert = true; this.body.setAttribute("aria-hidden", "true");
@@ -2205,6 +2205,28 @@ class CelRiftAccordion extends fx.Base {
     } else {
       this.crackP.setAttribute('d', '');
     }
+  }
+
+  scheduleEffect(ms, callback) {
+    if (!this.isConnected) return;
+    const timers = this.effectTimers ||= new Set();
+    const cancel = fx.later(ms, () => {
+      timers.delete(cancel);
+      if (this.isConnected) callback();
+    });
+    timers.add(cancel);
+  }
+  cancelEffects() { for (const cancel of this.effectTimers || []) cancel(); this.effectTimers?.clear(); }
+  disconnectedCallback() {
+    this.cancelEffects();++this.seq;
+    if(this.card){
+      this.card.classList.remove('whip','cracking');this.card.classList.toggle('open',this._open);
+      this.spinArc.classList.remove('show');this.crackP.classList.remove('show');this.foldP.classList.remove('show');
+      this.rows.forEach(r=>r.classList.toggle('in',this._open));
+      for(const [sp,v] of [[this.hSpr,this._open?this.fullBodyH:0],[this.rot,this._open?180:0],[this.cape,0],[this.crack,0],[this.rx,0]]){sp.x=sp.to=v;sp.v=0;}
+      this.frame(0);
+    }
+    super.disconnectedCallback();
   }
 
   frame(dt) {

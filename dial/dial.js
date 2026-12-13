@@ -4,7 +4,7 @@
 // with sustained fierce redline needle shake & live sparks at 2.0 · MAX! Works on BOTH direct gauge scrubbing AND preset buttons!
 (() => {
 function component(fx) {
-const { Spring, clamp, later, at, animeBolt, dialBackfire, inkBurst, celriftCubes, puff, lines, ticks, kira, sfx } = fx;
+const { Spring, clamp, at, animeBolt, dialBackfire, inkBurst, celriftCubes, puff, lines, ticks, kira, sfx } = fx;
 
 const MIN_ANG = -124, MAX_ANG = 124; // degrees from 12 o'clock (-124° lower-left → +124° lower-right)
 const degToRad = (d) => ((d - 90) * Math.PI) / 180;
@@ -140,22 +140,22 @@ class CelRiftDial extends fx.Base {
       const u = clamp((deg - MIN_ANG) / (MAX_ANG - MIN_ANG));
       return Math.round(u * 20) / 10;
     };
-    let down = false;
+    this.pointerDown = false;
     this.gauge.addEventListener('pointerdown', (e) => {
       if (e.button !== 0) return;
-      down = true;
+      this.pointerDown = true;
       this.seq++;
       try { this.gauge.setPointerCapture(e.pointerId); } catch {}
       this.setValue(fromPtr(e), true);
     });
     this.gauge.addEventListener('pointermove', (e) => {
-      if (!down) return;
+      if (!this.pointerDown) return;
       const v = fromPtr(e);
       if (v !== this._val) this.setValue(v, true, true);
     });
-    this.gauge.addEventListener('pointerup', () => { down = false; });
-    this.gauge.addEventListener('pointercancel', () => { down = false; });
-    this.gauge.addEventListener('lostpointercapture', () => { down = false; });
+    this.gauge.addEventListener('pointerup', () => { this.pointerDown = false; });
+    this.gauge.addEventListener('pointercancel', () => { this.pointerDown = false; });
+    this.gauge.addEventListener('lostpointercapture', () => { this.pointerDown = false; });
     this.gauge.addEventListener('keydown', e => { const d = {ArrowLeft:-0.1,ArrowDown:-0.1,ArrowRight:0.1,ArrowUp:0.1,PageDown:-0.5,PageUp:0.5}[e.key]; if (d === undefined && !['Home','End'].includes(e.key)) return; e.preventDefault(); ++this.seq; this.setValue(e.key === 'Home' ? 0 : e.key === 'End' ? 2 : this.value+d,true); });
     this.gauge.setAttribute('aria-label',this.getAttribute('label') || 'Overdrive dial'); this.setValue(this._val,false);
   }
@@ -244,7 +244,7 @@ class CelRiftDial extends fx.Base {
   simulateOverdrive() {
     if (!this.gauge) return;
     if (fx.calm) { ++this.seq; this.setValue(2, false); return; }
-    const n = ++this.seq;
+    this.cancelEffects(); const n = ++this.seq;
     this._burstCd = 0;
     this._burstShake = 0;
     this.setValue(0.4, false);
@@ -252,7 +252,7 @@ class CelRiftDial extends fx.Base {
     const c = at(this.gauge);
 
     // Beat 2: WHIP TURN! Sweeping needle + curved multi-frame flat-lavender smear fan + ビュン!
-    later(20, () => {
+    this.scheduleEffect(20, () => {
       if (n !== this.seq) return;
       this.setValue(1.3, false);
       this.ang.to = this.valToAng(1.3);
@@ -263,23 +263,23 @@ class CelRiftDial extends fx.Base {
     });
 
     // Beat 3: APPROACHING OVERDRIVE / REDLINE (1.8 · Turbo)! Active needle shake + hot-pink lightning bolts + ブォン!!
-    later(205, () => {
+    this.scheduleEffect(205, () => {
       if (n !== this.seq) return;
       this.setValue(1.8, true);
     });
 
     // Beat 4: MASSIVE OVERDRIVE BURST (2.0 · MAX)! Double starburst + 4 plumes + roaring flames + shockwave + 4 bolts + 8 3D cubes + ドドド!!
-    later(445, () => {
+    this.scheduleEffect(445, () => {
       if (n !== this.seq) return;
       this._burstCd = 0;
       this.setValue(2.0, true);
     });
 
     // Beat 5: OVERDRIVE ACTIVE! Needle keeps shaking fiercely at 2.0 · MAX with live crackling sparks + hot-pink glints!
-    later(845, () => {
+    this.scheduleEffect(845, () => {
       if (n !== this.seq) return;
       kira(c.x + 74, c.y - 52, { r: 17, life: 0.85 });
-      later(55, () => {
+      this.scheduleEffect(55, () => {
         if (n !== this.seq) return;
         kira(c.x + 92, c.y - 30, { r: 9.5, life: 0.72 });
       });
@@ -319,6 +319,22 @@ class CelRiftDial extends fx.Base {
       // WARMING UP / REVVING (0.95 .. 1.35): subtle energetic ticks & tiny steam puff
       ticks(tipX, tipY, { n: 2, dir: rad, r: 4, len: 11, fan: 0.7, life: 0.14 });
     }
+  }
+
+  scheduleEffect(ms, callback) {
+    if (!this.isConnected) return;
+    const timers = this.effectTimers ||= new Set();
+    const cancel = fx.later(ms, () => {
+      timers.delete(cancel);
+      if (this.isConnected) callback();
+    });
+    timers.add(cancel);
+  }
+  cancelEffects() { for (const cancel of this.effectTimers || []) cancel(); this.effectTimers?.clear(); }
+  disconnectedCallback() {
+    this.cancelEffects();++this.seq;this.pointerDown=false;
+    if(this.ang){this.ang.x=this.ang.to=this.valToAng(this._val);this.ang.v=0;this.trailAng=this.ang.x;this._burstShake=this._fxAcc=0;for(const sp of [this.sy,this.pop]){sp.x=sp.to=1;sp.v=0;}}
+    super.disconnectedCallback();
   }
 
   frame(dt) {

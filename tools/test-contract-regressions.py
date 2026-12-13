@@ -325,6 +325,95 @@ def test_classic_delayed_effect_cleanup(browser):
         finally:
             ctx.close()
 
+def test_interrupted_classic_choreography(browser):
+    """Exercise real interactions, then detach before delayed choreography completes."""
+    names=('agent-status','dropzone','command','select','pull-refresh','swipe-deck',
+           'stepper','copy','accordion','segmented','composer','otp','dialog',
+           'hold-button','star-rating','notify-stack','popover','sortable','dial')
+    for n in names:
+        ctx,page,errors,external=context_for(browser,'no-preference')
+        try:
+            script(page,SOURCES[n])
+            result=page.evaluate("""async n=>{
+                const fixture=document.querySelector('#fixture'),fx=window.CelRiftFX;
+                fx.paused=true;
+                const el=document.createElement('celrift-'+n);fixture.append(el);
+                let eventCount=0;
+                for(const name of ['change','toggle','open','close','send','complete','confirm','reorder','swipe','refresh','execute','statechange','clear','copy'])el.addEventListener(name,()=>eventCount++);
+                switch(n){
+                  case 'agent-status': el.runTurn();fx.advance(.016);break;
+                  case 'dropzone': el.dropFile('sample.pdf');break;
+                  case 'command': el.execute(0);break;
+                  case 'select': el.openMenu();break;
+                  case 'pull-refresh': el.simulatePull();break;
+                  case 'swipe-deck': el.flick(1);break;
+                  case 'stepper': el.step(1);break;
+                  case 'copy':
+                    Object.defineProperty(navigator,'clipboard',{configurable:true,value:{writeText:async()=>{}}});
+                    await el.copy();break;
+                  case 'accordion': el.open();break;
+                  case 'segmented': el.select(1);break;
+                  case 'composer': el.inp.value='Sample prompt';el.send();break;
+                  case 'otp': el.runDigits('1234');fx.advance(.016);break;
+                  case 'dialog': el.open();break;
+                  case 'hold-button': el.simulateCharge();break;
+                  case 'star-rating': el.rate(4);break;
+                  case 'notify-stack':
+                    if(!el.items.length)el.incoming('Sample');
+                    el.clearAll();for(let i=0;i<40&&!fx.diagnostics().pendingTimers;i++)fx.advance(.016);break;
+                  case 'popover': el.open();break;
+                  case 'sortable': el.simulateSwap(0,1);break;
+                  case 'dial': el.simulateOverdrive();fx.advance(.025);break;
+                }
+                const pending=fx.diagnostics().pendingTimers;
+                const state=()=>{
+                  switch(n){
+                    case 'agent-status': return el.state;
+                    case 'dropzone': return el.file;
+                    case 'swipe-deck': return el.idx;
+                    case 'stepper':case 'segmented':case 'star-rating':case 'dial': return el.value;
+                    case 'accordion': return el.isOpen;
+                    case 'dialog': return el._open;
+                    case 'otp': return el.inputs.map(i=>i.value).join('');
+                    case 'sortable': return JSON.stringify(el.items);
+                    case 'notify-stack':return JSON.stringify(el.items);
+                    default:return null;
+                  }
+                };
+                const value=state(),beforeEvents=eventCount;
+                el.remove();const detached=fx.diagnostics();
+                fixture.append(el);const attached=fx.diagnostics();
+                for(let i=0;i<250;i++)fx.advance(.016);
+                const final=fx.diagnostics();
+                const stable=state()===value;
+                const usable=({
+                  'select':()=>!el.open&&el.menu.inert,
+                  'dropzone':()=>el.zone.classList.contains('done')&&!el.zone.classList.contains('inv'),
+                  'command':()=>el.execIdx===-1,
+                  'pull-refresh':()=>!el.dragging&&!el.simulating,
+                  'copy':()=>!el.pill.classList.contains('copied'),
+                  'accordion':()=>el.card.classList.contains('open')&&!el.card.classList.contains('cracking'),
+                  'segmented':()=>!el.thumb.classList.contains('vanish'),
+                  'composer':()=>!el.launching&&!el.sendBtn.classList.contains('gone'),
+                  'dialog':()=>!el.modal.classList.contains('fly')&&!el.modal.classList.contains('smear'),
+                  'hold-button':()=>!el.holding&&!el.demoing,
+                  'notify-stack':()=>!el.clearing&&!el.addBtn.disabled,
+                  'popover':()=>!el._open&&el.pop.inert,
+                  'sortable':()=>!el.swapping&&!el.drag
+                }[n]||(()=>true))();
+                el.remove();
+                return {pending,detached:detached.pendingTimers,attached:attached.pendingTimers,
+                  final:final.pendingTimers,errors:final.callbackErrors,stable,usable,
+                  beforeEvents,afterEvents:eventCount,remainingCallbacks:fx.diagnostics().frameCallbacks};
+            }""",n)
+            assert result['pending']>0,(BROWSER,n,'expected delayed choreography',result)
+            assert result['detached']==result['attached']==result['final']==0,(BROWSER,n,result)
+            assert result['stable'] and result['usable'] and result['errors']==result['remainingCallbacks']==0,(BROWSER,n,result)
+            assert result['beforeEvents']==result['afterEvents'] and not errors and not external,(BROWSER,n,result,errors,external)
+            print('PASS interrupted classic choreography '+BROWSER+' '+n,flush=True)
+        finally:
+            ctx.close()
+
 def audit_lifecycle_observations(browser):
     """Record focused runtime observations; the existing regression assertions remain strict.
 
@@ -393,6 +482,7 @@ with sync_playwright() as p:
             test_expanded_forms(browser,motion)
             test_navigation_choices(browser,motion)
         test_classic_delayed_effect_cleanup(browser)
+        test_interrupted_classic_choreography(browser)
         audit_lifecycle_observations(browser)
     finally:
         browser.close()

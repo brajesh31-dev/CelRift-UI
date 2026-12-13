@@ -3,7 +3,7 @@
 // → calm flat readable modal → narrow 3D blade zipping straight up pulling a sleek tapered cel vortex tail out of a circular floor cloud ring (シュッ!)
 (() => {
 function component(fx) {
-const { Spring, clamp, later, at, esc, smearTrail, groundSlamSmoke, dialogZipDismiss, celriftCubes, sfx } = fx;
+const { Spring, clamp, at, esc, smearTrail, groundSlamSmoke, dialogZipDismiss, celriftCubes, sfx } = fx;
 
 class CelRiftDialog extends fx.Base {
   static delegates = true;
@@ -141,7 +141,7 @@ class CelRiftDialog extends fx.Base {
   open() {
     if (!this.modal) { this.setAttribute('open', ''); return; }
     if (this._open) return;
-    const n = ++this.seq;
+    this.cancelEffects(); const n = ++this.seq;
     this._open = true;
     this.setAttribute('open', '');
     this.trig.setAttribute('aria-expanded', 'true');
@@ -167,7 +167,7 @@ class CelRiftDialog extends fx.Base {
     sfx('hyun', c.x - 102, c.y - 118, { size: 104, rot: -0.14, life: 0.14 });
 
     // Beat 3: GROUND SLAM! Heavy inward-sagging pancake squash + towering symmetrical smoke plumes curling up past top corners + jagged hot-pink bolts + soaring 3D cubes + ズドン!
-    later(145, () => {
+    this.scheduleEffect(145, () => {
       if (n !== this.seq) return;
       this.modal.classList.remove('fly');
       this.sx.x = 1.24; this.sx.to = 1;
@@ -185,7 +185,7 @@ class CelRiftDialog extends fx.Base {
       sfx('zudon', c.x, c.y - 160, { size: 156, rot: -0.06, life: 0.38 });
 
       // Reveal crisp readable UI copy cleanly right as the pancake rebounds into Beat 4 (settled)!
-      later(95, () => { if (n === this.seq) { this.modal.classList.remove('smear'); if (this.root.activeElement === this.modal) this.$('.cancel').focus(); } });
+      this.scheduleEffect(95, () => { if (n === this.seq) { this.modal.classList.remove('smear'); if (this.root.activeElement === this.modal) this.$('.cancel').focus(); } });
     });
 
     this.emit('open');
@@ -194,7 +194,7 @@ class CelRiftDialog extends fx.Base {
   close(reason = 'close') {
     if (!this.modal) { this.removeAttribute('open'); return; }
     if (!this._open) return;
-    const n = ++this.seq;
+    this.cancelEffects(); const n = ++this.seq;
     this._open = false;
     this.removeAttribute('open');
     this.trig.setAttribute('aria-expanded', 'false'); this.trig.tabIndex = 0;
@@ -210,6 +210,22 @@ class CelRiftDialog extends fx.Base {
     sfx('shu', c.x + 86, c.y - 10, { size: 96, rot: -0.06, life: 0.36 });
 
     this.emit('close', { reason });
+  }
+
+  scheduleEffect(ms, callback) {
+    if (!this.isConnected) return;
+    const timers = this.effectTimers ||= new Set();
+    const cancel = fx.later(ms, () => {
+      timers.delete(cancel);
+      if (this.isConnected) callback();
+    });
+    timers.add(cancel);
+  }
+  cancelEffects() { for (const cancel of this.effectTimers || []) cancel(); this.effectTimers?.clear(); }
+  disconnectedCallback() {
+    this.cancelEffects();++this.seq;
+    if(this.modal){this.modal.classList.remove('fly','smear');this.modal.classList.toggle('vis',this._open);for(const [sp,v] of [[this.my,0],[this.sx,1],[this.sy,1],[this.rx,0],[this.ry,0],[this.bow,0]]){sp.x=sp.to=v;sp.v=0;}this.modal.style.transform='';this.drawChrome(0,0);}
+    super.disconnectedCallback();
   }
 
   frame(dt) {
