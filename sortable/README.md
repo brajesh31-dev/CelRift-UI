@@ -2,7 +2,7 @@
 
 A direct drag-and-drop sortable list with 3D lift, live-tracking hot-pink target brackets, hop-smearing siblings, and a mecha exhaust lock slam.
 
-One of thirty standalone custom-element files in this repo — zero dependencies, shared fixed effects canvas, respects `prefers-reduced-motion`, themed via `--celrift-*` CSS variables.
+One of 60 standalone custom-element files in this repo — zero dependencies, shared fixed effects canvas, respects `prefers-reduced-motion`, themed via `--celrift-*` CSS variables.
 
 ## Run it
 

@@ -2,7 +2,7 @@
 
 A 4-digit PIN/OTP input where every digit escalates a combo chain with lightning links into a full-row finisher.
 
-One of thirty standalone custom-element files in this repo — zero dependencies, shared fixed effects canvas, respects `prefers-reduced-motion`, themed via `--celrift-*` CSS variables.
+One of 60 standalone custom-element files in this repo — zero dependencies, shared fixed effects canvas, respects `prefers-reduced-motion`, themed via `--celrift-*` CSS variables.
 
 ## Run it
 

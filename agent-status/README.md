@@ -2,7 +2,7 @@
 
 A live AI agent status pill cycling from thinking aura to CelRift lightning tool calls, streaming speed-lines, and sparkle done.
 
-One of thirty standalone custom-element files in this repo — zero dependencies, shared fixed effects canvas, respects `prefers-reduced-motion`, themed via `--celrift-*` CSS variables.
+One of 60 standalone custom-element files in this repo — zero dependencies, shared fixed effects canvas, respects `prefers-reduced-motion`, themed via `--celrift-*` CSS variables.
 
 ## Run it
 

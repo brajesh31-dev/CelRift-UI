@@ -87,3 +87,7 @@ On December 13, 2026, commit [a0b930f](https://github.com/brajesh31-dev/CelRift-
 | [Live Pages and registry payloads](https://github.com/brajesh31-dev/CelRift-UI/actions/runs/49140499954) | Passed |
 
 This closes roadmap milestones 05 and 06 within their configured automated scope. Physical-device, actual Safari and assistive-technology certification remain outside that scope. The private guard and development-preview status remain in effect.
+
+## Documentation acceptance checks
+
+The component documentation inventory covers all 60 registered guides. The documentation checker verifies each title and tag, detects obsolete catalog and registry verification claims, and compares all 60 typed event rows with the machine-readable contract. The format audit validates local links and inline syntax. These checks do not establish that every possible integration pattern works; consult the corresponding browser and framework fixtures.

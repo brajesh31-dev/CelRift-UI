@@ -2,7 +2,7 @@
 
 A file dropzone with levitating 3D rocks on hover and a CelRift crater slam on drop.
 
-One of thirty standalone custom-element files in this repo — zero dependencies, shared fixed effects canvas, respects `prefers-reduced-motion`, themed via `--celrift-*` CSS variables.
+One of 60 standalone custom-element files in this repo — zero dependencies, shared fixed effects canvas, respects `prefers-reduced-motion`, themed via `--celrift-*` CSS variables.
 
 ## Run it
 

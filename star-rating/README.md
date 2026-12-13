@@ -2,7 +2,7 @@
 
 A 5-star combo rating pill with wind-charge hover, a chained hot-pink Z-slash across stars, and a Gainax cross-nova gleam on 5.
 
-One of thirty standalone custom-element files in this repo — zero dependencies, shared fixed effects canvas, respects `prefers-reduced-motion`, themed via `--celrift-*` CSS variables.
+One of 60 standalone custom-element files in this repo — zero dependencies, shared fixed effects canvas, respects `prefers-reduced-motion`, themed via `--celrift-*` CSS variables.
 
 ## Run it
 

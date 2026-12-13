@@ -2,7 +2,7 @@
 
 A copy-to-clipboard pill that snaps into a 2-frame B&W impact flash starburst with diagonal slashes and 3D cubes.
 
-One of thirty standalone custom-element files in this repo — zero dependencies, shared fixed effects canvas, respects `prefers-reduced-motion`, themed via `--celrift-*` CSS variables.
+One of 60 standalone custom-element files in this repo — zero dependencies, shared fixed effects canvas, respects `prefers-reduced-motion`, themed via `--celrift-*` CSS variables.
 
 ## Run it
 
@@ -22,7 +22,7 @@ python3 -m http.server 8000     # from the repo folder
 <celrift-copy value="npm i celrift-ui"></celrift-copy>
 ```
 
-The following registry installation is planned and has not yet been verified:
+The following development-preview registry installation is covered by the all-component CLI verification. See the [registry guide](../docs/REGISTRY.md):
 
 ```sh
 npx shadcn add brajesh31-dev/CelRift-UI/copy

@@ -2,7 +2,7 @@
 
 A hold-to-confirm button with inward suction speed lines, levitating 3D rocks, pink stress cracks, and a giga shatter burst.
 
-One of thirty standalone custom-element files in this repo — zero dependencies, shared fixed effects canvas, respects `prefers-reduced-motion`, themed via `--celrift-*` CSS variables.
+One of 60 standalone custom-element files in this repo — zero dependencies, shared fixed effects canvas, respects `prefers-reduced-motion`, themed via `--celrift-*` CSS variables.
 
 ## Run it
 

@@ -110,5 +110,7 @@ for (const item of registryMeta.items) {
   const guide=read(path);
   assert.ok(/^# [^\n]+\n/.test(guide),path+': missing title');
   assert.ok(guide.includes('celrift-'+item.name),path+': missing element tag');
+  assert.ok(!/one of (?:thirty|30) standalone/i.test(guide),path+': obsolete catalog size');
+  assert.ok(!/registry installation[^\n]*(?:not yet been verified|not yet verified)/i.test(guide),path+': obsolete registry verification statement');
 }
 console.log('PASS: '+registryMeta.items.length+' component guide titles and element tags');

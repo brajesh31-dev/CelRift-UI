@@ -2,7 +2,7 @@
 
 An inline, nonmodal dialog that sky-drops on a vertical smear into a smoke crater and zips away as a unified 3D blade.
 
-One of thirty standalone custom-element files in this repo — zero dependencies, shared fixed effects canvas, respects `prefers-reduced-motion`, themed via `--celrift-*` CSS variables.
+One of 60 standalone custom-element files in this repo — zero dependencies, shared fixed effects canvas, respects `prefers-reduced-motion`, themed via `--celrift-*` CSS variables.
 
 ## Run it
 
@@ -22,7 +22,7 @@ python3 -m http.server 8000     # from the repo folder
 <celrift-dialog heading="Deploy release?"></celrift-dialog>
 ```
 
-Planned registry installation (not yet verified):
+Development-preview registry installation (covered by all-component CLI verification; see the [registry guide](../docs/REGISTRY.md)):
 
 ```sh
 npx shadcn add brajesh31-dev/CelRift-UI/dialog

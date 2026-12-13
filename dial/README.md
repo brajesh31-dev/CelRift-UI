@@ -2,7 +2,7 @@
 
 A draggable overdrive dial whose needle shakes harder with live sparks and lightning as RPM climbs, detonating a massive Overdrive burst at MAX.
 
-One of thirty standalone custom-element files in this repo — zero dependencies, shared fixed effects canvas, respects `prefers-reduced-motion`, themed via `--celrift-*` CSS variables.
+One of 60 standalone custom-element files in this repo — zero dependencies, shared fixed effects canvas, respects `prefers-reduced-motion`, themed via `--celrift-*` CSS variables.
 
 ## Run it
 
