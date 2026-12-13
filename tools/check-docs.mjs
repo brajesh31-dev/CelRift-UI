@@ -69,7 +69,7 @@ assert.equal(rightsReview.registryEntriesForReview.length,60);
 for(const f of [...rightsReview.assetAndToolReview,...rightsReview.runtimeScriptsForReview,...rightsReview.otherReviewPaths]) assert.ok(existsSync(join(root,f.path)),'Missing rights-review path '+f.path);
 console.log('PASS: author declaration and notice inventory');
 
-/* Phase M: prevent documentation drift when the catalog or shared delivery changes. */
+/* Prevent documentation drift when the catalog or shared delivery changes. */
 const componentCount=registryMeta.items.length;
 assert.ok(index.includes('](REGISTRY.md)'),'Missing registry guide index entry');
 assert.ok(read('docs/REGISTRY.md').includes('tools/check-registry-install.py'),'Registry installer test undocumented');
