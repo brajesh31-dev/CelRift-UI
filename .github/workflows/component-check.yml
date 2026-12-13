@@ -25,9 +25,7 @@ jobs:
           persist-credentials: false
       - name: Install test-only browser tooling
         run: |
-          python3 -m venv .venv
-          .venv/bin/python -m pip install playwright==1.56.0
-          .venv/bin/python -m playwright install --with-deps chromium
+          bash tools/install-browser-tests.sh chromium
           echo "CHROME=$(.venv/bin/python -c 'from playwright.sync_api import sync_playwright; p=sync_playwright().start(); print(p.chromium.executable_path); p.stop()')" >> "$GITHUB_ENV"
       - name: Run isolated component regression suites
         run: |

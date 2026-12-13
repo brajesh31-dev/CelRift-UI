@@ -23,9 +23,7 @@ jobs:
           persist-credentials: false
       - name: Install browser tooling
         run: |
-          python3 -m venv .venv
-          .venv/bin/pip install playwright==1.56.0
-          .venv/bin/python -m playwright install --with-deps chromium
+          bash tools/install-browser-tests.sh chromium
       - name: Compare raw payload and Chromium metrics
         run: .venv/bin/python tools/test-performance.py
       - name: Stress real animation effects and verify cleanup

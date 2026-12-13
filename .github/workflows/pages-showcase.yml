@@ -109,9 +109,7 @@ jobs:
         run: python3 tools/check-live-registry.py
       - name: Install pinned browser test tools
         run: |
-          python3 -m venv .venv
-          .venv/bin/python -m pip install playwright==1.56.0
-          .venv/bin/python -m playwright install --with-deps chromium
+          bash tools/install-browser-tests.sh chromium
       - name: Verify deployed component and embed routes in Chromium
         env:
           CELRIFT_PUBLIC_BASE: https://brajesh31-dev.github.io/CelRift-UI/
