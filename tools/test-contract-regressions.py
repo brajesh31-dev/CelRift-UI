@@ -1,4 +1,4 @@
-"""Phase J: cross-engine integration, lifecycle and edge-case regressions.
+"""Cross-engine integration, lifecycle and edge-case regressions.
 
 Exercise the actual standalone and shared runtime sources, not mocked custom
 elements. Isolated browser contexts never access external services.
@@ -209,6 +209,47 @@ def test_edges(browser,motion):
     finally:
         ctx.close()
 
+def audit_lifecycle_observations(browser):
+    """Record focused runtime observations; the existing regression assertions remain strict.
+
+    The button teardown and idle scheduling observations identify engineering
+    work rather than asserting a particular implementation must remain broken.
+    """
+    ctx,page,errors,external=context_for(browser,'no-preference')
+    try:
+        script(page,(ROOT/'core.js').read_text(encoding='utf-8'))
+        script(page,SOURCES['button'])
+        script(page,SOURCES['badge'])
+        result=page.evaluate("""()=>{
+            const fx=window.CelRiftFX, fixture=document.querySelector('#fixture');
+            fx.paused=true;
+            const button=document.createElement('celrift-button');
+            fixture.append(button);
+            button.click();
+            const before=fx.diagnostics();
+            button.remove();
+            const detached=fx.diagnostics();
+            fx.advance(.21);
+            const after=fx.diagnostics();
+            for(let i=0;i<180;i++)fx.advance(.016);
+            const drained=fx.diagnostics();
+            const badge=document.createElement('celrift-badge');
+            fixture.append(badge);
+            for(let i=0;i<120;i++)fx.advance(.016);
+            const idle=fx.diagnostics();
+            badge.remove();
+            fx.advance(.016);
+            const end=fx.diagnostics();
+            return {before,detached,after,drained,idle,end,
+                delayedWorkAfterDetach:after.pendingTimers>0,
+                idleComponentFrameCallbacks:idle.frameCallbacks};
+        }""")
+        assert result['end']['frameCallbacks']==0,(BROWSER,result)
+        assert result['end']['callbackErrors']==0 and not errors and not external,(BROWSER,result,errors,external)
+        print('LIFECYCLE_AUDIT '+BROWSER+' '+json.dumps(result,sort_keys=True),flush=True)
+    finally:
+        ctx.close()
+
 with sync_playwright() as p:
     browser=getattr(p,BROWSER).launch()
     try:
@@ -216,6 +257,7 @@ with sync_playwright() as p:
             for delivery in ('standalone','shared'):
                 test_delivery(browser,motion,delivery)
             test_edges(browser,motion)
+        audit_lifecycle_observations(browser)
     finally:
         browser.close()
 print('PASS '+BROWSER+' 240 component lifecycle cases plus both-motion boundary and event regressions',flush=True)
