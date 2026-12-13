@@ -5,7 +5,7 @@
   "description": "Pinned development and consumer-test tools only; never part of the published library.",
   "dependencies": {
     "vite": "8.4.2",
-    "typescript": "5.9.3",
+    "typescript": "7.0.2",
     "react": "19.3.1",
     "react-dom": "19.3.1",
     "@types/react": "19.3.3",
