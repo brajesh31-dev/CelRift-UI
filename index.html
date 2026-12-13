@@ -113,7 +113,7 @@
         <div class="install-card"><h3>02 / Add the element</h3><p>Put this in an HTML page beside the downloaded script.</p><div class="install-row"><pre id="html-example">&lt;script src="button.js"&gt;&lt;/script&gt;
 &lt;celrift-button&gt;Confirm&lt;/celrift-button&gt;</pre><button class="pill" id="copy-html" type="button">Copy HTML</button></div></div>
         <div class="install-card"><h3>03 / GitHub package preview</h3><p>GitHub source installation is a moving development preview; the local tarball has passed package-manager tests. This is not a published npm release.</p><div class="install-row"><code id="npm-command">npm install github:brajesh31-dev/CelRift-UI#main</code><button class="pill" id="copy-npm" type="button">Copy command</button></div></div>
-        <div class="install-card"><h3>04 / Build with your tools</h3><p>Use component API documentation, the registry and integration skill to wire UI interactions into your own application. The registry package CLI is not yet verified.</p><p><a href="./README.md">Documentation</a> · <a href="./skills/celrift-ui/SKILL.md">Integration skill</a> · <a href="./llms.txt">LLM reference</a></p></div>
+        <div class="install-card"><h3>04 / Build with your tools</h3><p>Use component API documentation, the registry and integration skill to wire UI interactions into your own application. All 60 registry items have passed local CLI installation checks; public package publication is separate.</p><p><a href="./README.md">Documentation</a> · <a href="./skills/celrift-ui/SKILL.md">Integration skill</a> · <a href="./llms.txt">LLM reference</a></p></div>
       </div>
       <p class="install-status" id="install-status" role="status"></p>
     </section>
@@ -502,6 +502,17 @@ document.getElementById('share-filters').addEventListener('click',async()=>{
   try{await navigator.clipboard.writeText(url.href);filterShareStatus.textContent='Filtered link copied.';}
   catch{filterShareStatus.textContent='Clipboard unavailable. Filtered link: '+url.href;}
 });
+function syncFilterURL() {
+  const url=new URL(location.href);
+  for(const key of ['collection','category','q']) url.searchParams.delete(key);
+  if(collection!=='all')url.searchParams.set('collection',collection);
+  if(category.value!=='all')url.searchParams.set('category',category.value);
+  if(search.value.trim())url.searchParams.set('q',search.value.trim().slice(0,160));
+  const target=document.getElementById(url.hash.slice(1));
+  if(target?.classList.contains('card') && target.hidden)url.hash='library';
+  if(url.href!==location.href)history.replaceState(history.state,'',url.href);
+}
+function applyFilters(){filterCards();syncFilterURL();}
 function filterCards() {
   filterShareStatus.textContent='';
   const q = search.value.trim().toLowerCase().split(/\s+/).filter(Boolean);
@@ -521,14 +532,23 @@ function filterCards() {
   document.getElementById('result-count').textContent = collection === 'sfx' ? '38 lettering samples' : count + ' of 61 demos';
   for (const btn of filterBtns) { const active = btn.dataset.filter === collection; btn.classList.toggle('active',active); btn.setAttribute('aria-pressed',String(active)); }
 }
-for (const btn of filterBtns) btn.addEventListener('click', () => { collection=btn.dataset.filter; if(collection==='sfx'){search.value='';category.value='all';} filterCards(); });
-search.addEventListener('input',()=>{if(collection==='sfx')collection='all';filterCards();});
-category.addEventListener('change',()=>{if(collection==='sfx')collection='all';filterCards();});
-function resetFilters(){ search.value='';category.value='all';collection='all';filterCards(); }
+for (const btn of filterBtns) btn.addEventListener('click', () => { collection=btn.dataset.filter; if(collection==='sfx'){search.value='';category.value='all';} applyFilters(); });
+search.addEventListener('input',()=>{if(collection==='sfx')collection='all';applyFilters();});
+category.addEventListener('change',()=>{if(collection==='sfx')collection='all';applyFilters();});
+function resetFilters(){ search.value='';category.value='all';collection='all';applyFilters(); }
 document.getElementById('reset-filters').addEventListener('click',resetFilters);
 document.getElementById('clear-empty').addEventListener('click',()=>{resetFilters();search.focus();});
 for(const href of ['#library','#effects']) for(const link of document.querySelectorAll('a[href="'+href+'"]'))link.addEventListener('click',resetFilters);
 filterCards();
+// A direct component link takes priority over filters that would hide its target.
+function revealComponentAnchor(){
+  const target=document.getElementById(location.hash.slice(1));
+  if(!target?.classList.contains('card')||!target.hidden)return;
+  resetFilters();
+  requestAnimationFrame(()=>target.scrollIntoView({block:'start'}));
+}
+revealComponentAnchor();
+window.addEventListener('hashchange',revealComponentAnchor);
 
 const fx = window.CelRiftFX;
 const scale = document.getElementById('fx-scale'), stiffness = document.getElementById('fx-stiffness');
