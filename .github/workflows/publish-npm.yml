@@ -1,0 +1,145 @@
+name: Publish stable releases to npm
+on:
+  release:
+    types: [published]
+  workflow_dispatch:
+    inputs:
+      version_tag:
+        description: Existing stable GitHub Release tag, such as v1.0.0
+        required: true
+        type: string
+      publish:
+        description: Publish after npm Trusted Publishing has been configured
+        type: boolean
+        default: false
+
+permissions: {}
+concurrency:
+  group: celrift-npm-${{ github.event.release.tag_name || inputs.version_tag }}
+  cancel-in-progress: false
+env:
+  RELEASE_TAG: ${{ github.event.release.tag_name || inputs.version_tag }}
+  REGISTRY: https://registry.npmjs.org/
+
+jobs:
+  build:
+    if: github.repository == 'brajesh31-dev/CelRift-UI' && ((github.event_name == 'release' && !github.event.release.prerelease && !github.event.release.draft) || (github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main'))
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    permissions:
+      contents: read
+    steps:
+      - name: Verify the requested GitHub Release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          [[ "$RELEASE_TAG" =~ ^v(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)$ ]]
+          gh api "repos/$GITHUB_REPOSITORY/releases/tags/$RELEASE_TAG" > "$RUNNER_TEMP/celrift-release.json"
+          node -e 'const r=require(process.argv[1]); if(r.tag_name!==process.env.RELEASE_TAG||r.prerelease||r.draft||!r.published_at) process.exit(1)' "$RUNNER_TEMP/celrift-release.json"
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+          ref: refs/tags/${{ env.RELEASE_TAG }}
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: 24.14.0
+      - name: Build and verify the exact tagged package
+        run: |
+          set -euo pipefail
+          if [ "$GITHUB_EVENT_NAME" = release ]; then
+            test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          fi
+          npm test
+          npm run build:distribution -- --output "$RUNNER_TEMP/celrift-npm-dist"
+          export STAGE="$RUNNER_TEMP/celrift-npm-stage"
+          VERSION="${RELEASE_TAG#v}"
+          mkdir -p "$STAGE" "$RUNNER_TEMP/verified-npm"
+          tar -xzf "$RUNNER_TEMP/celrift-npm-dist/celrift-ui-$VERSION.tgz" --strip-components=1 -C "$STAGE"
+          node --input-type=module <<'JS'
+          import fs from 'node:fs';
+          const dir=process.env.STAGE;
+          const file=dir+'/package.json';
+          const pkg=JSON.parse(fs.readFileSync(file,'utf8'));
+          if(pkg.private!==true||pkg.name!=='celrift-ui'||'v'+pkg.version!==process.env.RELEASE_TAG||
+             !fs.existsSync(dir+'/LICENSE')||!fs.existsSync(dir+'/NOTICE.md')) throw new Error('Unexpected release package');
+          delete pkg.private;
+          pkg.publishConfig={registry:process.env.REGISTRY,access:'public'};
+          fs.writeFileSync(file,JSON.stringify(pkg,null,2)+'\n');
+          JS
+          cd "$STAGE"
+          npm pack --offline --ignore-scripts --pack-destination "$RUNNER_TEMP/verified-npm"
+          FILE="$RUNNER_TEMP/verified-npm/celrift-ui-$VERSION.tgz"
+          mkdir "$RUNNER_TEMP/celrift-npm-consumer"
+          cd "$RUNNER_TEMP/celrift-npm-consumer"
+          printf '{"private":true}\n' > package.json
+          npm install --offline --ignore-scripts --no-audit --no-fund "$FILE"
+          node <<'JS'
+          const fs=require('node:fs');
+          const assert=require('node:assert/strict');
+          const pkg=JSON.parse(fs.readFileSync('node_modules/celrift-ui/package.json','utf8'));
+          assert.equal('v'+pkg.version,process.env.RELEASE_TAG);
+          for(const [key, target] of Object.entries(pkg.exports)) {
+            assert.ok(require.resolve('celrift-ui'+(key==='.'?'':key.slice(1))).endsWith('/'+target.slice(2)),key);
+          }
+          console.log('Verified',Object.keys(pkg.exports).length,'package exports');
+          JS
+          cd "$RUNNER_TEMP/verified-npm"
+          sha256sum "celrift-ui-$VERSION.tgz" > SHA256SUMS
+          cat SHA256SUMS >> "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: verified-npm
+          path: ${{ runner.temp }}/verified-npm
+          if-no-files-found: error
+
+  publish:
+    needs: build
+    if: github.event_name == 'release' || inputs.publish == true
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    permissions:
+      id-token: write
+    steps:
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: 24.14.0
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          name: verified-npm
+          path: ${{ runner.temp }}/verified-npm
+      - name: Publish verified tarball with npm Trusted Publishing
+        run: |
+          set -euo pipefail
+          cd "$RUNNER_TEMP/verified-npm"
+          sha256sum --check SHA256SUMS
+          VERSION="${RELEASE_TAG#v}"
+          FILE="./celrift-ui-$VERSION.tgz"
+          EXPECTED="sha512-$(openssl dgst -sha512 -binary "$FILE" | openssl base64 -A)"
+          npm --version | node -e 'const [a,b,c]=require("node:fs").readFileSync(0,"utf8").trim().split(".").map(Number); if(!(a>11||a===11&&(b>5||b===5&&c>=1))) process.exit(1)'
+          CURRENT="$(npm view "celrift-ui@$VERSION" dist.integrity --registry "$REGISTRY" --prefer-online 2>"$RUNNER_TEMP/npm-view.log")" || {
+            if ! grep -q 'E404' "$RUNNER_TEMP/npm-view.log"; then
+              cat "$RUNNER_TEMP/npm-view.log" >&2
+              exit 1
+            fi
+            CURRENT=''
+          }
+          if [ "$CURRENT" = "$EXPECTED" ]; then
+            echo "Version already published with matching integrity." >> "$GITHUB_STEP_SUMMARY"
+            exit 0
+          fi
+          if [ -n "$CURRENT" ]; then
+            echo "This version already exists with different bytes; it will not be overwritten." >&2
+            exit 1
+          fi
+          npm publish "$FILE" --ignore-scripts --access public --provenance --registry "$REGISTRY"
+          for delay in 0 3 6 12; do
+            sleep "$delay"
+            ACTUAL="$(npm view "celrift-ui@$VERSION" dist.integrity --registry "$REGISTRY" --prefer-online 2>/dev/null || true)"
+            if [ "$ACTUAL" = "$EXPECTED" ]; then
+              printf 'Verified npm registry integrity for celrift-ui@%s\n' "$VERSION" >> "$GITHUB_STEP_SUMMARY"
+              exit 0
+            fi
+          done
+          echo "npm accepted the upload but registry integrity could not be confirmed; check before retrying." >&2
+          exit 1

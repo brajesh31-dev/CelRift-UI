@@ -40,6 +40,13 @@ CelRift-UI offers 60 browser-native components, 61 interactive demos, 38 letteri
 
 For the exact candidate commit, require all ten workflows to pass and collect the candidate evidence and SHA-256 lines from the distribution job. Record the final npm package identity, name availability and authorized account or trusted-publishing configuration before making a release-specific change to the private guard. Do not treat the existing public Pages preview or a successful local installation as evidence of public registry access. No credential material belongs in these files. Rebuild and revalidate the final publishable tree after any metadata or guard change; private-candidate hashes must never be substituted for published archive hashes.
 
+### Automate future npm releases
+
+1. First publish the verified unscoped package using an authorized npm session from a trusted device. The npm account must be allowed to publish, and npm may require 2FA for the CLI login and final publication.
+2. In the npm package's settings, add a GitHub Actions [Trusted Publisher](https://docs.npmjs.com/trusted-publishers/). Configure owner `brajesh31-dev`, repository `CelRift-UI`, workflow filename `publish-npm.yml`, no environment, and enable direct `npm publish`. No npm access token or GitHub Actions secret is used.
+3. For future versions, update the package version metadata, verify the new commit, create the matching `vX.Y.Z` tag from a commit containing `publish-npm.yml`, then publish a stable GitHub Release. The workflow validates the tag, builds an isolated public tarball, tests installation, publishes through OIDC, and verifies npm integrity. It does not publish from a push to main, a draft, or a prerelease.
+4. To verify a previously released tag, run **Publish stable releases to npm** from `main` with its tag and leave **publish** off. Turn it on only for a version that still needs to be published after npm trusts this workflow. The workflow refuses to overwrite a published version with different bytes.
+
 ### Read-only registry name check
 
 The [local distribution workflow](../.github/workflows/local-distribution-check.yml) checks the public npm metadata endpoint after the local tests, using a credential-free GET with a bounded timeout and no redirects. The NPM_NAME_PREFLIGHT log distinguishes an existing name (HTTP 200) from a name not listed (verified registry HTTP 404). A not-listed result is not a reservation or guarantee of publication; naming policy and race conditions still apply. A registry failure is not interpreted as availability. The probe neither publishes nor verifies an authenticated account or package write permission.

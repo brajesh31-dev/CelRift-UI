@@ -59,6 +59,18 @@ for p in workflows:
     for action in re.findall(r'^\s*(?:-\s*)?uses:\s*([^\s#]+)',source,re.M):
         assert re.fullmatch(r'[^@\s]+@[a-f0-9]{40}',action),p+': unpinned action'
     assert 'persist-credentials: false' in source,p+': checkout credentials not disabled'
+    if p=='.github/workflows/publish-npm.yml':
+        assert re.search(r'^on:\n  release:\n    types: \[published\]\n  workflow_dispatch:', source, re.M), p+': wrong release triggers'
+        assert not re.search(r'^  (?:push|pull_request|pull_request_target|schedule):', source, re.M), p+': unexpected trigger'
+        assert "github.repository == 'brajesh31-dev/CelRift-UI'" in source and 'github.event.release.prerelease' in source, p+': missing repository or stable-release gate'
+        assert 'refs/tags/' in source and 'releases/tags/$RELEASE_TAG' in source, p+': missing tag verification'
+        assert 'REGISTRY: https://registry.npmjs.org/' in source, p+': unexpected publish destination'
+        assert len(re.findall(r'^\s+id-token: write$', source, re.M))==1 and not re.search(r'^\s+(?:contents|packages|pages): write$', source, re.M), p+': unexpected write permissions'
+        assert 'NODE_AUTH_TOKEN' not in source and 'NPM_TOKEN' not in source, p+': npm must use OIDC only'
+        assert len(re.findall(r'\bnpm publish\b', source))==1 and '--ignore-scripts --access public --provenance --registry "$REGISTRY"' in source, p+': unexpected publish command'
+        assert 'sha256sum --check SHA256SUMS' in source and 'Verified npm registry integrity' in source, p+': missing integrity gates'
+        continue
+
     if p=='.github/workflows/publish-github-package.yml':
         assert re.search(r'^on:\n  workflow_dispatch:\npermissions: \{\}$', source, re.M), p+': must be manual only'
         assert 'refs/heads/main' in source and 'refs/tags/v1.0.0' in source, p+': missing branch or tag gate'
@@ -93,5 +105,5 @@ for p in workflows:
     else:
         assert not re.search(r'^\s+(?:pages|id-token):\s*write\s*$',source,re.M),p+': unexpected Pages write permission'
         assert not re.search(r'actions/(?:deploy-pages|upload-pages-artifact|configure-pages)@',source),p+': unexpected Pages publication path'
-ck(True,f'{len(workflows)} workflows: pinned actions, checkout credentials disabled, preview deployment and manual release exceptions are narrowly checked')
+ck(True,f'{len(workflows)} workflows: pinned actions, checkout credentials disabled, preview deployment and release exceptions are narrowly checked')
 print('DEFENSIVE_SCOPE static pattern checks only; no vulnerability certification, secret history scan, remote advisories or OS dependency audit',flush=True)
