@@ -59,6 +59,17 @@ for p in workflows:
     for action in re.findall(r'^\s*(?:-\s*)?uses:\s*([^\s#]+)',source,re.M):
         assert re.fullmatch(r'[^@\s]+@[a-f0-9]{40}',action),p+': unpinned action'
     assert 'persist-credentials: false' in source,p+': checkout credentials not disabled'
+    if p=='.github/workflows/publish-github-package.yml':
+        assert re.search(r'^on:\n  workflow_dispatch:\npermissions: \{\}$', source, re.M), p+': must be manual only'
+        assert 'refs/heads/main' in source and 'refs/tags/v1.0.0' in source, p+': missing branch or tag gate'
+        assert "github.repository == 'brajesh31-dev/CelRift-UI'" in source, p+': missing repository gate'
+        assert 'test "$(git rev-parse HEAD)" = "$SOURCE_SHA"' in source, p+': source pin is not checked'
+        assert "REGISTRY: https://npm.pkg.github.com/" in source and "PACKAGE_NAME: '@brajesh31-dev/celrift-ui'" in source, p+': unexpected publish destination'
+        assert len(re.findall(r'^\s+packages: write$', source,re.M))==1 and not re.search(r'^\s+(?:contents|id-token|pages): write$',source,re.M), p+': unexpected write permission'
+        assert len(re.findall(r'\bnpm publish\b',source))==1 and '--ignore-scripts --registry "$REGISTRY"' in source, p+': unexpected publish command'
+        assert 'Verified registry integrity' in source, p+': missing post-publish verification'
+        continue
+
     assert 'runs-on: ubuntu-24.04' in source and 'runs-on: ubuntu-latest' not in source,p+': runner drift'
     assert re.search(r'^  push:\s*\n    branches: \[main\]',source,re.M),p+': missing main push verification'
     assert not re.search(r'^    paths(?:-ignore)?:',source,re.M),p+': incomplete commit coverage'
@@ -82,5 +93,5 @@ for p in workflows:
     else:
         assert not re.search(r'^\s+(?:pages|id-token):\s*write\s*$',source,re.M),p+': unexpected Pages write permission'
         assert not re.search(r'actions/(?:deploy-pages|upload-pages-artifact|configure-pages)@',source),p+': unexpected Pages publication path'
-ck(True,f'{len(workflows)} workflows: pinned actions, checkout credentials disabled, Pages-only deployment exception; npm and release publication remain blocked')
+ck(True,f'{len(workflows)} workflows: pinned actions, checkout credentials disabled, preview deployment and manual release exceptions are narrowly checked')
 print('DEFENSIVE_SCOPE static pattern checks only; no vulnerability certification, secret history scan, remote advisories or OS dependency audit',flush=True)
