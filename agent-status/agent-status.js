@@ -3,7 +3,7 @@
 // → streaming (tilted dry-brush speed dashes + シュババ) → done (pink checkmark + 4-point sparkle + キラッ!)
 (() => {
 function component(fx) {
-const { Spring, clamp, back, inn, rnd, later, at, add, P, puff, pebble, animeBolt, auraSwirl, lines, shards, kira, sfx, hollow } = fx;
+const { Spring, clamp, back, inn, rnd, at, add, P, puff, pebble, animeBolt, auraSwirl, lines, shards, kira, sfx, hollow } = fx;
 
 const STATES = {
   idle:      { label: 'Ready',        dot: 'hollow' },
@@ -69,23 +69,23 @@ class CelRiftAgentStatus extends fx.Base {
     if (Object.hasOwn(STATES, init) && init !== 'idle') this.setState(init);
   }
 
-  disconnectedCallback() { super.disconnectedCallback(); ++this.turnSeq; }
+  disconnectedCallback() { this.cancelEffects(); super.disconnectedCallback(); ++this.turnSeq; }
   runTurn() {
     if (!this.pill || !this.isConnected) return;
-    const seq = ++this.turnSeq;
+    this.cancelEffects(); const seq = ++this.turnSeq;
     const plan = [
       [0,    'thinking'],
       [1550, 'tool'],
       [2800, 'streaming'],
       [4200, 'done'],
     ];
-    for (const [ms, st] of plan) later(ms, () => { if (seq === this.turnSeq && this.isConnected) this.setState(st, true); });
+    for (const [ms, st] of plan) this.scheduleEffect(ms, () => { if (seq === this.turnSeq && this.isConnected) this.setState(st, true); });
   }
 
   setState(st, fromDemo = false) {
     if (!Object.hasOwn(STATES, st)) return;
     if (!this.pill) { this.setAttribute('state', st); return; }
-    if (!fromDemo) ++this.turnSeq;
+    if (!fromDemo) { this.cancelEffects(); ++this.turnSeq; }
     if (st === this._state) return;
     this._state = st;
     const cfg = STATES[st];
@@ -179,14 +179,25 @@ class CelRiftAgentStatus extends fx.Base {
     } else if (st === 'done') {
       this.tilt.to = 0; this.sy.x = 0.78; this.sy.to = 1; this.pop.x = 1.14; this.pop.to = 1;
       puff(c.x - 58, c.y + 38, { size: 10.5, n: 4, vx: -12, vy: 6, life: 0.76, layer: this.back });
-      later(60, () => puff(c.x - 82, c.y + 52, { size: 6.2, n: 3, vx: -10, vy: 8, life: 0.64, layer: this.back }));
+      this.scheduleEffect(60, () => puff(c.x - 82, c.y + 52, { size: 6.2, n: 3, vx: -10, vy: 8, life: 0.64, layer: this.back }));
       // Hero bold 4-point hot-pink sparkle with crisp outline right on the upper-right rim (matching concept-d Frame 5!)
       kira(c.x + 82, c.y - 20, { r: 28, life: 0.98 });
-      later(55, () => kira(c.x + 48, c.y - 36, { r: 11, life: 0.74 }));
+      this.scheduleEffect(55, () => kira(c.x + 48, c.y - 36, { r: 11, life: 0.74 }));
       sfx('kira', c.x - 6, c.y - 68, { size: 122, rot: -0.1, life: 0.88, ...hollow() });
     }
     this.emit('statechange', { state: st });
   }
+
+  scheduleEffect(ms, callback) {
+    if (!this.isConnected) return;
+    const timers = this.effectTimers ||= new Set();
+    const cancel = fx.later(ms, () => {
+      timers.delete(cancel);
+      if (this.isConnected) callback();
+    });
+    timers.add(cancel);
+  }
+  cancelEffects() { for (const cancel of this.effectTimers || []) cancel(); this.effectTimers?.clear(); }
 
   frame(dt) {
     if (fx.calm) { this.pill.style.transform = ''; return; }

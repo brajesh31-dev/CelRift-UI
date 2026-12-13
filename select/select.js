@@ -2,7 +2,7 @@
 // options cascade down on staggered key-animation smear frames (パタパタ), and picking snaps shut with a smoke-ring clap (パチン!).
 (() => {
 function component(fx) {
-const { Spring, later, at, esc, squashy, seamSlash, shards, puff, lines, ticks, ring, donut, sfx, hollow } = fx;
+const { Spring, at, esc, squashy, seamSlash, shards, puff, lines, ticks, ring, donut, sfx, hollow } = fx;
 
 class CelRiftSelect extends fx.Base {
   static delegates = true;
@@ -99,7 +99,8 @@ class CelRiftSelect extends fx.Base {
 
   // Beat 2 & 3: Katana Seam-Slash (シュパッ!) → Smear-Frame Cascade (パタパタ)
   openMenu(focus = false, last = false) {
-    if (!this.trig || this.trig.disabled || this.open) return;
+    if (!this.isConnected || !this.trig || this.trig.disabled || this.open) return;
+    this.cancelEffects();
     const n = ++this.seq;
     this.open = true;
     this.sel.classList.add('open');
@@ -115,7 +116,7 @@ class CelRiftSelect extends fx.Base {
     sfx('shupa', c.x + c.w * 0.20, c.y + c.h / 2 + 54, { size: 114, rot: -0.14, life: 0.135 });
 
     // Beat 3: Staggered smear cascade 140ms after the seam slice (clean handoff with zero slash overlap!)
-    later(140, () => {
+    this.scheduleEffect(140, () => {
       if (n !== this.seq || !this.open) return;
       this.menu.classList.remove('closed'); this.menu.inert = false; if (focus) this.focusOption(last);
       this.menuSc.x = 0.62; this.menuSc.to = 1;
@@ -125,13 +126,13 @@ class CelRiftSelect extends fx.Base {
       sfx('patapata', mc.x + mc.w / 2 + 54, mc.y + 4, { size: 98, rot: 0.08, life: 0.34, ...hollow() });
       this.rowSprings.forEach((sp, i) => {
         sp.x = -54; sp.v = 0; sp.to = 0;
-        later(i * 42, () => {
+        this.scheduleEffect(i * 42, () => {
           if (n !== this.seq || !this.open) return;
           sp.v = 780;
           const rb = at(this.opts[i]);
           lines(rb.x, rb.y - 16, { n: 7, dir: Math.PI / 2, len: 42, spread: rb.w * 0.48, life: 0.19 });
           if (i === this.opts.length - 1) {
-            later(55, () => {
+            this.scheduleEffect(55, () => {
               const b = at(this.menu);
               puff(b.x - b.w / 2 - 10, b.y + b.h / 2 + 4, { size: 11, n: 4, vx: -20, vy: 8, life: 0.36 });
               puff(b.x + b.w / 2 + 10, b.y + b.h / 2 + 4, { size: 11, n: 4, vx:  20, vy: 8, life: 0.36 });
@@ -143,20 +144,21 @@ class CelRiftSelect extends fx.Base {
   }
 
   pick(val, idx) {
-    if (!this.open || this.trig.disabled || !this.opts[idx]) return;
+    if (!this.isConnected || !this.open || this.trig.disabled || !this.opts[idx]) return;
+    this.cancelEffects();
     const n = ++this.seq;
     this._val = val;
     this.syncUI();
     const rb = at(this.opts[idx]);
     ticks(rb.x + rb.w / 2 + 10, rb.y, { dir: 0, n: 3, r: 4, len: 15, fan: 0.48, life: 0.42 });
     this.emit('change', { value: val });
-    if (fx.calm) this.close(false); else later(190, () => { if (n === this.seq) this.close(true); });
+    if (fx.calm) this.close(false); else this.scheduleEffect(190, () => { if (n === this.seq) this.close(true); });
   }
 
   // Beat 4: Smoke-ring snap shut (パチン!)
   close(withFx = true) {
     if (!this.open) return;
-    this.open = false; ++this.seq;
+    this.cancelEffects(); this.open = false; ++this.seq;
     if (this.menu.contains(this.root.activeElement) && !this.trig.disabled) this.trig.focus();
     this.menu.inert = true;
     this.sel.classList.remove('open');
@@ -170,6 +172,27 @@ class CelRiftSelect extends fx.Base {
     }
     this.menu.classList.add('closed');
   }
+
+  disconnectedCallback() {
+    this.cancelEffects();
+    if(this.trig){
+      ++this.seq;this.open=false;this.sel.classList.remove('open');this.trig.setAttribute('aria-expanded','false');
+      this.menu.inert=true;this.menu.classList.add('closed');this.menu.style.transform='';
+      for(const sp of this.rowSprings){sp.x=sp.to=sp.v=0;}
+      this.menuSc.x=this.menuSc.to=1;this.menuSc.v=0;
+    }
+    super.disconnectedCallback();
+  }
+  scheduleEffect(ms, callback) {
+    if (!this.isConnected) return;
+    const timers = this.effectTimers ||= new Set();
+    const cancel = fx.later(ms, () => {
+      timers.delete(cancel);
+      if (this.isConnected) callback();
+    });
+    timers.add(cancel);
+  }
+  cancelEffects() { for (const cancel of this.effectTimers || []) cancel(); this.effectTimers?.clear(); }
 
   frame(dt) {
     this.tsq.step(dt);

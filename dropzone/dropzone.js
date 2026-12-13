@@ -2,7 +2,7 @@
 // then slams dropped files in with wide-angle perspective CelRift monolith cubes, crater plumes, impact thrust beams & ドゴォン!!
 (() => {
 function component(fx) {
-const { Spring, clamp, rnd, later, at, esc, burst, puff, ring, celriftCubes, smokePlume, impactRays, windRibbon, pebble, donut, wob, ticks, kira, sfx } = fx;
+const { Spring, clamp, rnd, at, esc, burst, puff, ring, celriftCubes, smokePlume, impactRays, windRibbon, pebble, donut, wob, ticks, kira, sfx } = fx;
 
 class CelRiftDropzone extends fx.Base {
   static delegates = true;
@@ -169,7 +169,17 @@ class CelRiftDropzone extends fx.Base {
     this.demo.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); this.dropFile('report.pdf'); } });
   }
 
-  disconnectedCallback() { super.disconnectedCallback(); this.cancelDemoDrag?.(); }
+  disconnectedCallback() {
+    this.cancelEffects(); ++this.seq; this.cancelDemoDrag?.();
+    if(this.zone){
+      this.zone.classList.remove('inv','slammed');
+      this.zone.classList.toggle('done',this.file!=null);
+      this.impactDoc.classList.remove('show');
+      for(const [spring,rest] of [[this.bow,0],[this.sy,1],[this.pop,1],[this.tilt,0],[this.rx,0],[this.ry,0],[this.docSc,0],[this.ok,this.file!=null?1:0]]){spring.x=spring.to=rest;spring.v=0;}
+      this.zone.style.transform='';
+    }
+    super.disconnectedCallback();
+  }
   setHover(on) {
     if (on === this.hovering) return;
     this.hovering = on;
@@ -188,8 +198,8 @@ class CelRiftDropzone extends fx.Base {
   }
 
   dropFile(name = 'report.pdf', selectedFile = null) {
-    if (!this.zone) return;
-    const n = ++this.seq;
+    if (!this.zone || !this.isConnected) return;
+    this.cancelEffects(); const n = ++this.seq;
     const moveFocus = this.root.activeElement === this.choose || this.root.activeElement === this.demo;
     this.file = name; this.selectedFile = selectedFile;
     this.status.textContent = (selectedFile ? 'File selected: ' : 'Sample selected: ') + name + '. No file uploaded.';
@@ -211,8 +221,8 @@ class CelRiftDropzone extends fx.Base {
     this.docSc.x = 1.22; this.docSc.to = 1;
     this.impactDoc.classList.add('show');
     this.zone.classList.add('inv', 'slammed');
-    later(125, () => { if (n === this.seq) this.zone.classList.remove('inv'); });
-    later(295, () => { if (n === this.seq) { this.impactDoc.classList.remove('show'); this.docSc.to = 0; } });
+    this.scheduleEffect(125, () => { if (n === this.seq) this.zone.classList.remove('inv'); });
+    this.scheduleEffect(295, () => { if (n === this.seq) { this.impactDoc.classList.remove('show'); this.docSc.to = 0; } });
 
     // Perspective thrust wedges, hot-pink Promare spikes & starburst behind the crater
     impactRays(c.x, c.y, { innerR: 62, outerR: 196, life: 0.44, layer: this.back });
@@ -229,7 +239,7 @@ class CelRiftDropzone extends fx.Base {
     sfx('dogon', c.x + 4, c.y - c.h / 2 - 64, { size: 176, rot: -0.09, life: 0.56 });
 
     // Beat 4: Settle rebound with sweeping anime wind-smoke ribbons & floating smoke rings
-    later(195, () => {
+    this.scheduleEffect(195, () => {
       if (n !== this.seq) return;
       this.sy.x = 1.16;
       wob(c.x - c.w / 2 - 12, c.y, { dir: -1, r: 16 });
@@ -237,24 +247,24 @@ class CelRiftDropzone extends fx.Base {
       windRibbon(c.x + 74, c.y - 46, { len: 108, ang: -0.45, curl: -0.9, thick: 9.5, life: 0.42 });
       windRibbon(c.x - 76, c.y + 42, { len: 102, ang:  2.72, curl:  0.85, thick: 9.0, life: 0.40, layer: this.back });
       donut(c.x + 54, c.y - c.h / 2 - 18, { r: 22, vx: 26, vy: -42, life: 0.52 });
-      later(60, () => donut(c.x - 56, c.y + c.h / 2 - 4, { r: 16, vx: -28, vy: -20, life: 0.48 }));
+      this.scheduleEffect(60, () => donut(c.x - 56, c.y + c.h / 2 - 4, { r: 16, vx: -28, vy: -20, life: 0.48 }));
     });
 
     // Beat 5: Uploaded file card + pink checkmark + bold top-right sparkles (clean settled state!)
-    later(420, () => {
+    this.scheduleEffect(420, () => {
       if (n !== this.seq) return;
       this.zone.classList.add('done');
       if (moveFocus && (!document.activeElement || document.activeElement === document.body || document.activeElement === this)) this.$('.reset').focus({preventScroll:true});
       this.ok.to = 1;
       const q = at(this.zone, 1, 0);
       kira(q.x + 6,  q.y - 6,  { r: 22, life: 0.95 });
-      later(70, () => kira(q.x - 20, q.y - 24, { r: 11, life: 0.78 }));
+      this.scheduleEffect(70, () => kira(q.x - 20, q.y - 24, { r: 11, life: 0.78 }));
     });
     this.emit('change', { name, file: selectedFile, simulated: !selectedFile });
   }
 
   reset() {
-    if (!this.zone) return; this.seq++;
+    if (!this.zone) return; this.cancelEffects(); this.seq++;
     this.file = null; this.selectedFile = null; this.fileIn.value = ''; this.status.textContent = 'File selection cleared.';
     this.zone.classList.remove('done', 'inv', 'slammed');
     this.impactDoc.classList.remove('show');
@@ -265,6 +275,17 @@ class CelRiftDropzone extends fx.Base {
     puff(c.x - 64, c.y, { size: 8, n: 3, vx: -28, vy: -10, life: 0.5 });
     puff(c.x + 64, c.y, { size: 8, n: 3, vx: 28, vy: -10, life: 0.5 });
   }
+
+  scheduleEffect(ms, callback) {
+    if (!this.isConnected) return;
+    const timers = this.effectTimers ||= new Set();
+    const cancel = fx.later(ms, () => {
+      timers.delete(cancel);
+      if (this.isConnected) callback();
+    });
+    timers.add(cancel);
+  }
+  cancelEffects() { for (const cancel of this.effectTimers || []) cancel(); this.effectTimers?.clear(); }
 
   frame(dt) {
     this.t += dt;

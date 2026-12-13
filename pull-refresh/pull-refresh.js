@@ -3,7 +3,7 @@
 // releasing snaps the neck cleanly into surrounding liquid splash jets, arcing two-tone cel teardrops & バシャッ!
 (() => {
 function component(fx) {
-const { Spring, clamp, lerp, later, at, liquidBurst, kira, ticks, sfx } = fx;
+const { Spring, clamp, lerp, at, liquidBurst, kira, ticks, sfx } = fx;
 
 class CelRiftPullRefresh extends fx.Base {
   static css = `
@@ -107,7 +107,7 @@ class CelRiftPullRefresh extends fx.Base {
     this.snapped = false;
     this.pull.to = 78;
     this.hintEl.textContent = 'Release to snap!';
-    later(340, () => {
+    this.scheduleEffect(340, () => {
       if (!this.isConnected || seq !== this.seq) return;
       this.simulating = false; this.pull.to = 0;
       this.snapRefresh();
@@ -127,7 +127,7 @@ class CelRiftPullRefresh extends fx.Base {
     // Surrounding naturally-tapered anime liquid splash plumes + arcing cel teardrops around perimeter & flanks (zero card overlap!)
     liquidBurst(c.x, c.y + 8, { halfW: 130, topH: 48, life: 0.52 });
     sfx('basha', c.x + 4, c.y - 76, { size: 126, rot: -0.1, life: 0.46 });
-    later(420, () => {
+    this.scheduleEffect(420, () => {
       if (!this.isConnected || seq !== this.seq) return;
       const q = at(this.list, 1, 0);
       kira(q.x - 8, q.y + 4, { r: 14, life: 0.78 });
@@ -137,7 +137,7 @@ class CelRiftPullRefresh extends fx.Base {
   }
 
   disconnectedCallback() {
-    super.disconnectedCallback();
+    this.cancelEffects(); super.disconnectedCallback();
     this.seq++; this.dragging = this.simulating = false; this.pointer = null;
     if (this.pull) { this.pull.x = this.pull.to = this.pull.v = 0; this.recoil.x = this.recoil.to = this.recoil.v = 0; this.hintEl.textContent = 'Pull down ↓'; }
   }
@@ -241,6 +241,17 @@ class CelRiftPullRefresh extends fx.Base {
       this.neckSh.setAttribute('d', '');
     }
   }
+
+  scheduleEffect(ms, callback) {
+    if (!this.isConnected) return;
+    const timers = this.effectTimers ||= new Set();
+    const cancel = fx.later(ms, () => {
+      timers.delete(cancel);
+      if (this.isConnected) callback();
+    });
+    timers.add(cancel);
+  }
+  cancelEffects() { for (const cancel of this.effectTimers || []) cancel(); this.effectTimers?.clear(); }
 
   frame(dt) {
     this.t += dt;

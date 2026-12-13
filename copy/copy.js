@@ -2,7 +2,7 @@
 // → 3D faceted debris cubes + Copied! pop badge → twin hot-pink sparkles
 (() => {
 function component(fx) {
-const { Spring, TAU, rnd, later, at, esc, impactFlash, celriftCubes, shards, wob, ticks, kira, sfx } = fx;
+const { Spring, TAU, rnd, at, esc, impactFlash, celriftCubes, shards, wob, ticks, kira, sfx } = fx;
 
 class CelRiftCopy extends fx.Base {
   static delegates = true;
@@ -38,6 +38,7 @@ class CelRiftCopy extends fx.Base {
     this.status.textContent = '';
   }
   resetCopy() {
+    this.cancelEffects();
     this.pill.classList.remove('copied', 'inv');
     this.brack.classList.remove('show');
     this.tag.classList.remove('show');
@@ -102,7 +103,7 @@ class CelRiftCopy extends fx.Base {
         this.codeEl.textContent = 'Copy failed';
         this.status.textContent = 'Copy failed. Clipboard access is unavailable.';
         this.emit('copyerror', { reason: 'clipboard-unavailable' });
-        later(2400, () => { if (n === this.seq) this.resetCopy(); });
+        this.scheduleEffect(2400, () => { if (n === this.seq) this.resetCopy(); });
       }
       return false;
     }
@@ -119,7 +120,7 @@ class CelRiftCopy extends fx.Base {
     wob(b.x + 24, b.y, { dir: 1, r: 9, life: 0.22 });
 
     // Beat 3: 2-frame B&W IMPACT FRAME flash + bold hot-pink starburst + diagonal slash rays + カシャッ! (clears cleanly before Beat 4!)
-    later(95, () => {
+    this.scheduleEffect(95, () => {
       if (n !== this.seq) return;
       this.brack.classList.remove('show');
       this.pill.classList.add('inv');
@@ -132,7 +133,7 @@ class CelRiftCopy extends fx.Base {
     });
 
     // Beat 4: Snap back crisp white + 3D cubes & triangular sparks cleanly OUTSIDE "Copied!" bubble + hot-pink checkmark!
-    later(240, () => {
+    this.scheduleEffect(240, () => {
       if (n !== this.seq) return;
       this.pill.classList.remove('inv');
       this.pill.classList.add('copied');
@@ -147,18 +148,18 @@ class CelRiftCopy extends fx.Base {
     });
 
     // Beat 5: Settle inline "Copied!" + twin hot-pink anime sparkles (zero leftover debris!)
-    later(580, () => {
+    this.scheduleEffect(580, () => {
       if (n !== this.seq) return;
       this.tag.classList.remove('show');
       this.tagSc.to = 0;
       this.codeEl.textContent = 'Copied!';
       const p = at(this.pill, 1, 0);
       kira(p.x - 2,  p.y - 10, { r: 17, life: 0.85 });
-      later(55, () => kira(p.x + 14, p.y + 6,  { r: 10, life: 0.68 }));
+      this.scheduleEffect(55, () => kira(p.x + 14, p.y + 6,  { r: 10, life: 0.68 }));
     });
 
     // Calm return to rest after ~2.4s
-    later(2400, () => {
+    this.scheduleEffect(2400, () => {
       if (n !== this.seq) return;
       this.pill.classList.remove('copied');
       this.codeEl.textContent = this.label;
@@ -167,6 +168,17 @@ class CelRiftCopy extends fx.Base {
     this.emit('copy', { value });
     return true;
   }
+
+  scheduleEffect(ms, callback) {
+    if (!this.isConnected) return;
+    const timers = this.effectTimers ||= new Set();
+    const cancel = fx.later(ms, () => {
+      timers.delete(cancel);
+      if (this.isConnected) callback();
+    });
+    timers.add(cancel);
+  }
+  cancelEffects() { for (const cancel of this.effectTimers || []) cancel(); this.effectTimers?.clear(); }
 
   frame(dt) {
     const y = this.sy.step(dt), p = this.pop.step(dt);

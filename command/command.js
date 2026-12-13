@@ -2,7 +2,7 @@
 // slices the selected row with a sweeping hot-pink crescent slash + crystal chips (スパッ!), and executes with an inverted impact hit (ドン!).
 (() => {
 function component(fx) {
-const { Spring, later, at, esc, squashy, focusLines, slashWrap, inkBurst, smokePlume, puff, donut, sfx } = fx;
+const { Spring, at, esc, squashy, focusLines, slashWrap, inkBurst, smokePlume, puff, donut, sfx } = fx;
 
 const DEFAULT_ITEMS = [
   { id: 'deploy', label: 'Deploy to prod', activeText: 'Deploying...' },
@@ -64,7 +64,7 @@ class CelRiftCommand extends fx.Base {
     this.renderRows();
     this.trig.addEventListener('click', () => this.cutIn());
     this.inp.addEventListener('input', () => {
-      ++this.seq; const q = this.inp.value.trim().toLowerCase();
+      this.cancelEffects(); ++this.seq; const q = this.inp.value.trim().toLowerCase();
       this.filtered = this.items.filter((it) => it.label.toLowerCase().includes(q));
       this.idx = 0; this.execIdx = -1;
       this.renderRows();
@@ -83,8 +83,9 @@ class CelRiftCommand extends fx.Base {
   connectedCallback() { super.connectedCallback(); if (this._onKey) window.addEventListener('keydown', this._onKey); }
 
   disconnectedCallback() {
-    super.disconnectedCallback(); ++this.seq;
+    this.cancelEffects(); super.disconnectedCallback(); ++this.seq;
     window.removeEventListener('keydown', this._onKey);
+    if(this.listEl){this.execIdx=-1;this.renderRows();}
   }
 
   renderRows() {
@@ -110,7 +111,7 @@ class CelRiftCommand extends fx.Base {
 
   // Beat 1: ⌘K Manga Focus-Line Cut-In + twin sculpted corner smoke plumes (matching concept-b!)
   cutIn() {
-    if (!this.pal) return; ++this.seq;
+    if (!this.pal) return; this.cancelEffects(); ++this.seq;
     this.open = true; this.trig.setAttribute('aria-expanded','true'); this.inp.setAttribute('aria-expanded','true');
     this.execIdx = -1;
     this.pal.classList.remove('closed');
@@ -131,7 +132,7 @@ class CelRiftCommand extends fx.Base {
   }
 
   close() {
-    if (!this.pal || !this.open) return; ++this.seq;
+    if (!this.pal || !this.open) return; this.cancelEffects(); ++this.seq;
     if (this.pal.contains(this.root.activeElement)) this.trig.focus();
     this.trig.setAttribute('aria-expanded','false'); this.inp.setAttribute('aria-expanded','false');
     const c = at(this.pal);
@@ -159,7 +160,7 @@ class CelRiftCommand extends fx.Base {
   // Beat 3: Execute Hit (inverted dark navy row + bold heavy-inked alternating pink/lavender starburst + twin tilted smoke rings + ドン!)
   execute(i) {
     if (!this.open || !this.filtered[i]) return;
-    const n = ++this.seq;
+    this.cancelEffects(); const n = ++this.seq;
     this.idx = i;
     this.execIdx = i;
     this.renderRows();
@@ -170,18 +171,29 @@ class CelRiftCommand extends fx.Base {
     this.ptilt.x = -3.8; this.ptilt.to = 0;
     inkBurst(c.x, c.y, { r: c.w * 0.70, spikes: 14, life: 0.46, doubleLayer: false, layer: this.back });
     sfx('don', c.x + c.w * 0.36, c.y + c.h * 0.32, { size: 146, rot: -0.09, life: 0.68 });
-    later(90, () => {
+    this.scheduleEffect(90, () => {
       if (n !== this.seq) return;
       donut(c.x + c.w * 0.42, c.y - c.h / 2 - 34, { r: 24, vx: 18, vy: -26, life: 0.85, tilt: 0.16 });
-      later(60, () => donut(c.x + c.w * 0.22, c.y - c.h / 2 - 14, { r: 14, vx: 12, vy: -18, life: 0.75, tilt: 0.12 }));
+      this.scheduleEffect(60, () => donut(c.x + c.w * 0.22, c.y - c.h / 2 - 14, { r: 14, vx: 12, vy: -18, life: 0.75, tilt: 0.12 }));
     });
-    later(1300, () => {
+    this.scheduleEffect(1300, () => {
       if (n !== this.seq) return;
       this.execIdx = -1;
       this.renderRows();
     });
     this.emit('execute', { item: this.filtered[i] });
   }
+
+  scheduleEffect(ms, callback) {
+    if (!this.isConnected) return;
+    const timers = this.effectTimers ||= new Set();
+    const cancel = fx.later(ms, () => {
+      timers.delete(cancel);
+      if (this.isConnected) callback();
+    });
+    timers.add(cancel);
+  }
+  cancelEffects() { for (const cancel of this.effectTimers || []) cancel(); this.effectTimers?.clear(); }
 
   frame(dt) {
     this.tsq.step(dt);

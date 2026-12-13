@@ -83,7 +83,7 @@ class CelRiftStepper extends fx.Base {
 
     const btn = delta > 0 ? this.bInc : this.bDec;
     btn.classList.add('hit');
-    fx.later(160, () => btn.classList.remove('hit'));
+    this.scheduleEffect(160, () => btn.classList.remove('hit'));
 
     // Pill squash & tilt kick
     this.ps.x = 0.84; this.ps.to = 1;
@@ -116,6 +116,18 @@ class CelRiftStepper extends fx.Base {
     sfx('kacha', nc.x + delta * 82, nc.y + dir * 48, { size: 96, rot: delta > 0 ? 0.14 : -0.14, life: 0.44 });
     this.emit('change', { value: next, prev });
   }
+
+  disconnectedCallback() { this.cancelEffects(); for(const b of this.$$('button.hit'))b.classList.remove('hit');super.disconnectedCallback(); }
+  scheduleEffect(ms, callback) {
+    if (!this.isConnected) return;
+    const timers = this.effectTimers ||= new Set();
+    const cancel = fx.later(ms, () => {
+      timers.delete(cancel);
+      if (this.isConnected) callback();
+    });
+    timers.add(cancel);
+  }
+  cancelEffects() { for (const cancel of this.effectTimers || []) cancel(); this.effectTimers?.clear(); }
 
   frame(dt) {
     const s = this.ps.step(dt), r = this.ptilt.step(dt), ny = this.ny.step(dt);

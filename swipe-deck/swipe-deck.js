@@ -2,7 +2,7 @@
 // while razor-tapered dry-brush smear wisps & curling two-tone wind ribbons trail cleanly behind it (+ ヒュン!).
 (() => {
 function component(fx) {
-const { Spring, clamp, later, at, esc, dryBrushFangs, windRibbon, lines, ticks, wob, puff, sfx } = fx;
+const { Spring, clamp, at, esc, dryBrushFangs, windRibbon, lines, ticks, wob, puff, sfx } = fx;
 
 const CARDS = [
   { num: 'Card 01', tag: 'Impact Frame',   note: 'Drag or flick left / right' },
@@ -111,7 +111,7 @@ class CelRiftSwipeDeck extends fx.Base {
 
   flick(dir = 1) {
     if (!this.ready || !this.isConnected || this.dragging || ![-1, 1].includes(dir)) return;
-    const seq = ++this.seq;
+    this.cancelEffects(); const seq = ++this.seq;
     if (fx.calm) { this.idx = (this.idx + 1) % CARDS.length; this.paintCards(); this.resetMotion(); this.emit('swipe', { dir, index: this.idx, card: { ...CARDS[this.idx] } }); return; }
     const c = at(this.cTop);
     // Launch the ACTUAL outgoing card cleanly with rounded corners + stretch + skew, shrinking out cleanly (zero blunt cut-off!)
@@ -132,7 +132,7 @@ class CelRiftSwipeDeck extends fx.Base {
     this.paintCards();
     this.x.x = -dir * 22; this.x.v = dir * 190; this.x.to = 0;
     this.sc.x = 0.88; this.sc.v = 3.2; this.sc.to = 1;
-    later(95, () => {
+    this.scheduleEffect(95, () => {
       if (!this.isConnected || seq !== this.seq || fx.calm) return;
       const nc = at(this.cTop);
       wob(nc.x - nc.w / 2 - 10, nc.y, { dir: -1, r: 14, life: 0.35 });
@@ -143,7 +143,18 @@ class CelRiftSwipeDeck extends fx.Base {
   }
 
   resetMotion() { this.fly = null; this.cFly.style.display = 'none'; this.cTop.style.transform = ''; this.x.x = this.x.to = this.x.v = 0; this.sc.x = this.sc.to = 1; this.sc.v = 0; }
-  disconnectedCallback() { super.disconnectedCallback(); this.seq++; this.dragging = false; this.pointer = null; if (this.x) this.resetMotion(); }
+  disconnectedCallback() { this.cancelEffects(); super.disconnectedCallback(); this.seq++; this.dragging = false; this.pointer = null; if (this.x) this.resetMotion(); }
+  scheduleEffect(ms, callback) {
+    if (!this.isConnected) return;
+    const timers = this.effectTimers ||= new Set();
+    const cancel = fx.later(ms, () => {
+      timers.delete(cancel);
+      if (this.isConnected) callback();
+    });
+    timers.add(cancel);
+  }
+  cancelEffects() { for (const cancel of this.effectTimers || []) cancel(); this.effectTimers?.clear(); }
+
   frame(dt) {
     if (fx.calm && !this.dragging) { this.resetMotion(); return; }
     const x = this.x.step(dt), s = this.sc.step(dt);
