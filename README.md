@@ -68,6 +68,35 @@ npx shadcn@4.24.1 add https://brajesh31-dev.github.io/CelRift-UI/r/button.json
 
 Serve the installed public directory, load the standalone script and retain the accompanying LICENSE and NOTICE.md. These are native custom elements, not React-specific components. See the [registry installation guide](docs/REGISTRY.md) for multiple components, shared notices, overwrite behavior and acceptance tests.
 
+## Build an interface, not just an animation
+
+Choose the smallest delivery path for your application. Register a component once, give controls meaningful labels, and connect native events to your own application state.
+
+| I want to… | Start with |
+| --- | --- |
+| Collect input | [Input](input/README.md), [Checkbox](checkbox/README.md), [Date picker](date-picker/README.md), [Combobox](combobox/README.md) |
+| Navigate a product | [Tabs](tabs/README.md), [Pagination](pagination/README.md), [Navigation menu](navigation-menu/README.md) |
+| Communicate progress | [Progress](progress/README.md), [Toast](toast/README.md), [Spinner](spinner/README.md) |
+| Build a motion-rich interaction | [Button](button/README.md), [Magnetic button](magnetic-button/README.md), [Animated carousel](animated-carousel/README.md) |
+
+### Connect an event to application state
+
+From the repository root, serve an HTML file with these relative script paths. The output is ordinary DOM state, so the value remains meaningful even when motion is disabled.
+
+~~~html
+<script src="./slider/slider.js"></script>
+<celrift-slider id="volume" label="Volume" value="30"></celrift-slider>
+<output id="volume-output">30</output>
+<script>
+  const slider = document.getElementById('volume');
+  slider.addEventListener('input', () => {
+    document.getElementById('volume-output').textContent = slider.value;
+  });
+</script>
+~~~
+
+For typed event payloads, see the [component API reference](docs/COMPONENT-API.md). For form reset and disabled fieldset behavior, consult the specific component guide. The motion system never replaces validation, error handling or backend confirmation.
+
 ## Architecture
 
 | Layer | Purpose |
@@ -108,6 +137,10 @@ npm run check:notices
 ~~~
 
 [GitHub Actions](https://github.com/brajesh31-dev/CelRift-UI/actions) records automated source, engine, gallery, browser, framework, packaging and security checks. Automated results are specific to each commit and do not replace physical-device or assistive-technology certification.
+
+### Verified engineering baseline
+
+The [December 13, 2026 acceptance commit](https://github.com/brajesh31-dev/CelRift-UI/commit/a0b930f2d8b694693a1edf9dcc262281a5677b78) passed all ten configured workflows. See the [commit-specific evidence](docs/VERIFICATION.md) for exact scope and links. New commits require fresh verification.
 
 ## Distribution status
 

@@ -63,3 +63,7 @@ Engineering reference for the existing CelRift-UI development preview: 60 compon
 [Runtime hardening](RUNTIME-HARDENING.md) — literal-data handling, native focus and repeated-effects regression tests.
 
 [Showcase experience](SHOWCASE.md) — discovery, quickstart and detail navigation.
+
+## Reference navigation
+
+Use the [component API reference](COMPONENT-API.md) for the complete component and typed event lookup, then open the linked component guide for examples and constraints. Use the [engine API](ENGINE-API.md) for timing and effects and the [verification record](VERIFICATION.md) for commit-specific acceptance evidence. The roadmap tracks development separately from publication.

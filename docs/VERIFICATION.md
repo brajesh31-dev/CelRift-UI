@@ -68,3 +68,22 @@ Earlier checks on the same component/runtime sources also passed: [component int
 | Coverage limits | Physical mobile hardware, real Safari, assistive technology, untested interactions, memory retention under prolonged real use and every possible input combination remain outside the established automated evidence. Do not claim independent accessibility or security certification. |
 
 The repository-wide audit and recorded baseline establish findings for defect resolution. The targeted lifecycle and form regressions have reproduced and verified their corrections. The navigation bundle was regenerated from authoritative standalone sources at [3cfe8d0](https://github.com/brajesh31-dev/CelRift-UI/commit/3cfe8d0ec7acd5839c823e461081acd690e9ea22); review its [final cross-browser run](https://github.com/brajesh31-dev/CelRift-UI/actions/runs/49136681709) and other workflow outcomes before declaring final acceptance. Audit completion is distinct from defect resolution or release readiness. Keep the public-package publication guard in place.
+
+## Phase 05 and 06 acceptance baseline
+
+On December 13, 2026, commit [a0b930f](https://github.com/brajesh31-dev/CelRift-UI/commit/a0b930f2d8b694693a1edf9dcc262281a5677b78) completed all ten configured workflows successfully. The earlier archive and browser failures above are historical findings, not outstanding failures on this baseline.
+
+| Workflow | Result |
+| --- | --- |
+| [Engine and source verification](https://github.com/brajesh31-dev/CelRift-UI/actions/runs/49140499811) | Passed |
+| [Component interactions](https://github.com/brajesh31-dev/CelRift-UI/actions/runs/49140499798) | Passed |
+| [Chromium, Firefox and WebKit](https://github.com/brajesh31-dev/CelRift-UI/actions/runs/49140499781) | Passed |
+| [Gallery and responsive verification](https://github.com/brajesh31-dev/CelRift-UI/actions/runs/49140499889) | Passed |
+| [Performance and stress](https://github.com/brajesh31-dev/CelRift-UI/actions/runs/49140499792) | Passed |
+| [Local staging and package consumers](https://github.com/brajesh31-dev/CelRift-UI/actions/runs/49140499777) | Passed |
+| [Package managers](https://github.com/brajesh31-dev/CelRift-UI/actions/runs/49140500222) | Passed |
+| [Framework consumers](https://github.com/brajesh31-dev/CelRift-UI/actions/runs/49140499768) | Passed |
+| [CodeQL](https://github.com/brajesh31-dev/CelRift-UI/actions/runs/49140499816) | Passed |
+| [Live Pages and registry payloads](https://github.com/brajesh31-dev/CelRift-UI/actions/runs/49140499954) | Passed |
+
+This closes roadmap milestones 05 and 06 within their configured automated scope. Physical-device, actual Safari and assistive-technology certification remain outside that scope. The private guard and development-preview status remain in effect.

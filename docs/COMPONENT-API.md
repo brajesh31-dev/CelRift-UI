@@ -76,3 +76,72 @@ focusControl(options?: FocusOptions): boolean focuses the first eligible rendere
 See [classic choreography for expanded components](CLASSIC-CHOREOGRAPHY.md) for the motion profiles, shared visual tokens and automated checks.
 
 See [TypeScript and public API](TYPESCRIPT-API.md) for typed event payloads, element inference and engine types.
+
+## Typed event lookup
+
+The event declarations below mirror the machine-readable API contract. Listen on the host with addEventListener; use native Event or the documented CustomEvent detail shape rather than assuming every event exposes detail. A dash means no component-specific event is listed in this contract, not that native DOM events are unavailable.
+
+<!-- event-contract:start -->
+| Component | Documented event types |
+| --- | --- |
+| [button](../button/README.md) | `click`: `HTMLElementEventMap['click']` |
+| [toggle](../toggle/README.md) | `change`: `Event` |
+| [slider](../slider/README.md) | `input`: `Event`; `change`: `Event` |
+| [checkbox](../checkbox/README.md) | `change`: `Event` |
+| [radio](../radio/README.md) | `change`: `Event` |
+| [input](../input/README.md) | `input`: `Event`; `change`: `Event` |
+| [tabs](../tabs/README.md) | `change`: `CustomEvent<{ index: number; value: string; label: string }>` |
+| [progress](../progress/README.md) | `celrift:done`: `CustomEvent<null>` |
+| [rating](../rating/README.md) | `change`: `Event` |
+| [toast](../toast/README.md) | — |
+| [tooltip](../tooltip/README.md) | — |
+| [dropzone](../dropzone/README.md) | `change`: `CustomEvent<{ name: string; file: File \| null; simulated: boolean }>`; `fileerror`: `CustomEvent<{ reason: 'accept-mismatch'; name: string }>` |
+| [command](../command/README.md) | `execute`: `CustomEvent<{ item: { id: string; label: string; activeText: string } }>` |
+| [agent-status](../agent-status/README.md) | `statechange`: `CustomEvent<{ state: CelRiftAgentState }>` |
+| [select](../select/README.md) | `change`: `CustomEvent<{ value: string }>` |
+| [pull-refresh](../pull-refresh/README.md) | `refresh`: `CustomEvent<{ count: number }>` |
+| [swipe-deck](../swipe-deck/README.md) | `swipe`: `CustomEvent<{ dir: number; index: number; card: { num: string; tag: string; note: string } }>` |
+| [stepper](../stepper/README.md) | `change`: `CustomEvent<{ value: number; prev: number }>` |
+| [copy](../copy/README.md) | `copy`: `CustomEvent<{ value: string }>`; `copyerror`: `CustomEvent<{ reason: 'clipboard-unavailable' }>` |
+| [accordion](../accordion/README.md) | `toggle`: `CustomEvent<{ open: boolean }>` |
+| [segmented](../segmented/README.md) | `change`: `CustomEvent<{ index: number; value: string }>` |
+| [composer](../composer/README.md) | `send`: `CustomEvent<{ text: string; simulated: boolean }>` |
+| [otp](../otp/README.md) | `complete`: `CustomEvent<{ code: string }>` |
+| [dialog](../dialog/README.md) | `open`: `CustomEvent<null>`; `close`: `CustomEvent<{ reason: string }>` |
+| [hold-button](../hold-button/README.md) | `confirm`: `CustomEvent<null>` |
+| [star-rating](../star-rating/README.md) | `change`: `CustomEvent<{ value: number }>` |
+| [notify-stack](../notify-stack/README.md) | `clear`: `CustomEvent<null>` |
+| [popover](../popover/README.md) | `action`: `CustomEvent<{ action: string }>`; `toggle`: `CustomEvent<{ open: boolean }>` |
+| [sortable](../sortable/README.md) | `reorder`: `CustomEvent<{ items: string[]; from: number; to: number }>` |
+| [dial](../dial/README.md) | `change`: `CustomEvent<{ value: number }>` |
+| [breadcrumb](../breadcrumb/README.md) | — |
+| [pagination](../pagination/README.md) | `change`: `CustomEvent<{ page: number }>` |
+| [avatar](../avatar/README.md) | — |
+| [badge](../badge/README.md) | — |
+| [card](../card/README.md) | — |
+| [alert](../alert/README.md) | `dismiss`: `CustomEvent<Record<string, never>>` |
+| [navigation-menu](../navigation-menu/README.md) | `change`: `CustomEvent<{ value: string }>` |
+| [sidebar](../sidebar/README.md) | `toggle`: `CustomEvent<{ open: boolean }>` |
+| [dock](../dock/README.md) | `change`: `CustomEvent<{ value: string }>` |
+| [bottom-navigation](../bottom-navigation/README.md) | `change`: `CustomEvent<{ value: string }>` |
+| [data-table](../data-table/README.md) | `sort`: `CustomEvent<{ direction: 'ascending' \| 'descending' }>` |
+| [timeline](../timeline/README.md) | — |
+| [stat-counter](../stat-counter/README.md) | — |
+| [drawer](../drawer/README.md) | `toggle`: `CustomEvent<{ open: boolean }>` |
+| [skeleton](../skeleton/README.md) | — |
+| [spinner](../spinner/README.md) | — |
+| [hover-card](../hover-card/README.md) | `toggle`: `CustomEvent<{ open: boolean }>` |
+| [context-menu](../context-menu/README.md) | `action`: `CustomEvent<{ action: string }>` |
+| [date-picker](../date-picker/README.md) | `input`: `CustomEvent<{ value: string }>`; `change`: `CustomEvent<{ value: string }>` |
+| [color-picker](../color-picker/README.md) | `input`: `CustomEvent<{ value: string }>`; `change`: `CustomEvent<{ value: string }>` |
+| [combobox](../combobox/README.md) | `input`: `CustomEvent<{ value: string }>`; `change`: `CustomEvent<{ value: string }>` |
+| [textarea](../textarea/README.md) | `input`: `CustomEvent<{ value: string }>`; `change`: `CustomEvent<{ value: string }>` |
+| [range-slider](../range-slider/README.md) | `input`: `CustomEvent<{ low: number; high: number }>`; `change`: `CustomEvent<{ low: number; high: number }>` |
+| [tag-input](../tag-input/README.md) | `change`: `CustomEvent<{ tags: string[] }>` |
+| [animated-text](../animated-text/README.md) | — |
+| [morphing-card](../morphing-card/README.md) | `toggle`: `CustomEvent<{ expanded: boolean }>` |
+| [spotlight](../spotlight/README.md) | — |
+| [particle-field](../particle-field/README.md) | `toggle`: `CustomEvent<{ playing: boolean }>` |
+| [magnetic-button](../magnetic-button/README.md) | `activate`: `CustomEvent<Record<string, never>>` |
+| [animated-carousel](../animated-carousel/README.md) | `change`: `CustomEvent<{ index: number; value: string }>` |
+<!-- event-contract:end -->

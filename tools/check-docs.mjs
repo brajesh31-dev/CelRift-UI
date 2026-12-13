@@ -91,3 +91,15 @@ for(const filename of ['llms.txt','llms-full.txt']){
 const fullApi=[...read('llms-full.txt').matchAll(/^## celrift-([a-z0-9-]+)$/gm)].map(m=>m[1]);
 assert.deepEqual(fullApi.sort(),registryMeta.items.map(item=>item.name).sort(),'Full AI API inventory');
 console.log('PASS: README, engineering guides and AI context agree with all '+componentCount+' registry entries and '+demoCount+' demos');
+
+// The human-readable event table is a checked projection of the API contract.
+const eventRows = apiContract.components.map(c => {
+  const types=c.events.map(e => {
+    assert.equal(typeof c.eventTypes?.[e],'string',c.name+' event type '+e);
+    return '\x60'+e+'\x60: \x60'+c.eventTypes[e].replace(/\|/g,'\\|')+'\x60';
+  });
+  return '| ['+c.name+'](../'+c.name+'/README.md) | '+(types.join('; ')||'—')+' |';
+});
+const eventBlock=read('docs/COMPONENT-API.md').split('<!-- event-contract:start -->\n')[1]?.split('\n<!-- event-contract:end -->')[0];
+assert.equal(eventBlock,['| Component | Documented event types |','| --- | --- |',...eventRows].join('\n'),'Typed event reference differs from API contract');
+console.log('PASS: all '+eventRows.length+' component event reference rows match API contract');
