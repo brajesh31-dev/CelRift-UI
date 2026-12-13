@@ -39,3 +39,7 @@ CelRift-UI offers 60 browser-native components, 61 interactive demos, 38 letteri
 ### Publication handoff
 
 For the exact candidate commit, require all ten workflows to pass and collect the candidate evidence and SHA-256 lines from the distribution job. Record the final npm package identity, name availability and authorized account or trusted-publishing configuration before making a release-specific change to the private guard. GitHub Packages requires an independently verified scope and permission. Do not treat the existing public Pages preview or a successful local installation as evidence of public registry access. No credential material belongs in these files. Rebuild and revalidate the final publishable tree after any metadata or guard change; private-candidate hashes must never be substituted for published archive hashes.
+
+### Read-only registry name check
+
+The [local distribution workflow](../.github/workflows/local-distribution-check.yml) checks the public npm metadata endpoint after the local tests, using a credential-free GET with a bounded timeout and no redirects. The NPM_NAME_PREFLIGHT log distinguishes an existing name (HTTP 200) from a name not listed (verified registry HTTP 404). A not-listed result is not a reservation or guarantee of publication; naming policy and race conditions still apply. A registry failure is not interpreted as availability. The probe neither publishes nor verifies an authenticated account or package write permission.

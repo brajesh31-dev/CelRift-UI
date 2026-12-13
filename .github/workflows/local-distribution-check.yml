@@ -27,6 +27,50 @@ jobs:
 
       - name: Verify all sixty shadcn registry installations and browser registration
         run: .venv/bin/python tools/check-registry-install.py
+      - name: Read-only npm registry name preflight
+        run: |
+          python3 - <<'PY'
+          import json
+          import urllib.error
+          import urllib.request
+          from pathlib import Path
+
+          pkg=json.loads(Path('package.json').read_text())
+          assert pkg['private'] is True and pkg['name']=='celrift-ui'
+          url='https://registry.npmjs.org/celrift-ui'
+
+          class NoRedirect(urllib.request.HTTPRedirectHandler):
+              def redirect_request(self, req, fp, code, msg, headers, newurl):
+                  return None
+
+          opener=urllib.request.build_opener(NoRedirect)
+          req=urllib.request.Request(url, headers={'Accept':'application/json',
+                                                    'User-Agent':'CelRift-read-only-preflight'})
+          def read_json(response):
+              data=response.read(8*1024*1024+1)
+              assert len(data)<=8*1024*1024, 'Unexpected registry response size'
+              return json.loads(data)
+
+          try:
+              with opener.open(req, timeout=30) as response:
+                  assert response.status==200 and response.geturl()==url
+                  payload=read_json(response)
+                  assert payload.get('name')==pkg['name'], 'Unexpected registry identity'
+                  assert isinstance(payload.get('versions'),dict), 'Invalid registry metadata'
+                  result={'name':pkg['name'],'httpStatus':200,'nameStatus':'listed',
+                          'targetVersionExists':pkg['version'] in payload['versions']}
+          except urllib.error.HTTPError as exc:
+              if exc.code!=404 or exc.geturl()!=url:
+                  raise
+              payload=read_json(exc)
+              assert str(payload.get('error','')).strip().lower()=='not found', 'Unrecognized registry 404'
+              result={'name':pkg['name'],'httpStatus':404,'nameStatus':'not-listed',
+                      'targetVersionExists':False}
+
+          result['publishingPermissionVerified']=False
+          result['publicationAttempted']=False
+          print('NPM_NAME_PREFLIGHT '+json.dumps(result,sort_keys=True),flush=True)
+          PY
       - name: Record commit-scoped verification summary
         if: always()
         env:
