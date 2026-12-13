@@ -1687,7 +1687,7 @@ class CelRiftPopover extends fx.Base {
     this.setClip(this._p);
     const pr = at(this.pop);
     const topY = pr.y - pr.h * 0.5;
-    scrollUnfurl(pr.x, topY, pr.w, pr.h, {
+    this.runScroll(scrollUnfurl, false, pr.x, topY, pr.w, pr.h, {
       life: 0.34,
       startP: this._p,
       isAlive: () => n === this.seq,
@@ -1722,7 +1722,7 @@ class CelRiftPopover extends fx.Base {
     const pr = at(this.pop);
     const topY = pr.y - pr.h * 0.5;
     // INSTANT continuous S-curve scroll roll-up: rolls real DOM .pop smoothly upward into thickening 3D cylinder that pops briskly into an expanding hollow O-ring cloud (trigger NEVER blinks!)
-    scrollRollShut(pr.x, topY, pr.w, pr.h, {
+    this.runScroll(scrollRollShut, true, pr.x, topY, pr.w, pr.h, {
       life: 0.40,
       startP: this._p,
       isAlive: () => n === this.seq,
@@ -1745,6 +1745,18 @@ class CelRiftPopover extends fx.Base {
     this.emit('toggle', { open: false });
   }
 
+  runScroll(effect, closing, x, y, w, h, options) {
+    // Keep visual and DOM progress on the same engine clock without leaving an
+    // engine-owned completion timer that survives component disconnection.
+    const {onStep,onDone,isAlive,...visual}=options;
+    const motion={closing,startP:visual.startP,life:visual.life,started:fx.now,onStep,isAlive};
+    this.scrollMotion=motion;
+    this.scheduleEffect(visual.life*940,()=>{
+      if(this.scrollMotion!==motion||!isAlive())return;
+      this.scrollMotion=null;onStep(closing?0:1);onDone();
+    });
+    effect(x,y,w,h,{...visual,isAlive});
+  }
   scheduleEffect(ms, callback) {
     if (!this.isConnected) return;
     const timers = this.effectTimers ||= new Set();
@@ -1754,7 +1766,7 @@ class CelRiftPopover extends fx.Base {
     });
     timers.add(cancel);
   }
-  cancelEffects() { for (const cancel of this.effectTimers || []) cancel(); this.effectTimers?.clear(); }
+  cancelEffects() { for (const cancel of this.effectTimers || []) cancel(); this.effectTimers?.clear();this.scrollMotion=null; }
   disconnectedCallback() {
     this.cancelEffects();++this.seq;
     if(this.pop){this._open=false;this.trig.setAttribute('aria-expanded','false');this.pop.inert=true;this.pop.classList.remove('vis','ready');this.setClip(0);this.tsy.x=this.tsy.to=1;this.tsy.v=0;this.trig.style.transform='';}
@@ -1762,6 +1774,12 @@ class CelRiftPopover extends fx.Base {
   }
 
   frame(dt) {
+    const motion=this.scrollMotion;
+    if(motion&&motion.isAlive()){
+      const k=clamp((fx.now-motion.started)/motion.life);
+      const p=motion.closing?fx.lerp(motion.startP,0,0.5-0.5*Math.cos(clamp(k/0.52)*Math.PI)):fx.lerp(motion.startP,1,fx.out(clamp(k/0.84)));
+      motion.onStep(p);
+    }
     const ty = this.tsy.step(dt);
     const tStill = Math.abs(ty - 1) < 0.001 && Math.abs(this.tsy.v) < 0.01;
     this.trig.style.transform = tStill ? '' : `scale(${(1 + (1 - ty) * 0.2).toFixed(3)}, ${ty.toFixed(3)})`;
