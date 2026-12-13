@@ -40,7 +40,7 @@ Engineering reference for the existing CelRift-UI development preview: 60 compon
 
 [verification guide](VERIFICATION.md) · [Copyright and release status](RELEASE-BLOCKERS.md) · [Rights inventory](release-rights-inventory.json) · [Metadata draft](repository-metadata-draft.json)
 
-[Phase A repository audit](audits/REPOSITORY-AUDIT.md) · [Repository audit utility](../tools/audit-repository.mjs)
+[Repository audit utility](../tools/audit-repository.mjs) · [Verification guide](VERIFICATION.md)
 
 [Custom Elements Manifest](../custom-elements.json) — machine-readable component discovery.
 
@@ -50,9 +50,9 @@ Engineering reference for the existing CelRift-UI development preview: 60 compon
 
 [Framework integration](FRAMEWORKS.md) · [AI integration](AI-INTEGRATION.md) · [Release process](RELEASE-PROCESS.md) · [Changelog](../CHANGELOG.md)
 
-[Engine and code-quality improvements](audits/ENGINE-QUALITY.md) — Phase B–D implementation and verification scope.
+[Animation engine](ANIMATION-ENGINE.md) — implementation and verification scope.
 
-[Component enhancement audit](audits/COMPONENT-ENHANCEMENTS.md) — shared features, targeted fixes and automated acceptance tests.
+[Component system](COMPONENT-SYSTEM.md) — shared features, targeted fixes and automated acceptance tests.
 
 [TypeScript API](TYPESCRIPT-API.md) · [Classic choreography](CLASSIC-CHOREOGRAPHY.md)
 
