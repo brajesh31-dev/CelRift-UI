@@ -272,6 +272,7 @@
     "docs/visuals/motion-studies.svg",
     "llms.txt",
     "llms-full.txt",
+    "docs/README.md",
     "docs/REGISTRY.md"
   ],
   "scripts": {
