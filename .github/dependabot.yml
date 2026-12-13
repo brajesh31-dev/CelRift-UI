@@ -1,21 +1,26 @@
 version: 2
 updates:
-  # Keep Dependabot alerts and security updates; do not create routine version PRs.
+  # Enable routine updates as well as separate GitHub security updates.
+  # Keep changes bounded and subject to normal CI; never auto-merge untested updates.
   - package-ecosystem: "github-actions"
     directory: "/"
     schedule:
       interval: "daily"
-    open-pull-requests-limit: 0
+    open-pull-requests-limit: 3
+    groups:
+      actions-compatible:
+        patterns: ["*"]
+        update-types: ["minor", "patch"]
   - package-ecosystem: "npm"
     directory: "/"
     schedule:
       interval: "daily"
-    open-pull-requests-limit: 0
+    open-pull-requests-limit: 2
   - package-ecosystem: "npm"
     directory: "/tools/dependencies"
     schedule:
       interval: "daily"
-    open-pull-requests-limit: 0
+    open-pull-requests-limit: 5
     versioning-strategy: "increase"
     groups:
       angular:
@@ -24,8 +29,15 @@ updates:
         patterns: ["react", "react-dom", "@types/react", "@types/react-dom"]
       svelte-vite:
         patterns: ["svelte", "@sveltejs/vite-plugin-svelte", "vite"]
+      other-compatible-tools:
+        patterns: ["*"]
+        update-types: ["minor", "patch"]
   - package-ecosystem: "pip"
     directories: ["/tools/audit-dependencies", "/tools/browser-dependencies"]
     schedule:
       interval: "daily"
-    open-pull-requests-limit: 0
+    open-pull-requests-limit: 3
+    groups:
+      python-compatible:
+        patterns: ["*"]
+        update-types: ["minor", "patch"]
