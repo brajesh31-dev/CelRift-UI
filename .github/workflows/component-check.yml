@@ -36,7 +36,7 @@ jobs:
           server=$!
           trap 'kill "$server"' EXIT
           curl -fsS --retry 5 --retry-connrefused http://127.0.0.1:8131/checkbox/ -o /dev/null
-          node skills/celrift-ui/look.mjs http://127.0.0.1:8131/checkbox/ --select celrift-checkbox --act '0:celrift-checkbox >>> input' --times 0,0.2 --out "$RUNNER_TEMP/celrift-frames.png"
+          .venv/bin/python skills/celrift-ui/look.py http://127.0.0.1:8131/checkbox/ --select celrift-checkbox --act '0:celrift-checkbox >>> input' --times 0,0.2 --out "$RUNNER_TEMP/celrift-frames.png"
           test -s "$RUNNER_TEMP/celrift-frames.png"
       - name: Record commit-scoped verification summary
         if: always()
