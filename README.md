@@ -2,13 +2,13 @@
 
 ![CelRift-UI — interface in motion](docs/visuals/hero.svg)
 
-![MIT license, native Web Components, TypeScript, CelRiftFX and private preview](docs/visuals/badges.svg)
+![MIT license, native Web Components, TypeScript, CelRiftFX and GitHub release](docs/visuals/badges.svg)
 
 **Motion is part of the interface, not an afterthought.**
 
 A browser-native collection of anime-inspired controls, cinematic feedback and interactive motion primitives, powered by the CelRiftFX engine.
 
-**Development preview** · **1.0.0 candidate** · **Not published** · The private publication guard remains enabled.
+**Development preview** · [**v1.0.0 GitHub Release**](https://github.com/brajesh31-dev/CelRift-UI/releases/tag/v1.0.0) · [**GitHub Packages**](https://github.com/users/brajesh31-dev/packages/npm/package/celrift-ui). Not published to npmjs.com; the checkout keeps the private publication guard.
 
 [Explore the live showcase](https://brajesh31-dev.github.io/CelRift-UI/) · [Browse the components](#components) · [Quickstart](#quickstart) · [Technical documentation](docs/README.md)
 
@@ -46,7 +46,7 @@ This example uses the public development showcase script. It is a moving preview
 <celrift-button>Confirm</celrift-button>
 ~~~
 
-To build a production application, use a reviewed source commit or a verified versioned artifact and retain applicable notices.
+To build a production application, use a [verified versioned artifact](https://github.com/brajesh31-dev/CelRift-UI/releases/tag/v1.0.0) or a reviewed source commit and retain applicable notices.
 
 ### Work from source
 
@@ -150,7 +150,9 @@ The [December 13, 2026 acceptance commit](https://github.com/brajesh31-dev/CelRi
 | Source and standalone scripts | Available in the checkout and development preview |
 | Local package and archives | Private candidate artifacts |
 | Component registry | Hosted source registry; see the installation and acceptance guide |
-| npm, public npm CDNs and GitHub Releases | Not represented as published |
+| GitHub Releases | [v1.0.0 downloads and checksums](https://github.com/brajesh31-dev/CelRift-UI/releases/tag/v1.0.0) |
+| GitHub Packages | [`@brajesh31-dev/celrift-ui@1.0.0`](https://github.com/users/brajesh31-dev/packages/npm/package/celrift-ui); [requires GitHub registry authentication](docs/INSTALLATION.md#install-from-github-packages) |
+| npmjs.com and npm-backed CDNs | Not published to npmjs.com |
 
 See [distribution](docs/DISTRIBUTION.md), [release process](docs/RELEASE-PROCESS.md) and [release requirements](docs/RELEASE-BLOCKERS.md) before distributing a public package.
 

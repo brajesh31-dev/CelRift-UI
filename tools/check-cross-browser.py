@@ -1,13 +1,14 @@
-"""Cross-engine local preview and API contract smoke test. No external requests."""
+"""Cross-engine smoke test against local source or the pinned Pages preview."""
 import json
 import os
 import subprocess
 import threading
+import time
 from functools import partial
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 from urllib.parse import urlsplit
-from playwright.sync_api import sync_playwright, TimeoutError as PlaywrightTimeout
+from playwright.sync_api import Error as PlaywrightError, sync_playwright, TimeoutError as PlaywrightTimeout
 
 ROOT=Path(__file__).resolve().parents[1]
 CONTRACT=json.loads((ROOT/'docs/api-contract.json').read_text())
@@ -41,8 +42,36 @@ def wait_ready(page, name):
         print('INITIALIZATION_TIMEOUT '+json.dumps(state),flush=True)
         raise
 
-def audit(page, kind, width, motion):
-    page.goto(BASE,wait_until='load')
+def load_page(page, relative_path, failed):
+    url = BASE + relative_path
+    attempts = 3 if PUBLIC else 1
+    for attempt in range(1, attempts + 1):
+        start = len(failed)
+        try:
+            response = page.goto(url, wait_until='load')
+        except PlaywrightError as exc:
+            transient = isinstance(exc, PlaywrightTimeout) or any(
+                reason in str(exc) for reason in ('ERR_CONNECTION_RESET', 'ERR_HTTP2_PROTOCOL_ERROR',
+                                                  'ERR_CONNECTION_CLOSED', 'ERR_TIMED_OUT'))
+            if not transient or attempt == attempts:
+                raise
+            reason = (str(exc).splitlines() or [type(exc).__name__])[0]
+        else:
+            if response and response.ok:
+                return
+            status = response.status if response else None
+            reason = f'HTTP {status}'
+            if attempt == attempts or status not in (404, 408, 500, 502, 503, 504):
+                raise AssertionError(f'Navigation failed for {url}: {reason}')
+        # Only pardon the failed main-document request from this attempt.
+        # Subresource failures and script or external-network errors still fail.
+        failed[start:] = [entry for entry in failed[start:] if entry.split(' ', 1)[0] != url]
+        print(f'PAGES_NAVIGATION_RETRY {url} attempt={attempt} {reason}', flush=True)
+        time.sleep(attempt * 2)
+
+
+def audit(page, kind, width, motion, failed):
+    load_page(page, '', failed)
     page.wait_for_function("""names=>names.every(n=>document.querySelector('celrift-'+n)?.ready)""",arg=NAMES)
     result=page.evaluate("""contract=>{
       const failures=[];
@@ -102,13 +131,13 @@ def audit(page, kind, width, motion):
     ck(page.locator('#demo-notify-stack').is_visible() and page.locator('#result-count').inner_text()=='1 of 61 demos',label+' filter')
     page.locator('#reset-filters').click()
     ck(page.locator('#result-count').inner_text()=='61 of 61 demos',label+' reset')
-    page.goto(BASE+'slider/',wait_until='load')
+    load_page(page, 'slider/', failed)
     page.wait_for_function("document.querySelector('celrift-slider').ready")
     page.evaluate("""()=>{const el=document.querySelector('celrift-slider');el.value=30;window.inputs=0;el.addEventListener('input',()=>window.inputs++);}""")
     page.locator('celrift-slider input').focus()
     page.keyboard.press('ArrowRight')
     ck(page.evaluate("document.querySelector('celrift-slider').valueAsNumber===31&&window.inputs>0"),label+' slider keyboard value/event')
-    page.goto(BASE+'progress/',wait_until='load')
+    load_page(page, 'progress/', failed)
     page.wait_for_function("document.querySelector('celrift-progress').ready")
     page.evaluate("""()=>{const el=document.querySelector('celrift-progress');el.removeAttribute('demo');el.reset();el.paused=false;window.completions=0;el.addEventListener('celrift:done',()=>window.completions++);el.set(1,true);}""")
     page.wait_for_function("document.querySelector('celrift-progress').done && window.completions===1",timeout=8000)
@@ -116,7 +145,7 @@ def audit(page, kind, width, motion):
     if motion=='reduce':
         for n in NAMES:
             for suffix in ('','?embed=1'):
-                page.goto(BASE+n+'/'+suffix,wait_until='load')
+                load_page(page, n+'/'+suffix, failed)
                 wait_ready(page,n)
                 state=page.evaluate("""n=>({ready:document.querySelector('celrift-'+n).ready,embed:document.documentElement.classList.contains('embed'),shell:!!document.querySelector('.detail-nav'),scroll:document.documentElement.scrollWidth,width:document.documentElement.clientWidth})""",n)
                 ck(state['ready'] and state['embed']==bool(suffix) and state['shell']!=bool(suffix) and state['scroll']<=state['width']+2,label+' '+n+(' embed' if suffix else ' detail')+' '+str(state))
@@ -139,11 +168,11 @@ try:
                 context.route('**/*',route)
                 page=context.new_page()
                 page.on('pageerror',lambda e:errors.append(str(e)))
-                page.on('response',lambda response:failed.append(response.url) if response.url.startswith(BASE) and response.status>=400 else None)
+                page.on('response',lambda response:failed.append(response.url+' HTTP '+str(response.status)) if response.url.startswith(BASE) and response.status>=400 else None)
                 page.on('requestfailed',lambda request:failed.append(request.url+' '+str(request.failure)) if request.url.startswith(BASE) else None)
                 try:
                     verify_live_version(context)
-                    audit(page,kind,width,motion)
+                    audit(page,kind,width,motion,failed)
                     verify_live_version(context)
                     ck(not errors and not failed and not external,f'{kind} {width} {motion} browser/local-resource/network checks: {errors} {failed} {external}')
                 except Exception:

@@ -2,11 +2,11 @@
 
 ## Unreleased
 
-No changes recorded after the private 1.0.0 candidate below.
+Release documentation and CI maintenance after the v1.0.0 tag.
 
-## 1.0.0 — private release candidate (unpublished)
+## 1.0.0
 
-Target first stable version; this entry does not announce a public release. Publication, tag creation and final release assets remain gated.
+Published on [GitHub Releases](https://github.com/brajesh31-dev/CelRift-UI/releases/tag/v1.0.0) and [GitHub Packages](https://github.com/users/brajesh31-dev/packages/npm/package/celrift-ui). The npmjs.com release is pending.
 
 ### Expanded library and tooling
 

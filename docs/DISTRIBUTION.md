@@ -1,6 +1,6 @@
 # Distribution channels
 
-CelRift-UI is a static browser-native library. The development showcase is publicly hosted on GitHub Pages; the npm package remains private until a separately verified publication. This distinction applies to every example below.
+CelRift-UI is a static browser-native library. The development showcase is publicly hosted on GitHub Pages; the source checkout manifest stays private. GitHub’s public npm-format package and npmjs.com are separate channels.
 
 ## Source and direct browser scripts
 
@@ -31,8 +31,8 @@ Use the hosted JSON URL as the verified delivery target; the alternative GitHub 
 
 ## CDN, GitHub Packages and releases
 
-jsDelivr, UNPKG and esm.sh distribution requires public npm publication or a separately tested GitHub-based URL. Do not advertise a working npm CDN URL until the exact version resolves. GitHub Packages requires a scoped package and appropriate authentication; treat it as an optional independent release. Downloadable GitHub release assets must match the source commit and checksum manifest.
+jsDelivr, UNPKG and esm.sh distribution requires public npm publication or a separately tested GitHub-based URL. Do not advertise a working npm CDN URL until the exact version resolves. GitHub Packages requires a scoped package and appropriate authentication; install [`@brajesh31-dev/celrift-ui@1.0.0`](https://github.com/users/brajesh31-dev/packages/npm/package/celrift-ui) using the [scoped install guide](INSTALLATION.md#install-from-github-packages). For installs without registry authentication, use the [v1.0.0 browser and standalone archives](https://github.com/brajesh31-dev/CelRift-UI/releases/tag/v1.0.0) and verify the included SHA-256 list.
 
 See [installation](INSTALLATION.md), [integration](INTEGRATION.md), [release status](RELEASE-BLOCKERS.md) and [license](../LICENSE).
 
-For private candidate archives, see [local distribution artifacts](LOCAL-ARTIFACTS.md). All public publication channels remain gated.
+For private candidate archives, see [local distribution artifacts](LOCAL-ARTIFACTS.md). The npmjs.com and npm-backed CDN channels are still pending.

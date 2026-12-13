@@ -21,7 +21,7 @@ for(const m of prose.matchAll(/\]\(([^)\s]+)\)/g)){
   assert.ok(!isAbsolute(rel)&&!rel.startsWith('..')&&existsSync(path)&&statSync(path).isFile(),'Missing local file: '+target);
   links++;
 }
-assert.ok(md.includes('Development preview')&&md.includes('private publication guard')&&md.includes('Not published'),'Preview scope missing');
+assert.ok(md.includes('Development preview')&&md.includes('private publication guard')&&md.includes('Not published to npmjs.com')&&md.includes('/releases/tag/v')&&md.includes('/packages/npm/package/celrift-ui'),'Preview scope missing');
 assert.ok(md.includes('](LICENSE)')&&md.includes('](NOTICE.md)'),'License or notice link missing');
 assert.equal(JSON.parse(read('package.json')).private,true);
 assert.ok(read('index.html').includes('content="noindex, nofollow"'));
