@@ -8,7 +8,7 @@
 
 A browser-native collection of anime-inspired controls, cinematic feedback and interactive motion primitives, powered by the CelRiftFX engine.
 
-**Development preview** · **Not published** · The private publication guard remains enabled.
+**Development preview** · **1.0.0 candidate** · **Not published** · The private publication guard remains enabled.
 
 [Explore the live showcase](https://brajesh31-dev.github.io/CelRift-UI/) · [Browse the components](#components) · [Quickstart](#quickstart) · [Technical documentation](docs/README.md)
 

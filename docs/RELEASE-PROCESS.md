@@ -19,3 +19,23 @@ The public GitHub Pages site is a development preview. The local package remains
 GitHub Pages and hosted component registry are independent of npm. npm-based CDN distribution depends on the published version resolving. A GitHub Packages release requires a scoped package and authorized publishing identity. Do not advertise unsupported channels as completed.
 
 See [distribution](DISTRIBUTION.md), [release status](RELEASE-BLOCKERS.md) and [verification](VERIFICATION.md).
+
+## Proposed 1.0.0 candidate — unpublished
+
+The first stable target is 1.0.0. The checked-in package version is a private candidate for that target, not a stable public release or a published prerelease. The planned tag is v1.0.0, not yet created. The changelog, citation metadata and installation example use the same version.
+
+### Draft release notes
+
+CelRift-UI offers 60 browser-native components, 61 interactive demos, 38 lettering specimens, the CelRiftFX engine, standalone scripts and a shared browser entry. The candidate includes native input and keyboard behavior, reduced-motion support, typed events, framework consumer fixtures, and the hosted component registry. See the [changelog](../CHANGELOG.md) for the development history and the [verification record](VERIFICATION.md) for measured scope.
+
+### Migration from the development baseline
+
+- Use the documented celrift-prefixed tags and package subpaths; do not depend on private shadow DOM, generated internals or obsolete identifiers.
+- Register runtime scripts only in a browser environment. Select the standalone or shared delivery path and retain notices.
+- Consult each component guide for property and event payload changes, especially form-associated controls and configurable navigation destinations.
+- Keep application validation, authorization, network calls and error handling separate from decorative motion. Review reduced-motion and keyboard interactions after upgrading.
+- Pin an identified source commit or locally verified archive until a public version is confirmed.
+
+### Publication handoff
+
+For the exact candidate commit, require all ten workflows to pass and collect the candidate evidence and SHA-256 lines from the distribution job. Record the final npm package identity, name availability and authorized account or trusted-publishing configuration before making a release-specific change to the private guard. GitHub Packages requires an independently verified scope and permission. Do not treat the existing public Pages preview or a successful local installation as evidence of public registry access. No credential material belongs in these files. Rebuild and revalidate the final publishable tree after any metadata or guard change; private-candidate hashes must never be substituted for published archive hashes.

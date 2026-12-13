@@ -6,7 +6,7 @@ A browser-native set of 60 interactive controls and a shared motion engine. The 
 
 ## Is there a framework dependency?
 
-No runtime dependency is declared. Standalone scripts register native custom elements. A browser module entry is present; framework adapters and registry consumer installations remain to be tested.
+No runtime dependency is declared. Standalone scripts register native custom elements. A browser module entry is present; local framework consumer builds and all 60 registry installations have been tested. Public package availability is separate.
 
 ## How do I try it?
 

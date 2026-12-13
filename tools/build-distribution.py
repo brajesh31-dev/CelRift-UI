@@ -232,6 +232,16 @@ def main():
                 print('PASS manifest rejects tampered artifact',flush=True)
             else:
                 raise ValueError('Corruption was accepted')
+            # Publish text-only integrity evidence to the job log, never archive contents.
+            print('CANDIDATE_EVIDENCE '+json.dumps({
+                'sourceCommit':report['sourceCommit'],'version':report['version'],
+                'toolchain':report['toolchain'],'archiveCount':len(report['artifacts']),
+                'publicationEnabled':False,'manifestSha256':sha(original),
+                'checksumsSha256':sha(original_sums),
+            },sort_keys=True),flush=True)
+            print('CANDIDATE_SHA256SUMS_BEGIN',flush=True)
+            print(original_sums.decode('utf-8'),end='',flush=True)
+            print('CANDIDATE_SHA256SUMS_END',flush=True)
     if args.output is not None:
         dest=args.output.resolve()
         require(not dest.is_relative_to(ROOT) and not dest.exists() and not args.output.is_symlink(),'Output must be new and outside checkout')

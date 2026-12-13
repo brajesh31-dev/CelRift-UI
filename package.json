@@ -1,6 +1,6 @@
 {
   "name": "celrift-ui",
-  "version": "0.1.0",
+  "version": "1.0.0",
   "description": "CelRift-UI — anime-inspired animated Web Components and CelRiftFX, maintained by Brajesh Kumar.",
   "type": "module",
   "main": "./celrift-ui.js",

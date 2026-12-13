@@ -2,6 +2,12 @@
 
 ## Unreleased
 
+No changes recorded after the private 1.0.0 candidate below.
+
+## 1.0.0 — private release candidate (unpublished)
+
+Target first stable version; this entry does not announce a public release. Publication, tag creation and final release assets remain gated.
+
 ### Expanded library and tooling
 
 - Added original branded README hero, badge strip and illustrated interaction studies with explicit live demo links.
@@ -15,6 +21,13 @@
 - Added cross-engine lifecycle, duplicate-registration and boundary-contract regression matrices, native focus checks and repeated-effect stress tests.
 - Improved showcase filters, shareable URLs, per-component quickstart snippets and detail resource links.
 - Redesigned the project README and synchronized current component counts across engineering guides.
+
+### Final engineering preparation
+
+- Hardened classic component lifecycle cleanup, delayed interaction cancellation and canvas fallback.
+- Added form association for expanded controls and configurable navigation destinations.
+- Added exact-commit CI summaries, full workflow coverage and deployed-route diagnostics.
+- Synchronized all 60 typed event references and corrected obsolete component guide statements.
 
 ### Earlier development work
 

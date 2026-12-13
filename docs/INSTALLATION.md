@@ -2,7 +2,7 @@
 
 ## Supported development paths
 
-Use a local source checkout to inspect and exercise the existing development preview. The package manifest is version 0.1.0 and private; npm publication and external CDN availability are not verified. Do not interpret the manifest's public publish configuration as permission to publish.
+Use a local source checkout to inspect and exercise the existing development preview. The package manifest is version 1.0.0 (unpublished stable-version candidate) and private; npm publication and external CDN availability are not verified. Do not interpret the manifest's public publish configuration as permission to publish.
 
 | Task | Required tools |
 | --- | --- |
@@ -54,4 +54,4 @@ Read [getting started](GETTING-STARTED.md), [development](DEVELOPMENT.md), and [
 
 ## Install a private local candidate
 
-From a clean reviewed checkout, run npm pack and note the resulting filename. In a separate disposable browser application, install that file with npm install --offline --ignore-scripts /absolute/path/to/celrift-ui-0.1.0.tgz (replace the filename with the actual candidate). Import celrift-ui or a documented subpath only in browser code. The package includes TypeScript declarations and the component guides; the full repository contains the live demos, tooling and broader engineering documentation. The local package verification command is npm run check:package. No public npm package installation is claimed.
+From a clean reviewed checkout, run npm pack and note the resulting filename. In a separate disposable browser application, install that file with npm install --offline --ignore-scripts /absolute/path/to/celrift-ui-1.0.0.tgz (replace the filename with the actual candidate). Import celrift-ui or a documented subpath only in browser code. The package includes TypeScript declarations and the component guides; the full repository contains the live demos, tooling and broader engineering documentation. The local package verification command is npm run check:package. No public npm package installation is claimed.

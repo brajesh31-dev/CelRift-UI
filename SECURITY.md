@@ -2,7 +2,7 @@
 
 ## Supported scope
 
-Version 0.1.0 is a development preview, not a supported stable release or production security product. The project provides browser UI controls; its OTP, agent, composer, command, confirmation and file demos do not authenticate users, execute real commands, send prompts or upload files to a backend.
+The private 1.0.0 candidate is a development preview, not a supported stable release or production security product. The project provides browser UI controls; its OTP, agent, composer, command, confirmation and file demos do not authenticate users, execute real commands, send prompts or upload files to a backend.
 
 ## Report a vulnerability
 

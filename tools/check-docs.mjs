@@ -114,3 +114,13 @@ for (const item of registryMeta.items) {
   assert.ok(!/registry installation[^\n]*(?:not yet been verified|not yet verified)/i.test(guide),path+': obsolete registry verification statement');
 }
 console.log('PASS: '+registryMeta.items.length+' component guide titles and element tags');
+
+// Version alignment for the unpublished stable-version candidate.
+const candidateVersion=packageMeta.version;
+assert.ok(/^\d+\.\d+\.\d+$/.test(candidateVersion),'Invalid stable target version');
+assert.ok(read('CITATION.cff').split('\n').includes('version: '+candidateVersion),'Citation version drift');
+assert.ok(read('CHANGELOG.md').includes('## '+candidateVersion+' — private release candidate (unpublished)'),'Candidate changelog missing');
+assert.ok(read('README.md').includes('**'+candidateVersion+' candidate**'),'README candidate version drift');
+assert.ok(read('docs/INSTALLATION.md').includes('celrift-ui-'+candidateVersion+'.tgz'),'Installation example version drift');
+assert.equal(packageMeta.private,true,'Publication must stay guarded');
+console.log('PASS: stable target '+candidateVersion+' synchronized; candidate remains unpublished');
