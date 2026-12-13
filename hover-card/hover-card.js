@@ -2808,7 +2808,7 @@ const api = window.CelRiftFX = {
 const fx=window.CelRiftFX;
 const CLASSIC_PROFILE={"mode":"fold","word":"kacha","target":"details","trigger":"event","events":["toggle"],"dir":-1,"css":"details{border:var(--celrift-bw) solid var(--celrift-ink);border-radius:var(--celrift-r);background:var(--celrift-card);box-shadow:var(--celrift-sh)}summary{font-style:italic;font-weight:900}"};
 // >>> classic motion
-// Canonical shared choreography for Phase F. Embedded by tools/build.mjs.
+// Canonical shared choreography. Embedded by tools/build.mjs.
 // CLASSIC_PROFILE and fx are supplied by each standalone component.
 const CLASSIC_CSS = `
 :host{font:700 15px/1.4 -apple-system,"Segoe UI",system-ui,sans-serif;color:var(--celrift-ink);max-width:100%}
@@ -2825,6 +2825,9 @@ button[data-celrift-impact]{background:var(--celrift-ink);color:var(--celrift-ca
 class CelRiftClassicMotion extends fx.Base {
   connectedCallback(){
     super.connectedCallback();
+    // Expanded controls use the base frame subscription only during an active pulse.
+    // The base teardown removes the subscription; these controls own no back layers.
+    if(this.ready)super.disconnectedCallback();
     if(!this.ready||this.classicWired)return;
     this.classicWired=true;
     this.classicSpring={x:new fx.Spring(0,340,17),y:new fx.Spring(0,360,17),sx:new fx.Spring(1,420,17),sy:new fx.Spring(1,420,17),rot:new fx.Spring(0,300,15)};
@@ -2865,6 +2868,7 @@ class CelRiftClassicMotion extends fx.Base {
     const p=CLASSIC_PROFILE,s=this.classicSpring,c=fx.at(el);
     if(c.w<1||c.h<1)return;
     this.classicActive={el,original:el.style.transform,time:0,landed:false,c};
+    super.connectedCallback();
     const dir=p.dir||1;
     s.x.x=p.mode==='dash'?-dir*18:p.mode==='slice'?-dir*8:0;
     s.y.x=p.mode==='fold'?-9:p.mode==='roll'?-7:3;
@@ -2916,6 +2920,7 @@ class CelRiftClassicMotion extends fx.Base {
   classicReset(){
     const a=this.classicActive;if(a){a.el.style.transform=a.original;a.el.removeAttribute('data-celrift-impact');}
     this.classicActive=null;
+    if(a)super.disconnectedCallback();
     if(this.classicSpring)for(const [key,s] of Object.entries(this.classicSpring)){s.x=s.to=key==='sx'||key==='sy'?1:0;s.v=0;}
   }
   frame(dt){

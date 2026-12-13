@@ -44,7 +44,7 @@ The MIT terms apply to the code, documentation and included artwork to the exten
 const fx=window.CelRiftFX;
 const CLASSIC_PROFILE={"mode":"dash","word":"shu","target":"nav","trigger":"link","events":[],"dir":-1,"css":"nav{padding:10px 14px;border:var(--celrift-bw) solid var(--celrift-ink);border-radius:var(--celrift-r);background:var(--celrift-card);box-shadow:var(--celrift-sh)}::slotted(a){font-weight:800;color:var(--celrift-ink)}::slotted([aria-current]){color:var(--celrift-acc)}"};
 // >>> classic motion
-// Canonical shared choreography for Phase F. Embedded by tools/build.mjs.
+// Canonical shared choreography. Embedded by tools/build.mjs.
 // CLASSIC_PROFILE and fx are supplied by each standalone component.
 const CLASSIC_CSS = `
 :host{font:700 15px/1.4 -apple-system,"Segoe UI",system-ui,sans-serif;color:var(--celrift-ink);max-width:100%}
@@ -61,6 +61,9 @@ button[data-celrift-impact]{background:var(--celrift-ink);color:var(--celrift-ca
 class CelRiftClassicMotion extends fx.Base {
   connectedCallback(){
     super.connectedCallback();
+    // Expanded controls use the base frame subscription only during an active pulse.
+    // The base teardown removes the subscription; these controls own no back layers.
+    if(this.ready)super.disconnectedCallback();
     if(!this.ready||this.classicWired)return;
     this.classicWired=true;
     this.classicSpring={x:new fx.Spring(0,340,17),y:new fx.Spring(0,360,17),sx:new fx.Spring(1,420,17),sy:new fx.Spring(1,420,17),rot:new fx.Spring(0,300,15)};
@@ -101,6 +104,7 @@ class CelRiftClassicMotion extends fx.Base {
     const p=CLASSIC_PROFILE,s=this.classicSpring,c=fx.at(el);
     if(c.w<1||c.h<1)return;
     this.classicActive={el,original:el.style.transform,time:0,landed:false,c};
+    super.connectedCallback();
     const dir=p.dir||1;
     s.x.x=p.mode==='dash'?-dir*18:p.mode==='slice'?-dir*8:0;
     s.y.x=p.mode==='fold'?-9:p.mode==='roll'?-7:3;
@@ -152,6 +156,7 @@ class CelRiftClassicMotion extends fx.Base {
   classicReset(){
     const a=this.classicActive;if(a){a.el.style.transform=a.original;a.el.removeAttribute('data-celrift-impact');}
     this.classicActive=null;
+    if(a)super.disconnectedCallback();
     if(this.classicSpring)for(const [key,s] of Object.entries(this.classicSpring)){s.x=s.to=key==='sx'||key==='sy'?1:0;s.v=0;}
   }
   frame(dt){
@@ -179,7 +184,7 @@ fx.define('celrift-breadcrumb', CelRiftBreadcrumb);
 const fx=window.CelRiftFX;
 const CLASSIC_PROFILE={"mode":"dash","word":"byun","target":"output","trigger":"event","events":["change"],"dir":1,"css":"nav{padding:8px;border:var(--celrift-bw) solid var(--celrift-ink);border-radius:var(--celrift-r);background:var(--celrift-card);box-shadow:var(--celrift-sh)}output{font:900 17px/1.2 ui-monospace,monospace;color:var(--celrift-ink)}"};
 // >>> classic motion
-// Canonical shared choreography for Phase F. Embedded by tools/build.mjs.
+// Canonical shared choreography. Embedded by tools/build.mjs.
 // CLASSIC_PROFILE and fx are supplied by each standalone component.
 const CLASSIC_CSS = `
 :host{font:700 15px/1.4 -apple-system,"Segoe UI",system-ui,sans-serif;color:var(--celrift-ink);max-width:100%}
@@ -196,6 +201,9 @@ button[data-celrift-impact]{background:var(--celrift-ink);color:var(--celrift-ca
 class CelRiftClassicMotion extends fx.Base {
   connectedCallback(){
     super.connectedCallback();
+    // Expanded controls use the base frame subscription only during an active pulse.
+    // The base teardown removes the subscription; these controls own no back layers.
+    if(this.ready)super.disconnectedCallback();
     if(!this.ready||this.classicWired)return;
     this.classicWired=true;
     this.classicSpring={x:new fx.Spring(0,340,17),y:new fx.Spring(0,360,17),sx:new fx.Spring(1,420,17),sy:new fx.Spring(1,420,17),rot:new fx.Spring(0,300,15)};
@@ -236,6 +244,7 @@ class CelRiftClassicMotion extends fx.Base {
     const p=CLASSIC_PROFILE,s=this.classicSpring,c=fx.at(el);
     if(c.w<1||c.h<1)return;
     this.classicActive={el,original:el.style.transform,time:0,landed:false,c};
+    super.connectedCallback();
     const dir=p.dir||1;
     s.x.x=p.mode==='dash'?-dir*18:p.mode==='slice'?-dir*8:0;
     s.y.x=p.mode==='fold'?-9:p.mode==='roll'?-7:3;
@@ -287,6 +296,7 @@ class CelRiftClassicMotion extends fx.Base {
   classicReset(){
     const a=this.classicActive;if(a){a.el.style.transform=a.original;a.el.removeAttribute('data-celrift-impact');}
     this.classicActive=null;
+    if(a)super.disconnectedCallback();
     if(this.classicSpring)for(const [key,s] of Object.entries(this.classicSpring)){s.x=s.to=key==='sx'||key==='sy'?1:0;s.v=0;}
   }
   frame(dt){
@@ -314,7 +324,7 @@ fx.define('celrift-pagination', CelRiftPagination);
 const fx=window.CelRiftFX;
 const CLASSIC_PROFILE={"mode":"shine","word":"kira","target":".avatar","trigger":"enter","events":[],"dir":-1,"css":".avatar{width:64px;height:64px;border:var(--celrift-bw) solid var(--celrift-ink);background:var(--celrift-pri);color:var(--celrift-pri-ink);box-shadow:var(--celrift-sh);font:italic 900 22px/1 system-ui}"};
 // >>> classic motion
-// Canonical shared choreography for Phase F. Embedded by tools/build.mjs.
+// Canonical shared choreography. Embedded by tools/build.mjs.
 // CLASSIC_PROFILE and fx are supplied by each standalone component.
 const CLASSIC_CSS = `
 :host{font:700 15px/1.4 -apple-system,"Segoe UI",system-ui,sans-serif;color:var(--celrift-ink);max-width:100%}
@@ -331,6 +341,9 @@ button[data-celrift-impact]{background:var(--celrift-ink);color:var(--celrift-ca
 class CelRiftClassicMotion extends fx.Base {
   connectedCallback(){
     super.connectedCallback();
+    // Expanded controls use the base frame subscription only during an active pulse.
+    // The base teardown removes the subscription; these controls own no back layers.
+    if(this.ready)super.disconnectedCallback();
     if(!this.ready||this.classicWired)return;
     this.classicWired=true;
     this.classicSpring={x:new fx.Spring(0,340,17),y:new fx.Spring(0,360,17),sx:new fx.Spring(1,420,17),sy:new fx.Spring(1,420,17),rot:new fx.Spring(0,300,15)};
@@ -371,6 +384,7 @@ class CelRiftClassicMotion extends fx.Base {
     const p=CLASSIC_PROFILE,s=this.classicSpring,c=fx.at(el);
     if(c.w<1||c.h<1)return;
     this.classicActive={el,original:el.style.transform,time:0,landed:false,c};
+    super.connectedCallback();
     const dir=p.dir||1;
     s.x.x=p.mode==='dash'?-dir*18:p.mode==='slice'?-dir*8:0;
     s.y.x=p.mode==='fold'?-9:p.mode==='roll'?-7:3;
@@ -422,6 +436,7 @@ class CelRiftClassicMotion extends fx.Base {
   classicReset(){
     const a=this.classicActive;if(a){a.el.style.transform=a.original;a.el.removeAttribute('data-celrift-impact');}
     this.classicActive=null;
+    if(a)super.disconnectedCallback();
     if(this.classicSpring)for(const [key,s] of Object.entries(this.classicSpring)){s.x=s.to=key==='sx'||key==='sy'?1:0;s.v=0;}
   }
   frame(dt){
@@ -449,7 +464,7 @@ fx.define('celrift-avatar', CelRiftAvatar);
 const fx=window.CelRiftFX;
 const CLASSIC_PROFILE={"mode":"shine","word":"pon","target":".badge","trigger":"enter","events":[],"dir":1,"css":".badge{background:var(--celrift-pri);color:var(--celrift-pri-ink);border:var(--celrift-bw) solid var(--celrift-ink);box-shadow:3px 4px 0 var(--celrift-soft);font:italic 900 15px/1.2 system-ui}"};
 // >>> classic motion
-// Canonical shared choreography for Phase F. Embedded by tools/build.mjs.
+// Canonical shared choreography. Embedded by tools/build.mjs.
 // CLASSIC_PROFILE and fx are supplied by each standalone component.
 const CLASSIC_CSS = `
 :host{font:700 15px/1.4 -apple-system,"Segoe UI",system-ui,sans-serif;color:var(--celrift-ink);max-width:100%}
@@ -466,6 +481,9 @@ button[data-celrift-impact]{background:var(--celrift-ink);color:var(--celrift-ca
 class CelRiftClassicMotion extends fx.Base {
   connectedCallback(){
     super.connectedCallback();
+    // Expanded controls use the base frame subscription only during an active pulse.
+    // The base teardown removes the subscription; these controls own no back layers.
+    if(this.ready)super.disconnectedCallback();
     if(!this.ready||this.classicWired)return;
     this.classicWired=true;
     this.classicSpring={x:new fx.Spring(0,340,17),y:new fx.Spring(0,360,17),sx:new fx.Spring(1,420,17),sy:new fx.Spring(1,420,17),rot:new fx.Spring(0,300,15)};
@@ -506,6 +524,7 @@ class CelRiftClassicMotion extends fx.Base {
     const p=CLASSIC_PROFILE,s=this.classicSpring,c=fx.at(el);
     if(c.w<1||c.h<1)return;
     this.classicActive={el,original:el.style.transform,time:0,landed:false,c};
+    super.connectedCallback();
     const dir=p.dir||1;
     s.x.x=p.mode==='dash'?-dir*18:p.mode==='slice'?-dir*8:0;
     s.y.x=p.mode==='fold'?-9:p.mode==='roll'?-7:3;
@@ -557,6 +576,7 @@ class CelRiftClassicMotion extends fx.Base {
   classicReset(){
     const a=this.classicActive;if(a){a.el.style.transform=a.original;a.el.removeAttribute('data-celrift-impact');}
     this.classicActive=null;
+    if(a)super.disconnectedCallback();
     if(this.classicSpring)for(const [key,s] of Object.entries(this.classicSpring)){s.x=s.to=key==='sx'||key==='sy'?1:0;s.v=0;}
   }
   frame(dt){
@@ -584,7 +604,7 @@ fx.define('celrift-badge', CelRiftBadge);
 const fx=window.CelRiftFX;
 const CLASSIC_PROFILE={"mode":"fold","word":"basa","target":"article","trigger":"enter","events":[],"dir":-1,"css":"article{background:var(--celrift-card);border:var(--celrift-bw) solid var(--celrift-ink);border-radius:var(--celrift-r);box-shadow:var(--celrift-sh)}header{font:italic 900 18px/1.2 system-ui;border-bottom:2px solid var(--celrift-ink);padding-bottom:8px}"};
 // >>> classic motion
-// Canonical shared choreography for Phase F. Embedded by tools/build.mjs.
+// Canonical shared choreography. Embedded by tools/build.mjs.
 // CLASSIC_PROFILE and fx are supplied by each standalone component.
 const CLASSIC_CSS = `
 :host{font:700 15px/1.4 -apple-system,"Segoe UI",system-ui,sans-serif;color:var(--celrift-ink);max-width:100%}
@@ -601,6 +621,9 @@ button[data-celrift-impact]{background:var(--celrift-ink);color:var(--celrift-ca
 class CelRiftClassicMotion extends fx.Base {
   connectedCallback(){
     super.connectedCallback();
+    // Expanded controls use the base frame subscription only during an active pulse.
+    // The base teardown removes the subscription; these controls own no back layers.
+    if(this.ready)super.disconnectedCallback();
     if(!this.ready||this.classicWired)return;
     this.classicWired=true;
     this.classicSpring={x:new fx.Spring(0,340,17),y:new fx.Spring(0,360,17),sx:new fx.Spring(1,420,17),sy:new fx.Spring(1,420,17),rot:new fx.Spring(0,300,15)};
@@ -641,6 +664,7 @@ class CelRiftClassicMotion extends fx.Base {
     const p=CLASSIC_PROFILE,s=this.classicSpring,c=fx.at(el);
     if(c.w<1||c.h<1)return;
     this.classicActive={el,original:el.style.transform,time:0,landed:false,c};
+    super.connectedCallback();
     const dir=p.dir||1;
     s.x.x=p.mode==='dash'?-dir*18:p.mode==='slice'?-dir*8:0;
     s.y.x=p.mode==='fold'?-9:p.mode==='roll'?-7:3;
@@ -692,6 +716,7 @@ class CelRiftClassicMotion extends fx.Base {
   classicReset(){
     const a=this.classicActive;if(a){a.el.style.transform=a.original;a.el.removeAttribute('data-celrift-impact');}
     this.classicActive=null;
+    if(a)super.disconnectedCallback();
     if(this.classicSpring)for(const [key,s] of Object.entries(this.classicSpring)){s.x=s.to=key==='sx'||key==='sy'?1:0;s.v=0;}
   }
   frame(dt){
@@ -719,7 +744,7 @@ fx.define('celrift-card', CelRiftCard);
 const fx=window.CelRiftFX;
 const CLASSIC_PROFILE={"mode":"impact","word":"pachin","target":"section","trigger":"dismiss","events":["dismiss"],"dir":1,"css":"section{background:var(--celrift-card);border:var(--celrift-bw) solid var(--celrift-ink);border-left:8px solid var(--celrift-acc);box-shadow:var(--celrift-sh);border-radius:var(--celrift-r)}"};
 // >>> classic motion
-// Canonical shared choreography for Phase F. Embedded by tools/build.mjs.
+// Canonical shared choreography. Embedded by tools/build.mjs.
 // CLASSIC_PROFILE and fx are supplied by each standalone component.
 const CLASSIC_CSS = `
 :host{font:700 15px/1.4 -apple-system,"Segoe UI",system-ui,sans-serif;color:var(--celrift-ink);max-width:100%}
@@ -736,6 +761,9 @@ button[data-celrift-impact]{background:var(--celrift-ink);color:var(--celrift-ca
 class CelRiftClassicMotion extends fx.Base {
   connectedCallback(){
     super.connectedCallback();
+    // Expanded controls use the base frame subscription only during an active pulse.
+    // The base teardown removes the subscription; these controls own no back layers.
+    if(this.ready)super.disconnectedCallback();
     if(!this.ready||this.classicWired)return;
     this.classicWired=true;
     this.classicSpring={x:new fx.Spring(0,340,17),y:new fx.Spring(0,360,17),sx:new fx.Spring(1,420,17),sy:new fx.Spring(1,420,17),rot:new fx.Spring(0,300,15)};
@@ -776,6 +804,7 @@ class CelRiftClassicMotion extends fx.Base {
     const p=CLASSIC_PROFILE,s=this.classicSpring,c=fx.at(el);
     if(c.w<1||c.h<1)return;
     this.classicActive={el,original:el.style.transform,time:0,landed:false,c};
+    super.connectedCallback();
     const dir=p.dir||1;
     s.x.x=p.mode==='dash'?-dir*18:p.mode==='slice'?-dir*8:0;
     s.y.x=p.mode==='fold'?-9:p.mode==='roll'?-7:3;
@@ -827,6 +856,7 @@ class CelRiftClassicMotion extends fx.Base {
   classicReset(){
     const a=this.classicActive;if(a){a.el.style.transform=a.original;a.el.removeAttribute('data-celrift-impact');}
     this.classicActive=null;
+    if(a)super.disconnectedCallback();
     if(this.classicSpring)for(const [key,s] of Object.entries(this.classicSpring)){s.x=s.to=key==='sx'||key==='sy'?1:0;s.v=0;}
   }
   frame(dt){
@@ -854,7 +884,7 @@ fx.define('celrift-alert', CelRiftAlert);
 const fx=window.CelRiftFX;
 const CLASSIC_PROFILE={"mode":"dash","word":"shupa","target":"button[aria-pressed=true]","trigger":"event","events":["change"],"dir":-1,"css":"nav{padding:8px;border:var(--celrift-bw) solid var(--celrift-ink);border-radius:var(--celrift-r);background:var(--celrift-card);box-shadow:var(--celrift-sh)}button[aria-pressed=true]{transform-origin:50% 100%;border-color:var(--celrift-ink)}"};
 // >>> classic motion
-// Canonical shared choreography for Phase F. Embedded by tools/build.mjs.
+// Canonical shared choreography. Embedded by tools/build.mjs.
 // CLASSIC_PROFILE and fx are supplied by each standalone component.
 const CLASSIC_CSS = `
 :host{font:700 15px/1.4 -apple-system,"Segoe UI",system-ui,sans-serif;color:var(--celrift-ink);max-width:100%}
@@ -871,6 +901,9 @@ button[data-celrift-impact]{background:var(--celrift-ink);color:var(--celrift-ca
 class CelRiftClassicMotion extends fx.Base {
   connectedCallback(){
     super.connectedCallback();
+    // Expanded controls use the base frame subscription only during an active pulse.
+    // The base teardown removes the subscription; these controls own no back layers.
+    if(this.ready)super.disconnectedCallback();
     if(!this.ready||this.classicWired)return;
     this.classicWired=true;
     this.classicSpring={x:new fx.Spring(0,340,17),y:new fx.Spring(0,360,17),sx:new fx.Spring(1,420,17),sy:new fx.Spring(1,420,17),rot:new fx.Spring(0,300,15)};
@@ -911,6 +944,7 @@ class CelRiftClassicMotion extends fx.Base {
     const p=CLASSIC_PROFILE,s=this.classicSpring,c=fx.at(el);
     if(c.w<1||c.h<1)return;
     this.classicActive={el,original:el.style.transform,time:0,landed:false,c};
+    super.connectedCallback();
     const dir=p.dir||1;
     s.x.x=p.mode==='dash'?-dir*18:p.mode==='slice'?-dir*8:0;
     s.y.x=p.mode==='fold'?-9:p.mode==='roll'?-7:3;
@@ -962,6 +996,7 @@ class CelRiftClassicMotion extends fx.Base {
   classicReset(){
     const a=this.classicActive;if(a){a.el.style.transform=a.original;a.el.removeAttribute('data-celrift-impact');}
     this.classicActive=null;
+    if(a)super.disconnectedCallback();
     if(this.classicSpring)for(const [key,s] of Object.entries(this.classicSpring)){s.x=s.to=key==='sx'||key==='sy'?1:0;s.v=0;}
   }
   frame(dt){
@@ -989,7 +1024,7 @@ fx.define('celrift-navigation-menu', CelRiftNavigationMenu);
 const fx=window.CelRiftFX;
 const CLASSIC_PROFILE={"mode":"fold","word":"bashi","target":"aside","trigger":"event","events":["toggle"],"dir":1,"css":"aside{background:var(--celrift-card);border:var(--celrift-bw) solid var(--celrift-ink);border-radius:var(--celrift-r);box-shadow:var(--celrift-sh)}nav{border-top:2px solid var(--celrift-ink);margin-top:9px}"};
 // >>> classic motion
-// Canonical shared choreography for Phase F. Embedded by tools/build.mjs.
+// Canonical shared choreography. Embedded by tools/build.mjs.
 // CLASSIC_PROFILE and fx are supplied by each standalone component.
 const CLASSIC_CSS = `
 :host{font:700 15px/1.4 -apple-system,"Segoe UI",system-ui,sans-serif;color:var(--celrift-ink);max-width:100%}
@@ -1006,6 +1041,9 @@ button[data-celrift-impact]{background:var(--celrift-ink);color:var(--celrift-ca
 class CelRiftClassicMotion extends fx.Base {
   connectedCallback(){
     super.connectedCallback();
+    // Expanded controls use the base frame subscription only during an active pulse.
+    // The base teardown removes the subscription; these controls own no back layers.
+    if(this.ready)super.disconnectedCallback();
     if(!this.ready||this.classicWired)return;
     this.classicWired=true;
     this.classicSpring={x:new fx.Spring(0,340,17),y:new fx.Spring(0,360,17),sx:new fx.Spring(1,420,17),sy:new fx.Spring(1,420,17),rot:new fx.Spring(0,300,15)};
@@ -1046,6 +1084,7 @@ class CelRiftClassicMotion extends fx.Base {
     const p=CLASSIC_PROFILE,s=this.classicSpring,c=fx.at(el);
     if(c.w<1||c.h<1)return;
     this.classicActive={el,original:el.style.transform,time:0,landed:false,c};
+    super.connectedCallback();
     const dir=p.dir||1;
     s.x.x=p.mode==='dash'?-dir*18:p.mode==='slice'?-dir*8:0;
     s.y.x=p.mode==='fold'?-9:p.mode==='roll'?-7:3;
@@ -1097,6 +1136,7 @@ class CelRiftClassicMotion extends fx.Base {
   classicReset(){
     const a=this.classicActive;if(a){a.el.style.transform=a.original;a.el.removeAttribute('data-celrift-impact');}
     this.classicActive=null;
+    if(a)super.disconnectedCallback();
     if(this.classicSpring)for(const [key,s] of Object.entries(this.classicSpring)){s.x=s.to=key==='sx'||key==='sy'?1:0;s.v=0;}
   }
   frame(dt){
@@ -1124,7 +1164,7 @@ fx.define('celrift-sidebar', CelRiftSidebar);
 const fx=window.CelRiftFX;
 const CLASSIC_PROFILE={"mode":"roll","word":"buon","target":"button[aria-pressed=true]","trigger":"event","events":["change"],"dir":-1,"css":"nav{border:var(--celrift-bw) solid var(--celrift-ink);border-radius:var(--celrift-r);box-shadow:var(--celrift-sh);padding:10px}button{border-radius:12px}"};
 // >>> classic motion
-// Canonical shared choreography for Phase F. Embedded by tools/build.mjs.
+// Canonical shared choreography. Embedded by tools/build.mjs.
 // CLASSIC_PROFILE and fx are supplied by each standalone component.
 const CLASSIC_CSS = `
 :host{font:700 15px/1.4 -apple-system,"Segoe UI",system-ui,sans-serif;color:var(--celrift-ink);max-width:100%}
@@ -1141,6 +1181,9 @@ button[data-celrift-impact]{background:var(--celrift-ink);color:var(--celrift-ca
 class CelRiftClassicMotion extends fx.Base {
   connectedCallback(){
     super.connectedCallback();
+    // Expanded controls use the base frame subscription only during an active pulse.
+    // The base teardown removes the subscription; these controls own no back layers.
+    if(this.ready)super.disconnectedCallback();
     if(!this.ready||this.classicWired)return;
     this.classicWired=true;
     this.classicSpring={x:new fx.Spring(0,340,17),y:new fx.Spring(0,360,17),sx:new fx.Spring(1,420,17),sy:new fx.Spring(1,420,17),rot:new fx.Spring(0,300,15)};
@@ -1181,6 +1224,7 @@ class CelRiftClassicMotion extends fx.Base {
     const p=CLASSIC_PROFILE,s=this.classicSpring,c=fx.at(el);
     if(c.w<1||c.h<1)return;
     this.classicActive={el,original:el.style.transform,time:0,landed:false,c};
+    super.connectedCallback();
     const dir=p.dir||1;
     s.x.x=p.mode==='dash'?-dir*18:p.mode==='slice'?-dir*8:0;
     s.y.x=p.mode==='fold'?-9:p.mode==='roll'?-7:3;
@@ -1232,6 +1276,7 @@ class CelRiftClassicMotion extends fx.Base {
   classicReset(){
     const a=this.classicActive;if(a){a.el.style.transform=a.original;a.el.removeAttribute('data-celrift-impact');}
     this.classicActive=null;
+    if(a)super.disconnectedCallback();
     if(this.classicSpring)for(const [key,s] of Object.entries(this.classicSpring)){s.x=s.to=key==='sx'||key==='sy'?1:0;s.v=0;}
   }
   frame(dt){
@@ -1259,7 +1304,7 @@ fx.define('celrift-dock', CelRiftDock);
 const fx=window.CelRiftFX;
 const CLASSIC_PROFILE={"mode":"dash","word":"hyun","target":"button[aria-pressed=true]","trigger":"event","events":["change"],"dir":1,"css":"nav{background:var(--celrift-card);border:var(--celrift-bw) solid var(--celrift-ink);border-radius:var(--celrift-r);box-shadow:var(--celrift-sh)}"};
 // >>> classic motion
-// Canonical shared choreography for Phase F. Embedded by tools/build.mjs.
+// Canonical shared choreography. Embedded by tools/build.mjs.
 // CLASSIC_PROFILE and fx are supplied by each standalone component.
 const CLASSIC_CSS = `
 :host{font:700 15px/1.4 -apple-system,"Segoe UI",system-ui,sans-serif;color:var(--celrift-ink);max-width:100%}
@@ -1276,6 +1321,9 @@ button[data-celrift-impact]{background:var(--celrift-ink);color:var(--celrift-ca
 class CelRiftClassicMotion extends fx.Base {
   connectedCallback(){
     super.connectedCallback();
+    // Expanded controls use the base frame subscription only during an active pulse.
+    // The base teardown removes the subscription; these controls own no back layers.
+    if(this.ready)super.disconnectedCallback();
     if(!this.ready||this.classicWired)return;
     this.classicWired=true;
     this.classicSpring={x:new fx.Spring(0,340,17),y:new fx.Spring(0,360,17),sx:new fx.Spring(1,420,17),sy:new fx.Spring(1,420,17),rot:new fx.Spring(0,300,15)};
@@ -1316,6 +1364,7 @@ class CelRiftClassicMotion extends fx.Base {
     const p=CLASSIC_PROFILE,s=this.classicSpring,c=fx.at(el);
     if(c.w<1||c.h<1)return;
     this.classicActive={el,original:el.style.transform,time:0,landed:false,c};
+    super.connectedCallback();
     const dir=p.dir||1;
     s.x.x=p.mode==='dash'?-dir*18:p.mode==='slice'?-dir*8:0;
     s.y.x=p.mode==='fold'?-9:p.mode==='roll'?-7:3;
@@ -1367,6 +1416,7 @@ class CelRiftClassicMotion extends fx.Base {
   classicReset(){
     const a=this.classicActive;if(a){a.el.style.transform=a.original;a.el.removeAttribute('data-celrift-impact');}
     this.classicActive=null;
+    if(a)super.disconnectedCallback();
     if(this.classicSpring)for(const [key,s] of Object.entries(this.classicSpring)){s.x=s.to=key==='sx'||key==='sy'?1:0;s.v=0;}
   }
   frame(dt){

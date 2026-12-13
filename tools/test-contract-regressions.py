@@ -43,7 +43,7 @@ def mount(page,name):
     wait_ready(page,name)
 
 def lifecycle(page,name,motion,delivery):
-    data=page.evaluate("""n=>{
+    data=page.evaluate("""([n,expected])=>{
         const [a,b]=document.querySelectorAll('celrift-'+n),fx=window.CelRiftFX;
         const root=a.shadowRoot,other=b.shadowRoot,ctor=customElements.get('celrift-'+n);
         const initial=fx.diagnostics();
@@ -51,7 +51,7 @@ def lifecycle(page,name,motion,delivery):
         const failures=[];
         if(a===b||root===other||a.constructor!==ctor||b.constructor!==ctor)failures.push('instance identity');
         if(!root.querySelector('[part~="surface"]')||!other.querySelector('[part~="surface"]'))failures.push('surface');
-        if(initial.frameCallbacks!==2)failures.push('initial callback count '+initial.frameCallbacks);
+        if(initial.frameCallbacks!==2*expected)failures.push('initial callback count '+initial.frameCallbacks);
         if(typeof a.focusControl({preventScroll:true})!=='boolean')failures.push('focus contract');
         a.hidden=true;
         if(getComputedStyle(a).display!=='none'||a.focusControl()!==false||b.hidden)failures.push('independent hidden state');
@@ -59,9 +59,9 @@ def lifecycle(page,name,motion,delivery):
         const parent=a.parentNode;
         for(let i=0;i<3;i++){
           a.remove();
-          if(fx.diagnostics().frameCallbacks!==1||a.focusControl()!==false)failures.push('detach '+i);
+          if(fx.diagnostics().frameCallbacks!==expected||a.focusControl()!==false)failures.push('detach '+i);
           parent.prepend(a);
-          if(fx.diagnostics().frameCallbacks!==2||a.shadowRoot!==root||b.shadowRoot!==other)failures.push('reconnect '+i);
+          if(fx.diagnostics().frameCallbacks!==2*expected||a.shadowRoot!==root||b.shadowRoot!==other)failures.push('reconnect '+i);
         }
         // Tick the real engine in a deterministic fixed-step sequence.
         for(let i=0;i<12;i++)fx.advance(.016);
@@ -72,7 +72,7 @@ def lifecycle(page,name,motion,delivery):
         if(final.frameCallbacks!==0)failures.push('detached callback count '+final.frameCallbacks);
         if(final.callbackErrors!==initial.callbackErrors)failures.push('detached engine callback failure');
         return {failures,calm:fx.calm,version:fx.version,errors:final.callbackErrors};
-    }""",name)
+    }""",[name,0 if name in NAMES[30:] else 1])
     assert data['version']==2 and data['calm']==(motion=='reduce') and not data['failures'] and data['errors']==0,(BROWSER,motion,delivery,name,data)
     print('PASS lifecycle '+BROWSER+' '+motion+' '+delivery+' '+name,flush=True)
 
@@ -212,8 +212,7 @@ def test_edges(browser,motion):
 def audit_lifecycle_observations(browser):
     """Record focused runtime observations; the existing regression assertions remain strict.
 
-    Button teardown is a strict regression gate; idle scheduling remains a
-    diagnostic observation until the broader engine optimization is implemented.
+    Button teardown and expanded-control idle scheduling are strict gates.
     """
     ctx,page,errors,external=context_for(browser,'no-preference')
     try:
@@ -247,16 +246,21 @@ def audit_lifecycle_observations(browser):
             fixture.append(badge);
             for(let i=0;i<120;i++)fx.advance(.016);
             const idle=fx.diagnostics();
+            badge.pulse();
+            const active=fx.diagnostics();
+            for(let i=0;i<65;i++)fx.advance(.016);
+            const settled=fx.diagnostics();
             badge.remove();
             fx.advance(.016);
             const end=fx.diagnostics();
-            return {before,detached,after,drained,neutral,reconnected,idle,end,
+            return {before,detached,after,drained,neutral,reconnected,idle,active,settled,end,
                 delayedWorkAfterDetach:after.pendingTimers>0,
                 idleComponentFrameCallbacks:idle.frameCallbacks};
         }""")
         assert result['detached']['pendingTimers']==0 and result['after']['pendingTimers']==0,(BROWSER,result)
         assert result['after']['activeEffects']<=result['detached']['activeEffects'],(BROWSER,result)
         assert result['neutral'] and result['reconnected']['pendingTimers']==0,(BROWSER,result)
+        assert result['idle']['frameCallbacks']==0 and result['active']['frameCallbacks']==1 and result['settled']['frameCallbacks']==0,(BROWSER,result)
         assert result['end']['frameCallbacks']==0,(BROWSER,result)
         assert result['end']['callbackErrors']==0 and not errors and not external,(BROWSER,result,errors,external)
         print('LIFECYCLE_AUDIT '+BROWSER+' '+json.dumps(result,sort_keys=True),flush=True)

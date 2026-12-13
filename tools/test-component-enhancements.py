@@ -1,4 +1,4 @@
-"""Automated Phase E acceptance: all 60 standalone components and failure cases."""
+"""Automated component acceptance: all 60 standalone components and failure cases."""
 import json
 from pathlib import Path
 from playwright.sync_api import sync_playwright
@@ -21,7 +21,7 @@ with sync_playwright() as p:
     browser=p.chromium.launch()
     for name in NAMES:
         page,errors=fixture(browser,name)
-        state=page.evaluate("""name=>{
+        state=page.evaluate("""([name,expected])=>{
           const el=document.querySelector('celrift-'+name),fx=window.CelRiftFX;
           fx.paused=true;
           const root=el.shadowRoot, first=root.querySelector('[part~="surface"]');
@@ -34,12 +34,12 @@ with sync_playwright() as p:
           const parent=el.parentNode;
           for(let i=0;i<5;i++){
             el.remove();
-            if(el.focusControl()!==false || fx.diagnostics().frameCallbacks!==baseline-1) return {ok:false,cycle:i,stage:'detach'};
+            if(el.focusControl()!==false || fx.diagnostics().frameCallbacks!==0) return {ok:false,cycle:i,stage:'detach'};
             parent.append(el);
             if(fx.diagnostics().frameCallbacks!==baseline || el.shadowRoot!==root || root.querySelector('[part~="surface"]')!==first) return {ok:false,cycle:i,stage:'attach'};
           }
-          return {ok:!!first && focusOK && hidden && baseline===1,focusOK,hidden,baseline};
-        }""",name)
+          return {ok:!!first && focusOK && hidden && baseline===expected,focusOK,hidden,baseline};
+        }""",[name,0 if name in NAMES[30:] else 1])
         assert state['ok'] and not errors,(name,state,errors)
         print('PASS '+name+' surface, focus, hidden state and five reconnect cycles',flush=True)
         page.close()
