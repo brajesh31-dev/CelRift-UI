@@ -13,7 +13,7 @@
     "vue": "3.5.13",
     "svelte": "5.38.7",
     "@sveltejs/vite-plugin-svelte": "5.1.1",
-    "@angular/core": "19.2.14",
+    "@angular/core": "20.3.28",
     "@angular/common": "19.2.14",
     "@angular/compiler": "19.2.14",
     "@angular/platform-browser": "19.2.14",
