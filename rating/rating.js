@@ -28,18 +28,18 @@ class CelRiftRating extends fx.Base {
   render() { return `<div class="stars" role="radiogroup" part="stars" aria-label="${esc(this.getAttribute('label') || 'Rating')}">${[1, 2, 3, 4, 5].map((n) => `<button type="button" role="radio" part="star" aria-checked="false" tabindex="-1" aria-label="${n} star${n > 1 ? 's' : ''}"${this.disabled ? ' disabled' : ''}>${STAR}</button>`).join('')}</div>`; }
   set(n, quiet) {
     if (!this.btns || (!quiet && this.matches(':disabled'))) return;
-    n = clamp(Math.round(+n || 0), 0, 5); const seq = ++this.seq;
+    this.cancelEffects(); n = clamp(Math.round(+n || 0), 0, 5); const seq = ++this.seq;
     const was = this.score; this.score = n; this.internals.setFormValue(n ? String(n) : null);
     this.btns.forEach((b, i) => {
       b.setAttribute('aria-checked', String(i + 1 === n)); b.tabIndex = (n ? i + 1 === n : i === 0) ? 0 : -1;
       if (quiet || fx.calm) { b.classList.toggle('lit', i < n); return; }
-      later(Math.max(0, i - was) * 60, () => {   // they light one after another
+      this.scheduleEffect(Math.max(0, i - was) * 60, () => {   // they light one after another
         if (seq !== this.seq) return;
         b.classList.toggle('lit', i < n); if (!(i < n && i >= was)) return;
         this.sp[i].x = 0.35; const c = at(b); puff(c.x, c.y + 14, { size: 5, n: 2, life: 0.4 });
         if (i !== n - 1) return;
         ticks(c.x, c.y, { dir: -Math.PI / 2, n: 9, r: 20, len: n === 5 ? 26 : 17, fan: 0.698, life: 0.55 }); if (n === 5) { burst(c.x, c.y, { r: 46, life: 0.4, layer: this.back }); shards(c.x, c.y, { n: 6, size: 5, arc: 6.28 }); }
-          sfx('pon', c.x + 20, c.y - 56, { size: n === 5 ? 120 : 92, rot: 0.08, life: 0.85, ...hollow() }); later(300, () => kira(c.x - 22, c.y - 30, { r: 8 }));
+          sfx('pon', c.x + 20, c.y - 56, { size: n === 5 ? 120 : 92, rot: 0.08, life: 0.85, ...hollow() }); this.scheduleEffect(300, () => kira(c.x - 22, c.y - 30, { r: 8 }));
       });
     });
     if (!quiet) this.dispatchEvent(new Event('change', { bubbles: true }));
@@ -52,6 +52,17 @@ class CelRiftRating extends fx.Base {
     });
     this.set(clamp(Math.round(+this.getAttribute('value') || 0), 0, 5), true);
   }
+  scheduleEffect(ms, callback) {
+    if (!this.isConnected) return;
+    const timers = this.effectTimers ||= new Set();
+    const cancel = later(ms, () => {
+      timers.delete(cancel);
+      if (this.isConnected) callback();
+    });
+    timers.add(cancel);
+  }
+  cancelEffects() { for (const cancel of this.effectTimers || []) cancel(); this.effectTimers?.clear(); }
+  disconnectedCallback() { this.cancelEffects(); if (this.btns) { this.set(this.score, true); this.btns.forEach((b,i) => { this.sp[i].x = this.sp[i].to = 1; this.sp[i].v = 0; b.style.transform = ''; }); } super.disconnectedCallback(); }
   frame(dt) { this.btns.forEach((b, i) => { const y = this.sp[i].step(dt); b.style.transform = Math.abs(y - 1) < 0.001 ? '' : `scale(${y}) rotate(${(1 - y) * -34}deg)`; }); }
 }
 fx.define('celrift-rating', CelRiftRating);

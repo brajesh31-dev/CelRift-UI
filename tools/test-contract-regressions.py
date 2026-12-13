@@ -283,6 +283,48 @@ def test_expanded_forms(browser,motion):
     finally:
         ctx.close()
 
+def test_classic_delayed_effect_cleanup(browser):
+    """Original choreography must preserve state but cancel stale delayed work."""
+    for n in ('checkbox','radio','slider','rating','tabs','tooltip'):
+        ctx,page,errors,external=context_for(browser,'no-preference')
+        try:
+            script(page,SOURCES[n])
+            result=page.evaluate("""n=>{
+                const fixture=document.querySelector('#fixture'),fx=window.CelRiftFX;
+                fx.paused=true;
+                const el=document.createElement('celrift-'+n);fixture.append(el);
+                switch(n){
+                  case 'checkbox': el.$('input').click(); break;
+                  case 'radio': el.$$('input')[1].click(); break;
+                  case 'slider':
+                    el.r.value='90';el.r.dispatchEvent(new Event('input',{bubbles:true}));
+                    el.peak=2;
+                    el.r.dispatchEvent(new Event('change',{bubbles:true}));break;
+                  case 'rating': el.btns[4].click();fx.advance(.25);break;
+                  case 'tabs':
+                    el.tabs[1].click();for(let i=0;i<60&&!fx.diagnostics().pendingTimers;i++)fx.advance(.016);break;
+                  case 'tooltip': el.show();break;
+                }
+                const pending=fx.diagnostics().pendingTimers;
+                const value=n==='checkbox'?el.checked:n==='tabs'?el.selected:n==='tooltip'?false:el.value;
+                el.remove();
+                const detached=fx.diagnostics();
+                fixture.append(el);
+                const reconnected=fx.diagnostics();
+                const preserved=value===(n==='checkbox'?el.checked:n==='tabs'?el.selected:n==='tooltip'?el.open:el.value);
+                for(let i=0;i<120;i++)fx.advance(.016);
+                const settled=fx.diagnostics();
+                el.remove();
+                return {pending,detached,reconnected,preserved,settled};
+            }""",n)
+            assert result['pending']>0,(BROWSER,n,'expected delayed choreography',result)
+            assert result['detached']['pendingTimers']==0 and result['reconnected']['pendingTimers']==0,(BROWSER,n,result)
+            assert result['preserved'] and result['settled']['pendingTimers']==0 and result['settled']['callbackErrors']==0,(BROWSER,n,result)
+            assert not errors and not external,(BROWSER,n,errors,external)
+            print('PASS classic delayed effect cleanup '+BROWSER+' '+n,flush=True)
+        finally:
+            ctx.close()
+
 def audit_lifecycle_observations(browser):
     """Record focused runtime observations; the existing regression assertions remain strict.
 
@@ -350,6 +392,7 @@ with sync_playwright() as p:
             test_edges(browser,motion)
             test_expanded_forms(browser,motion)
             test_navigation_choices(browser,motion)
+        test_classic_delayed_effect_cleanup(browser)
         audit_lifecycle_observations(browser)
     finally:
         browser.close()

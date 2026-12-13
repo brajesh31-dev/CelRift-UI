@@ -39,13 +39,24 @@ class CelRiftRadio extends fx.Base {
     this.rows = this.$$('label').map((l) => ({ inp: l.querySelector('input'), dot: l.querySelector('.dot'), s: new Spring(0, 520, 14) }));
     this._initialValue = this.value; this.formDisabledCallback(this.matches(':disabled')); this.settle(true);
     for (const r of this.rows) r.inp.addEventListener('change', () => {
-      this.settle(); const c = at(r.dot);
+      this.cancelEffects(); this.settle(); const c = at(r.dot);
       ticks(c.x, c.y, { dir: -2.3, n: 4, r: 20, len: 15, fan: 0.36, life: 0.5 }); lines(c.x - 26, c.y + 18, { n: 3, dir: 2.6, len: 26, spread: 6 });
-      puff(c.x + 26, c.y - 22, { size: 8, n: 3, vx: 16, vy: -14, life: 0.7 }); later(120, () => puff(c.x + 78, c.y + 2, { size: 7, n: 3, vx: 10, vy: -10, life: 0.6 }));
+      puff(c.x + 26, c.y - 22, { size: 8, n: 3, vx: 16, vy: -14, life: 0.7 }); this.scheduleEffect(120, () => puff(c.x + 78, c.y + 2, { size: 7, n: 3, vx: 10, vy: -10, life: 0.6 }));
       sfx('pon', c.x + 70, c.y - 76, { size: 86, rot: 0.06, life: 0.8, ...hollow() });
       this.dispatchEvent(new Event('change', { bubbles: true }));
     });
   }
+  scheduleEffect(ms, callback) {
+    if (!this.isConnected) return;
+    const timers = this.effectTimers ||= new Set();
+    const cancel = later(ms, () => {
+      timers.delete(cancel);
+      if (this.isConnected) callback();
+    });
+    timers.add(cancel);
+  }
+  cancelEffects() { for (const cancel of this.effectTimers || []) cancel(); this.effectTimers?.clear(); }
+  disconnectedCallback() { this.cancelEffects(); if (this.rows) { this.settle(true); for (const r of this.rows) { r.s.v = 0; r.dot.style.setProperty('--d', String(r.s.x)); } } super.disconnectedCallback(); }
   frame(dt) { for (const r of this.rows) r.dot.style.setProperty('--d', Math.max(0, r.s.step(dt)).toFixed(3)); }
 }
 fx.define('celrift-radio', CelRiftRadio);

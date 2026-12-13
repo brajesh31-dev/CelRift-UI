@@ -72,11 +72,22 @@ class CelRiftTooltip extends fx.Base {
     b.addEventListener('keydown', (e) => { if (e.key === 'Escape') { this.show(false); e.stopPropagation(); } });
   }
   show(on = true) {
-    if (!this.b || on === this.isOpen) return; this.isOpen = on; this.s.to = on ? 1 : 0; this.s.d = on ? 15 : 34; if (fx.calm) { this.s.x = this.s.to; this.s.v = 0; this.tip.style.transform = `scale(${this.s.x})`; return; } if (!on) return; this.bs.s.v += 2;
-    later(120, () => { if (!this.isOpen) return; const c = at(this.tip), q = at(this.b);
+    if (!this.isConnected || !this.b || on === this.isOpen) return; this.cancelEffects(); this.isOpen = on; this.s.to = on ? 1 : 0; this.s.d = on ? 15 : 34; if (fx.calm) { this.s.x = this.s.to; this.s.v = 0; this.tip.style.transform = `scale(${this.s.x})`; return; } if (!on) return; this.bs.s.v += 2;
+    this.scheduleEffect(120, () => { if (!this.isOpen) return; const c = at(this.tip), q = at(this.b);
       puff(c.x - c.w / 2 - 8, c.y - 12, { size: 8, n: 4, vx: -14, vy: -10, life: 0.8 }); puff(c.x + c.w / 2 + 10, c.y + 12, { size: 8, n: 4, vx: 14, vy: -6, life: 0.8 }); puff(c.x - c.w / 2 - 4, c.y + 22, { size: 5, n: 3, vx: -10, life: 0.6 });
       ticks(c.x + c.w / 2 - 2, c.y - c.h / 2 - 6, { dir: -1.0, n: 3, r: 5, len: 16, fan: 0.36, life: 0.5 }); ring(q.x, q.y - q.h / 2 - 3, { rx: 22, ry: 5, life: 0.5, w: 3 }); sfx('kachi', c.x + 6, c.y - 46, { size: 96, rot: -0.08, life: 0.8, ...hollow() }); });
   }
+  scheduleEffect(ms, callback) {
+    if (!this.isConnected) return;
+    const timers = this.effectTimers ||= new Set();
+    const cancel = later(ms, () => {
+      timers.delete(cancel);
+      if (this.isConnected) callback();
+    });
+    timers.add(cancel);
+  }
+  cancelEffects() { for (const cancel of this.effectTimers || []) cancel(); this.effectTimers?.clear(); }
+  disconnectedCallback() { this.cancelEffects(); if (this.tip) { this.isOpen = false; this.s.x = this.s.to = this.s.v = 0; this.tip.style.transform = 'scale(0)'; for (const [spring, rest] of [[this.bs.s,1],[this.bs.pop,1],[this.bs.tilt,0]]) { spring.x = spring.to = rest; spring.v = 0; } this.b.style.transform = ''; } super.disconnectedCallback(); }
   hide() { this.show(false); }
   frame(dt) { this.bs.step(dt); const y = Math.max(0, this.s.step(dt)); this.tip.style.transform = `scale(${y}) rotate(${(1 - y) * -10}deg)`; }
 }

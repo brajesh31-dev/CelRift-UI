@@ -34,16 +34,27 @@ class CelRiftCheckbox extends fx.Base {
   setup() {
     const inp = this.inp = this.$('input'), box = this.box = this.$('.box'); this.s = new Spring(1, 600, 13); inp.disabled = this.matches(':disabled'); this.syncLabel(); this.syncForm();
     inp.addEventListener('change', () => {
-      this.syncForm(); this.s.x = 0.68; const c = at(box);
+      this.cancelEffects(); this.syncForm(); this.s.x = 0.68; const c = at(box);
       if (!inp.checked) puff(c.x, c.y, { size: 7, n: 3, life: 0.4 });
       else {
         slash(c.x + 8, c.y + 2, { len: 150, ang: -0.42, thick: 13, life: 0.5 }); slash(c.x - 6, c.y + 12, { len: 110, ang: 2.72, thick: 7, life: 0.55 }); lines(c.x - 34, c.y + 26, { n: 6, dir: 2.75, len: 60, spread: 14 });
-        shards(c.x, c.y, { n: 6, speed: 190, size: 6, arc: 6.28, grav: 260 }); later(380, () => kira(c.x + 24, c.y - 22, { r: 9 }));
+        shards(c.x, c.y, { n: 6, speed: 190, size: 6, arc: 6.28, grav: 260 }); this.scheduleEffect(380, () => kira(c.x + 24, c.y - 22, { r: 9 }));
         sfx('zuza', c.x + 30, c.y - 62, { size: 112, rot: -0.12, ...dotted() });
       }
       this.dispatchEvent(new Event('change', { bubbles: true }));
     });
   }
+  scheduleEffect(ms, callback) {
+    if (!this.isConnected) return;
+    const timers = this.effectTimers ||= new Set();
+    const cancel = later(ms, () => {
+      timers.delete(cancel);
+      if (this.isConnected) callback();
+    });
+    timers.add(cancel);
+  }
+  cancelEffects() { for (const cancel of this.effectTimers || []) cancel(); this.effectTimers?.clear(); }
+  disconnectedCallback() { this.cancelEffects(); if (this.s) { this.s.x = this.s.to = 1; this.s.v = 0; this.box.style.transform = ''; } super.disconnectedCallback(); }
   frame(dt) { const y = this.s.step(dt); this.box.style.transform = Math.abs(y - 1) < 0.001 ? '' : `scale(${y}) rotate(${(1 - y) * 20}deg)`; }
 }
 fx.define('celrift-checkbox', CelRiftCheckbox);

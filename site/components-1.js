@@ -290,13 +290,24 @@ class CelRiftSlider extends fx.Base {
     this.s = new Spring(0, 420, 30); r.disabled = this.matches(':disabled'); this.sync(); this.s.x = this.s.to; this.acc = 0; this.peak = 0; this.said = 0; this.t = 0;
     r.addEventListener('input', () => this.sync());
     r.addEventListener('change', () => {
-      const c = at(this.th), dir = Math.sign(this.peak) || 1;
+      this.cancelEffects(); const c = at(this.th), dir = Math.sign(this.peak) || 1;
       if (Math.abs(this.peak) > 1.3) { slash(c.x + dir * 34, c.y, { len: 150, ang: dir > 0 ? 0 : Math.PI, thick: 12, life: 0.5, col: '#b8b3ff' }); burst(c.x + dir * 4, c.y, { r: 24, spikes: 11, life: 0.28 }); shards(c.x + dir * 10, c.y, { n: 4, size: 4, dir: dir > 0 ? 0 : Math.PI, arc: 2.4 }); ticks(c.x + dir * 52, c.y - 30, { dir: dir > 0 ? -0.6 : -2.5, n: 3, r: 4, len: 10 });
-        later(520, () => { puff(c.x - dir * 60, c.y - 34, { size: 11, n: 4, vy: -10, life: 0.8 }); puff(c.x - dir * 22, c.y - 22, { size: 6, n: 3, vy: -8, life: 0.6 }); wob(c.x - dir * 82, c.y - 34, { dir: -1, r: 9 }); }); }
+        this.scheduleEffect(520, () => { puff(c.x - dir * 60, c.y - 34, { size: 11, n: 4, vy: -10, life: 0.8 }); puff(c.x - dir * 22, c.y - 22, { size: 6, n: 3, vy: -8, life: 0.6 }); wob(c.x - dir * 82, c.y - 34, { dir: -1, r: 9 }); }); }
       if (this.frac() >= 1 || this.frac() <= 0) shards(c.x, c.y, { n: 5, dir: dir > 0 ? Math.PI : 0, arc: 2 });
       this.peak = 0; this.dispatchEvent(new Event('change', { bubbles: true }));
     });
   }
+  scheduleEffect(ms, callback) {
+    if (!this.isConnected) return;
+    const timers = this.effectTimers ||= new Set();
+    const cancel = later(ms, () => {
+      timers.delete(cancel);
+      if (this.isConnected) callback();
+    });
+    timers.add(cancel);
+  }
+  cancelEffects() { for (const cancel of this.effectTimers || []) cancel(); this.effectTimers?.clear(); }
+  disconnectedCallback() { this.cancelEffects(); if (this.s) { this.s.x = this.s.to; this.s.v = 0; this.peak = this.acc = 0; } super.disconnectedCallback(); }
   frame(dt) {
     this.t += dt; const W = this.box.clientWidth - 28, x = this.s.step(dt), v = this.s.v, st = 1 + Math.min(1.5, Math.abs(v) * 0.3);
     this.th.style.transformOrigin = v > 0 ? '100% 50%' : '0 50%'; this.th.style.transform = `translateX(${x * W}px) scale(${st}, ${1 / Math.sqrt(st)})`;
@@ -352,16 +363,27 @@ class CelRiftCheckbox extends fx.Base {
   setup() {
     const inp = this.inp = this.$('input'), box = this.box = this.$('.box'); this.s = new Spring(1, 600, 13); inp.disabled = this.matches(':disabled'); this.syncLabel(); this.syncForm();
     inp.addEventListener('change', () => {
-      this.syncForm(); this.s.x = 0.68; const c = at(box);
+      this.cancelEffects(); this.syncForm(); this.s.x = 0.68; const c = at(box);
       if (!inp.checked) puff(c.x, c.y, { size: 7, n: 3, life: 0.4 });
       else {
         slash(c.x + 8, c.y + 2, { len: 150, ang: -0.42, thick: 13, life: 0.5 }); slash(c.x - 6, c.y + 12, { len: 110, ang: 2.72, thick: 7, life: 0.55 }); lines(c.x - 34, c.y + 26, { n: 6, dir: 2.75, len: 60, spread: 14 });
-        shards(c.x, c.y, { n: 6, speed: 190, size: 6, arc: 6.28, grav: 260 }); later(380, () => kira(c.x + 24, c.y - 22, { r: 9 }));
+        shards(c.x, c.y, { n: 6, speed: 190, size: 6, arc: 6.28, grav: 260 }); this.scheduleEffect(380, () => kira(c.x + 24, c.y - 22, { r: 9 }));
         sfx('zuza', c.x + 30, c.y - 62, { size: 112, rot: -0.12, ...dotted() });
       }
       this.dispatchEvent(new Event('change', { bubbles: true }));
     });
   }
+  scheduleEffect(ms, callback) {
+    if (!this.isConnected) return;
+    const timers = this.effectTimers ||= new Set();
+    const cancel = later(ms, () => {
+      timers.delete(cancel);
+      if (this.isConnected) callback();
+    });
+    timers.add(cancel);
+  }
+  cancelEffects() { for (const cancel of this.effectTimers || []) cancel(); this.effectTimers?.clear(); }
+  disconnectedCallback() { this.cancelEffects(); if (this.s) { this.s.x = this.s.to = 1; this.s.v = 0; this.box.style.transform = ''; } super.disconnectedCallback(); }
   frame(dt) { const y = this.s.step(dt); this.box.style.transform = Math.abs(y - 1) < 0.001 ? '' : `scale(${y}) rotate(${(1 - y) * 20}deg)`; }
 }
 fx.define('celrift-checkbox', CelRiftCheckbox);
@@ -411,13 +433,24 @@ class CelRiftRadio extends fx.Base {
     this.rows = this.$$('label').map((l) => ({ inp: l.querySelector('input'), dot: l.querySelector('.dot'), s: new Spring(0, 520, 14) }));
     this._initialValue = this.value; this.formDisabledCallback(this.matches(':disabled')); this.settle(true);
     for (const r of this.rows) r.inp.addEventListener('change', () => {
-      this.settle(); const c = at(r.dot);
+      this.cancelEffects(); this.settle(); const c = at(r.dot);
       ticks(c.x, c.y, { dir: -2.3, n: 4, r: 20, len: 15, fan: 0.36, life: 0.5 }); lines(c.x - 26, c.y + 18, { n: 3, dir: 2.6, len: 26, spread: 6 });
-      puff(c.x + 26, c.y - 22, { size: 8, n: 3, vx: 16, vy: -14, life: 0.7 }); later(120, () => puff(c.x + 78, c.y + 2, { size: 7, n: 3, vx: 10, vy: -10, life: 0.6 }));
+      puff(c.x + 26, c.y - 22, { size: 8, n: 3, vx: 16, vy: -14, life: 0.7 }); this.scheduleEffect(120, () => puff(c.x + 78, c.y + 2, { size: 7, n: 3, vx: 10, vy: -10, life: 0.6 }));
       sfx('pon', c.x + 70, c.y - 76, { size: 86, rot: 0.06, life: 0.8, ...hollow() });
       this.dispatchEvent(new Event('change', { bubbles: true }));
     });
   }
+  scheduleEffect(ms, callback) {
+    if (!this.isConnected) return;
+    const timers = this.effectTimers ||= new Set();
+    const cancel = later(ms, () => {
+      timers.delete(cancel);
+      if (this.isConnected) callback();
+    });
+    timers.add(cancel);
+  }
+  cancelEffects() { for (const cancel of this.effectTimers || []) cancel(); this.effectTimers?.clear(); }
+  disconnectedCallback() { this.cancelEffects(); if (this.rows) { this.settle(true); for (const r of this.rows) { r.s.v = 0; r.dot.style.setProperty('--d', String(r.s.x)); } } super.disconnectedCallback(); }
   frame(dt) { for (const r of this.rows) r.dot.style.setProperty('--d', Math.max(0, r.s.step(dt)).toFixed(3)); }
 }
 fx.define('celrift-radio', CelRiftRadio);
@@ -525,15 +558,27 @@ class CelRiftTabs extends fx.Base {
       t.addEventListener('keydown', (e) => { const d = { ArrowRight: 1, ArrowLeft: -1, Home: -99, End: 99 }[e.key]; if (!d) return; e.preventDefault(); const n = Math.abs(d) > 1 ? (d < 0 ? 0 : this.tabs.length - 1) : (i + d + this.tabs.length) % this.tabs.length; this.go(n); this.tabs[n].focus(); });
     });
     this.go(+(this.getAttribute('selected') || 0), true);
-    new ResizeObserver(() => this.go(this.selected, true)).observe(this.$('.tabs'));
+    this.resizeObserver = new ResizeObserver(() => { if (this.isConnected) this.go(this.selected, true); });
   }
+  scheduleEffect(ms, callback) {
+    if (!this.isConnected) return;
+    const timers = this.effectTimers ||= new Set();
+    const cancel = later(ms, () => {
+      timers.delete(cancel);
+      if (this.isConnected) callback();
+    });
+    timers.add(cancel);
+  }
+  cancelEffects() { for (const cancel of this.effectTimers || []) cancel(); this.effectTimers?.clear(); }
+  connectedCallback() { super.connectedCallback(); if (this.ready) { this.resizeObserver.observe(this.$('.tabs')); this.go(this.selected, true); } }
+  disconnectedCallback() { this.cancelEffects(); this.resizeObserver?.disconnect(); if (this.tabs) { this.pending = false; this.up.x = this.up.to = this.up.v = 0; } super.disconnectedCallback(); }
   frame(dt) {
     const sx = this.sx, x = sx.step(dt), w = this.sw.step(dt) + Math.min(46, Math.abs(sx.v) * 0.06), u = this.up.step(dt);
     this.ind.style.transform = `translate(${x - (sx.v < 0 ? 0 : w - this.sw.x)}px, ${u}px)`; this.ind.style.width = w + 'px';
     if (this.pending && Math.abs(x - sx.to) < 3) {   // it has landed
       this.pending = false; this.up.x = -7; const c = at(this.tabs[this.selected]), dir = this.dir;
       ticks(c.x, c.y - c.h / 2 - 12, { dir: -Math.PI / 2, n: 3, r: 4, len: 15, fan: 0.5, life: 0.5 }); puff(c.x - dir * (c.w / 2 + 12), c.y - 6, { size: 9, n: 4, vx: -dir * 20, vy: -12, life: 0.7 });
-      later(90, () => puff(c.x - dir * (c.w / 2 + 20), c.y + 14, { size: 6, n: 3, vx: -dir * 14, life: 0.55 })); lines(c.x - dir * c.w / 2, c.y, { n: 4, dir: dir > 0 ? Math.PI : 0, len: 34, spread: 10 });
+      this.scheduleEffect(90, () => puff(c.x - dir * (c.w / 2 + 20), c.y + 14, { size: 6, n: 3, vx: -dir * 14, life: 0.55 })); lines(c.x - dir * c.w / 2, c.y, { n: 4, dir: dir > 0 ? Math.PI : 0, len: 34, spread: 10 });
     }
   }
 }
@@ -690,18 +735,18 @@ class CelRiftRating extends fx.Base {
   render() { return `<div class="stars" role="radiogroup" part="stars" aria-label="${esc(this.getAttribute('label') || 'Rating')}">${[1, 2, 3, 4, 5].map((n) => `<button type="button" role="radio" part="star" aria-checked="false" tabindex="-1" aria-label="${n} star${n > 1 ? 's' : ''}"${this.disabled ? ' disabled' : ''}>${STAR}</button>`).join('')}</div>`; }
   set(n, quiet) {
     if (!this.btns || (!quiet && this.matches(':disabled'))) return;
-    n = clamp(Math.round(+n || 0), 0, 5); const seq = ++this.seq;
+    this.cancelEffects(); n = clamp(Math.round(+n || 0), 0, 5); const seq = ++this.seq;
     const was = this.score; this.score = n; this.internals.setFormValue(n ? String(n) : null);
     this.btns.forEach((b, i) => {
       b.setAttribute('aria-checked', String(i + 1 === n)); b.tabIndex = (n ? i + 1 === n : i === 0) ? 0 : -1;
       if (quiet || fx.calm) { b.classList.toggle('lit', i < n); return; }
-      later(Math.max(0, i - was) * 60, () => {   // they light one after another
+      this.scheduleEffect(Math.max(0, i - was) * 60, () => {   // they light one after another
         if (seq !== this.seq) return;
         b.classList.toggle('lit', i < n); if (!(i < n && i >= was)) return;
         this.sp[i].x = 0.35; const c = at(b); puff(c.x, c.y + 14, { size: 5, n: 2, life: 0.4 });
         if (i !== n - 1) return;
         ticks(c.x, c.y, { dir: -Math.PI / 2, n: 9, r: 20, len: n === 5 ? 26 : 17, fan: 0.698, life: 0.55 }); if (n === 5) { burst(c.x, c.y, { r: 46, life: 0.4, layer: this.back }); shards(c.x, c.y, { n: 6, size: 5, arc: 6.28 }); }
-          sfx('pon', c.x + 20, c.y - 56, { size: n === 5 ? 120 : 92, rot: 0.08, life: 0.85, ...hollow() }); later(300, () => kira(c.x - 22, c.y - 30, { r: 8 }));
+          sfx('pon', c.x + 20, c.y - 56, { size: n === 5 ? 120 : 92, rot: 0.08, life: 0.85, ...hollow() }); this.scheduleEffect(300, () => kira(c.x - 22, c.y - 30, { r: 8 }));
       });
     });
     if (!quiet) this.dispatchEvent(new Event('change', { bubbles: true }));
@@ -714,6 +759,17 @@ class CelRiftRating extends fx.Base {
     });
     this.set(clamp(Math.round(+this.getAttribute('value') || 0), 0, 5), true);
   }
+  scheduleEffect(ms, callback) {
+    if (!this.isConnected) return;
+    const timers = this.effectTimers ||= new Set();
+    const cancel = later(ms, () => {
+      timers.delete(cancel);
+      if (this.isConnected) callback();
+    });
+    timers.add(cancel);
+  }
+  cancelEffects() { for (const cancel of this.effectTimers || []) cancel(); this.effectTimers?.clear(); }
+  disconnectedCallback() { this.cancelEffects(); if (this.btns) { this.set(this.score, true); this.btns.forEach((b,i) => { this.sp[i].x = this.sp[i].to = 1; this.sp[i].v = 0; b.style.transform = ''; }); } super.disconnectedCallback(); }
   frame(dt) { this.btns.forEach((b, i) => { const y = this.sp[i].step(dt); b.style.transform = Math.abs(y - 1) < 0.001 ? '' : `scale(${y}) rotate(${(1 - y) * -34}deg)`; }); }
 }
 fx.define('celrift-rating', CelRiftRating);
