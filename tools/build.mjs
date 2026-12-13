@@ -20,7 +20,17 @@ function stamp(label) {
   return src;
 }
 const canonical = stamp('core.js');
-stamp('celrift-ui.js');
+// Derive both public entry points from the same ordered registry as the bundles.
+const bundleCount = Math.ceil(NAMES.length/10);
+const entryJs = banner+'// Browser-only full-library entry. Use a single canonical engine and generated component bundles.\n'
+  + ['core.js',...Array.from({length:bundleCount},(_,i)=>'site/components-'+(i+1)+'.js')].map(p=>"import './"+p+"';\n").join('');
+const entryTypes = '// Loading the full browser entry registers all declared elements.\n'
+  + ['core.js',...NAMES.map(componentPath)].map(p=>"import './"+p+"';\n").join('')
+  + "export type * from './types/elements.js';\nexport type * from './core.js';\n";
+for(const [label,src] of [['celrift-ui.js',entryJs],['celrift-ui.d.ts',entryTypes]]) {
+  const file=join(root,label);
+  if(!existsSync(file)||readSource(file)!==src) updates.push({file,src,label});
+}
 const core = canonical.trim();
 const sheet = 'data:image/webp;base64,' + readFileSync(join(root, 'toggle/frames.webp')).toString('base64');
 
