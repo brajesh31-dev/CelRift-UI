@@ -729,10 +729,12 @@
     {
       "name": "navigation-menu",
       "observedAttributes": [
-        "value"
+        "value",
+        "items"
       ],
       "properties": [
-        "value"
+        "value",
+        "items"
       ],
       "methods": [
         "focusControl"
@@ -767,10 +769,12 @@
     {
       "name": "dock",
       "observedAttributes": [
-        "value"
+        "value",
+        "items"
       ],
       "properties": [
-        "value"
+        "value",
+        "items"
       ],
       "methods": [
         "focusControl"
@@ -786,10 +790,12 @@
     {
       "name": "bottom-navigation",
       "observedAttributes": [
-        "value"
+        "value",
+        "items"
       ],
       "properties": [
-        "value"
+        "value",
+        "items"
       ],
       "methods": [
         "focusControl"

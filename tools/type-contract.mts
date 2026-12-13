@@ -592,6 +592,9 @@ import type { CelRiftAnimatedCarouselElement } from 'celrift-ui/animated-carouse
 
 {
   const el: CelRiftNavigationMenuElement = document.createElement('celrift-navigation-menu');
+  el.items = [{value:'custom',label:'Custom'}];
+  const firstLabel: string = el.items[0].label;
+  void firstLabel;
   const base: CelRiftComponentElement = el;
   const query: CelRiftNavigationMenuElement | null = document.querySelector('celrift-navigation-menu');
   const focused: boolean = el.focusControl({preventScroll: true});
@@ -618,6 +621,9 @@ import type { CelRiftAnimatedCarouselElement } from 'celrift-ui/animated-carouse
 
 {
   const el: CelRiftDockElement = document.createElement('celrift-dock');
+  el.items = [{value:'custom',label:'Custom'}];
+  const firstLabel: string = el.items[0].label;
+  void firstLabel;
   const base: CelRiftComponentElement = el;
   const query: CelRiftDockElement | null = document.querySelector('celrift-dock');
   const focused: boolean = el.focusControl({preventScroll: true});
@@ -631,6 +637,9 @@ import type { CelRiftAnimatedCarouselElement } from 'celrift-ui/animated-carouse
 
 {
   const el: CelRiftBottomNavigationElement = document.createElement('celrift-bottom-navigation');
+  el.items = [{value:'custom',label:'Custom'}];
+  const firstLabel: string = el.items[0].label;
+  void firstLabel;
   const base: CelRiftComponentElement = el;
   const query: CelRiftBottomNavigationElement | null = document.querySelector('celrift-bottom-navigation');
   const focused: boolean = el.focusControl({preventScroll: true});

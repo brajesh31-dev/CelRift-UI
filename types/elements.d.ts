@@ -193,13 +193,14 @@ export interface CelRiftCardElement extends CelRiftComponentElement {}
 
 export interface CelRiftAlertElement extends CelRiftComponentElement { show(): void; }
 
-export interface CelRiftNavigationMenuElement extends CelRiftComponentElement { value: string; }
+export interface CelRiftNavigationItem { value: string; label: string; }
+export interface CelRiftNavigationMenuElement extends CelRiftComponentElement { value: string; items: CelRiftNavigationItem[]; }
 
 export interface CelRiftSidebarElement extends CelRiftComponentElement { open: boolean; }
 
-export interface CelRiftDockElement extends CelRiftComponentElement { value: string; }
+export interface CelRiftDockElement extends CelRiftComponentElement { value: string; items: CelRiftNavigationItem[]; }
 
-export interface CelRiftBottomNavigationElement extends CelRiftComponentElement { value: string; }
+export interface CelRiftBottomNavigationElement extends CelRiftComponentElement { value: string; items: CelRiftNavigationItem[]; }
 
 export interface CelRiftDataTableElement extends CelRiftComponentElement { rows: string[][]; }
 

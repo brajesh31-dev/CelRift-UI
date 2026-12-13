@@ -3306,6 +3306,13 @@
               }
             },
             {
+              "kind": "field",
+              "name": "items",
+              "type": {
+                "text": "CelRiftNavigationItem[]"
+              }
+            },
+            {
               "kind": "method",
               "name": "focusControl",
               "parameters": [
@@ -3327,6 +3334,9 @@
           "attributes": [
             {
               "name": "value"
+            },
+            {
+              "name": "items"
             }
           ],
           "events": [
@@ -3440,6 +3450,13 @@
               }
             },
             {
+              "kind": "field",
+              "name": "items",
+              "type": {
+                "text": "CelRiftNavigationItem[]"
+              }
+            },
+            {
               "kind": "method",
               "name": "focusControl",
               "parameters": [
@@ -3461,6 +3478,9 @@
           "attributes": [
             {
               "name": "value"
+            },
+            {
+              "name": "items"
             }
           ],
           "events": [
@@ -3507,6 +3527,13 @@
               }
             },
             {
+              "kind": "field",
+              "name": "items",
+              "type": {
+                "text": "CelRiftNavigationItem[]"
+              }
+            },
+            {
               "kind": "method",
               "name": "focusControl",
               "parameters": [
@@ -3528,6 +3555,9 @@
           "attributes": [
             {
               "name": "value"
+            },
+            {
+              "name": "items"
             }
           ],
           "events": [

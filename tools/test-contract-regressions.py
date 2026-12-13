@@ -209,6 +209,39 @@ def test_edges(browser,motion):
     finally:
         ctx.close()
 
+def test_navigation_choices(browser,motion):
+    ctx,page,errors,external=context_for(browser,motion)
+    try:
+        for n in ('navigation-menu','dock','bottom-navigation'):
+            script(page,SOURCES[n])
+            mount(page,n)
+            result=page.evaluate("""n=>{
+                const [a,b]=document.querySelectorAll('celrift-'+n);
+                const marker='<span data-celrift-literal="navigation">Literal & text</span>';
+                const events=[];
+                a.addEventListener('change',e=>events.push(e.detail.value));
+                const input=[{value:'alpha',label:marker},{value:'beta',label:'Beta'},
+                    {value:'alpha',label:'Duplicate'},null,{value:'',label:'Invalid'}];
+                a.items=input;
+                const normalized=a.items.length===2 && a.value==='alpha';
+                const rendered=a.shadowRoot.querySelector('button').textContent===marker &&
+                    !a.shadowRoot.querySelector('[data-celrift-literal]');
+                input[0].label='Changed outside';
+                const isolated=a.items[0].label===marker&&b.value==='home'&&b.items.length===3;
+                a.shadowRoot.querySelector('[data-value="beta"]').click();
+                const selected=a.value==='beta'&&events.length===1&&events[0]==='beta'&&
+                    a.shadowRoot.querySelector('[data-value="beta"]').getAttribute('aria-pressed')==='true';
+                a.setAttribute('items','{malformed');
+                const fallback=a.value==='home'&&a.items.length===3&&events.length===1;
+                document.querySelector('#fixture').replaceChildren();
+                return {normalized,rendered,isolated,selected,fallback};
+            }""",n)
+            assert all(result.values()),(BROWSER,motion,n,result)
+            print('PASS navigation choices and literal labels '+BROWSER+' '+motion+' '+n,flush=True)
+        assert not errors and not external,(BROWSER,motion,errors,external)
+    finally:
+        ctx.close()
+
 def test_expanded_forms(browser,motion):
     ctx,page,errors,external=context_for(browser,motion)
     try:
@@ -316,6 +349,7 @@ with sync_playwright() as p:
                 test_delivery(browser,motion,delivery)
             test_edges(browser,motion)
             test_expanded_forms(browser,motion)
+            test_navigation_choices(browser,motion)
         audit_lifecycle_observations(browser)
     finally:
         browser.close()

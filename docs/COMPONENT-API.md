@@ -40,10 +40,10 @@ Source-derived integration surface for the current preview. The observed attribu
 | [badge](../badge/README.md) | — | — | — | — | Compact slotted status badge. |
 | [card](../card/README.md) | — | — | — | — | Slotted content card with a distinct heading. |
 | [alert](../alert/README.md) | — | — | `show` | `dismiss` | Dismissible status alert with a programmatic show method. |
-| [navigation-menu](../navigation-menu/README.md) | `value` | `value` | — | `change` | Select a navigation destination. |
+| [navigation-menu](../navigation-menu/README.md) | `value`, `items` | `value`, `items` | — | `change` | Select a navigation destination. |
 | [sidebar](../sidebar/README.md) | `open` | `open` | — | `toggle` | Expandable sidebar with slotted links. |
-| [dock](../dock/README.md) | `value` | `value` | — | `change` | Compact animated application switcher. |
-| [bottom-navigation](../bottom-navigation/README.md) | `value` | `value` | — | `change` | Responsive bottom navigation with active destination. |
+| [dock](../dock/README.md) | `value`, `items` | `value`, `items` | — | `change` | Compact animated application switcher. |
+| [bottom-navigation](../bottom-navigation/README.md) | `value`, `items` | `value`, `items` | — | `change` | Responsive bottom navigation with active destination. |
 | [data-table](../data-table/README.md) | `rows` | `rows` | — | `sort` | Sortable two-column table with configurable string pairs. |
 | [timeline](../timeline/README.md) | — | — | — | — | Ordered timeline with slotted list items. |
 | [stat-counter](../stat-counter/README.md) | `value`, `label` | `value` | — | — | Formatted numeric display that animates on updates. |

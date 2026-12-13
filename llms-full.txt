@@ -425,8 +425,8 @@ Source: https://github.com/brajesh31-dev/CelRift-UI/blob/main/docs/api-contract.
 
 ## celrift-navigation-menu
 
-- Observed attributes: value
-- Properties: value
+- Observed attributes: value, items
+- Properties: value, items
 - Methods: focusControl
 - Events: change
 - Behavior: Select a navigation destination. Development-preview API; no stable-release guarantee.
@@ -443,8 +443,8 @@ Source: https://github.com/brajesh31-dev/CelRift-UI/blob/main/docs/api-contract.
 
 ## celrift-dock
 
-- Observed attributes: value
-- Properties: value
+- Observed attributes: value, items
+- Properties: value, items
 - Methods: focusControl
 - Events: change
 - Behavior: Compact animated application switcher. Development-preview API; no stable-release guarantee.
@@ -452,8 +452,8 @@ Source: https://github.com/brajesh31-dev/CelRift-UI/blob/main/docs/api-contract.
 
 ## celrift-bottom-navigation
 
-- Observed attributes: value
-- Properties: value
+- Observed attributes: value, items
+- Properties: value, items
 - Methods: focusControl
 - Events: change
 - Behavior: Responsive bottom navigation with active destination. Development-preview API; no stable-release guarantee.
