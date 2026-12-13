@@ -4,7 +4,7 @@ import assert from 'node:assert/strict';
 import { createHash } from 'node:crypto';
 import { execFileSync, spawnSync } from 'node:child_process';
 import { readFileSync, lstatSync } from 'node:fs';
-import { extname, join } from 'node:path';
+import { basename, extname, join } from 'node:path';
 import { root } from './project.mjs';
 import { projectFiles } from './project-files.mjs';
 
@@ -13,6 +13,7 @@ const extensions = {};
 const syntax = { javascript: 0, json: 0, python: 0, shell: 0 };
 const hashes = new Map();
 const sinks = [];
+const textSources = new Map();
 const errors = [];
 // Reject obsolete API namespaces in executable browser sources, not legal notices.
 const obsoleteNamespace = new RegExp(['sa','kuga'].join('') + '(?:FX|[-:])','i');
@@ -41,6 +42,7 @@ for(const {path,mode} of files) {
     try { source=new TextDecoder('utf-8',{fatal:true}).decode(data); }
     catch { errors.push(path+': invalid UTF-8'); continue; }
     if(source.includes('\0')) errors.push(path+': NUL in text');
+    textSources.set(path, source);
     if(ext==='.js' && !path.startsWith('tools/') && obsoleteNamespace.test(source)) errors.push(path+': obsolete runtime namespace');
     if(['.js','.mjs','.html'].includes(ext)) {
       // Inventory only: generated blocks and constant markup can be legitimate.
@@ -62,12 +64,35 @@ for(const {path,mode} of files) {
     parse('bash',['-n',file],path);
   }
 }
+// Inventory potential cleanup candidates, not proof of dead code. Dynamic paths,
+// embedded assets, external consumers and independently invoked scripts may not
+// contain a literal reference. Never delete an item merely because it is listed.
+const referenceCandidates = files.filter(({path}) =>
+  (path.startsWith('tools/') && /\.(?:mjs|js|py|sh|mts)$/.test(path)) ||
+  /\.(?:webp|gif|svg)$/.test(path));
+const basenames = new Map();
+for (const {path} of files) {
+  const name = basename(path);
+  basenames.set(name,(basenames.get(name)||0)+1);
+}
+const referenceInventory = referenceCandidates.map(({path}) => {
+  const name=basename(path);
+  const references=[];
+  for (const [from,source] of textSources) {
+    if(from===path) continue;
+    if(source.includes(path) || (basenames.get(name)===1 && source.includes(name))) references.push(from);
+  }
+  return {path,references};
+});
+const noLiteralReferences = referenceInventory.filter(entry=>entry.references.length===0).map(entry=>entry.path);
 let commit=null;
 try { commit=execFileSync('git',['rev-parse','HEAD'],{cwd:root,encoding:'utf8'}).trim(); } catch {}
 console.log(JSON.stringify({
   commit,files:files.length,bytes,extensions,syntax,
   identicalNonemptyFiles:[...hashes.values()].filter(paths=>paths.length>1),
   markupAndExecutionSinkInventory:sinks,
+  toolAndAssetReferenceInventory:referenceInventory,
+  toolsAndAssetsWithoutLiteralReferences:noLiteralReferences,
   errors,
   scope:'Read-only tracked-file inventory and syntax; paired with the format audit and CI test suites; not a proof of correctness, security or license clearance.'
 },null,2));
