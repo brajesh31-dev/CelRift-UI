@@ -95,3 +95,26 @@ The component documentation inventory covers all 60 registered guides. The docum
 ## Phase 07 acceptance and follow-up
 
 Commit [25f52e6](https://github.com/brajesh31-dev/CelRift-UI/commit/25f52e6fc47e1477c32d50ca24c39f540af3bb88) passed the [engine and documentation gate](https://github.com/brajesh31-dev/CelRift-UI/actions/runs/49142977607), including README, component guide, typed event contract and local link checks. Nine of ten workflows passed. The [Pages workflow](https://github.com/brajesh31-dev/CelRift-UI/actions/runs/49142977629) deployed the preview and verified all registry payloads, but its live Chromium route verification timed out after the tag-input embed check. The local three-engine matrix passed. Root cause of the hosted timeout is not established; subsequent verification must pass without suppressing the failure.
+
+## Phase 08 and 09 comprehensive acceptance
+
+On December 13, 2026, commit [a873219](https://github.com/brajesh31-dev/CelRift-UI/commit/a873219c2485d2bddd450715123b4e427267394e) passed all ten configured workflows and all eighteen jobs. This record is based on workflow job outcomes and inspected logs, not a claim about subsequent commits.
+
+| Verification | Evidence and scope |
+| --- | --- |
+| [Source, generated files, API and documentation](https://github.com/brajesh31-dev/CelRift-UI/actions/runs/49143748287) | Passed: 401 tracked regular files, 60 component guides, 69 scripts and 60 registry notices. |
+| [Component interactions](https://github.com/brajesh31-dev/CelRift-UI/actions/runs/49143748244) | Passed: Eleven isolated Chromium regression suites. |
+| [Cross-browser API, routes and lifecycle](https://github.com/brajesh31-dev/CelRift-UI/actions/runs/49143748266) | Passed: 240 lifecycle cases per engine, 720 total; normal and reduced motion. |
+| [Gallery, responsive and accessibility checks](https://github.com/brajesh31-dev/CelRift-UI/actions/runs/49143748256) | Passed: Gallery, responsive geometry, keyboard and literal-data checks. |
+| [Performance and effects stress](https://github.com/brajesh31-dev/CelRift-UI/actions/runs/49143748285) | Passed: Seven shared script requests; zero residual active effects, timers, callbacks and callback errors after draining. |
+| [Local distribution and registry installation](https://github.com/brajesh31-dev/CelRift-UI/actions/runs/49143748227) | Passed: 62 byte-identical archives, manifest and SHA256SUMS; all 60 local CLI-installed elements. |
+| [Package manager consumers](https://github.com/brajesh31-dev/CelRift-UI/actions/runs/49143748228) | Passed: npm, pnpm, Yarn and Bun. |
+| [Framework consumers](https://github.com/brajesh31-dev/CelRift-UI/actions/runs/49143748686) | Passed: Vanilla/Vite, React, Vue, Svelte, Angular and Lit. |
+| [CodeQL](https://github.com/brajesh31-dev/CelRift-UI/actions/runs/49143748246) | Passed: JavaScript/TypeScript and Python analysis completed. |
+| [Live Pages and hosted registry](https://github.com/brajesh31-dev/CelRift-UI/actions/runs/49143748265) | Passed: Exact deployed commit; all 60 payloads; detail and embed routes in Chromium. |
+
+The prior hosted browser timeout did not recur in the successful live run. Its original root cause remains unconfirmed. The local archive reproducibility evidence is not a stable release candidate or an assertion of public package availability.
+
+### Remaining coverage and release boundaries
+
+Physical iOS and Android hardware, actual Safari, screen-reader and assistive-technology conformance, production load, prolonged real-device memory and battery behavior, and exhaustive security and interaction coverage remain unverified. CodeQL job success is not proof of zero vulnerabilities. The source and artwork declaration remains self-reported. Phase 09 is accepted within the documented automated scope on the commit above. Stable version selection, candidate checksums, publication identity, channel permissions and release authorization belong to Phase 10. Keep the private package guard, notices and development-preview indexing settings intact. Revalidate any subsequent candidate commit before publication.
