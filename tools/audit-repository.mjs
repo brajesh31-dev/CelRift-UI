@@ -85,12 +85,31 @@ const referenceInventory = referenceCandidates.map(({path}) => {
   return {path,references};
 });
 const noLiteralReferences = referenceInventory.filter(entry=>entry.references.length===0).map(entry=>entry.path);
+// Inventory component-specific source separately from generated embedded engines.
+// These counts identify review targets; they do not establish a vulnerability.
+const registry = JSON.parse(textSources.get('registry.json'));
+const componentSourceInventory = registry.items.map(({name}) => {
+  const path = name+'/'+name+'.js';
+  const source = textSources.get(path);
+  assert.ok(source, 'Missing component source: '+path);
+  const implementation = source.replace(/\/\/ >>> celrift core[\s\S]*?\/\/ <<< celrift core/g,'')
+    .replace(/\/\/ >>> classic motion[\s\S]*?\/\/ <<< classic motion/g,'');
+  const registrations = [...implementation.matchAll(/fx\.define\(['"]([^'"]+)['"]/g)].map(match=>match[1]);
+  assert.deepEqual(registrations,['celrift-'+name],path+': component registration');
+  const count = pattern => [...implementation.matchAll(pattern)].length;
+  return {name,path,implementationBytes:Buffer.byteLength(implementation),
+    timers:count(/\b(?:later|setTimeout|setInterval|requestAnimationFrame)\s*\(/g),
+    globalListeners:count(/\b(?:window|document)\.addEventListener\s*\(/g),
+    markupWrites:count(/\b(?:innerHTML|outerHTML)\s*=|\binsertAdjacentHTML\s*\(/g),
+    disconnectOverride:/\bdisconnectedCallback\s*\(/.test(implementation)};
+});
 let commit=null;
 try { commit=execFileSync('git',['rev-parse','HEAD'],{cwd:root,encoding:'utf8'}).trim(); } catch {}
 console.log(JSON.stringify({
   commit,files:files.length,bytes,extensions,syntax,
   identicalNonemptyFiles:[...hashes.values()].filter(paths=>paths.length>1),
   markupAndExecutionSinkInventory:sinks,
+  componentSourceInventory,
   toolAndAssetReferenceInventory:referenceInventory,
   toolsAndAssetsWithoutLiteralReferences:noLiteralReferences,
   errors,
