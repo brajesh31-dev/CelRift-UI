@@ -1035,7 +1035,7 @@ class CelRiftNavigationMenu extends CelRiftClassicMotion {
  get value(){const items=this.items,v=this.getAttribute('value');return items.some(i=>i.value===v)?v:items[0].value;}
  set value(v){this.setAttribute('value',String(v));}
  attributeChangedCallback(name){if(this.ready){if(name==='items')this.syncItems();else this.sync();}}
- sync(){const value=this.value;this.$('button[data-value]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.value===value)));}
+ sync(){const value=this.value;this.$$('button[data-value]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.value===value)));}
  syncItems(){
    const nav=this.$('nav'),focused=this.root.activeElement?.dataset.value;
    this.classicReset();this.classicControl=null;
@@ -1043,7 +1043,7 @@ class CelRiftNavigationMenu extends CelRiftClassicMotion {
      const b=document.createElement('button');b.type='button';b.dataset.value=item.value;b.textContent=item.label;return b;
    }));
    this.sync();
-   if(focused!==undefined)(this.$('button[data-value]').find(b=>b.dataset.value===focused)||this.$('button[aria-pressed=true]'))?.focus();
+   if(focused!==undefined)(this.$$('button[data-value]').find(b=>b.dataset.value===focused)||this.$('button[aria-pressed=true]'))?.focus();
  }
  setup(){
    this.syncItems();
@@ -1352,7 +1352,7 @@ class CelRiftDock extends CelRiftClassicMotion {
  get value(){const items=this.items,v=this.getAttribute('value');return items.some(i=>i.value===v)?v:items[0].value;}
  set value(v){this.setAttribute('value',String(v));}
  attributeChangedCallback(name){if(this.ready){if(name==='items')this.syncItems();else this.sync();}}
- sync(){const value=this.value;this.$('button[data-value]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.value===value)));}
+ sync(){const value=this.value;this.$$('button[data-value]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.value===value)));}
  syncItems(){
    const nav=this.$('nav'),focused=this.root.activeElement?.dataset.value;
    this.classicReset();this.classicControl=null;
@@ -1360,7 +1360,7 @@ class CelRiftDock extends CelRiftClassicMotion {
      const b=document.createElement('button');b.type='button';b.dataset.value=item.value;b.textContent=item.label;return b;
    }));
    this.sync();
-   if(focused!==undefined)(this.$('button[data-value]').find(b=>b.dataset.value===focused)||this.$('button[aria-pressed=true]'))?.focus();
+   if(focused!==undefined)(this.$$('button[data-value]').find(b=>b.dataset.value===focused)||this.$('button[aria-pressed=true]'))?.focus();
  }
  setup(){
    this.syncItems();
@@ -1529,7 +1529,7 @@ class CelRiftBottomNavigation extends CelRiftClassicMotion {
  get value(){const items=this.items,v=this.getAttribute('value');return items.some(i=>i.value===v)?v:items[0].value;}
  set value(v){this.setAttribute('value',String(v));}
  attributeChangedCallback(name){if(this.ready){if(name==='items')this.syncItems();else this.sync();}}
- sync(){const value=this.value;this.$('button[data-value]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.value===value)));}
+ sync(){const value=this.value;this.$$('button[data-value]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.value===value)));}
  syncItems(){
    const nav=this.$('nav'),focused=this.root.activeElement?.dataset.value;
    this.classicReset();this.classicControl=null;
@@ -1537,7 +1537,7 @@ class CelRiftBottomNavigation extends CelRiftClassicMotion {
      const b=document.createElement('button');b.type='button';b.dataset.value=item.value;b.textContent=item.label;return b;
    }));
    this.sync();
-   if(focused!==undefined)(this.$('button[data-value]').find(b=>b.dataset.value===focused)||this.$('button[aria-pressed=true]'))?.focus();
+   if(focused!==undefined)(this.$$('button[data-value]').find(b=>b.dataset.value===focused)||this.$('button[aria-pressed=true]'))?.focus();
  }
  setup(){
    this.syncItems();
