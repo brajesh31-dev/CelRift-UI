@@ -37,6 +37,12 @@ with sync_playwright() as p:
         page.evaluate("document.querySelector('#submit').click()")
         page.wait_for_function("submits===3")
         check(True, "host click delegates")
+        page.evaluate("""()=>{
+            const button=document.querySelector('#submit'), parent=button.parentNode;
+            button.click();button.remove();parent.append(button);
+        }""")
+        page.wait_for_timeout(100)
+        check(page.evaluate("submits") == 3, "detached and reconnected button does not submit from stale click")
         page.evaluate("document.querySelector('fieldset').disabled=true; document.querySelector('#submit').click()")
         page.wait_for_timeout(100)
         check(page.locator("#submit .btn").is_disabled() and page.evaluate("submits") == 3, "disabled fieldset")
