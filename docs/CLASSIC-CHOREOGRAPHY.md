@@ -1,4 +1,4 @@
-# Classic choreography for the Phase F components
+# Classic choreography for expanded components
 
 The choreography expansion preserves the existing classic 30 components. The 30 newer components share the classic CelRiftFX visual grammar, not an identical animation. The source of truth is [the profile inventory](../tools/classic-motion-profiles.json) and [the embedded choreography implementation](../tools/classic-choreography.js). The build stamps these into each standalone script and rebuilds the six gallery bundles, preserving zero runtime dependencies.
 
