@@ -139,15 +139,42 @@ def build(out):
 def verify_manifest(out):
     report=json.loads((out/'manifest.json').read_bytes())
     require(report['publicationEnabled'] is False and report['componentCount']==60,'Incorrect manifest guard or inventory')
-    expected={'manifest.json','SHA256SUMS.txt'}|{a['path'] for a in report['artifacts']}
+    artifacts=report['artifacts']
+    paths=[a['path'] for a in artifacts]
+    require(len(paths)==len(set(paths))==62 and paths==sorted(paths),'Duplicate or unsorted artifact inventory')
+    require(report['schemaVersion']==1 and report['exportCount']==62,'Unexpected manifest schema or export count')
+    require(report['package']=='celrift-ui' and re.fullmatch(r'[0-9]+\.[0-9]+\.[0-9]+(?:-[0-9A-Za-z.-]+)?',report['version']),'Unexpected manifest package/version')
+    prefix=f"celrift-ui-{report['version']}"
+    kinds={a['path']:a['kind'] for a in artifacts}
+    require(kinds.get(prefix+'.tgz')=='npm-local-tarball' and kinds.get(prefix+'-browser.zip')=='browser-module-zip','Unexpected full archive identity')
+    component_paths=[p for p in paths if re.fullmatch(r'components/[a-z][a-z0-9-]*\.zip',p)]
+    require(len(component_paths)==60 and all(kinds[p]=='standalone-component-zip' for p in component_paths),'Unexpected standalone archive inventory')
+    expected={'manifest.json','SHA256SUMS.txt'}|set(paths)
     actual={p.relative_to(out).as_posix() for p in out.rglob('*') if p.is_file()}
-    require(actual==expected and len(report['artifacts'])==62,'Unexpected artifact inventory')
+    require(actual==expected,'Unexpected artifact inventory')
     checks=[]
     for a in report['artifacts']:
         require(safe_path(a['path']),'Unsafe manifest path')
         p=out/a['path']
         require(not p.is_symlink() and p.resolve().is_relative_to(out.resolve()),'Unsafe artifact')
         require(record(a['path'],p.read_bytes())=={k:a[k] for k in ('path','bytes','sha256')},'Artifact checksum mismatch: '+a['path'])
+        if a['kind']=='npm-local-tarball':
+            members=read_tar(p)
+        else:
+            with zipfile.ZipFile(p) as archive:
+                infos=archive.infolist()
+                names=[i.filename for i in infos]
+                require(names==sorted(set(names)),'ZIP inventory/order mismatch: '+a['path'])
+                for info in infos:
+                    require(safe_path(info.filename) and not info.is_dir() and stat.S_ISREG(info.external_attr>>16),'Unsafe ZIP member: '+info.filename)
+                    require(info.date_time==(1980,1,1,0,0,0),'Unexpected ZIP timestamp')
+                members={info.filename:archive.read(info) for info in infos}
+                require(archive.testzip() is None,'ZIP integrity failure: '+a['path'])
+        require(a['members']==[record(n,d) for n,d in sorted(members.items())],'Archive member manifest mismatch: '+a['path'])
+        require({'LICENSE','NOTICE.md'}<=members.keys(),'Missing archive legal files: '+a['path'])
+        if a['kind']=='standalone-component-zip':
+            name=PurePosixPath(a['path']).stem
+            require(set(members)=={'LICENSE','NOTICE.md',f'{name}/{name}.js',f'{name}/{name}.d.ts',f'{name}/README.md','types/elements.d.ts'},'Standalone member inventory mismatch: '+a['path'])
         checks.append(a['sha256']+'  '+a['path']+'\n')
     checks.append(sha((out/'manifest.json').read_bytes())+'  manifest.json\n')
     require((out/'SHA256SUMS.txt').read_bytes()==''.join(checks).encode(),'Checksum list mismatch')
@@ -169,6 +196,25 @@ def main():
         with tempfile.TemporaryDirectory(prefix='celrift-repro-') as tmp:
             first=Path(tmp)/'first';second=Path(tmp)/'second'
             report=build(first);build(second);compare(first,second)
+            # Change the member metadata while keeping every outer checksum valid.
+            manifest=first/'manifest.json'
+            original=manifest.read_bytes()
+            sums=first/'SHA256SUMS.txt'
+            original_sums=sums.read_bytes()
+            tampered=json.loads(original)
+            tampered['artifacts'][0]['members'][0]['sha256']='0'*64
+            manifest.write_bytes(json_bytes(tampered))
+            sums.write_text(''.join(a['sha256']+'  '+a['path']+'\n' for a in tampered['artifacts'])+sha(manifest.read_bytes())+'  manifest.json\n',encoding='utf-8',newline='\n')
+            try:
+                verify_manifest(first)
+            except ValueError as exc:
+                require('member manifest mismatch' in str(exc),'Wrong member manifest failure')
+                print('PASS manifest rejects incorrect archive-member metadata despite valid outer checksums',flush=True)
+            else:
+                raise ValueError('Incorrect archive-member metadata was accepted')
+            finally:
+                manifest.write_bytes(original)
+                sums.write_bytes(original_sums)
             # Confirm integrity verification fails on a deliberately corrupted local copy.
             target=first/report['artifacts'][0]['path']
             target.write_bytes(target.read_bytes()+b'corrupt')
