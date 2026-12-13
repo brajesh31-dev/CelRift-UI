@@ -129,9 +129,9 @@ with tempfile.TemporaryDirectory(prefix='celrift-local-review-') as tmp:
     packdir=tmp/'pack';packdir.mkdir()
     metadata=json.loads(run(['npm','pack','--offline','--ignore-scripts','--json','--pack-destination',str(packdir)]))[0]
     tarpath=packdir/metadata['filename']
-    # npm pack includes README files in included component directories.
-    # Permit only the exact reviewed 60 component guides, not arbitrary extras.
-    expected=set(PKG['files'])|{'package.json'}|{f'{n}/README.md' for n in NAMES}
+    # All component guides and the documentation index are explicitly allowlisted.
+    ck({f'{n}/README.md' for n in NAMES}<=set(PKG['files']),'component guides explicitly allowlisted')
+    expected=set(PKG['files'])|{'package.json'}
     contents={}
     with tarfile.open(tarpath,'r:gz') as tf:
         for member in tf.getmembers():

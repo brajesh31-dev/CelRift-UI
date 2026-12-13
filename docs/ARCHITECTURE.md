@@ -30,7 +30,7 @@ flowchart TD
 
 A standalone script includes an embedded engine and its component implementation. The first compatible engine initializes the global; subsequent embedded cores register their lettering definitions and reuse it. The browser module entry and gallery both load the complete core once, then six generated bundles in registry order. Individual package subpaths retain their independent standalone scripts. The module entry does not execute on the server. Do not use both gallery bundles and standalone scripts unnecessarily.
 
-The base class creates an open shadow root; on initial connection it renders and sets up the control. On disconnect it removes its frame callback and releases associated back layers. Application event listeners and data remain application responsibilities. The native and custom control semantics are not interchangeable in every case; review each component's API and form behavior.
+The base class creates an open shadow root; on initial connection it renders and sets up the control. On disconnect it removes its frame callback and releases associated back layers. The 30 expanded components subscribe only while their classic choreography is active and release that subscription on settling. The original 30 use the existing frame model to preserve their distinct interaction behavior; further motion optimization is evaluated with per-component regression tests. Application event listeners and data remain application responsibilities. The native and custom control semantics are not interchangeable in every case; review each component's API and form behavior.
 
 ## Trust and data boundaries
 
@@ -39,3 +39,5 @@ The gallery is a static preview. A composer sends an event, an agent status simu
 ## Source of truth
 
 The registry enumerates components; the canonical engine is authoritative for generated copies. The package export map and gallery inventory must agree. Consult [component design](COMPONENT-SYSTEM.md), [build system](BUILD-SYSTEM.md), and [verification guide](VERIFICATION.md). The [license and provenance notice](../NOTICE.md) governs the preview boundary.
+
+The generated JavaScript and TypeScript entry points derive from the ordered registry. Package structure, metadata and the full and standalone archive inventories are checked independently; the build does not introduce runtime dependencies or change public component paths.

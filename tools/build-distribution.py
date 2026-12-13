@@ -81,7 +81,8 @@ def build(out):
     require(pkg['name']=='celrift-ui' and re.fullmatch(r'[0-9]+\.[0-9]+\.[0-9]+(?:-[0-9A-Za-z.-]+)?',pkg['version']),'Unexpected package name/version')
     require(len(names)==len(set(names))==60 and all(re.fullmatch(r'[a-z][a-z0-9-]*',n) for n in names),'Invalid component inventory')
     require(not any(pkg.get(key) for key in ('dependencies','optionalDependencies','peerDependencies','devDependencies')),'Unexpected package dependencies')
-    expected=set(pkg['files'])|{'package.json'}|{f'{n}/README.md' for n in names}
+    require(len(pkg['files'])==len(set(pkg['files'])) and {f'{n}/README.md' for n in names}<=set(pkg['files']),'Component guides must be explicitly allowlisted')
+    expected=set(pkg['files'])|{'package.json'}
     source={p:read_source(p,tracked) for p in sorted(expected)}
     require({'LICENSE','NOTICE.md','core.js','celrift-ui.js','celrift-ui.d.ts','core.d.ts','custom-elements.json'}<=expected,'Missing distribution files')
     for key,target in pkg['exports'].items():
@@ -153,6 +154,7 @@ def verify_manifest(out):
     actual={p.relative_to(out).as_posix() for p in out.rglob('*') if p.is_file()}
     require(actual==expected,'Unexpected artifact inventory')
     checks=[]
+    inventories={}
     for a in report['artifacts']:
         require(safe_path(a['path']),'Unsafe manifest path')
         p=out/a['path']
@@ -171,12 +173,17 @@ def verify_manifest(out):
                 members={info.filename:archive.read(info) for info in infos}
                 require(archive.testzip() is None,'ZIP integrity failure: '+a['path'])
         require(a['members']==[record(n,d) for n,d in sorted(members.items())],'Archive member manifest mismatch: '+a['path'])
+        inventories[a['path']]={n:record(n,d) for n,d in members.items()}
         require({'LICENSE','NOTICE.md'}<=members.keys(),'Missing archive legal files: '+a['path'])
         if a['kind']=='standalone-component-zip':
             name=PurePosixPath(a['path']).stem
             require(set(members)=={'LICENSE','NOTICE.md',f'{name}/{name}.js',f'{name}/{name}.d.ts',f'{name}/README.md','types/elements.d.ts'},'Standalone member inventory mismatch: '+a['path'])
         checks.append(a['sha256']+'  '+a['path']+'\n')
     checks.append(sha((out/'manifest.json').read_bytes())+'  manifest.json\n')
+    full=inventories[prefix+'.tgz']
+    require(full==inventories[prefix+'-browser.zip'],'Full archive member parity mismatch')
+    for path in component_paths:
+        require(all(full.get(name)==entry for name,entry in inventories[path].items()),'Standalone/full archive member parity mismatch: '+path)
     require((out/'SHA256SUMS.txt').read_bytes()==''.join(checks).encode(),'Checksum list mismatch')
     return report
 def compare(first,second):

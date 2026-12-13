@@ -26,11 +26,17 @@ with tempfile.TemporaryDirectory(prefix='celrift-package-manager-') as tmp:
     (app/'package.json').write_text(json.dumps({'name':'celrift-consumer-test','private':True,'type':'module','dependencies':{'celrift-ui':'file:'+str(tarball)}}))
     subprocess.run(COMMANDS[MANAGER],cwd=app,check=True)
     installed=app/'node_modules'/'celrift-ui'
+    expected=set(json.loads((ROOT/'package.json').read_text())['files'])|{'package.json'}
+    seen=set()
     with tarfile.open(tarball,'r:gz') as archive:
         for member in archive.getmembers():
             assert member.isfile() and member.name.startswith('package/')
             path=member.name[len('package/'):]
-            assert (installed/path).read_bytes()==archive.extractfile(member).read(),path
+            assert path in expected and path not in seen,path
+            seen.add(path)
+            data=archive.extractfile(member).read()
+            assert (installed/path).read_bytes()==data==(ROOT/path).read_bytes(),path
+    assert seen==expected,sorted(seen^expected)
     pkg=json.loads((installed/'package.json').read_text())
     assert pkg['private'] is True
     assert len(pkg['exports'])==62

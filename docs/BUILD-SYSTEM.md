@@ -10,7 +10,8 @@ The library uses a dependency-free Node build script rather than a bundler depen
 4. Replace the uniquely paired core markers; embed the WebP data URI between toggle frame markers.
 5. Synchronize the complete skill core.
 6. Remove the embedded core blocks from the shared implementations and group them in registry order into six ten-component bundles used by the gallery and full browser module entry.
-7. Finish validating every source before writing changed copies.
+7. Generate the full browser-module entry and TypeScript registration entry from registry order, including the complete bundle list and every component declaration.
+8. Finish validating every source before writing changed copies.
 
 ~~~sh
 node tools/build.mjs
@@ -44,3 +45,5 @@ The custom elements manifest derives from the machine-readable contract and veri
 ## Reproducible local artifacts
 
 See [local distribution artifacts](LOCAL-ARTIFACTS.md) for the deterministic ZIP and offline npm tarball builder, SHA-256 manifest and double-build gate.
+
+The package inventory is explicitly reviewed: 205 allowlisted files plus package.json, including the script, declaration and guide for each component. The structure check independently derives this inventory from the registry and reviewed shared files. New paths require intentional updates; npm auto-inclusion is never a substitute for explicit review.
