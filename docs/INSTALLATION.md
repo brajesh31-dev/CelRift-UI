@@ -2,7 +2,7 @@
 
 ## Supported development paths
 
-The [v1.0.0 GitHub Release](https://github.com/brajesh31-dev/CelRift-UI/releases/tag/v1.0.0) offers browser and standalone downloads with checksums. The [GitHub Packages package](https://github.com/users/brajesh31-dev/packages/npm/package/celrift-ui) is available separately. The checkout manifest remains private to prevent accidental publication; the package is not published to npmjs.com.
+The [v1.0.1 GitHub Release](https://github.com/brajesh31-dev/CelRift-UI/releases/tag/v1.0.1) offers browser and standalone downloads with checksums. The [GitHub Packages package](https://github.com/users/brajesh31-dev/packages/npm/package/celrift-ui) is available separately. The checkout manifest remains private to prevent accidental publication; the package is not published to npmjs.com.
 
 | Task | Required tools |
 | --- | --- |
@@ -63,11 +63,11 @@ Add this registry mapping to your project’s `.npmrc`:
 [Authenticate to the GitHub npm registry](https://docs.github.com/en/packages/working-with-a-github-packages-registry/working-with-the-npm-registry#authenticating-to-github-packages) before installing, even though the package is public. On a developer machine, use the documented personal access token (classic) with `read:packages`; do not commit tokens in project files.
 
 ~~~sh
-npm install @brajesh31-dev/celrift-ui@1.0.0
+npm install @brajesh31-dev/celrift-ui@1.0.1
 ~~~
 
 In browser code, load `@brajesh31-dev/celrift-ui` or a documented subpath such as `@brajesh31-dev/celrift-ui/button`. If you do not want registry authentication, download the browser ZIP from the GitHub Release instead.
 
 ## Install a private local checkout tarball
 
-From a clean reviewed checkout, run npm pack and note the resulting filename. In a separate disposable browser application, install that file with npm install --offline --ignore-scripts /absolute/path/to/celrift-ui-1.0.0.tgz (replace the filename with the actual candidate). Import celrift-ui or a documented subpath only in browser code. The package includes TypeScript declarations and the component guides; the full repository contains the live demos, tooling and broader engineering documentation. The local package verification command is npm run check:package. This example uses the local checkout package name, not a registry installation.
+From a clean reviewed checkout, run npm pack and note the resulting filename. In a separate disposable browser application, install that file with npm install --offline --ignore-scripts /absolute/path/to/celrift-ui-1.0.1.tgz (replace the filename with the actual candidate). Import celrift-ui or a documented subpath only in browser code. The package includes TypeScript declarations and the component guides; the full repository contains the live demos, tooling and broader engineering documentation. The local package verification command is npm run check:package. This example uses the local checkout package name, not a registry installation.

@@ -4,8 +4,8 @@ Brajesh Kumar is the sole listed author and copyright holder. On December 12, 20
 
 The [MIT License](../LICENSE) and [usage notice](../NOTICE.md) accompany all 69 runtime scripts and 60 registry entries. Run npm run check:notices after rebuilding to verify delivery.
 
-The checkout manifest remains private. The [GitHub Release](https://github.com/brajesh31-dev/CelRift-UI/releases/tag/v1.0.0) and [GitHub Packages mirror](https://github.com/users/brajesh31-dev/packages/npm/package/celrift-ui) are public and separate from npmjs.com. The Pages showcase is a moving development preview. Review new contributions and their notices before including them in a release.
+The checkout manifest remains private. The [GitHub Release](https://github.com/brajesh31-dev/CelRift-UI/releases/tag/v1.0.1) and [GitHub Packages mirror](https://github.com/users/brajesh31-dev/packages/npm/package/celrift-ui) are public and separate from npmjs.com. The Pages showcase is a moving development preview. Review new contributions and their notices before including them in a release.
 
 ## Remaining npmjs.com gate
 
-The unscoped `celrift-ui@1.0.0` package has not been published to npmjs.com. An unlisted registry name is not reserved. Recheck it and verify an authorized npm publishing identity before publication. Confirm exact-version install and integrity before advertising npm-backed CDN URLs. The author declaration is not independent provenance verification.
+The unscoped `celrift-ui@1.0.1` package has not been published to npmjs.com. An unlisted registry name is not reserved. Recheck it and verify an authorized npm publishing identity before publication. Confirm exact-version install and integrity before advertising npm-backed CDN URLs. The author declaration is not independent provenance verification.

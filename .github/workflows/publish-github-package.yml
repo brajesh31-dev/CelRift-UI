@@ -1,9 +1,14 @@
-name: Publish CelRift-UI v1.0.0 to GitHub Packages
+name: Publish stable releases to GitHub Packages
 on:
   workflow_dispatch:
+    inputs:
+      version_tag:
+        description: Existing stable GitHub Release tag
+        required: true
+        type: string
 permissions: {}
 concurrency:
-  group: celrift-ui-github-packages-v1.0.0
+  group: celrift-ui-github-packages-${{ inputs.version_tag }}
   cancel-in-progress: false
 jobs:
   publish:
@@ -14,21 +19,29 @@ jobs:
       contents: read
       packages: write
     env:
-      SOURCE_SHA: c6559f96c4c6a23539653a5b4e836affcd4ad4c5
-      RELEASE_VERSION: 1.0.0
+      RELEASE_TAG: ${{ inputs.version_tag }}
       PACKAGE_NAME: '@brajesh31-dev/celrift-ui'
       REGISTRY: https://npm.pkg.github.com/
       NODE_AUTH_TOKEN: ''
     steps:
+      - name: Verify the published stable release tag
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          [[ "$RELEASE_TAG" =~ ^v(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)$ ]]
+          gh api "repos/$GITHUB_REPOSITORY/releases/tags/$RELEASE_TAG" > "$RUNNER_TEMP/celrift-release.json"
+          node -e 'const r=require(process.argv[1]); if(r.tag_name!==process.env.RELEASE_TAG||r.prerelease||r.draft||!r.published_at) process.exit(1)' "$RUNNER_TEMP/celrift-release.json"
+          printf 'RELEASE_VERSION=%s\n' "${RELEASE_TAG#v}" >> "$GITHUB_ENV"
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
         with:
           persist-credentials: false
-          ref: refs/tags/v1.0.0
+          ref: refs/tags/${{ env.RELEASE_TAG }}
       - name: Rebuild exact tagged source and smoke-test scoped package
         shell: bash
         run: |
           set -euo pipefail
-          test "$(git rev-parse HEAD)" = "$SOURCE_SHA"
+          test "$(git rev-parse HEAD)" = "$(git rev-parse "refs/tags/$RELEASE_TAG^{commit}")"
           npm test
           npm run build:distribution -- --output "$RUNNER_TEMP/celrift-dist"
           export STAGE="$RUNNER_TEMP/celrift-github-package"

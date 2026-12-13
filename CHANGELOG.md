@@ -2,7 +2,15 @@
 
 ## Unreleased
 
-Release documentation and CI maintenance after the v1.0.0 tag.
+No changes recorded after v1.0.1.
+
+## 1.0.1
+
+- Updated pinned CI, framework, audit and browser tooling to address the dependency alerts.
+- Hardened repository scanners and removed arbitrary JavaScript from the frame recorder. The recorder now uses selector-only actions and Playwright.
+- Improved browser installation and bounded retries for transient GitHub Pages navigation failures.
+- Added stable-release automation for npm and a verified, tag-based GitHub Packages publishing workflow.
+- No changes to the 60 public components, runtime dependencies, or public exports.
 
 ## 1.0.0
 

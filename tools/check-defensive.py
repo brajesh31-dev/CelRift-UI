@@ -72,10 +72,10 @@ for p in workflows:
         continue
 
     if p=='.github/workflows/publish-github-package.yml':
-        assert re.search(r'^on:\n  workflow_dispatch:\npermissions: \{\}$', source, re.M), p+': must be manual only'
-        assert 'refs/heads/main' in source and 'refs/tags/v1.0.0' in source, p+': missing branch or tag gate'
+        assert re.search(r'^on:\n  workflow_dispatch:\n    inputs:', source, re.M) and not re.search(r'^  (?:push|pull_request|pull_request_target|schedule|release):', source, re.M), p+': must be manual only'
+        assert 'refs/heads/main' in source and 'refs/tags/' in source and 'releases/tags/$RELEASE_TAG' in source, p+': missing branch or tag gate'
         assert "github.repository == 'brajesh31-dev/CelRift-UI'" in source, p+': missing repository gate'
-        assert 'test "$(git rev-parse HEAD)" = "$SOURCE_SHA"' in source, p+': source pin is not checked'
+        assert 'refs/tags/$RELEASE_TAG^{commit}' in source, p+': source pin is not checked'
         assert "REGISTRY: https://npm.pkg.github.com/" in source and "PACKAGE_NAME: '@brajesh31-dev/celrift-ui'" in source, p+': unexpected publish destination'
         assert len(re.findall(r'^\s+packages: write$', source,re.M))==1 and not re.search(r'^\s+(?:contents|id-token|pages): write$',source,re.M), p+': unexpected write permission'
         assert len(re.findall(r'\bnpm publish\b',source))==1 and '--ignore-scripts --registry "$REGISTRY"' in source, p+': unexpected publish command'

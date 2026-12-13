@@ -117,6 +117,15 @@ jobs:
           FILE="./celrift-ui-$VERSION.tgz"
           EXPECTED="sha512-$(openssl dgst -sha512 -binary "$FILE" | openssl base64 -A)"
           npm --version | node -e 'const [a,b,c]=require("node:fs").readFileSync(0,"utf8").trim().split(".").map(Number); if(!(a>11||a===11&&(b>5||b===5&&c>=1))) process.exit(1)'
+          if ! npm view celrift-ui name --registry "$REGISTRY" --prefer-online > "$RUNNER_TEMP/npm-package.log" 2>&1; then
+            if ! grep -q 'E404' "$RUNNER_TEMP/npm-package.log"; then
+              cat "$RUNNER_TEMP/npm-package.log" >&2
+              exit 1
+            fi
+            echo 'npm publishing not attempted: establish the package with an authorized first publish, then configure Trusted Publishing.' | tee -a "$GITHUB_STEP_SUMMARY"
+            if [ "$GITHUB_EVENT_NAME" = workflow_dispatch ]; then exit 1; fi
+            exit 0
+          fi
           CURRENT="$(npm view "celrift-ui@$VERSION" dist.integrity --registry "$REGISTRY" --prefer-online 2>"$RUNNER_TEMP/npm-view.log")" || {
             if ! grep -q 'E404' "$RUNNER_TEMP/npm-view.log"; then
               cat "$RUNNER_TEMP/npm-view.log" >&2
