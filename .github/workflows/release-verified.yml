@@ -1,0 +1,105 @@
+name: Publish verified CelRift GitHub release
+on:
+  workflow_dispatch:
+    inputs:
+      version_tag:
+        description: Version tag for the exact verified main commit
+        type: string
+        required: true
+      publish:
+        description: Publish instead of only building the candidate
+        type: boolean
+        default: false
+permissions: {}
+concurrency:
+  group: celrift-ui-release
+  cancel-in-progress: false
+env:
+  RELEASE_TAG: ${{ inputs.version_tag }}
+jobs:
+  build:
+    if: github.repository == 'brajesh31-dev/CelRift-UI' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 16
+    permissions:
+      contents: read
+      actions: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce
+        with:
+          node-version: 24.14.0
+          package-manager-cache: false
+      - name: Require exact CI and clean repository state
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          [[ "$RELEASE_TAG" =~ ^v(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)$ ]]
+          test "$RELEASE_TAG" = "v$(node -p 'require("./package.json").version')"
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          for gate in codeql.yml component-check.yml content-security.yml cross-browser-check.yml             engine-check.yml framework-check.yml gallery-check.yml local-distribution-check.yml             package-managers-check.yml pages-showcase.yml performance-check.yml; do
+            gh api "repos/$GITHUB_REPOSITORY/actions/workflows/$gate/runs?head_sha=$GITHUB_SHA&event=push&status=success" --jq '.total_count' | grep -Eq '^[1-9][0-9]*$'
+          done
+          gh api --paginate "repos/$GITHUB_REPOSITORY/branches?per_page=100" --jq '.[].name' | diff -u <(printf 'main\n') -
+          test -z "$(gh api --paginate "repos/$GITHUB_REPOSITORY/issues?state=open&per_page=100" --jq '.[].number')"
+          test -z "$(gh api --paginate "repos/$GITHUB_REPOSITORY/pulls?state=open&per_page=100" --jq '.[].number')"
+      - name: Verify package and collect immutable download archives
+        run: |
+          set -euo pipefail
+          npm test
+          node tools/check-docs.mjs
+          out="$RUNNER_TEMP/celrift-built"
+          npm run build:distribution -- --output "$out"
+          mkdir -p dist
+          cp "$out"/celrift-ui-*.tgz "$out"/celrift-ui-*-browser.zip dist/
+          source="celrift-ui-${RELEASE_TAG#v}-source.zip"
+          git archive --format=zip --prefix="celrift-ui-${RELEASE_TAG#v}/" --output="$PWD/dist/$source" HEAD
+          (cd dist && sha256sum *.zip *.tgz > SHA256SUMS)
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: celrift-github-release
+          path: dist/
+          if-no-files-found: error
+      - name: Record commit-scoped verification summary
+        if: always()
+        env:
+          JOB_RESULT: ${{ job.status }}
+        run: |
+          printf '### Verification result\n\n- Commit: `%s`\n- Job: `%s`\n- Result: **%s**\n' "$GITHUB_SHA" "$GITHUB_JOB" "$JOB_RESULT" >> "$GITHUB_STEP_SUMMARY"
+  publish:
+    needs: build
+    if: inputs.publish == true
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333
+        with:
+          name: celrift-github-release
+          path: dist
+      - name: Publish only new verified GitHub Release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          (cd dist && sha256sum --check SHA256SUMS)
+          if gh release view "$RELEASE_TAG" --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
+            echo "A release already exists for $RELEASE_TAG; refusing to overwrite it." >&2
+            exit 1
+          fi
+          if ! gh api --method POST "repos/$GITHUB_REPOSITORY/git/refs" -f "ref=refs/tags/$RELEASE_TAG" -f "sha=$GITHUB_SHA" --silent; then
+            test "$(gh api "repos/$GITHUB_REPOSITORY/commits/$RELEASE_TAG" --jq '.sha')" = "$GITHUB_SHA"
+          fi
+          test "$(gh api "repos/$GITHUB_REPOSITORY/commits/$RELEASE_TAG" --jq '.sha')" = "$GITHUB_SHA"
+          gh release create "$RELEASE_TAG" --repo "$GITHUB_REPOSITORY" --verify-tag --title "CelRift UI $RELEASE_TAG" --notes "Fifty new gallery-only brushed vectors, the original artwork and components preserved, and expanded documentation. Includes umbrella and browser/source downloads." dist/*
+      - name: Record commit-scoped verification summary
+        if: always()
+        env:
+          JOB_RESULT: ${{ job.status }}
+        run: |
+          printf '### Verification result\n\n- Commit: `%s`\n- Job: `%s`\n- Result: **%s**\n' "$GITHUB_SHA" "$GITHUB_JOB" "$JOB_RESULT" >> "$GITHUB_STEP_SUMMARY"
