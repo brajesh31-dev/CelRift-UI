@@ -41,3 +41,21 @@ The gallery is a static preview. A composer sends an event, an agent status simu
 The registry enumerates components; the canonical engine is authoritative for generated copies. The package export map and gallery inventory must agree. Consult [component design](COMPONENT-SYSTEM.md), [build system](BUILD-SYSTEM.md), and [verification guide](VERIFICATION.md). The [license and provenance notice](../NOTICE.md) governs the preview boundary.
 
 The generated JavaScript and TypeScript entry points derive from the ordered registry. Package structure, metadata and the full and standalone archive inventories are checked independently; the build does not introduce runtime dependencies or change public component paths.
+
+## Lettering design boundary
+
+The supplemental Katakana catalog is a gallery-only dataset, not a renderer, package export, or component. Its intended dependency direction is from the showcase to the existing engine. Original controls and their embedded word subsets do not depend on the supplemental asset. See the [catalog contract](LETTERING-CATALOG.md) for preservation and verification requirements.
+
+~~~mermaid
+flowchart LR
+    Original["Original 38 engine definitions"] --> Words["Existing CelRiftFX word table"]
+    Supplemental["Supplemental catalog: expected 50 new vectors"] --> Register["registerWords: validate new IDs and tuples"]
+    Register --> Words
+    Showcase["Existing lettering workbench"] --> Chip["Named specimen button"]
+    Chip --> Tap["Original activation and motion path"]
+    Words --> Tap
+    Tap --> Renderer["Shared effects, cache, and canvas scheduler"]
+    Tap --> Fallback["Readable control if painting is unavailable"]
+~~~
+
+This diagram describes the planned gallery integration; the [verification record](VERIFICATION.md) is the source for commit-specific acceptance. The letters themselves never drive component state or authorization.
