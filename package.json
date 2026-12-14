@@ -274,7 +274,8 @@
     "llms-full.txt",
     "docs/README.md",
     "docs/REGISTRY.md",
-    "site/lettering-extension.js"
+    "site/lettering-extension.js",
+    "site/lettering-expansion.js"
   ],
   "scripts": {
     "build": "node tools/build.mjs",
