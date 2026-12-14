@@ -16,3 +16,11 @@ The [lettering workbench](../index.html#effects) demonstrates decorative sound-e
 - Check the existing gallery path with keyboard, pointer, and touch, including at a narrow viewport, under reduced motion, and when canvas painting cannot complete. Label and focus remain usable even when visual feedback is omitted.
 - Check that opening the lettering section or rapidly tapping buttons does not create one renderer per specimen. Compare frame traces only in comparable environments and name the browser, viewport, quality preset, and exact revision.
 - Review rights and attribution for each new vector under [NOTICE.md](../NOTICE.md); a sample visible in a private or hosted preview does not establish rights or distribution of a package. Record verified preview and channel evidence separately in [Verification](VERIFICATION.md) and [Distribution](DISTRIBUTION.md).
+
+## Supplemental artwork source
+
+[The supplemental vector source](../site/lettering-extension.js) defines 50 authored brush compositions. It generates bounded, deterministic closed outlines from pressure stops, cut edges, tapered terminals, and word-specific spacing. It does not fetch a font, import anyone else’s artwork, or require a runtime raster asset. The engine applies the same solid, hollow, or dotted finish and activation sequence as for the first 38 specimens. Each specimen has a distinct identifier and Katakana label; the short English gloss describes the motion or sound.
+
+The vector appendix is loaded only by the showcase; component entry points and existing standalone demos remain untouched. When you reach the new specimens, the appendix registers them as a single operation. The same existing intersection observer paints each card near the viewport, and both sets share one activation handler. The catalog does not create new per-card animation loops. The generated gallery tests confirm that both cohorts send identical effect options for representative solid specimens.
+
+For context on Japanese sound-symbolic words, see [The Japan Foundation's onomatopoeia learning materials](https://www.hikidasu.jpf.go.jp/en/corner/onomatopoeia/). The wording and shapes in this appendix are independent of that educational resource.
