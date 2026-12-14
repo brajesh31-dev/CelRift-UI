@@ -35,11 +35,13 @@ try:
     before=scripts(BASE) if BASE else scripts(ROOT,standalone)
     comparison_kind='comparison_checkout' if BASE else 'current_standalone_static_only'
     lettering_path='site/lettering-extension.js'
-    engine_paths=[name for name in after['paths'] if name!=lettering_path]
+    expansion_path='site/lettering-expansion.js'
+    engine_paths=[name for name in after['paths'] if name not in {lettering_path,expansion_path}]
     ck(engine_paths==['core.js',*[f'site/components-{i}.js' for i in range(1,7)]]
-       and lettering_path in after['paths'] and (BASE is not None or before['requests']==60),
-       'unchanged seven engine scripts for sixty components and one gallery-only lettering appendix')
+       and all(path in after['paths'] for path in [lettering_path,expansion_path]) and (BASE is not None or before['requests']==60),
+       'unchanged seven engine scripts for sixty components and two bounded gallery-only lettering scripts')
     ck((ROOT/lettering_path).stat().st_size<=20_480,'lettering appendix remains under 20 KiB')
+    ck((ROOT/expansion_path).stat().st_size<=12_288,'120-specimen expansion data remains under 12 KiB')
     ck(after['bytes']<before['bytes']*.35,'script byte budget below 35% of comparison payload')
     urls={'before':serve(BASE),'after':serve(ROOT)} if BASE else {'after':serve(ROOT)}
     print('COMPARISON_KIND '+comparison_kind,flush=True)
@@ -72,7 +74,7 @@ try:
                     results[key].append(row)
                     ck(not errors,f'{key} {width} trial {trial+1}: no browser exceptions')
                     if key=='after' and trial==0:
-                        ck(page.locator('.sfx-chip canvas').count()==88,'all lettering placeholders retained')
+                        ck(page.locator('.sfx-chip canvas').count()==208,'all lettering placeholders retained')
                         ck(page.locator('.sfx-chip[data-painted=true]').count()==0,'offscreen lettering does not bake during initial load')
                         ck(page.evaluate("Object.keys(CelRiftFX.words).length===38"),'supplemental lettering does not register before the gallery is reached')
                         page.locator('[data-filter=sfx]').click()
