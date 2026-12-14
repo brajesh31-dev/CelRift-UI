@@ -46,3 +46,7 @@ Quality affects backing resolution, not component layout, time advancement, sema
 setPreset accepts classic, gentle or energetic. Presets update the effect scale, spring stiffness, lettering scale and animation stepping without overriding the OS reduced-motion preference or selecting a theme. applyTune validates numeric tuning ranges and resets unknown themes to Classic Paper. setQuality accepts auto, high, balanced or low. Unsupported names return false without changing state.
 
 The scheduler partitions timers in one pass before sorting the due batch, rejects reentrant advancement, and reports callback exceptions through the browser error-reporting API (console fallback). One failing timer or draw does not stop the other callbacks; failing frame callbacks are unregistered until reconnected and failing effects are retired. Errors are counted by diagnostics. A callback failure remains a defect to fix, not a successful interaction.
+
+### Supplemental workbench catalog
+
+The 38-word original engine definition remains the baseline. The workbench can layer reviewed vectors through the public `registerWords` method without modifying the canonical tuples. Because retriggering a colliding ID can invalidate the old path and raster, the [catalog contract](LETTERING-CATALOG.md#acceptance) requires a unique-key check before registration. Art data changes the shape painted; it does not change the shared spring, timing, cache policy, activation choreography, or reduced-motion handling.
