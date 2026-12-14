@@ -33,7 +33,7 @@ const safeTrackedFile = (path,label) => {
   assert.ok(trackedPaths.has(path)&&regular(path),label+': missing tracked regular file '+path);
 };
 const pkg = JSON.parse(read('package.json'));
-const reviewedPackageRoots=['celrift-ui.js','core.js','LICENSE','NOTICE.md','README.md','making-of/README.md','custom-elements.json','celrift-ui.d.ts','core.d.ts','types/elements.d.ts','favicon.svg','CHANGELOG.md','docs/visuals/hero.svg','docs/visuals/badges.svg','docs/visuals/motion-studies.svg','llms.txt','llms-full.txt','docs/README.md','docs/REGISTRY.md'];
+const reviewedPackageRoots=['site/lettering-extension.js','celrift-ui.js','core.js','LICENSE','NOTICE.md','README.md','making-of/README.md','custom-elements.json','celrift-ui.d.ts','core.d.ts','types/elements.d.ts','favicon.svg','CHANGELOG.md','docs/visuals/hero.svg','docs/visuals/badges.svg','docs/visuals/motion-studies.svg','llms.txt','llms-full.txt','docs/README.md','docs/REGISTRY.md'];
 const reviewedPackageFiles=[...reviewedPackageRoots,...NAMES.flatMap(n=>[componentPath(n),n+'/'+n+'.d.ts',n+'/README.md']),...Array.from({length:Math.ceil(NAMES.length/10)},(_,i)=>'site/components-'+(i+1)+'.js')];
 sameSet(pkg.files,reviewedPackageFiles,'Explicit reviewed package inventory');
 assert.equal(pkg.types,'./celrift-ui.d.ts','Full-library declaration entry');
