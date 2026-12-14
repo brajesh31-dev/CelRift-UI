@@ -72,7 +72,7 @@ assert.deepEqual(entryImports,['core.js',...Array.from({length:Math.ceil(NAMES.l
 for(const path of entryImports) assert.ok(pkg.files.includes(path),'Full-library import absent from package: '+path);
 const home=read('index.html');
 const scripts=[...home.matchAll(/<script\s+src=["']\.\/([^"']+)["']/g)].map(m=>m[1]);
-assert.deepEqual(scripts,['core.js',...Array.from({length:Math.ceil(NAMES.length/10)},(_,i)=>'site/components-'+(i+1)+'.js')],'Gallery shared engine and bundle order');
+assert.deepEqual(scripts,['core.js','site/lettering-extension.js',...Array.from({length:Math.ceil(NAMES.length/10)},(_,i)=>'site/components-'+(i+1)+'.js')],'Gallery shared engine and bundle order');
 const demos=[...home.matchAll(/\{\s*id:\s*['"]([a-z0-9-]+)['"],\s*name:/g)].map(m=>m[1]);
 sameSet([...new Set(demos)],NAMES,'Gallery component inventory');
 assert.equal(demos.length,NAMES.length+1,'Expected one extra button variant demo');
