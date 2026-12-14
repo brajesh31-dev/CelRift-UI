@@ -16,3 +16,7 @@ Use a clean Git checkout and record the exact commit under review. Follow [devel
 - Review [NOTICE.md](NOTICE.md) before proposing redistribution.
 
 Security issues follow [SECURITY.md](SECURITY.md); community conduct follows [CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md).
+
+## Lettering-only changes
+
+Use the [lettering catalog checklist](docs/LETTERING-CATALOG.md) when proposing sound-effect artwork. Provide the present and expected counts, check supplemental IDs against the original catalog, and record rights without attaching uncleared material. Preserve the existing specimen tap path, effects schedule, public APIs, and standalone component count. Include a browser check with keyboard and pointer or touch, and test a reduced-motion path. For timing or cache claims, provide an exact commit and the measured environment.
