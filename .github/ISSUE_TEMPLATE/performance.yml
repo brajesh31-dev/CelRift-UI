@@ -1,0 +1,32 @@
+name: Performance report
+description: Report a measurable load, frame, or resource regression in CelRift-UI.
+body:
+  - type: markdown
+    attributes:
+      value: Use fictional data and redact private traces. For security issues follow SECURITY.md instead of this public form.
+  - type: input
+    id: revision
+    attributes:
+      label: Exact revision and affected route
+      placeholder: Commit or tag, component or lettering specimen, standalone or gallery
+    validations:
+      required: true
+  - type: textarea
+    id: environment
+    attributes:
+      label: Browser and rendering environment
+      description: Browser version, device or viewport, motion preference, quality preset, and optional throttling.
+    validations:
+      required: true
+  - type: textarea
+    id: reproduction
+    attributes:
+      label: Steps and observed impact
+      description: List repeatable steps, the expected baseline, and what actually slowed down.
+    validations:
+      required: true
+  - type: textarea
+    id: measurements
+    attributes:
+      label: Comparable measurements or redacted trace summary
+      description: Include metric, run count and comparison conditions if measured.
