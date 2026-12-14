@@ -71,3 +71,5 @@ In browser code, load `@brajesh31-dev/celrift-ui` or a documented subpath such a
 ## Install a private local checkout tarball
 
 From a clean reviewed checkout, run npm pack and note the resulting filename. In a separate disposable browser application, install that file with npm install --offline --ignore-scripts /absolute/path/to/celrift-ui-1.0.1.tgz (replace the filename with the actual candidate). Import celrift-ui or a documented subpath only in browser code. The package includes TypeScript declarations and the component guides; the full repository contains the live demos, tooling and broader engineering documentation. The local package verification command is npm run check:package. This example uses the local checkout package name, not a registry installation.
+
+Before publication, use `npm install ./celrift-ui-1.1.0.tgz` only for a locally built candidate archive; that command does not claim npmjs.com or GitHub Packages publication.
