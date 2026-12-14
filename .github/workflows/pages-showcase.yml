@@ -95,7 +95,7 @@ jobs:
           base="${PAGE_URL%/}"
           curl -fsSL --retry 5 --retry-delay 3 "$base/" -o /tmp/celrift-home.html
           grep -q 'CelRift-UI' /tmp/celrift-home.html
-          for route in core.js site/showcase.css gallery/ button/ toggle/ slider/ registry.json custom-elements.json r/registry.json r/button.json LICENSE NOTICE.md; do
+          for route in core.js site/showcase.css site/lettering-extension.js gallery/ button/ toggle/ slider/ registry.json custom-elements.json r/registry.json r/button.json LICENSE NOTICE.md; do
             curl -fsSL --retry 3 "$base/$route" -o /dev/null
           done
           curl -fsSL --retry 5 "$base/version.json" | python3 -c 'import json,os,sys; assert json.load(sys.stdin)["commit"]==os.environ["GITHUB_SHA"]'
