@@ -14,7 +14,7 @@ A browser-native collection of anime-inspired controls, cinematic feedback and i
 
 | Component library | Interactive demos | Motion collection | Runtime |
 | :---: | :---: | :---: | :---: |
-| **60 controls** | **61 demos** | **38 lettering specimens** | **Browser-native** |
+| **60 controls** | **61 demos** | **88 lettering specimens** | **Browser-native** |
 | 30 classic + 30 expanded | Live interactive examples | Vector motion artwork | No declared runtime dependencies |
 
 ## The experience
