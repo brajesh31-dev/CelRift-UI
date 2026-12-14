@@ -33,7 +33,7 @@ const safeTrackedFile = (path,label) => {
   assert.ok(trackedPaths.has(path)&&regular(path),label+': missing tracked regular file '+path);
 };
 const pkg = JSON.parse(read('package.json'));
-const reviewedPackageRoots=['site/lettering-extension.js','celrift-ui.js','core.js','LICENSE','NOTICE.md','README.md','making-of/README.md','custom-elements.json','celrift-ui.d.ts','core.d.ts','types/elements.d.ts','favicon.svg','CHANGELOG.md','docs/visuals/hero.svg','docs/visuals/badges.svg','docs/visuals/motion-studies.svg','llms.txt','llms-full.txt','docs/README.md','docs/REGISTRY.md'];
+const reviewedPackageRoots=['site/lettering-extension.js','site/lettering-expansion.js','celrift-ui.js','core.js','LICENSE','NOTICE.md','README.md','making-of/README.md','custom-elements.json','celrift-ui.d.ts','core.d.ts','types/elements.d.ts','favicon.svg','CHANGELOG.md','docs/visuals/hero.svg','docs/visuals/badges.svg','docs/visuals/motion-studies.svg','llms.txt','llms-full.txt','docs/README.md','docs/REGISTRY.md'];
 const reviewedPackageFiles=[...reviewedPackageRoots,...NAMES.flatMap(n=>[componentPath(n),n+'/'+n+'.d.ts',n+'/README.md']),...Array.from({length:Math.ceil(NAMES.length/10)},(_,i)=>'site/components-'+(i+1)+'.js')];
 sameSet(pkg.files,reviewedPackageFiles,'Explicit reviewed package inventory');
 assert.equal(pkg.types,'./celrift-ui.d.ts','Full-library declaration entry');
@@ -72,7 +72,7 @@ assert.deepEqual(entryImports,['core.js',...Array.from({length:Math.ceil(NAMES.l
 for(const path of entryImports) assert.ok(pkg.files.includes(path),'Full-library import absent from package: '+path);
 const home=read('index.html');
 const scripts=[...home.matchAll(/<script\s+src=["']\.\/([^"']+)["']/g)].map(m=>m[1]);
-assert.deepEqual(scripts,['core.js','site/lettering-extension.js',...Array.from({length:Math.ceil(NAMES.length/10)},(_,i)=>'site/components-'+(i+1)+'.js')],'Gallery shared engine and bundle order');
+assert.deepEqual(scripts,['core.js','site/lettering-expansion.js','site/lettering-extension.js',...Array.from({length:Math.ceil(NAMES.length/10)},(_,i)=>'site/components-'+(i+1)+'.js')],'Gallery shared engine and bundle order');
 const demos=[...home.matchAll(/\{\s*id:\s*['"]([a-z0-9-]+)['"],\s*name:/g)].map(m=>m[1]);
 sameSet([...new Set(demos)],NAMES,'Gallery component inventory');
 assert.equal(demos.length,NAMES.length+1,'Expected one extra button variant demo');
