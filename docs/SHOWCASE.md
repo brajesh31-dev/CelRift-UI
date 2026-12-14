@@ -1,6 +1,6 @@
 # Showcase experience
 
-The public GitHub Pages development preview includes 60 components, 61 interactive demos, the motion lab and 88 vector lettering specimens. The showcase preserves the component source, classic effects and gallery delivery order while improving navigation and integration workflows.
+The public GitHub Pages development preview includes 60 components, 61 interactive demos, the motion lab and 208 vector lettering specimens. The showcase preserves the component source, classic effects and gallery delivery order while improving navigation and integration workflows.
 
 ## Discovery and installation
 
