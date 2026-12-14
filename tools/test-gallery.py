@@ -49,8 +49,31 @@ try:
             page.goto(base,wait_until='load')
             page.screenshot(path=str(OUT/f'homepage-{width}.png'),animations='disabled')
             ck(page.locator('#grid-v2 > .card:visible, #grid-v1 > .card:visible').count()==61,f'{width}: all 61 demos visible')
-            ck(page.locator('.sfx-chip').count()==38,f'{width}: 38 lettering buttons')
-            ck(page.locator('.sfx-chip canvas').count()==38,f'{width}: 38 lettering canvases')
+            ck(page.locator('.sfx-chip').count()==88,f'{width}: 88 lettering buttons')
+            ck(page.locator('.sfx-chip canvas').count()==88,f'{width}: 88 lettering canvases')
+            ck(page.locator('.sfx-chip').evaluate_all("(buttons)=>new Set(buttons.map(b=>b.dataset.word)).size===88"),f'{width}: unique lettering IDs')
+            ck(page.locator('.sfx-chip[data-word^="brush-"]').count()==50,f'{width}: exactly 50 new lettering IDs')
+            page.evaluate("""() => {
+                const fx=window.CelRiftFX;
+                const snapshots=Object.entries(fx.words).filter(([id])=>!id.startsWith('brush-'));
+                const original=JSON.stringify(snapshots);
+                if(snapshots.length!==38||!CelRiftLetteringExtension.register(fx)) throw Error('Unexpected lettering inventory');
+                if(JSON.stringify(Object.entries(fx.words).filter(([id])=>!id.startsWith('brush-')))!==original) throw Error('Original lettering mutated');
+                window.letteringTriggers=[];
+                for(const name of ['sfx','ticks']){
+                    const call=fx[name];
+                    fx[name]=(...args)=>{letteringTriggers.push([name,...args]);return call(...args);};
+                }
+            }""")
+            page.locator('.sfx-chip[data-word="dogon"]').press('Enter')
+            page.locator('.sfx-chip[data-word="brush-dosun"]').press('Enter')
+            ck(page.evaluate("""() => {
+                const [a,b,c,d]=letteringTriggers;
+                return a[0]==='sfx'&&b[0]==='ticks'&&c[0]==='sfx'&&d[0]==='ticks'
+                  && JSON.stringify(a.at(-1))===JSON.stringify(c.at(-1))
+                  && JSON.stringify(b.at(-1))===JSON.stringify(d.at(-1));
+            }"""),f'{width}: exact shared keyboard choreography')
+
             ck(page.evaluate("names=>names.every(n=>customElements.get('celrift-'+n)&&document.querySelector('celrift-'+n).ready)",NAMES),f'{width}: all 60 components initialized')
             ck(page.locator('#quickstart-component option').count()==60,f'{width}: quickstart component options')
             for n in NAMES:
