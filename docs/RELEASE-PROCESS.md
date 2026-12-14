@@ -26,7 +26,7 @@ The [v1.0.0 GitHub Release](https://github.com/brajesh31-dev/CelRift-UI/releases
 
 ### Release highlights
 
-CelRift-UI offers 60 browser-native components, 61 interactive demos, 88 lettering specimens, the CelRiftFX engine, standalone scripts and a shared browser entry. The candidate includes native input and keyboard behavior, reduced-motion support, typed events, framework consumer fixtures, and the hosted component registry. See the [changelog](../CHANGELOG.md) for the development history and the [verification record](VERIFICATION.md) for measured scope.
+CelRift-UI offers 60 browser-native components, 61 interactive demos, 208 lettering specimens, the CelRiftFX engine, standalone scripts and a shared browser entry. The candidate includes native input and keyboard behavior, reduced-motion support, typed events, framework consumer fixtures, and the hosted component registry. See the [changelog](../CHANGELOG.md) for the development history and the [verification record](VERIFICATION.md) for measured scope.
 
 ### Migration from the development baseline
 
