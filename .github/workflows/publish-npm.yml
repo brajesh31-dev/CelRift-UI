@@ -1,7 +1,5 @@
 name: Publish stable releases to npm
 on:
-  release:
-    types: [published]
   workflow_dispatch:
     inputs:
       version_tag:
@@ -15,15 +13,15 @@ on:
 
 permissions: {}
 concurrency:
-  group: celrift-npm-${{ github.event.release.tag_name || inputs.version_tag }}
+  group: celrift-npm-${{ inputs.version_tag }}
   cancel-in-progress: false
 env:
-  RELEASE_TAG: ${{ github.event.release.tag_name || inputs.version_tag }}
+  RELEASE_TAG: ${{ inputs.version_tag }}
   REGISTRY: https://registry.npmjs.org/
 
 jobs:
   build:
-    if: github.repository == 'brajesh31-dev/CelRift-UI' && ((github.event_name == 'release' && !github.event.release.prerelease && !github.event.release.draft) || (github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main'))
+    if: github.repository == 'brajesh31-dev/CelRift-UI' && github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main'
     runs-on: ubuntu-24.04
     timeout-minutes: 15
     permissions:
@@ -48,9 +46,6 @@ jobs:
       - name: Build and verify the exact tagged package
         run: |
           set -euo pipefail
-          if [ "$GITHUB_EVENT_NAME" = release ]; then
-            test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
-          fi
           npm test
           npm run build:distribution -- --output "$RUNNER_TEMP/celrift-npm-dist"
           export STAGE="$RUNNER_TEMP/celrift-npm-stage"
@@ -113,7 +108,7 @@ jobs:
 
   publish:
     needs: verify-artifact
-    if: github.event_name == 'release' || inputs.publish == true
+    if: inputs.publish == true
     runs-on: ubuntu-24.04
     timeout-minutes: 8
     permissions:
@@ -142,8 +137,7 @@ jobs:
               exit 1
             fi
             echo 'npm publishing not attempted: establish the package with an authorized first publish, then configure Trusted Publishing.' | tee -a "$GITHUB_STEP_SUMMARY"
-            if [ "$GITHUB_EVENT_NAME" = workflow_dispatch ]; then exit 1; fi
-            exit 0
+            exit 1
           fi
           CURRENT="$(npm view "celrift-ui@$VERSION" dist.integrity --registry "$REGISTRY" --prefer-online 2>"$RUNNER_TEMP/npm-view.log")" || {
             if ! grep -q 'E404' "$RUNNER_TEMP/npm-view.log"; then
