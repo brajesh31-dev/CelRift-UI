@@ -130,7 +130,7 @@ const candidateVersion=packageMeta.version;
 assert.ok(/^\d+\.\d+\.\d+$/.test(candidateVersion),'Invalid stable target version');
 assert.ok(read('CITATION.cff').split('\n').includes('version: '+candidateVersion),'Citation version drift');
 assert.ok(read('CHANGELOG.md').split('\n').includes('## '+candidateVersion),'Version changelog missing');
-assert.ok(read('README.md').includes('/releases/tag/v'+candidateVersion+ ')'),'README GitHub Release version drift');
+assert.ok(read('README.md').includes('/releases/tag/v'+candidateVersion+ ')')||read('README.md').includes('**Release candidate: `v'+candidateVersion+'`.'),'README must distinguish the candidate from the published release');
 assert.ok(read('docs/INSTALLATION.md').includes('celrift-ui-'+candidateVersion+'.tgz'),'Installation example version drift');
 assert.equal(packageMeta.private,true,'Publication must stay guarded');
 console.log('PASS: stable target '+candidateVersion+' synchronized; checkout package remains private');
