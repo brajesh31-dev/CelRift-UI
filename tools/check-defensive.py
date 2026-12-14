@@ -60,9 +60,10 @@ for p in workflows:
         assert re.fullmatch(r'[^@\s]+@[a-f0-9]{40}',action),p+': unpinned action'
     assert 'persist-credentials: false' in source,p+': checkout credentials not disabled'
     if p=='.github/workflows/publish-npm.yml':
-        assert re.search(r'^on:\n  release:\n    types: \[published\]\n  workflow_dispatch:', source, re.M), p+': wrong release triggers'
-        assert not re.search(r'^  (?:push|pull_request|pull_request_target|schedule):', source, re.M), p+': unexpected trigger'
-        assert "github.repository == 'brajesh31-dev/CelRift-UI'" in source and 'github.event.release.prerelease' in source, p+': missing repository or stable-release gate'
+        assert re.search(r'^on:\n  workflow_dispatch:\n    inputs:', source, re.M), p+': public npm must be manually dispatched'
+        assert not re.search(r'^  (?:push|pull_request|pull_request_target|schedule|release):', source, re.M), p+': unexpected trigger'
+        assert "github.repository == 'brajesh31-dev/CelRift-UI'" in source and "github.ref == 'refs/heads/main'" in source, p+': missing repository or main branch gate'
+        assert re.search(r'^      publish:\n(?:^        [^\n]+\n)*?^        default: false$', source, re.M) and 'if: inputs.publish == true' in source, p+': npm publishing must explicitly opt in'
         assert 'refs/tags/' in source and 'releases/tags/$RELEASE_TAG' in source, p+': missing tag verification'
         assert 'REGISTRY: https://registry.npmjs.org/' in source, p+': unexpected publish destination'
         assert len(re.findall(r'^\s+id-token: write$', source, re.M))==1 and not re.search(r'^\s+(?:contents|packages|pages): write$', source, re.M), p+': unexpected write permissions'
