@@ -34,13 +34,18 @@ try:
     standalone=[item['name']+'/'+item['name']+'.js' for item in json.loads((ROOT/'registry.json').read_text())['items']]
     before=scripts(BASE) if BASE else scripts(ROOT,standalone)
     comparison_kind='comparison_checkout' if BASE else 'current_standalone_static_only'
-    ck(after['requests']==7 and (BASE is not None or before['requests']==60),'shared engine uses seven script files for sixty components')
+    lettering_path='site/lettering-extension.js'
+    engine_paths=[name for name in after['paths'] if name!=lettering_path]
+    ck(engine_paths==['core.js',*[f'site/components-{i}.js' for i in range(1,7)]]
+       and lettering_path in after['paths'] and (BASE is not None or before['requests']==60),
+       'unchanged seven engine scripts for sixty components and one gallery-only lettering appendix')
+    ck((ROOT/lettering_path).stat().st_size<=20_480,'lettering appendix remains under 20 KiB')
     ck(after['bytes']<before['bytes']*.35,'script byte budget below 35% of comparison payload')
     urls={'before':serve(BASE),'after':serve(ROOT)} if BASE else {'after':serve(ROOT)}
     print('COMPARISON_KIND '+comparison_kind,flush=True)
     results={k:[] for k in urls}
     with sync_playwright() as p:
-        browser=p.chromium.launch()
+        browser=p.chromium.launch(**({'executable_path':os.environ['CHROME']} if os.environ.get('CHROME') else {}))
         for width,height in [(1440,900),(390,844)]:
             for trial in range(3):
                 for key in ((['before','after'] if trial%2==0 else ['after','before']) if BASE else ['after']):
@@ -67,8 +72,9 @@ try:
                     results[key].append(row)
                     ck(not errors,f'{key} {width} trial {trial+1}: no browser exceptions')
                     if key=='after' and trial==0:
-                        ck(page.locator('.sfx-chip canvas').count()==38,'all lettering placeholders retained')
+                        ck(page.locator('.sfx-chip canvas').count()==88,'all lettering placeholders retained')
                         ck(page.locator('.sfx-chip[data-painted=true]').count()==0,'offscreen lettering does not bake during initial load')
+                        ck(page.evaluate("Object.keys(CelRiftFX.words).length===38"),'supplemental lettering does not register before the gallery is reached')
                         page.locator('[data-filter=sfx]').click()
                         page.locator('#effects').scroll_into_view_if_needed()
                         page.wait_for_function("document.querySelectorAll('.sfx-chip[data-painted=true]').length>0")
