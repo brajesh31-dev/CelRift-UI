@@ -69,7 +69,7 @@
     </div>
   </header>
   <section class="stats" aria-label="Library statistics">
-    <div><strong>60</strong><span>Standalone components</span></div><div><strong>61</strong><span>Interactive demos</span></div><div><strong>88</strong><span>Vector SFX words</span></div><div><strong>0</strong><span>Runtime dependencies</span></div>
+    <div><strong>60</strong><span>Standalone components</span></div><div><strong>61</strong><span>Interactive demos</span></div><div><strong>208</strong><span>Vector SFX words</span></div><div><strong>0</strong><span>Runtime dependencies</span></div>
   </section>
   <main id="library" tabindex="-1">
     <div class="section-heading"><div><p class="eyebrow">01 / Component library</p><h2>Find your next interaction.</h2><p>Try each component in place, filter by purpose, or open a dedicated demo and API reference.</p></div><a class="pill" href="./registry.json">View registry ↗</a></div>
@@ -103,7 +103,7 @@
         <div class="control-actions"><button type="button" class="pill" id="fx-preview">Test impact</button><button type="button" class="pill" id="fx-reset">Reset motion</button></div>
       </div>
     </section>
-    <div class="sec-head" data-sec="sfx" id="effects"><div><p class="eyebrow">03 / Vector lettering</p><h2>Manga sound effects.</h2></div><span>88 brushed vector words — tap to preview</span></div>
+    <div class="sec-head" data-sec="sfx" id="effects"><div><p class="eyebrow">03 / Vector lettering</p><h2>Manga sound effects.</h2></div><span>208 brushed vector words — tap to preview</span></div>
     <section class="sfx-bar" data-sec="sfx" aria-label="Katakana lettering samples"><div class="sfx-grid" id="sfxGrid"></div></section>
     <section class="install" id="quickstart" aria-label="Install CelRift UI">
       <p class="eyebrow">04 / Developer quickstart</p><h2>One file. Start anywhere.</h2><p class="install-intro">Use a standalone browser script today. Keep the <a href="./LICENSE">MIT notice</a> when redistributing; the standalone scripts already include it. See <a href="./NOTICE.md">provenance and distribution notices</a>. Package publication and consumer verification are separate release phases.</p>
@@ -134,6 +134,7 @@
 
 <!-- Shared engine and generated gallery-only component bundles -->
 <script src="./core.js"></script>
+<script src="./site/lettering-expansion.js"></script>
 <script src="./site/lettering-extension.js"></script>
 <script src="./site/components-1.js"></script>
 <script src="./site/components-2.js"></script>
@@ -443,7 +444,7 @@ quickstartSelect.addEventListener('change',updateQuickstart);
   ];
   const grid = document.getElementById('sfxGrid');
   const extension = window.CelRiftLetteringExtension;
-  const ready = id => !id.startsWith('brush-') || extension?.register(fx);
+  const ready = id => !/^(?:brush-|exp-)/.test(id) || extension?.register(fx,id);
   const paintPreview = btn => {
     if (btn.dataset.painted === 'true' || !ready(btn.dataset.word)) return;
     const style = btn.dataset.letterStyle;
@@ -471,7 +472,7 @@ quickstartSelect.addEventListener('change',updateQuickstart);
     const c = document.createElement('canvas'); c.width = 192; c.height = 88;
     c.setAttribute('aria-hidden','true'); btn.append(c);
     const lbl = document.createElement('span');
-    lbl.textContent = `${id.replace(/^brush-/, "")} · ${jp}`;
+    lbl.textContent = `${id.replace(/^(?:brush-|exp-)/, "")} · ${jp}`;
     if (meaning) btn.title = meaning;
     btn.append(lbl);
     btn.addEventListener('click', () => {
