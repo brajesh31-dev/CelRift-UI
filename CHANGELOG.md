@@ -2,7 +2,14 @@
 
 ## Unreleased
 
-No changes recorded after v1.0.1.
+No unreleased changes recorded.
+
+## 1.1.0
+
+- Add 50 gallery-only brushed Katakana sound-effect specimens, for 88 total. The original 38 vectors and existing activation choreography are unchanged.
+- Add the lettering catalog, animation and architecture flowcharts, and documentation, accessibility and performance issue forms.
+- Verify vector render parity, shared pointer/keyboard activation, reduced motion, mobile layouts, lazy lettering and viewport performance.
+- Add automatic history-secret and tracked-file malware checks. Keep all 60 original controls, 61 demos, and existing runtime exports unchanged.
 
 ## 1.0.1
 
