@@ -1,0 +1,25 @@
+name: Documentation report
+description: Report an inaccurate example, missing explanation, or broken documentation link.
+body:
+  - type: markdown
+    attributes:
+      value: Do not share secrets or private traces. Security issues follow SECURITY.md.
+  - type: input
+    id: location
+    attributes:
+      label: File or URL, heading and revision
+      placeholder: docs/ENGINE-API.md, heading, exact commit or version
+    validations:
+      required: true
+  - type: textarea
+    id: mismatch
+    attributes:
+      label: What is inaccurate or missing?
+      description: Identify the current instruction, the expected correction, and the behavior you observed if applicable.
+    validations:
+      required: true
+  - type: textarea
+    id: evidence
+    attributes:
+      label: Evidence or proposed wording
+      description: A link to the public contract, a redacted example, or corrected text is useful.
