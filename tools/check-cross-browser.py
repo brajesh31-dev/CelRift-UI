@@ -91,11 +91,11 @@ def audit(page, kind, width, motion, failed):
         for(const key of contract.engine.methods)if(typeof fx[key]!=='function')failures.push('engine method '+key);
         for(const key of contract.engine.properties)if(!(key in fx))failures.push('engine property '+key);
       }
-      return {failures,cards:document.querySelectorAll('#grid-v1 > .card,#grid-v2 > .card').length,words:document.querySelectorAll('.sfx-chip').length,addedWords:document.querySelectorAll('.sfx-chip[data-word^="brush-"]').length,calm:fx?.calm,scroll:document.documentElement.scrollWidth,width:document.documentElement.clientWidth};
+      return {failures,cards:document.querySelectorAll('#grid-v1 > .card,#grid-v2 > .card').length,words:document.querySelectorAll('.sfx-chip').length,addedWords:document.querySelectorAll('.sfx-chip[data-word^="brush-"]').length,expandedWords:document.querySelectorAll('.sfx-chip[data-word^="exp-"]').length,calm:fx?.calm,scroll:document.documentElement.scrollWidth,width:document.documentElement.clientWidth};
     }""",CONTRACT)
     label=f'{kind} {width} {motion}'
     ck(not result['failures'],label+' all 60 API contracts: '+str(result['failures']))
-    ck(result['cards']==61 and result['words']==88 and result['addedWords']==50,label+' gallery inventory')
+    ck(result['cards']==61 and result['words']==208 and result['addedWords']==50 and result['expandedWords']==120,label+' gallery inventory')
     ck(result['calm']==(motion=='reduce'),label+' reduced-motion state')
     ck(result['scroll']<=result['width']+2,label+' gallery horizontal geometry '+str(result))
     quality=page.evaluate("""()=>{
