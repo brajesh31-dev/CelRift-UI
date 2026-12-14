@@ -71,6 +71,17 @@ for p in workflows:
         assert 'sha256sum --check SHA256SUMS' in source and 'Verified npm registry integrity' in source, p+': missing integrity gates'
         continue
 
+    if p=='.github/workflows/release-verified.yml':
+        assert re.search(r'^on:\n  workflow_dispatch:\n    inputs:',source,re.M),p+': GitHub release must be manually dispatched'
+        assert not re.search(r'^  (?:push|pull_request|pull_request_target|schedule|release):',source,re.M),p+': unexpected trigger'
+        assert "github.repository == 'brajesh31-dev/CelRift-UI'" in source and "github.ref == 'refs/heads/main'" in source,p+': missing repository and branch gate'
+        assert len(re.findall(r'^\s+contents: write$',source,re.M))==1 and not re.search(r'^\s+(?:packages|pages|id-token): write$',source,re.M),p+': write permission outside GitHub release scope'
+        assert 'needs: build' in source and 'if: inputs.publish == true' in source,p+': missing approval switch or successful build dependency'
+        assert 'head_sha=$GITHUB_SHA&event=push&status=success' in source and 'sha256sum --check SHA256SUMS' in source,p+': missing final CI or artifact integrity gate'
+        assert 'gh release create "$RELEASE_TAG"' in source and '--verify-tag' in source and not re.search(r'\bnpm publish\b',source),p+': unexpected publish command'
+        assert 'GITHUB_STEP_SUMMARY' in source and 'JOB_RESULT: ${{ job.status }}' in source,p+': missing commit-scoped result'
+        continue
+
     if p=='.github/workflows/publish-github-package.yml':
         assert re.search(r'^on:\n  workflow_dispatch:\n    inputs:', source, re.M) and not re.search(r'^  (?:push|pull_request|pull_request_target|schedule|release):', source, re.M), p+': must be manual only'
         assert 'refs/heads/main' in source and 'refs/tags/' in source and 'releases/tags/$RELEASE_TAG' in source, p+': missing branch or tag gate'
