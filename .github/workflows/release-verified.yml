@@ -96,7 +96,7 @@ jobs:
             test "$(gh api "repos/$GITHUB_REPOSITORY/commits/$RELEASE_TAG" --jq '.sha')" = "$GITHUB_SHA"
           fi
           test "$(gh api "repos/$GITHUB_REPOSITORY/commits/$RELEASE_TAG" --jq '.sha')" = "$GITHUB_SHA"
-          gh release create "$RELEASE_TAG" --repo "$GITHUB_REPOSITORY" --verify-tag --title "CelRift UI $RELEASE_TAG" --notes "Fifty new gallery-only brushed vectors, the original artwork and components preserved, and expanded documentation. Includes umbrella and browser/source downloads." dist/*
+          gh release create "$RELEASE_TAG" --repo "$GITHUB_REPOSITORY" --verify-tag --title "CelRift UI $RELEASE_TAG" --notes "170 new gallery-only brushed vectors (208 total), the original 38 specimens and 60 UI components preserved, and expanded documentation. Includes umbrella and browser/source downloads." dist/*
       - name: Record commit-scoped verification summary
         if: always()
         env:
