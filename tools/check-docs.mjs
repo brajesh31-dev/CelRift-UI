@@ -3,7 +3,7 @@ import { existsSync, readFileSync, statSync } from 'node:fs';
 import { join, resolve, relative, isAbsolute, dirname } from 'node:path';
 import { root } from './project.mjs';
 
-const guides = ["ARCHITECTURE.md","INSTALLATION.md","GETTING-STARTED.md","DEVELOPMENT.md","ANIMATION-ENGINE.md","COMPONENT-SYSTEM.md","BUILD-SYSTEM.md","THEMING.md","PERFORMANCE.md","INTEGRATION.md","DEPLOYMENT.md","TROUBLESHOOTING.md","COMPATIBILITY.md","FAQ.md","ROADMAP.md"];
+const guides = ["ARCHITECTURE.md","INSTALLATION.md","GETTING-STARTED.md","DEVELOPMENT.md","ANIMATION-ENGINE.md","COMPONENT-SYSTEM.md","BUILD-SYSTEM.md","THEMING.md","PERFORMANCE.md","INTEGRATION.md","DEPLOYMENT.md","TROUBLESHOOTING.md","COMPATIBILITY.md","FAQ.md","ROADMAP.md","LETTERING-CATALOG.md"];
 const read = p => readFileSync(join(root,p),'utf8');
 const index = read('docs/README.md');
 const all = [...guides.map(n=>'docs/'+n),'docs/README.md','docs/COMPONENT-API.md','docs/ENGINE-API.md','CONTRIBUTING.md','SECURITY.md','CODE_OF_CONDUCT.md','SUPPORT.md','docs/RELEASE-BLOCKERS.md','docs/VERIFICATION.md','docs/FRAMEWORKS.md','docs/TYPESCRIPT-API.md','docs/CLASSIC-CHOREOGRAPHY.md','docs/LOCAL-ARTIFACTS.md','docs/TESTING.md','docs/RUNTIME-HARDENING.md','docs/SHOWCASE.md','docs/REGISTRY.md'];
@@ -19,9 +19,19 @@ for(const p of all){
   for(const m of prose.matchAll(/\]\(([^)\s]+)\)/g)){
     const target=m[1];
     if(/^https?:\/\//.test(target))continue;
-    const full=resolve(root,dirname(p),target);
+    const split=target.indexOf('#');
+    const file=split<0?target:target.slice(0,split);
+    const fragment=split<0?'':decodeURIComponent(target.slice(split+1));
+    const full=file?resolve(root,dirname(p),decodeURIComponent(file)):resolve(root,p);
     const rel=relative(root,full);
     assert.ok(!isAbsolute(rel)&&!rel.startsWith('..')&&existsSync(full)&&statSync(full).isFile(),p+': invalid local link '+target);
+    if(fragment){
+      const dest=readFileSync(full,'utf8');
+      const slug=text=>text.toLowerCase().replace(/[^\p{L}\p{N}_ -]/gu,'').trim().replace(/ +/g,'-');
+      const headings=[...dest.matchAll(/^#{1,6} +(.+)$/gm)].map(match=>slug(match[1]));
+      const identifiers=[...dest.matchAll(/\bid=["']([^"']+)["']/g)].map(match=>match[1]);
+      assert.ok(headings.includes(fragment)||identifiers.includes(fragment),p+': missing local fragment '+target);
+    }
     links++;
   }
 }
