@@ -1,6 +1,6 @@
 {
   "name": "celrift-ui",
-  "version": "1.0.1",
+  "version": "1.1.0",
   "description": "CelRift-UI — anime-inspired animated Web Components and CelRiftFX, maintained by Brajesh Kumar.",
   "type": "module",
   "main": "./celrift-ui.js",
@@ -273,7 +273,8 @@
     "llms.txt",
     "llms-full.txt",
     "docs/README.md",
-    "docs/REGISTRY.md"
+    "docs/REGISTRY.md",
+    "site/lettering-extension.js"
   ],
   "scripts": {
     "build": "node tools/build.mjs",
