@@ -1,0 +1,27 @@
+name: Accessibility report
+description: Report a barrier involving focus, keyboard, reduced motion, or assistive technology.
+body:
+  - type: markdown
+    attributes:
+      value: Share no private content, accounts or accessibility recordings containing personal data. Security issues follow SECURITY.md.
+  - type: input
+    id: revision
+    attributes:
+      label: Exact revision and control or page
+      placeholder: Commit or tag, affected route, control or lettering label
+    validations:
+      required: true
+  - type: textarea
+    id: environment
+    attributes:
+      label: Browser, input, preferences, and assistive technology if relevant
+      description: Include platform/version and whether keyboard, pointer, touch, zoom, forced colors, or reduced motion were involved.
+    validations:
+      required: true
+  - type: textarea
+    id: barrier
+    attributes:
+      label: Reproduction, expected outcome and actual barrier
+      description: Include the first step that blocks progress and any alternative path you were able to use.
+    validations:
+      required: true
