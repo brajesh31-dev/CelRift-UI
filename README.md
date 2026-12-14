@@ -17,6 +17,8 @@ A browser-native collection of anime-inspired controls, cinematic feedback and i
 | **60 controls** | **61 demos** | **88 lettering specimens** | **Browser-native** |
 | 30 classic + 30 expanded | Live interactive examples | Vector motion artwork | No declared runtime dependencies |
 
+**Release candidate: `v1.1.0`.** This checkout contains the expanded 88-specimen lettering preview. The latest published package is separate from this candidate; use the release link above for verified downloads.
+
 ## The experience
 
 ![Four illustrated interaction studies: button impact, slider spring, dialog entry and carousel flow](docs/visuals/motion-studies.svg)
