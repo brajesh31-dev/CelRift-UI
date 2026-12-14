@@ -10,6 +10,7 @@ Engineering reference for the existing CelRift-UI development preview: 60 compon
 | [DEVELOPMENT](DEVELOPMENT.md) | Development workflow |
 | [ANIMATION ENGINE](ANIMATION-ENGINE.md) | CelRiftFX animation engine internals |
 | [COMPONENT SYSTEM](COMPONENT-SYSTEM.md) | Component system |
+| [LETTERING CATALOG](LETTERING-CATALOG.md) | Original and supplemental vector artwork boundaries |
 | [BUILD SYSTEM](BUILD-SYSTEM.md) | Build system and generated assets |
 | [THEMING](THEMING.md) | Theming and customization |
 | [PERFORMANCE](PERFORMANCE.md) | Performance engineering |
@@ -32,7 +33,7 @@ Engineering reference for the existing CelRift-UI development preview: 60 compon
 | --- | --- |
 | Build a first interface | [Installation](INSTALLATION.md), [getting started](GETTING-STARTED.md), [component API](COMPONENT-API.md), [theming](THEMING.md) |
 | Integrate a framework | [Frameworks](FRAMEWORKS.md), [TypeScript](TYPESCRIPT-API.md), [integration](INTEGRATION.md) |
-| Modify motion | [Animation engine](ANIMATION-ENGINE.md), [engine API](ENGINE-API.md), [classic choreography](CLASSIC-CHOREOGRAPHY.md) |
+| Modify motion | [Animation engine](ANIMATION-ENGINE.md), [engine API](ENGINE-API.md), [classic choreography](CLASSIC-CHOREOGRAPHY.md), [lettering catalog](LETTERING-CATALOG.md) |
 | Maintain the library | [Architecture](ARCHITECTURE.md), [component system](COMPONENT-SYSTEM.md), [development](DEVELOPMENT.md), [build system](BUILD-SYSTEM.md) |
 | Prepare a release | [Testing](TESTING.md), [distribution](DISTRIBUTION.md), [release process](RELEASE-PROCESS.md), [release requirements](RELEASE-BLOCKERS.md) |
 
