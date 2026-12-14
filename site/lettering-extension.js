@@ -31,6 +31,8 @@
     ナ:[[[13,40,7],[87,35,17]],[[57,12,9],[57,54,20],[48,76,18],[28,91,4]]],
     ニ:[[[25,32,8],[75,26,18]],[[11,76,8],[88,69,19]]],
     ノ:[[[77,16,7],[67,45,21],[52,68,21],[18,91,4]]],
+    ネ:[[[42,11,7],[57,25,10]],[[18,42,7],[79,33,15],[59,56,20],[36,73,16],[17,81,4]],[[53,59,9],[53,90,14]],[[61,58,8],[82,72,12]]],
+    ヌ:[[[17,28,7],[81,20,16],[67,50,20],[47,72,19],[19,88,4]],[[34,47,8],[59,63,17],[83,81,7]]],
     ハ:[[[38,22,8],[31,53,19],[12,81,5]],[[64,24,8],[73,52,16],[87,78,8]]],
     ヒ:[[[20,19,8],[20,64,17],[34,79,17],[80,79,9]],[[22,48,9],[54,38,17],[75,28,7]]],
     フ:[[[15,27,7],[87,22,16],[72,48,22],[57,69,18],[30,90,4]]],
@@ -185,15 +187,26 @@
     return [width,height,path];
   }
   const retainedFinishes = new Set(['ton-ton','goro-goro','doki-doki','pachi-pachi','pika-pika','potsu-potsu','fuwafuwa','yura-yura','zaa-zaa','kira-kira']);
-  const rows=Object.freeze(catalog.map(([id,jp,finish,profile,meaning])=>Object.freeze(['brush-'+id,jp,retainedFinishes.has(id)?finish:'solid',profile,meaning])));
-  let ready=false;
-  const register=fx=>{
-    if(ready||typeof fx?.registerWords!=='function')return ready;
-    const values=Object.fromEntries(rows.map(([id,jp,,profile],i)=>[id,vector(jp,profile,i)]));
-    if(Object.keys(values).length!==50||Object.keys(values).some(id=>Object.hasOwn(fx.words,id)))return false;
+  const first=Object.freeze(catalog.map(([id,jp,finish,profile,meaning])=>Object.freeze(['brush-'+id,jp,retainedFinishes.has(id)?finish:'solid',profile,meaning])));
+  const expansion=Array.isArray(window.CelRiftLetteringExpansion)?window.CelRiftLetteringExpansion:[];
+  const rows=Object.freeze([...first,...expansion]);
+  const indexes=new Map(rows.map(([id],i)=>[id,i]));
+  const loaded=new WeakMap();
+  function register(fx, requested){
+    if(typeof fx?.registerWords!=='function') return false;
+    if(indexes.size!==rows.length || (expansion.length!==0 && expansion.length!==120)) return false;
+    const index=requested===undefined?0:indexes.get(requested);
+    if(index===undefined) return false;
+    const start=index<50?0:50+Math.floor((index-50)/20)*20;
+    const end=start===0?50:start+20;
+    const prior=loaded.get(fx)||new Set();
+    if(prior.has(start)) return true;
+    const values=Object.fromEntries(rows.slice(start,end).map(([id,jp,,profile],i)=>[id,vector(jp,profile,start+i)]));
+    if(Object.keys(values).some(id=>Object.hasOwn(fx.words,id)))return false;
     fx.registerWords(values);
-    ready=Object.keys(values).every(id=>Object.hasOwn(fx.words,id));
-    return ready;
-  };
+    if(!Object.keys(values).every(id=>Object.hasOwn(fx.words,id)))return false;
+    prior.add(start);loaded.set(fx,prior);
+    return true;
+  }
   window.CelRiftLetteringExtension=Object.freeze({rows,register});
 })();
