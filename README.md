@@ -10,7 +10,7 @@ A browser-native collection of anime-inspired controls, cinematic feedback and i
 
 **Development preview** · [**v1.0.1 GitHub Release**](https://github.com/brajesh31-dev/CelRift-UI/releases/tag/v1.0.1) · [**GitHub Packages**](https://github.com/users/brajesh31-dev/packages/npm/package/celrift-ui). Not published to npmjs.com; the checkout keeps the private publication guard.
 
-[Explore the live showcase](https://brajesh31-dev.github.io/CelRift-UI/) · [Browse the components](#components) · [Quickstart](#quickstart) · [Technical documentation](docs/README.md)
+[🎬 Explore the live showcase](https://brajesh31-dev.github.io/CelRift-UI/) · [Browse the components](#components) · [Quickstart](#quickstart) · [📚 Technical documentation](docs/README.md) · [♿ Accessibility and motion](docs/ACCESSIBILITY.md)
 
 | Component library | Interactive demos | Motion collection | Runtime |
 | :---: | :---: | :---: | :---: |
