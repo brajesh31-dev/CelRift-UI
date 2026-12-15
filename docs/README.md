@@ -10,6 +10,7 @@ Engineering reference for the existing CelRift-UI development preview: 60 compon
 | [DEVELOPMENT](DEVELOPMENT.md) | Development workflow |
 | [ANIMATION ENGINE](ANIMATION-ENGINE.md) | CelRiftFX animation engine internals |
 | [COMPONENT SYSTEM](COMPONENT-SYSTEM.md) | Component system |
+| [ACCESSIBILITY](ACCESSIBILITY.md) | Keyboard, reduced motion and fallback review by task |
 | [LETTERING CATALOG](LETTERING-CATALOG.md) | Original and supplemental vector artwork boundaries |
 | [BUILD SYSTEM](BUILD-SYSTEM.md) | Build system and generated assets |
 | [THEMING](THEMING.md) | Theming and customization |
